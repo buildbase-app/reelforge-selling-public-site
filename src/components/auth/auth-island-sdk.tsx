@@ -1,10 +1,16 @@
 'use client';
 
 import '@/lib/zod-jitless';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useSaaSAuth } from '@buildbase/sdk/react';
 import { SaaSProvider } from '@/components/saas-provider';
+import { markSignInUnfinished } from '@/components/auth/token-exchange';
+import { isAuthCallback } from '@/lib/auth-callback';
+
+/** How often, and how many times, a return is looked at again. */
+export const CALLBACK_RECHECK_MS = 500;
+export const CALLBACK_RECHECKS = 20;
 
 export type AuthRequest =
   | {
@@ -35,17 +41,36 @@ function AuthRunner({ request }: { request: AuthRequest }) {
   const { status, signIn } = useSaaSAuth();
   const router = useRouter();
   const started = useRef<AuthRequest | null>(null);
+  // Bumped to look at a return again: the SDK takes the code out of the
+  // address without changing `status` when it refuses one.
+  const [recheck, setRecheck] = useState(0);
 
   useEffect(() => {
     if (status !== 'authenticated' && status !== 'unauthenticated') return;
     if (request.kind === 'callback') {
+      if (started.current === request) return;
       // Signed in on this page: render the header and prices again with
       // the new session cookie.
-      if (status === 'authenticated' && started.current !== request) {
+      if (status === 'authenticated') {
         started.current = request;
         router.refresh();
+        return;
       }
-      return;
+      // Still signed out once the SDK has taken the code out of the
+      // address: it refused the return (its state check, OAUTH_STATE_INVALID,
+      // which shows nothing on its own) or the exchange failed. Either way
+      // the visitor is told, instead of a page where nothing happened.
+      if (!isAuthCallback(window.location.search)) {
+        started.current = request;
+        markSignInUnfinished();
+        return;
+      }
+      if (recheck >= CALLBACK_RECHECKS) return;
+      const timer = setTimeout(
+        () => setRecheck((n) => n + 1),
+        CALLBACK_RECHECK_MS
+      );
+      return () => clearTimeout(timer);
     }
     if (started.current === request) return;
     started.current = request;
@@ -58,7 +83,7 @@ function AuthRunner({ request }: { request: AuthRequest }) {
     Promise.resolve()
       .then(() => signIn(request.returnUrl))
       .catch((error: unknown) => request.onError?.(error));
-  }, [status, request, signIn, router]);
+  }, [status, request, signIn, router, recheck]);
 
   return null;
 }

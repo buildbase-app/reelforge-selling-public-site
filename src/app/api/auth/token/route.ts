@@ -58,9 +58,12 @@ export async function POST(request: NextRequest) {
     );
 
     if (!authResponse.ok) {
-      // The status only: never the code or the answer's body.
+      // The status and BuildBase's reason, never the code: a 400 is a wrong
+      // client id, a wrong client secret or a bad code, and only the reason
+      // tells them apart in the logs.
       logger.warn('Auth token exchange refused', {
         status: authResponse.status,
+        ...(await refusalReason(authResponse, code)),
       });
       return NextResponse.json(
         { success: false, message: 'Failed to verify token' },
@@ -142,4 +145,36 @@ export async function POST(request: NextRequest) {
       { status: 500 }
     );
   }
+}
+
+/**
+ * Why BuildBase refused the exchange, for the log. `reason` names a
+ * setting to check (`client_id`: NEXT_PUBLIC_BUILDBASE_CLIENT_ID is not a
+ * sign-in client of this organization and environment; `client_secret`:
+ * BUILDBASE_CLIENT_SECRET is not that client's secret); BuildBase's own
+ * message goes along, shortened and without the code.
+ */
+async function refusalReason(
+  res: Response,
+  code: string
+): Promise<{ reason: string; detail?: string }> {
+  let message = '';
+  try {
+    const body: unknown = await res.json();
+    if (body && typeof body === 'object') {
+      const m = (body as { message?: unknown }).message;
+      if (typeof m === 'string') message = m;
+    }
+  } catch {
+    /* not JSON: the status says enough */
+  }
+  const detail = message.split(code).join('[code]').slice(0, 120);
+  const reason = /client\s*secret/i.test(message)
+    ? 'client_secret'
+    : /client\s*id/i.test(message)
+      ? 'client_id'
+      : /code/i.test(message)
+        ? 'code'
+        : 'other';
+  return detail ? { reason, detail } : { reason };
 }
