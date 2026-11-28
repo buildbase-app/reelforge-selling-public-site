@@ -71,7 +71,13 @@ Object.defineProperty(HTMLMediaElement.prototype, 'play', {
   value: vi.fn().mockResolvedValue(undefined),
 });
 import { reels, toolCatalog } from '@/lib/agents/catalog';
-import { showcaseReels } from '@/lib/gallery/showcase';
+import {
+  agentsVideoSlugs,
+  heroDemoShown,
+  showcaseReels,
+  transcriptReelShown,
+} from '@/lib/gallery/showcase';
+import { KEY_SCOPES } from '@/lib/agents/snippets';
 
 function Home() {
   return (
@@ -108,11 +114,13 @@ describe('homepage sections', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Your agent directs.'
     );
-    // The hero demo, the agent transcript's reel, and the showcase rail,
-    // which holds only reels that meet the gallery bar (studio issue #807).
+    // The hero demo, the agent transcript's reel and the showcase rail
+    // follow the gallery bar (studio issue #807).
     const showcased = showcaseReels();
     expect(container.querySelectorAll('video').length).toBe(
-      1 + 1 + showcased.length
+      (heroDemoShown() ? 1 : 0) +
+        (transcriptReelShown() ? 1 : 0) +
+        showcased.length
     );
     for (const reel of showcased)
       expect(container.textContent).toContain(reel.prompt);
@@ -129,7 +137,13 @@ describe('homepage sections', () => {
   });
 
   it('plays reels muted, inline, with a pause control and a text alternative', () => {
-    const { container } = render(<Home />);
+    // With the players on, whatever the gallery bar shows today.
+    const { container } = render(
+      <>
+        <Hero heading="Your agent directs." ctas={null} showDemo />
+        <AgentTranscript showReel />
+      </>
+    );
     const players = container.querySelectorAll('video');
     for (const video of players) {
       expect(video.muted).toBe(true);
@@ -143,9 +157,25 @@ describe('homepage sections', () => {
     ).toHaveLength(players.length);
   });
 
-  it('shows a real agent session in the hero, with the prompt as a chip', () => {
+  it('hides the hero session while it is below the gallery bar', () => {
+    expect(heroDemoShown()).toBe(false);
     const { container } = render(
       <Hero heading="Your agent directs." ctas={<button>Join</button>} />
+    );
+    expect(container.querySelector('video')).toBeNull();
+    expect(container.querySelector('figure')).toBeNull();
+    expect(container.querySelector('code')).toHaveTextContent(
+      'make a 9-second reel that mixes all four engines'
+    );
+  });
+
+  it('shows a real agent session in the hero, with the prompt as a chip', () => {
+    const { container } = render(
+      <Hero
+        heading="Your agent directs."
+        ctas={<button>Join</button>}
+        showDemo
+      />
     );
     const video = container.querySelector('video')!;
     expect(video).not.toHaveAttribute('autoplay');
@@ -194,12 +224,17 @@ describe('homepage sections', () => {
     expect(container.textContent).toContain(
       'This is the sequence your agent follows'
     );
-    const notes = container.querySelectorAll('[id^="fn-"]').length;
-    for (let n = 1; n <= notes; n++)
+    const notes = [...container.querySelectorAll('li[id^="fn-"]')];
+    expect(notes.length).toBeGreaterThan(0);
+    for (const note of notes)
       expect(
-        container.querySelector(`a[href="#fn-${n}"]`),
-        `marker ${n}`
+        container.querySelector(`a[href="#${note.id}"]`),
+        `marker for ${note.id}`
       ).not.toBeNull();
+    // No reel meets the gallery bar here, so the render-time note goes too.
+    expect(transcriptReelShown()).toBe(false);
+    expect(showcaseReels()).toHaveLength(0);
+    expect(container.querySelector('#fn-2')).toBeNull();
     expect(container.textContent).toContain(
       "Counted from RenderWeld's tool reference on 27 November 2026."
     );
@@ -225,6 +260,21 @@ describe('homepage sections', () => {
     expect(text.at(-1)).toContain('get_render_output');
   });
 
+  it('shows the transcript reel only when it meets the gallery bar', () => {
+    expect(transcriptReelShown()).toBe(false);
+    const hidden = render(<AgentTranscript />);
+    expect(hidden.container.querySelector('video')).toBeNull();
+    expect(hidden.container.textContent).toContain(
+      'We sent the calls below from a script'
+    );
+    hidden.unmount();
+    const shown = render(<AgentTranscript showReel />);
+    expect(shown.container.querySelector('video')).not.toBeNull();
+    expect(shown.container.textContent).toContain(
+      'The calls below made the reel on the right'
+    );
+  });
+
   it('resolves every footnote marker', () => {
     const { container } = render(<Home />);
     footnotesResolve(container);
@@ -244,7 +294,7 @@ describe('/agents', () => {
     });
     const { container } = render(page);
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Your agent drives.'
+      'Connect your AI agent in one step'
     );
     expect(screen.getAllByRole('tab')).toHaveLength(4);
     for (const reel of reels)
@@ -259,6 +309,46 @@ describe('/agents', () => {
     );
     expect(container.textContent).not.toMatch(/open[\s_-]*source/i);
     footnotesResolve(container);
+  });
+
+  it('shows a cookbook video only for a reel that meets the gallery bar', async () => {
+    const page = await AgentsPage({
+      params: Promise.resolve({ locale: 'en' }),
+    });
+    const { container } = render(page);
+    const shown = agentsVideoSlugs();
+    expect(container.querySelectorAll('video').length).toBe(shown.size);
+    if (shown.size === 0) {
+      expect(container.querySelector('#fn-1')).toBeNull();
+      expect(container.querySelector('a[href="#fn-1"]')).toBeNull();
+    }
+  });
+
+  it('uses the product name, one scope list and plain notes', async () => {
+    const page = await AgentsPage({
+      params: Promise.resolve({ locale: 'en' }),
+    });
+    const { container } = render(page);
+    const text = container.textContent ?? '';
+    for (const scope of KEY_SCOPES) expect(text).toContain(scope.what);
+    expect(KEY_SCOPES.map((s) => s.scope)).toEqual([
+      'read',
+      'write',
+      'render',
+      'approve',
+      'admin',
+      'owner',
+    ]);
+    expect(text).toContain("Haven't installed RenderWeld yet?");
+    expect(text).toContain('RenderWeld only listens on this computer');
+    expect(text).toContain('Tool names may change before version 1.0');
+    // Note 1 (render times) shows only with a cookbook video.
+    if (agentsVideoSlugs().size > 0)
+      expect(text).toMatch(
+        /one run each on\s+21 November 2026 with\s+RenderWeld \S+ \(pre-release build\)/
+      );
+    expect(text).toContain('Every REST endpoint has a matching MCP tool');
+    expect(text).not.toMatch(/\bthe studio\b|experimental until/i);
   });
 });
 
