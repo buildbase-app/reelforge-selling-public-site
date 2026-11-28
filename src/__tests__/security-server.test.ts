@@ -304,6 +304,58 @@ describe('/api/auth/token, a refused exchange (studio issue #600)', () => {
     expect(res.headers.get('set-cookie')).toBeNull();
     expect(warn).toHaveBeenCalledWith('Auth token exchange refused', {
       status: 400,
+      reason: 'other',
+    });
+    warn.mockRestore();
+  });
+
+  it.each([
+    ['Invalid client secret', 'client_secret'],
+    ['Invalid client id', 'client_id'],
+  ])(
+    'names the setting to check when BuildBase says %s',
+    async (message, reason) => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () =>
+          Response.json({ success: false, message }, { status: 400 })
+        )
+      );
+      const { logger } = await import('@/lib/logger');
+      const warn = vi.spyOn(logger, 'warn').mockImplementation(() => {});
+      const { POST } = await import('@/app/api/auth/token/route');
+      const res = await POST(signIn());
+      expect(res.status).toBe(401);
+      expect(warn).toHaveBeenCalledWith('Auth token exchange refused', {
+        status: 400,
+        reason,
+        detail: message,
+      });
+      warn.mockRestore();
+    }
+  );
+
+  it('never logs the code, even when BuildBase repeats it', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () =>
+        Response.json(
+          { message: 'Unknown code AAAAAAAAAAAAAAAAAAAAAAAA' },
+          { status: 400 }
+        )
+      )
+    );
+    const { logger } = await import('@/lib/logger');
+    const warn = vi.spyOn(logger, 'warn').mockImplementation(() => {});
+    const { POST } = await import('@/app/api/auth/token/route');
+    await POST(signIn());
+    expect(JSON.stringify(warn.mock.calls)).not.toContain(
+      'AAAAAAAAAAAAAAAAAAAAAAAA'
+    );
+    expect(warn).toHaveBeenCalledWith('Auth token exchange refused', {
+      status: 400,
+      reason: 'code',
+      detail: 'Unknown code [code]',
     });
     warn.mockRestore();
   });
