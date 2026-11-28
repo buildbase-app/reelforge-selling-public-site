@@ -223,12 +223,17 @@ describe('homepage sections', () => {
     expect(container.textContent).toContain(
       'This is the sequence your agent follows'
     );
-    const notes = container.querySelectorAll('[id^="fn-"]').length;
-    for (let n = 1; n <= notes; n++)
+    const notes = [...container.querySelectorAll('li[id^="fn-"]')];
+    expect(notes.length).toBeGreaterThan(0);
+    for (const note of notes)
       expect(
-        container.querySelector(`a[href="#fn-${n}"]`),
-        `marker ${n}`
+        container.querySelector(`a[href="#${note.id}"]`),
+        `marker for ${note.id}`
       ).not.toBeNull();
+    // No reel meets the gallery bar here, so the render-time note goes too.
+    expect(transcriptReelShown()).toBe(false);
+    expect(showcaseReels()).toHaveLength(0);
+    expect(container.querySelector('#fn-2')).toBeNull();
     expect(container.textContent).toContain(
       "Counted from RenderWeld's tool reference on 27 November 2026."
     );

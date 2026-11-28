@@ -1175,6 +1175,9 @@ function DocLink({ path }: { path: string }) {
 
 export function Footnotes() {
   const reel = reels[0];
+  // The transcript reel and the rail are the only places that cite note 2,
+  // and both follow the gallery bar (studio issue #807).
+  const renderTimesShown = transcriptReelShown() || showcaseReels().length > 0;
   const notes: React.ReactNode[] = [
     <>
       No per-video fees to RenderWeld. Remotion requires its own licence for
@@ -1240,15 +1243,19 @@ export function Footnotes() {
           Notes
         </h2>
         <ol className="text-muted-foreground max-w-measure mt-4 list-decimal space-y-2 pl-5 text-xs leading-relaxed">
-          {notes.map((note, i) => (
-            <li
-              key={i}
-              id={`fn-${i + 1}`}
-              className="scroll-mt-[calc(var(--header-h)+1rem)]"
-            >
-              {note}
-            </li>
-          ))}
+          {notes.map((note, i) =>
+            // Note 2 is about render times: no reel on the page, no note.
+            i === 1 && !renderTimesShown ? null : (
+              <li
+                key={i}
+                id={`fn-${i + 1}`}
+                value={i + 1}
+                className="scroll-mt-[calc(var(--header-h)+1rem)]"
+              >
+                {note}
+              </li>
+            )
+          )}
         </ol>
       </div>
     </section>
