@@ -19,7 +19,7 @@ const messages: Messages = {
       invoices: 'Orders and receipts',
       workspace: 'Workspace',
       inbox: 'Inbox',
-      licences: 'Licences',
+      licences: 'Your licences',
       sections: {
         start: 'Start',
         product: 'Product',
@@ -28,8 +28,8 @@ const messages: Messages = {
       },
     },
     buttons: {
-      signIn: 'Sign In',
-      signOut: 'Sign Out',
+      signIn: 'Sign in',
+      signOut: 'Sign out',
       submit: 'Submit',
       cancel: 'Cancel',
       save: 'Save',
@@ -46,9 +46,9 @@ const messages: Messages = {
     },
     footer: {
       rights: 'All rights reserved',
-      productOf: '{product} is a product of {company}',
+      trademarkOf: '{product} is a trademark of {company}',
       tagline:
-        'Agents write the manifest. RenderWeld renders the video. Source-available and self-hosted; free for personal use, one-time Commercial licence.',
+        'Your AI agent plans the video. RenderWeld renders it on your own server. Free for personal use; pay once for commercial use.',
       sections: {
         product: 'Product',
         resources: 'Resources',
@@ -65,16 +65,16 @@ const messages: Messages = {
         about: 'About',
         security: 'Security',
         gallery: 'Gallery',
-        agents: 'Agents',
+        agents: 'Connect your agent',
         blog: 'Blog',
         changelog: 'Changelog',
-        licence: 'Licences',
+        licence: 'Licence terms',
         refund: 'Refund policy',
-        privacy: 'Privacy Policy',
-        terms: 'Terms of Service',
-        cookies: 'Cookie Policy',
+        privacy: 'Privacy policy',
+        terms: 'Terms of service',
+        cookies: 'Cookie policy',
         cookieSettings: 'Cookie settings',
-        github: 'Source on GitHub',
+        github: 'Source code',
       },
     },
     language: {
@@ -581,7 +581,7 @@ const messages: Messages = {
   pricing: {
     title: 'Pricing',
     subtitle:
-      'Free for personal use. A one-time Commercial licence for anything that earns money. Every key activates the released Docker image on your own machine or cloud server. Prices come straight from the store.',
+      'Free for personal projects. Pay once for commercial use: no subscription and no per-video fees. Your licence key unlocks RenderWeld on your own computer or server.',
     subtitleFree:
       'Free for personal use: claim the Personal licence below. The one-time Commercial licence, for anything that earns money, goes on sale soon; <waitlist>join the waitlist</waitlist> to hear the day.',
     subtitleComingSoon:
@@ -591,7 +591,7 @@ const messages: Messages = {
     meta: {
       title: 'Pricing',
       description:
-        'RenderWeld is free for personal use (PolyForm Noncommercial). Commercial use needs a one-time Commercial licence: what each tier costs and includes.',
+        'RenderWeld is free for personal use. Commercial use needs a one-time licence. See what each licence includes.',
     },
   },
   errors: {
@@ -610,17 +610,15 @@ const messages: Messages = {
     },
     blogNotFound: {
       title: 'Post not found',
-      description:
-        "The blog post you're looking for doesn't exist, may have been removed, or is not available in your language.",
+      description: "This post doesn't exist or has moved.",
       browseAll: 'Browse all posts',
     },
   },
   blog: {
     label: 'Blog',
     heading: 'Blog',
-    description:
-      'What we ship in RenderWeld and how to run it. We only write about what exists.',
-    noPosts: 'No posts yet.',
+    description: 'Guides and news about RenderWeld.',
+    noPosts: 'The first posts are on their way.',
     noPostsTag: 'No posts with this tag yet.',
     noPostsCategory: 'No posts in this category yet.',
     noPostsAuthor: 'No posts by this author yet.',
@@ -654,7 +652,7 @@ const messages: Messages = {
       title: 'Blog',
       titlePage: 'Blog, page {page}',
       description:
-        'Announcements and guides from the people building RenderWeld, a self-hosted studio your AI agent drives.',
+        'News and how-to guides for RenderWeld, the self-hosted video renderer your AI agent drives.',
       tagTitle: 'Posts tagged "{tag}"',
       tagDescription: 'All blog posts tagged with "{tag}".',
       categoryTitle: '{category}: Blog',
@@ -664,13 +662,13 @@ const messages: Messages = {
   changelog: {
     label: 'Changelog',
     heading: 'Changelog',
-    description: 'Release notes for the RenderWeld store and the product.',
+    description: "What's new in RenderWeld.",
     rssLabel: 'RSS',
     permalink: 'Read the full note',
     empty: 'No release notes yet.',
     meta: {
       title: 'Changelog',
-      description: 'Release notes for the RenderWeld store and the product.',
+      description: "What's new in RenderWeld.",
     },
   },
   inbox: {
