@@ -377,7 +377,7 @@ function Receipt({ signedIn }: { signedIn: boolean }) {
           <>
             {' '}
             All your orders are under{' '}
-            <Link href="/dashboard/invoices" className="underline">
+            <Link href="/dashboard/licences#orders" className="underline">
               Orders and receipts
             </Link>
             .

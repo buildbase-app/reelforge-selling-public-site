@@ -1,18 +1,20 @@
 'use client';
 
 import '@/lib/zod-jitless';
-import { KeyRound, Loader2 } from 'lucide-react';
+import { KeyRound, Loader2, Wrench } from 'lucide-react';
 import { useHoldings } from '@buildbase/sdk/react';
 import type { HoldingView } from '@buildbase/sdk';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/routing';
 import { OrderHoldings } from '@/components/store/order-holdings';
+import { OrderList } from '@/components/store/order-list';
 import { SupportContact } from '@/components/support-contact';
 
 /**
  * Everything the signed-in person holds from what they bought: downloads
- * (releases of RenderWeld) and licence keys, grouped by order. English only
- * for now (src/i18n/config.ts).
+ * (releases of RenderWeld) and licence keys, grouped by order, then every
+ * order with its receipt (BuildBase's account window lists plan invoices,
+ * not one-time orders). English only for now (src/i18n/config.ts).
  */
 export default function LicencesPage() {
   const { holdings, loading, error, hasNextPage } = useHoldings({ limit: 50 });
@@ -26,13 +28,22 @@ export default function LicencesPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="flex items-center gap-2 text-3xl font-medium tracking-tight">
-          <KeyRound className="h-7 w-7" aria-hidden /> Licences
-        </h1>
-        <p className="text-muted-foreground">
-          Your RenderWeld downloads and licence keys.
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="flex items-center gap-2 text-3xl font-medium tracking-tight">
+            <KeyRound className="h-7 w-7" aria-hidden /> Licences
+          </h1>
+          <p className="text-muted-foreground">
+            Your RenderWeld downloads and licence keys.
+          </p>
+        </div>
+        {holdings.length > 0 && (
+          <Button variant="outline" asChild>
+            <Link href="/dashboard/setup">
+              <Wrench className="h-4 w-4" aria-hidden /> How to set it up
+            </Link>
+          </Button>
+        )}
       </div>
 
       {loading ? (
@@ -74,6 +85,10 @@ export default function LicencesPage() {
           )}
         </div>
       )}
+
+      <section id="orders" className="scroll-mt-6">
+        <OrderList />
+      </section>
 
       <p className="text-muted-foreground text-sm">
         Problems with a download or key? <SupportContact />
