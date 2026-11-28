@@ -72,6 +72,7 @@ Object.defineProperty(HTMLMediaElement.prototype, 'play', {
 });
 import { reels, toolCatalog } from '@/lib/agents/catalog';
 import { KEY_SCOPES } from '@/lib/agents/snippets';
+import { showcaseReels } from '@/lib/gallery/showcase';
 
 function Home() {
   return (
@@ -108,10 +109,13 @@ describe('homepage sections', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Your agent directs.'
     );
+    // The hero demo, the agent transcript's reel, and the showcase rail,
+    // which holds only reels that meet the gallery bar (studio issue #807).
+    const showcased = showcaseReels();
     expect(container.querySelectorAll('video').length).toBe(
-      1 + 1 + reels.length
+      1 + 1 + showcased.length
     );
-    for (const reel of reels)
+    for (const reel of showcased)
       expect(container.textContent).toContain(reel.prompt);
     expect(container.textContent).toContain(String(toolCatalog.count));
     for (const engine of [
@@ -180,6 +184,30 @@ describe('homepage sections', () => {
     expect(
       container.querySelector('a[href$="renamed-from-reelforge.md"]')
     ).toBeNull();
+  });
+
+  it('names the product, not "the studio", and every note has its marker', () => {
+    // Studio issues #625 (S1), #617 (N3), #633 (P5), #641 (P13), #642 (P14).
+    const { container } = render(<Home />);
+    expect(container.textContent).not.toMatch(
+      /the studio(&apos;|')s|ReelForge/
+    );
+    expect(container.textContent).toContain(
+      'This is the sequence your agent follows'
+    );
+    const notes = container.querySelectorAll('[id^="fn-"]').length;
+    for (let n = 1; n <= notes; n++)
+      expect(
+        container.querySelector(`a[href="#fn-${n}"]`),
+        `marker ${n}`
+      ).not.toBeNull();
+    expect(container.textContent).toContain(
+      "Counted from RenderWeld's tool reference on 27 November 2026."
+    );
+    for (const button of screen.queryAllByRole('button', {
+      name: /^Copy the prompt for: /,
+    }))
+      expect(button.getAttribute('aria-label')).not.toMatch(/reel reel/);
   });
 
   it('gives every measured number its conditions', () => {
@@ -257,5 +285,40 @@ describe('/agents', () => {
     );
     expect(text).toContain('Every REST endpoint has a matching MCP tool');
     expect(text).not.toMatch(/\bthe studio\b|experimental until/i);
+  });
+});
+
+/**
+ * Buy-related sentences follow the same sale state as the buttons (studio
+ * issue #553): before launch nothing says buy or claim.
+ */
+describe('buy copy follows the sale state', () => {
+  it('says coming soon and the waitlist while nothing is on sale', () => {
+    const { container } = render(
+      <>
+        <HowItWorks state="none" />
+        <FinalCta state="none" ctas={<button>Join</button>} />
+      </>
+    );
+    expect(container.textContent).toContain('go on sale on this site soon');
+    expect(container.textContent).toContain('Join the waitlist');
+    expect(container.textContent).not.toMatch(/\bbuy\b|claim/i);
+  });
+
+  it('offers only the free key while only it is published', () => {
+    const { container } = render(
+      <>
+        <HowItWorks state="free" />
+        <FinalCta state="free" ctas={<button>Get</button>} />
+      </>
+    );
+    expect(container.textContent).toContain('Claim the free Personal key');
+    expect(container.textContent).toContain('Commercial keys go on sale soon');
+    expect(container.textContent).not.toMatch(/\bbuy\b/i);
+  });
+
+  it('says buy once a paid licence is on sale', () => {
+    const { container } = render(<HowItWorks state="paid" />);
+    expect(container.textContent).toContain('or buy a Commercial key');
   });
 });
