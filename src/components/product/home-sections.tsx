@@ -1,15 +1,16 @@
 import { ArrowRight, Check, ChevronRight } from 'lucide-react';
 import { Link } from '@/i18n/link';
 import { siteConfig } from '@/config/site';
+import { FINAL_CTA, LICENCE_STEP, type SaleState } from '@/lib/store/sale-copy';
 import {
   enginesOf,
   getReel,
   hardwareLabel,
   reels,
   toolCatalog,
-  toolCatalogSource,
   type Reel,
 } from '@/lib/agents/catalog';
+import { marqueeRows, showcaseReels } from '@/lib/gallery/showcase';
 import { CopyButton } from './copy-button';
 import { ReelVideo, type ReelSource } from './reel-video';
 import './product.css';
@@ -38,6 +39,19 @@ export function Fn({ n }: { n: number }) {
       </a>
     </sup>
   );
+}
+
+/** `2026-11-27` -> `27 November 2026`. */
+export function longDate(iso: string): string {
+  const d = new Date(`${iso.slice(0, 10)}T00:00:00Z`);
+  return Number.isNaN(d.getTime())
+    ? iso
+    : d.toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      });
 }
 
 export function reelSource(reel: Reel): ReelSource {
@@ -217,35 +231,13 @@ export function Hero({
 }
 
 /**
- * Frames from 16 gallery reels the studio rendered (`public/reels/marquee`,
+ * Frames from gallery reels the studio rendered (`public/reels/marquee`,
  * 288×512 WebP, about 4 KB each), in two rows that drift in opposite
  * directions. Each name ends in the first 8 hex digits of the file's SHA-256,
  * because public/_headers caches /reels/* as immutable: a changed poster
- * needs a new name.
+ * needs a new name. Only posters of reels that meet the gallery bar are
+ * shown (src/data/showcase.json, studio issue #807).
  */
-const MARQUEE = [
-  [
-    'city-cycling-growth.8345d050',
-    'colour-palette-tour.2b8a1575',
-    'air-squat-form-tip.9626dfc4',
-    'lumen-desk-lamp-launch.432dbecf',
-    'election-turnout-explainer.d5f2afb9',
-    'city-weekend-guide.6b884e91',
-    'podcast-founder-stories.0776ba94',
-    'sheet-pan-tacos.865d60ef',
-  ],
-  [
-    'generative-brand-loop.b3090ee3',
-    'habitloop-app-promo.67d90538',
-    'charity-run-event.bcff8138',
-    'packing-light-checklist.93d0e149',
-    'remote-work-data-story.d579152e',
-    'pay-yourself-first.3a55e1bd',
-    'studio-apartment-rent.2db9c604',
-    'small-steps-daily.0196a3e0',
-  ],
-];
-
 function MarqueeRow({
   slugs,
   reverse,
@@ -279,6 +271,9 @@ function MarqueeRow({
 
 /** The light card: real reel posters drifting past, and what RenderWeld is. */
 export function ReelMarquee() {
+  const rows = marqueeRows();
+  // "Every poster here is a real render" needs posters: no section without.
+  if (rows[0].length + rows[1].length === 0) return null;
   return (
     <section
       aria-labelledby="made-title"
@@ -287,7 +282,7 @@ export function ReelMarquee() {
       <div className="mx-auto max-w-[1200px] px-4 pb-24 md:px-6 md:pb-32">
         <div className="rf-paper overflow-hidden py-6 md:py-8">
           <div aria-hidden="true">
-            <MarqueeRow slugs={MARQUEE[0]} />
+            <MarqueeRow slugs={rows[0]} />
           </div>
           <div className="mx-auto max-w-[760px] px-6 py-10 text-center md:py-14">
             <h2 id="made-title" className="rf-headline">
@@ -332,7 +327,7 @@ export function ReelMarquee() {
             </div>
           </div>
           <div aria-hidden="true">
-            <MarqueeRow slugs={MARQUEE[1]} reverse />
+            <MarqueeRow slugs={rows[1]} reverse />
           </div>
         </div>
       </div>
@@ -474,7 +469,7 @@ export function Formats() {
             <FrameRow frames={FRAMES.slice(3)} />
           </div>
           <figcaption className="rf-receipt mt-6">
-            Drawn to scale from the studio&apos;s formats guide. The built-in
+            Drawn to scale from RenderWeld&apos;s formats guide. The built-in
             templates are checked for overflow on rendered pixels at 9:16, 4:5,
             1:1, 16:9 and 4K
             <Fn n={7} />.
@@ -501,9 +496,10 @@ export function AgentTranscript() {
             One prompt in. A checked video out
           </h2>
           <p className="rf-muted max-w-measure mt-5 text-lg text-pretty">
-            The agent reads what the server can do, writes the scenes, checks
-            them and renders. These are the real calls that made the reel on the
-            right.
+            This is the sequence your agent follows: read what RenderWeld can
+            do, write the scenes, check them, render. The calls below made the
+            reel on the right; we sent them from a script that follows the same
+            steps an agent would.
           </p>
         </div>
         <div className="mt-14 grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
@@ -548,9 +544,9 @@ export function AgentTranscript() {
           </figure>
         </div>
         <p className="rf-muted max-w-measure mt-10 text-xs leading-relaxed">
-          We sent these calls from a short script that follows the studio&apos;s
-          own workflow guide, so you can rerun them. In the studio&apos;s Docker
-          test, headless Claude Code made a reel with the same tools
+          The script follows RenderWeld&apos;s own workflow guide, so you can
+          rerun it. In RenderWeld&apos;s Docker test, headless Claude Code made
+          a reel with the same tools
           <Fn n={5} />.
         </p>
       </div>
@@ -572,7 +568,8 @@ docker compose exec renderweld renderweld keys create --name admin --scopes admi
   },
   {
     title: 'Add your licence key',
-    body: 'Claim the free Personal key, or buy a Commercial key, on this site. The server checks it once a day and keeps rendering for 14 days without a connection.',
+    // Replaced by LICENCE_STEP[state] when rendered (studio issue #553).
+    body: LICENCE_STEP.paid,
     code: `export ADMIN_KEY=rf_...   # the admin key from step 1
 curl -s -X POST http://127.0.0.1:4321/v1/licence \\
   -H "Authorization: Bearer $ADMIN_KEY" -H 'content-type: application/json' \\
@@ -588,7 +585,10 @@ claude mcp add --transport http renderweld http://127.0.0.1:4321/mcp \\
 ] as const;
 
 /** Sticky "how it works": the title stays while three steps scroll past. */
-export function HowItWorks() {
+export function HowItWorks({ state = 'none' }: { state?: SaleState }) {
+  const steps = STEPS.map((step, i) =>
+    i === 1 ? { ...step, body: LICENCE_STEP[state] } : step
+  );
   return (
     <section
       id="how"
@@ -608,7 +608,7 @@ export function HowItWorks() {
             <span className="rf-how-track" aria-hidden />
             <span className="rf-how-fill" aria-hidden />
             <ol className="text-[15px]">
-              {STEPS.map((step, i) => (
+              {steps.map((step, i) => (
                 <li key={step.title} className="rf-how-label">
                   <a
                     href={`#how-step-${i + 1}`}
@@ -630,7 +630,7 @@ export function HowItWorks() {
           </nav>
         </div>
         <ol className="rf-how-steps space-y-16 lg:space-y-32">
-          {STEPS.map((step, i) => (
+          {steps.map((step, i) => (
             <li
               key={step.title}
               id={`how-step-${i + 1}`}
@@ -692,6 +692,7 @@ export function ConnectAgent({ tabs }: { tabs: React.ReactNode }) {
             Every client, a prompt cookbook and all {toolCatalog.count} tools
             <ChevronRight className="h-4 w-4" aria-hidden />
           </Link>
+          <Fn n={3} />
         </p>
       </div>
     </section>
@@ -772,8 +773,14 @@ export function Engines() {
   );
 }
 
-/** Real reels with the prompt that made each one. */
+/**
+ * Real reels with the prompt that made each one: only those that meet the
+ * gallery bar (studio issue #807). With none, the section is left out
+ * rather than showing an empty rail.
+ */
 export function ReelGallery() {
+  const shown = showcaseReels();
+  if (shown.length === 0) return null;
   return (
     <section
       id="reels"
@@ -798,7 +805,7 @@ export function ReelGallery() {
           </Link>
         </div>
         <ul className="rf-rail mt-14 pb-4">
-          {reels.map((reel, i) => (
+          {shown.map((reel, i) => (
             <li
               key={reel.slug}
               className="rf-reveal flex min-w-0 flex-col"
@@ -823,7 +830,7 @@ export function ReelGallery() {
               <CopyButton
                 text={reel.prompt}
                 label="Copy prompt"
-                ariaLabel={`Copy prompt for the ${reel.title} reel`}
+                ariaLabel={`Copy the prompt for: ${reel.title}`}
                 goal="copy_reel_prompt"
                 goalProps={{ reel: reel.slug }}
                 className="mt-4 self-start"
@@ -988,7 +995,7 @@ export function Privacy() {
           ))}
         </div>
         <p className="text-muted-foreground mt-10 text-sm">
-          Every connection the studio can make is listed in its{' '}
+          Every connection RenderWeld can make is listed in its{' '}
           <a
             href={`${siteConfig.repo.url}/blob/main/docs/PRIVACY.md`}
             className="rf-link underline"
@@ -1095,7 +1102,13 @@ export function EnterpriseStrip() {
   );
 }
 
-export function FinalCta({ ctas }: { ctas: React.ReactNode }) {
+export function FinalCta({
+  ctas,
+  state = 'none',
+}: {
+  ctas: React.ReactNode;
+  state?: SaleState;
+}) {
   return (
     <section aria-labelledby="final-title" className="dark rf-stage w-full">
       <div className="mx-auto max-w-[980px] px-4 py-28 text-center md:px-6 md:py-40">
@@ -1103,8 +1116,7 @@ export function FinalCta({ ctas }: { ctas: React.ReactNode }) {
           Give your agent a render server
         </h2>
         <p className="rf-muted max-w-measure mx-auto mt-6 text-lg text-pretty">
-          Start with the free Personal licence. Move to Commercial when it
-          starts earning.
+          {FINAL_CTA[state]}
         </p>
         <div className="mt-10">{ctas}</div>
         <p className="mt-6 text-sm">
@@ -1152,8 +1164,8 @@ export function Footnotes() {
       it. Not a benchmark.
     </>,
     <>
-      Counted from {toolCatalogSource()}. The studio&apos;s parity test fails if
-      a REST route has no MCP tool.
+      Counted from RenderWeld&apos;s tool reference on{' '}
+      {longDate(toolCatalog.source.fetchedOn)}.
     </>,
     <>
       Storage: local disk in CI; S3-compatible storage on MinIO, Azure Blob on
@@ -1164,13 +1176,13 @@ export function Footnotes() {
       ).
     </>,
     <>
-      In the studio&apos;s Docker test (2026-11-21), headless Claude Code made
+      In RenderWeld&apos;s Docker test (2026-11-21), headless Claude Code made
       an 18-second, four-engine reel over MCP only, with no other docs. Codex:
       its config is checked, but no Codex agent run is recorded yet.
     </>,
     <>
       Docker on Linux, tested on x64 and arm64. macOS and Windows are not tested
-      yet. The commands follow the studio&apos;s quick start (
+      yet. The commands follow RenderWeld&apos;s quick start (
       <DocLink path="public/start/quick-start.md" />
       ).
     </>,
