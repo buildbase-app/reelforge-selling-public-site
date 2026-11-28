@@ -214,6 +214,30 @@ describe('homepage sections', () => {
     ).toBeNull();
   });
 
+  it('names the product, not "the studio", and every note has its marker', () => {
+    // Studio issues #625 (S1), #617 (N3), #633 (P5), #641 (P13), #642 (P14).
+    const { container } = render(<Home />);
+    expect(container.textContent).not.toMatch(
+      /the studio(&apos;|')s|ReelForge/
+    );
+    expect(container.textContent).toContain(
+      'This is the sequence your agent follows'
+    );
+    const notes = container.querySelectorAll('[id^="fn-"]').length;
+    for (let n = 1; n <= notes; n++)
+      expect(
+        container.querySelector(`a[href="#fn-${n}"]`),
+        `marker ${n}`
+      ).not.toBeNull();
+    expect(container.textContent).toContain(
+      "Counted from RenderWeld's tool reference on 27 November 2026."
+    );
+    for (const button of screen.queryAllByRole('button', {
+      name: /^Copy the prompt for: /,
+    }))
+      expect(button.getAttribute('aria-label')).not.toMatch(/reel reel/);
+  });
+
   it('gives every measured number its conditions', () => {
     const { container } = render(<NumbersBand />);
     expect(container.textContent).toMatch(/Lower bounds from a shared/);
@@ -235,13 +259,13 @@ describe('homepage sections', () => {
     const hidden = render(<AgentTranscript />);
     expect(hidden.container.querySelector('video')).toBeNull();
     expect(hidden.container.textContent).toContain(
-      'These are the real calls from one run.'
+      'We sent the calls below from a script'
     );
     hidden.unmount();
     const shown = render(<AgentTranscript showReel />);
     expect(shown.container.querySelector('video')).not.toBeNull();
     expect(shown.container.textContent).toContain(
-      'the real calls that made the reel on the right'
+      'The calls below made the reel on the right'
     );
   });
 
@@ -292,5 +316,40 @@ describe('/agents', () => {
       expect(container.querySelector('#fn-1')).toBeNull();
       expect(container.querySelector('a[href="#fn-1"]')).toBeNull();
     }
+  });
+});
+
+/**
+ * Buy-related sentences follow the same sale state as the buttons (studio
+ * issue #553): before launch nothing says buy or claim.
+ */
+describe('buy copy follows the sale state', () => {
+  it('says coming soon and the waitlist while nothing is on sale', () => {
+    const { container } = render(
+      <>
+        <HowItWorks state="none" />
+        <FinalCta state="none" ctas={<button>Join</button>} />
+      </>
+    );
+    expect(container.textContent).toContain('go on sale on this site soon');
+    expect(container.textContent).toContain('Join the waitlist');
+    expect(container.textContent).not.toMatch(/\bbuy\b|claim/i);
+  });
+
+  it('offers only the free key while only it is published', () => {
+    const { container } = render(
+      <>
+        <HowItWorks state="free" />
+        <FinalCta state="free" ctas={<button>Get</button>} />
+      </>
+    );
+    expect(container.textContent).toContain('Claim the free Personal key');
+    expect(container.textContent).toContain('Commercial keys go on sale soon');
+    expect(container.textContent).not.toMatch(/\bbuy\b/i);
+  });
+
+  it('says buy once a paid licence is on sale', () => {
+    const { container } = render(<HowItWorks state="paid" />);
+    expect(container.textContent).toContain('or buy a Commercial key');
   });
 });
