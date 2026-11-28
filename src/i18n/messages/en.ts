@@ -581,7 +581,7 @@ const messages: Messages = {
   pricing: {
     title: 'Pricing',
     subtitle:
-      'Free for personal use. A one-time Commercial licence for anything that earns money. Every key activates the released Docker image on your own machine or cloud server. Prices come straight from the store.',
+      'Free for personal projects. Pay once for commercial use: no subscription and no per-video fees. Your licence key unlocks RenderWeld on your own computer or server.',
     subtitleFree:
       'Free for personal use: claim the Personal licence below. The one-time Commercial licence, for anything that earns money, goes on sale soon; <waitlist>join the waitlist</waitlist> to hear the day.',
     subtitleComingSoon:
@@ -591,7 +591,7 @@ const messages: Messages = {
     meta: {
       title: 'Pricing',
       description:
-        'RenderWeld is free for personal use (PolyForm Noncommercial). Commercial use needs a one-time Commercial licence: what each tier costs and includes.',
+        'RenderWeld is free for personal use. Commercial use needs a one-time licence. See what each licence includes.',
     },
   },
   errors: {
