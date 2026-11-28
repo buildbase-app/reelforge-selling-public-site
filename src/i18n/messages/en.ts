@@ -327,6 +327,22 @@ const messages: Messages = {
     danger: {
       openButton: 'Open danger zone',
     },
+    data: {
+      title: 'Your data',
+      description:
+        'Download what this store holds about you, or delete your account.',
+      download: 'Download my data',
+      downloading: 'Preparing your file…',
+      downloadFailed:
+        "Your data couldn't be downloaded. Try again in a moment.",
+      delete: 'Delete my account',
+      confirmTitle: 'Delete your account?',
+      confirmBody:
+        "The next step asks you to confirm it's you. Once the deletion runs, you can't sign in with this account, every device is signed out, and this store's copy of your profile is erased.",
+      kept: 'Order, invoice and licence records are kept for as long as tax law requires.',
+      continue: 'Continue to delete',
+      cancel: 'Keep my account',
+    },
     sections: {
       security: {
         label: 'Security',
@@ -566,6 +582,10 @@ const messages: Messages = {
     title: 'Pricing',
     subtitle:
       'Free for personal projects. Pay once for commercial use: no subscription and no per-video fees. Your licence key unlocks RenderWeld on your own computer or server.',
+    subtitleFree:
+      'Free for personal use: claim the Personal licence below. The one-time Commercial licence, for anything that earns money, goes on sale soon; <waitlist>join the waitlist</waitlist> to hear the day.',
+    subtitleComingSoon:
+      'Free for personal use, and a one-time Commercial licence for anything that earns money. Both go on sale soon: <waitlist>join the waitlist</waitlist> to hear the day.',
     legal:
       'Claiming or buying a key means you accept the <licence>licence that applies</licence> and the <terms>terms of service</terms>. See the <refund>refund policy</refund>.',
     meta: {
