@@ -141,7 +141,9 @@ export function SetupGuide() {
 
       <p className="text-muted-foreground text-sm">
         Moving to another server? Run{' '}
-        <code>docker compose exec renderweld renderweld licence deactivate</code>{' '}
+        <code>
+          docker compose exec renderweld renderweld licence deactivate
+        </code>{' '}
         on the old one first. Stuck? <SupportContact />
       </p>
     </div>

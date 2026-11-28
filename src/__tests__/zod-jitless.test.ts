@@ -54,7 +54,9 @@ describe('zod jitless', () => {
       }
     };
     walk(src);
-    expect(checked).toBeGreaterThan(20);
+    // A floor so the walk can't silently find nothing; the dashboard has
+    // fewer pages since BuildBase's account window took over most of them.
+    expect(checked).toBeGreaterThan(12);
     expect(offenders).toEqual([]);
   });
 });

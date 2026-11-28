@@ -90,7 +90,9 @@ describe('Setup page', () => {
       screen.getByText('RENDERWELD_LICENCE_KEY=RW-1234')
     ).toBeInTheDocument();
     expect(
-      screen.getByText('docker compose exec renderweld renderweld licence status')
+      screen.getByText(
+        'docker compose exec renderweld renderweld licence status'
+      )
     ).toBeInTheDocument();
     for (const link of screen.getAllByRole('link', { name: 'Quick start' })) {
       expect(link).toHaveAttribute('href', QUICK_START_HREF);
@@ -121,9 +123,7 @@ describe('Pages BuildBase already provides', () => {
 
   it('send old links to Licences', () => {
     const config = readFileSync(join(ROOT, 'next.config.ts'), 'utf8');
-    expect(config).toContain(
-      `'/dashboard/:page(${REMOVED.join('|')})'`
-    );
+    expect(config).toContain(`'/dashboard/:page(${REMOVED.join('|')})'`);
     expect(config).toMatch(/destination: '\/dashboard\/licences'/);
   });
 
