@@ -23,7 +23,7 @@ export function WebMcpTools() {
       {
         name: 'open_page',
         description:
-          'Open a page of this app, for example /dashboard/invoices or /dashboard/team.',
+          'Open a page of this app, for example /dashboard/licences or /dashboard/setup.',
         inputSchema: {
           type: 'object',
           properties: { path: { type: 'string', pattern: '^/dashboard' } },

@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { fakeSignIn } from './fake-sign-in';
 
 /**
- * Dashboard > Orders and receipts lists a one-time buyer's orders with a
+ * Licences > Orders and receipts lists a one-time buyer's orders with a
  * link to each receipt, the order page (studio issue #258). The orders come
  * from a made-up BuildBase answer, as the rest of the signed-in pages do.
  */
@@ -67,10 +67,8 @@ test('one-time orders are listed with a link to their receipt', async ({
       },
     })
   );
-  await page.goto('/dashboard/invoices');
-  await expect(
-    page.getByRole('heading', { name: 'Orders and receipts' })
-  ).toBeVisible();
+  await page.goto('/dashboard/licences');
+  await expect(page.locator('#orders')).toContainText('Orders and receipts');
   const row = page.locator('[data-order="order_e2e"]');
   await expect(row).toContainText('ReelForge Commercial: Studio');
   await expect(row).toContainText('$149.00');

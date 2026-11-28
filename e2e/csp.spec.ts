@@ -11,9 +11,7 @@ const publicPages = ['/', '/pricing', '/order'];
 const dashboardPages = [
   '/dashboard',
   '/dashboard/licences',
-  '/dashboard/invoices',
-  '/dashboard/profile',
-  '/dashboard/settings',
+  '/dashboard/setup',
 ];
 
 async function recordViolations(page: Page) {

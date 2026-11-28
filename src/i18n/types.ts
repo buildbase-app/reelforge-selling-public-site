@@ -20,6 +20,8 @@ export interface CommonMessages {
     workspace: string;
     inbox: string;
     licences: string;
+    setup: string;
+    account: string;
     sections: {
       start: string;
       product: string;

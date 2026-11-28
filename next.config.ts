@@ -39,6 +39,15 @@ const nextConfig: NextConfig = {
     return [
       { source: '/login', destination: '/signin', permanent: true },
       { source: '/sign-in', destination: '/signin', permanent: true },
+      // Account pages that BuildBase's account window now covers (profile,
+      // security, team, billing, notifications); old links land on Licences.
+      // Not permanent, in case a page comes back.
+      {
+        source:
+          '/dashboard/:page(inbox|invoices|notifications|profile|security|settings|team)',
+        destination: '/dashboard/licences',
+        permanent: false,
+      },
     ];
   },
   async headers() {

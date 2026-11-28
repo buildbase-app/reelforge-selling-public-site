@@ -5,21 +5,17 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
 import {
-  LayoutDashboard,
   Settings,
   Users,
-  Bell,
   LogOut,
   ChevronUp,
   ChevronsUpDown,
   CreditCard,
   User,
   UserCircle,
-  Receipt,
   Building2,
-  Inbox,
   KeyRound,
-  ShieldCheck,
+  Wrench,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -27,7 +23,6 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -51,54 +46,21 @@ import {
 } from '@buildbase/sdk/react';
 import { LanguageSwitcher } from './language-switcher';
 
-type NavKey =
-  | 'dashboard'
-  | 'inbox'
-  | 'licences'
-  | 'invoices'
-  | 'profile'
-  | 'security'
-  | 'team'
-  | 'notifications'
-  | 'settings';
+type NavKey = 'licences' | 'setup';
 
 type NavItem = {
   navKey: NavKey;
   url: string;
-  icon: typeof LayoutDashboard;
+  icon: typeof KeyRound;
 };
 
-type SectionKey = 'start' | 'product' | 'billing' | 'platform';
-
-/** Where you start, your account, billing, then settings. */
-const sections: { key: SectionKey; items: NavItem[] }[] = [
-  {
-    key: 'start',
-    items: [
-      { navKey: 'dashboard', url: '/dashboard', icon: LayoutDashboard },
-      { navKey: 'licences', url: '/dashboard/licences', icon: KeyRound },
-      { navKey: 'inbox', url: '/dashboard/inbox', icon: Inbox },
-    ],
-  },
-  {
-    key: 'product',
-    items: [
-      { navKey: 'team', url: '/dashboard/team', icon: Users },
-      { navKey: 'profile', url: '/dashboard/profile', icon: UserCircle },
-      { navKey: 'security', url: '/dashboard/security', icon: ShieldCheck },
-    ],
-  },
-  {
-    key: 'billing',
-    items: [{ navKey: 'invoices', url: '/dashboard/invoices', icon: Receipt }],
-  },
-  {
-    key: 'platform',
-    items: [
-      { navKey: 'notifications', url: '/dashboard/notifications', icon: Bell },
-      { navKey: 'settings', url: '/dashboard/settings', icon: Settings },
-    ],
-  },
+/**
+ * The account area is two pages. Profile, security, team, billing and
+ * notifications are BuildBase's account window, opened by Account below.
+ */
+const items: NavItem[] = [
+  { navKey: 'licences', url: '/dashboard/licences', icon: KeyRound },
+  { navKey: 'setup', url: '/dashboard/setup', icon: Wrench },
 ];
 
 function NavLink({ item, active }: { item: NavItem; active: boolean }) {
@@ -191,24 +153,29 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
       <SidebarSeparator />
 
       <SidebarContent>
-        {sections.map((section) => (
-          <SidebarGroup key={section.key} className="py-0">
-            <SidebarGroupLabel className="h-5">
-              {t(`nav.sections.${section.key}`)}
-            </SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu className="gap-0">
-                {section.items.map((item) => (
-                  <NavLink
-                    key={item.navKey}
-                    item={item}
-                    active={pathname === item.url}
-                  />
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        ))}
+        <SidebarGroup className="py-0">
+          <SidebarGroupContent>
+            <SidebarMenu className="gap-0">
+              {items.map((item) => (
+                <NavLink
+                  key={item.navKey}
+                  item={item}
+                  active={pathname === item.url}
+                />
+              ))}
+              <SidebarMenuItem>
+                <SidebarMenuButton
+                  tooltip={t('nav.account')}
+                  className="h-7"
+                  onClick={() => openWorkspaceSettings('profile')}
+                >
+                  <UserCircle />
+                  <span>{t('nav.account')}</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
       </SidebarContent>
 
       <SidebarFooter>

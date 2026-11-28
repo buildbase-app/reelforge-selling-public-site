@@ -59,7 +59,7 @@ export const PAGES: PageEntry[] = [
     title: 'Account',
     path: '/dashboard',
     summary:
-      'Signed-in customers: licence keys (Personal or Commercial), recent orders, invoices, notification settings, security (sessions, devices, connected agents).',
+      'Signed-in customers: licence keys (Personal or Commercial), downloads, orders with receipts, and how to set RenderWeld up with a key. Profile, security, team and notification settings open in the account window.',
   },
   {
     title: 'Licences',

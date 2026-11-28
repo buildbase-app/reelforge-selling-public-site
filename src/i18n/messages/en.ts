@@ -20,6 +20,8 @@ const messages: Messages = {
       workspace: 'Workspace',
       inbox: 'Inbox',
       licences: 'Your licences',
+      setup: 'Set up RenderWeld',
+      account: 'Account',
       sections: {
         start: 'Start',
         product: 'Product',

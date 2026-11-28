@@ -8,7 +8,7 @@ import en from '@/i18n/messages/en';
 
 /**
  * One-time buyers find their orders and receipts (studio issue #258):
- * Dashboard > Orders and receipts lists each order with a link to its
+ * Licences > Orders and receipts lists each order with a link to its
  * receipt (the order page), its copy no longer talks about plans, and the
  * order page says it is the receipt and prints. BuildBase exposes no Stripe
  * receipt link for an order, so the store shows none.
@@ -130,7 +130,7 @@ beforeEach(() => {
   search = '';
 });
 
-describe('Dashboard > Orders and receipts', () => {
+describe('Licences > Orders and receipts', () => {
   it('lists one-time orders with date, licence, total, status and a receipt link', () => {
     orders.list = [
       order(),
@@ -246,7 +246,7 @@ describe('/order as the receipt', () => {
     ).toBeVisible();
     expect(
       screen.getByRole('link', { name: 'Orders and receipts' })
-    ).toHaveAttribute('href', '/dashboard/invoices');
+    ).toHaveAttribute('href', '/dashboard/licences#orders');
   });
 
   it('a guest: the receipt and print, no dashboard link', () => {
