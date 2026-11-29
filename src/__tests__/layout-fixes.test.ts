@@ -35,3 +35,12 @@ describe('FAQ rows (studio issue #728)', () => {
     expect(faq).toContain('[&::-webkit-details-marker]:hidden');
   });
 });
+
+describe('contact fields (studio issue #729)', () => {
+  it('share the input look and style the checkbox', () => {
+    const form = src('src/components/contact/contact-form.tsx');
+    expect(form).toContain("cn(inputClassName, 'h-auto min-h-24 py-2')");
+    expect(form).toContain('mt-1 size-4');
+    expect(src('src/components/ui/input.tsx')).toContain('dark:bg-input/30');
+  });
+});
