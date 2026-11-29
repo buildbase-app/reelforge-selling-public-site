@@ -79,7 +79,7 @@ export function SetupGuide() {
 
       <ol className="space-y-6 text-sm">
         <li>
-          <h2 className="text-base font-semibold">1. Install Docker</h2>
+          <h2 className="text-base font-medium">1. Install Docker</h2>
           <p className="text-muted-foreground mt-1">
             On a Mac or Windows, install Docker Desktop and open it once. On
             Linux, install Docker Engine with the Compose plugin. This should
@@ -88,7 +88,7 @@ export function SetupGuide() {
           <Command text="docker compose version" />
         </li>
         <li>
-          <h2 className="text-base font-semibold">2. Get RenderWeld</h2>
+          <h2 className="text-base font-medium">2. Get RenderWeld</h2>
           <p className="text-muted-foreground mt-1">
             Download RenderWeld&apos;s files and make your <code>.env</code>{' '}
             settings file as the{' '}
@@ -99,7 +99,7 @@ export function SetupGuide() {
           </p>
         </li>
         <li>
-          <h2 className="text-base font-semibold">3. Add your licence key</h2>
+          <h2 className="text-base font-medium">3. Add your licence key</h2>
           <p className="text-muted-foreground mt-1">
             {key
               ? 'Put this line in your .env file. It holds your key.'
@@ -113,18 +113,18 @@ export function SetupGuide() {
           <Command text={licenceEnvLine(key)} />
         </li>
         <li>
-          <h2 className="text-base font-semibold">4. Start RenderWeld</h2>
+          <h2 className="text-base font-medium">4. Start RenderWeld</h2>
           <Command text="docker compose up -d" />
         </li>
         <li>
-          <h2 className="text-base font-semibold">5. Check your licence</h2>
+          <h2 className="text-base font-medium">5. Check your licence</h2>
           <p className="text-muted-foreground mt-1">
             It should say <code>valid</code>.
           </p>
           <Command text="docker compose exec renderweld renderweld licence status" />
         </li>
         <li>
-          <h2 className="text-base font-semibold">
+          <h2 className="text-base font-medium">
             6. Connect your AI assistant
           </h2>
           <p className="text-muted-foreground mt-1">

@@ -271,6 +271,80 @@
 }
 
 /*
+ * BuildBase's own UI on our pages (the account window, the workspace menu,
+ * the notification bell, licence keys and downloads) takes the site's
+ * tokens, not the SDK's default blue-grey. The SDK reads HSL triplets inside
+ * `.saas-os-ui` (its docs/THEMING.md); `:root` lifts these over its own rule,
+ * which loads after ours. Values are the hex tokens above. Each status has a
+ * fill and a darker (light) or lighter (dark) text tone with 4.7:1 or more on
+ * the canvas, muted, card and a 25% tint of its fill. The cookie banner keeps
+ * its own set below.
+ */
+:root .saas-os-ui:not(.rf-consent) {
+  --background: 48 18.5% 94.7%; /* #f4f3ef */
+  --foreground: 60 2.6% 7.6%; /* #141413 */
+  --card: 0 0% 100%;
+  --card-foreground: 60 2.6% 7.6%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 60 2.6% 7.6%;
+  --primary: 60 2.6% 7.6%; /* the ink */
+  --primary-foreground: 48 18.5% 94.7%;
+  --secondary: 50 16.7% 92.9%; /* #f0efea */
+  --secondary-foreground: 60 2.6% 7.6%;
+  --muted: 50 16.7% 92.9%;
+  --muted-foreground: 51.4 3.4% 40.6%; /* #6b6a64 */
+  --accent: 50 16.7% 92.9%;
+  --accent-foreground: 60 2.6% 7.6%;
+  --destructive: 4 50.4% 46.7%; /* #b3433b */
+  --destructive-foreground: 0 0% 100%;
+  --destructive-text: 3.8 50.5% 37.3%; /* #8f352f */
+  --success: 85.5 20.2% 45.7%; /* #788c5d */
+  --success-foreground: 60 2.6% 7.6%;
+  --success-text: 84.4 20.5% 30.6%; /* #515e3e */
+  --warning: 29 58.7% 59.2%; /* #d4955a */
+  --warning-foreground: 60 2.6% 7.6%;
+  --warning-text: 29.4 59% 32.5%; /* #845222 */
+  --info: 210 49% 60.8%; /* #6a9bcc */
+  --info-foreground: 60 2.6% 7.6%;
+  --info-text: 210 48.9% 36.9%; /* #305e8c */
+  --border: 48 14.7% 86.7%; /* #e2e0d8 */
+  --input: 46.2 13.7% 81.4%; /* #d6d3c9 */
+  --ring: 60 2.6% 7.6%;
+  --radius: 0.625rem;
+}
+:root.dark .saas-os-ui:not(.rf-consent) {
+  --background: 220 10.7% 11%; /* #191b1f */
+  --foreground: 220 12% 95.1%; /* #f1f2f4 */
+  --card: 220 11.1% 15.9%; /* #24272d */
+  --card-foreground: 220 12% 95.1%;
+  --popover: 220 11.1% 15.9%;
+  --popover-foreground: 220 12% 95.1%;
+  --primary: 220 12% 95.1%;
+  --primary-foreground: 60 2.6% 7.6%;
+  --secondary: 222 10.2% 19.2%; /* #2c2f36 */
+  --secondary-foreground: 220 12% 95.1%;
+  --muted: 220 9.7% 18.2%; /* #2a2d33 */
+  --muted-foreground: 220 6.3% 62.7%; /* #9a9ea6 */
+  --accent: 222 10.2% 19.2%;
+  --accent-foreground: 220 12% 95.1%;
+  --destructive: 4 58.2% 64.3%; /* #d9766f */
+  --destructive-foreground: 60 2.6% 7.6%;
+  --destructive-text: 4.3 58% 76.7%; /* #e6a6a1 */
+  --success: 100 19.1% 56.9%; /* #8aa67c */
+  --success-foreground: 60 2.6% 7.6%;
+  --success-text: 99.3 19.2% 70.4%; /* #afc2a5 */
+  --warning: 32.9 63.4% 67.8%; /* #e1b279 */
+  --warning-foreground: 60 2.6% 7.6%;
+  --warning-text: 32.8 63.2% 73.3%; /* #e6bf90 */
+  --info: 209.7 62.9% 70.4%; /* #84b4e3 */
+  --info-foreground: 60 2.6% 7.6%;
+  --info-text: 209.6 63.5% 77.5%; /* #a1c6ea */
+  --border: 222 7.9% 24.7%; /* #3a3d44 */
+  --input: 220 7.9% 29.8%; /* #464a52 */
+  --ring: 18.6 100% 50%; /* #ff4f00 */
+}
+
+/*
  * The cookie banner (studio #284): `LiteCookieBanner` and the SDK's own
  * `CookieBanner` both carry `rf-consent`. The SDK styles its UI from the
  * variables in its THEMING.md (HSL triplets, read inside `.saas-os-ui`), so

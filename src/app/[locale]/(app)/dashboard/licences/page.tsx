@@ -67,7 +67,7 @@ export default function LicencesPage() {
           {[...byOrder.entries()].map(([orderId, list]) => (
             <section key={orderId} className="space-y-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="text-lg font-semibold">{list[0].itemTitle}</h2>
+                <h2 className="text-lg font-medium">{list[0].itemTitle}</h2>
                 <Link
                   href={`/order?id=${encodeURIComponent(orderId)}`}
                   className="text-muted-foreground text-sm underline"
