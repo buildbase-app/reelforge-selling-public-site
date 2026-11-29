@@ -101,8 +101,10 @@ export function DocsBrowser({
                 {current.description}
               </p>
             )}
+            {/* A wide table (several in the docs) scrolls inside itself, so a
+                phone-width card never overflows. */}
             <div
-              className="[&_pre]:bg-muted mt-4 text-[15px] leading-relaxed [&_code]:font-mono [&_code]:text-[13px] [&_h2]:mt-5 [&_h2]:text-base [&_h2]:font-semibold [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:my-3 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:p-3 [&_ul]:my-3 [&_ul]:list-disc [&_ul]:pl-6"
+              className="[&_pre]:bg-muted mt-4 text-[15px] leading-relaxed [&_code]:font-mono [&_code]:text-[13px] [&_h2]:mt-5 [&_h2]:text-base [&_h2]:font-semibold [&_ol]:my-3 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:my-3 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:p-3 [&_table]:my-3 [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_table]:text-sm [&_td]:border-t [&_td]:px-3 [&_td]:py-1.5 [&_td]:align-top [&_th]:px-3 [&_th]:py-1.5 [&_th]:text-left [&_th]:font-medium [&_ul]:my-3 [&_ul]:list-disc [&_ul]:pl-6"
               dangerouslySetInnerHTML={{ __html: current.content }}
             />
           </>

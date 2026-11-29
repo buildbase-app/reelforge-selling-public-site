@@ -23,10 +23,11 @@ import { ORDER_STATUS } from './order-status';
 
 const PAGE = 20;
 
-const TONE: Record<'ok' | 'wait' | 'bad', string> = {
-  ok: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-  wait: 'bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200',
-  bad: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200',
+/** A status is a small dot in the site's status colour beside a plain label. */
+const DOT: Record<'ok' | 'wait' | 'bad', string> = {
+  ok: 'bg-success',
+  wait: 'bg-warning',
+  bad: 'bg-destructive',
 };
 
 /** What an order bought, in one line: "RenderWeld Commercial: Studio". */
@@ -58,13 +59,13 @@ export function OrderList() {
       <CardHeader className="flex flex-row items-center gap-2 pb-2">
         <ShoppingBag className="h-5 w-5 shrink-0" aria-hidden />
         <div>
-          <CardTitle className="text-base">{t('title')}</CardTitle>
+          <CardTitle className="text-base font-medium">{t('title')}</CardTitle>
           <CardDescription>{t('description')}</CardDescription>
         </div>
       </CardHeader>
       <CardContent>
         {error ? (
-          <p className="text-sm text-red-700 dark:text-red-300">{t('error')}</p>
+          <p className="text-destructive text-sm">{t('error')}</p>
         ) : loading && orders.length === 0 ? (
           <p className="text-muted-foreground text-sm">{t('loading')}</p>
         ) : shown.length === 0 ? (
@@ -121,8 +122,13 @@ export function OrderList() {
                       </td>
                       <td className="py-2">
                         <span
-                          className={`rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${TONE[status.tone]}`}
+                          data-tone={status.tone}
+                          className="inline-flex items-center gap-1.5 text-xs whitespace-nowrap"
                         >
+                          <span
+                            aria-hidden
+                            className={`size-1.5 rounded-full ${DOT[status.tone]}`}
+                          />
                           {status.label}
                         </span>
                       </td>
