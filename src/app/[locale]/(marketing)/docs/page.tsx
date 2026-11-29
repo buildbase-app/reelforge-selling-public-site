@@ -19,7 +19,7 @@ export const revalidate = 3600;
 
 const TITLE = 'Docs';
 const DESCRIPTION =
-  'Install RenderWeld with Docker, connect your AI agent over MCP or REST, and render videos at any size: quick start, API and MCP reference, manifest, cookbook, privacy and troubleshooting.';
+  'Set up RenderWeld, connect your AI agent and make your first video.';
 
 export async function generateMetadata({
   params,
@@ -70,6 +70,9 @@ export default async function DocsIndex({ params }: DocsIndexProps) {
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             )}
+            <span className="text-muted-foreground text-xs">
+              For AI assistants:
+            </span>
             <a
               href="/docs.md"
               title="The docs index as Markdown, for agents"
@@ -97,14 +100,7 @@ export default async function DocsIndex({ params }: DocsIndexProps) {
             <p
               className={`${styles.line} text-muted-foreground mt-12 rounded-xl border p-6 text-sm`}
             >
-              No docs are published yet. The same docs are in the{' '}
-              <a
-                href="https://github.com/buildbase-app/reelforge-studio/tree/main/docs"
-                className="underline underline-offset-2"
-              >
-                RenderWeld repository
-              </a>
-              .
+              No docs are published yet.
             </p>
           ) : (
             <div className="mt-12">

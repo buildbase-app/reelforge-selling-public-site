@@ -107,3 +107,14 @@ describe('files AI assistants read (studio issue #699)', () => {
     expect(code).toContain('Read your RenderWeld orders and profile');
   });
 });
+
+describe('docs landing (studio issue #698)', () => {
+  it('has the new lede, the AI-assistant label and no GitHub link', () => {
+    const docs = src('src/app/[locale]/(marketing)/docs/page.tsx');
+    expect(docs).toContain(
+      'Set up RenderWeld, connect your AI agent and make your first video.'
+    );
+    expect(docs).toContain('For AI assistants:');
+    expect(docs).not.toContain('github.com');
+  });
+});
