@@ -66,7 +66,10 @@ export async function HomeHeader({ title, auth, action }: HomeHeaderProps) {
         >
           <BrandLogo />
         </Link>
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav
+          aria-label={t('nav.main')}
+          className="hidden items-center gap-1 lg:flex"
+        >
           {NAV_HREFS.map((href) => (
             <Link
               key={href}
@@ -90,7 +93,10 @@ export async function HomeHeader({ title, auth, action }: HomeHeaderProps) {
           label={t('nav.menu')}
           icon={<Menu className="size-5" aria-hidden />}
         >
-          <nav className="mx-auto flex max-w-[1200px] flex-col px-4 py-2 md:px-6">
+          <nav
+            aria-label={t('nav.mainMenu')}
+            className="mx-auto flex max-w-[1200px] flex-col px-4 py-2 md:px-6"
+          >
             {NAV_HREFS.map((href) => (
               <Link
                 key={href}

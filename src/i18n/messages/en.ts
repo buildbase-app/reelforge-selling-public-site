@@ -9,6 +9,8 @@ const messages: Messages = {
       notifications: 'Notifications',
       settings: 'Settings',
       menu: 'Menu',
+      main: 'Main',
+      mainMenu: 'Main menu',
       selectWorkspace: 'Select workspace',
       profile: 'Profile',
       security: 'Security',
