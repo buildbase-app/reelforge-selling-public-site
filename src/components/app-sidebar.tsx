@@ -45,6 +45,7 @@ import {
   WhenAuthenticated,
 } from '@buildbase/sdk/react';
 import { LanguageSwitcher } from './language-switcher';
+import { BrandLogo } from './brand-logo';
 
 type NavKey = 'licences' | 'setup';
 
@@ -72,7 +73,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
         asChild
         isActive={active}
         tooltip={title}
-        className="h-7"
+        className="h-9"
       >
         <Link href={item.url}>
           <item.icon />
@@ -103,8 +104,12 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/" className="flex items-center gap-2 px-2 py-1">
-              <span className="text-lg font-semibold">{t('nav.home')}</span>
+            <Link
+              href="/"
+              aria-label={t('nav.home')}
+              className="flex h-9 items-center rounded-md px-2"
+            >
+              <BrandLogo />
             </Link>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -113,7 +118,7 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
             trigger={(isLoading, currentWorkspace) => {
               if (isLoading) {
                 return (
-                  <div className="bg-sidebar-accent text-muted-foreground flex h-10 animate-pulse items-center gap-2 rounded-md px-3 text-sm">
+                  <div className="bg-sidebar-accent text-muted-foreground flex h-10 items-center gap-2 rounded-md px-3 text-sm">
                     <div className="bg-muted h-6 w-6 rounded" />
                     <span className="flex-1">{t('buttons.loading')}</span>
                   </div>
@@ -135,7 +140,7 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
                     </div>
                   )}
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm leading-none font-semibold">
+                    <p className="truncate text-sm leading-none font-medium">
                       {currentWorkspace?.name ?? t('nav.selectWorkspace')}
                     </p>
                     <p className="text-muted-foreground mt-0.5 text-xs leading-none">
@@ -155,7 +160,7 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
       <SidebarContent>
         <SidebarGroup className="py-0">
           <SidebarGroupContent>
-            <SidebarMenu className="gap-0">
+            <SidebarMenu className="gap-1">
               {items.map((item) => (
                 <NavLink
                   key={item.navKey}
@@ -166,7 +171,7 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
               <SidebarMenuItem>
                 <SidebarMenuButton
                   tooltip={t('nav.account')}
-                  className="h-7"
+                  className="h-9"
                   onClick={() => openWorkspaceSettings('profile')}
                 >
                   <UserCircle />
@@ -195,7 +200,7 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
                     <AvatarFallback>{getInitials(user?.name)}</AvatarFallback>
                   </Avatar>
                   <div className="grid flex-1 text-left text-sm leading-tight">
-                    <span className="truncate font-semibold">{user?.name}</span>
+                    <span className="truncate font-medium">{user?.name}</span>
                     <span className="text-muted-foreground truncate text-xs">
                       {user?.email}
                     </span>
