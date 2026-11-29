@@ -43,6 +43,7 @@ describe('pageScope', () => {
     ['/de/dashboard/licences', 'private'],
     ['/orders-faq', 'public'],
     ['/dashboards', 'public'],
+    ['/signin', 'private'],
   ])('%s is %s', (path, scope) => {
     expect(pageScope(path)).toBe(scope);
   });
@@ -273,6 +274,9 @@ describe('refuseCrossSiteRequest', () => {
   });
 });
 
+/** A request with a session cookie (its value is checked by BuildBase, not here). */
+const SIGNED_IN = 'bb-session-id=s1';
+
 describe('proxy', () => {
   function nonceOf(res: Response): string {
     const csp = res.headers.get('content-security-policy') ?? '';
@@ -297,8 +301,12 @@ describe('proxy', () => {
 
   it('overwrites a client-sent nonce or scope', () => {
     const res = proxy(
-      req('/order', {
-        headers: { 'x-nonce': 'evil', 'x-page-scope': 'public' },
+      req('/dashboard/licences', {
+        headers: {
+          'x-nonce': 'evil',
+          'x-page-scope': 'public',
+          cookie: SIGNED_IN,
+        },
       })
     );
     expect(res.headers.get('x-middleware-request-x-nonce')).not.toBe('evil');
@@ -307,9 +315,13 @@ describe('proxy', () => {
     );
   });
 
-  it('gives order and account pages the private policy', () => {
-    for (const path of ['/order', '/dashboard/licences']) {
-      const res = proxy(req(path));
+  it('gives order, account and sign-in pages the private policy', () => {
+    for (const path of [
+      '/dashboard/orders/order_1',
+      '/dashboard/licences',
+      '/signin',
+    ]) {
+      const res = proxy(req(path, { headers: { cookie: SIGNED_IN } }));
       const csp = res.headers.get('content-security-policy') ?? '';
       expect(csp).not.toContain('ship-or-die');
       expect(res.headers.get('referrer-policy')).toBe('no-referrer');
@@ -343,5 +355,71 @@ describe('proxy', () => {
     );
     expect(res.status).toBe(415);
     expect(res.headers.get('x-content-type-options')).toBe('nosniff');
+  });
+});
+
+describe('private pages (sign-in first, under /dashboard)', () => {
+  function location(res: Response): string {
+    return (
+      new URL(res.headers.get('location') ?? '', SITE).pathname +
+      new URL(res.headers.get('location') ?? '', SITE).search
+    );
+  }
+
+  it('sends a signed-out visitor on any /dashboard page to sign in, then back', () => {
+    for (const path of [
+      '/dashboard',
+      '/dashboard/orders/order_1',
+      '/dashboard/orders?ref=abc',
+      '/de/dashboard/licences',
+    ]) {
+      const res = proxy(req(path));
+      expect(res.status).toBe(307);
+      expect(location(res)).toBe(`/signin?next=${encodeURIComponent(path)}`);
+      expect(res.headers.get('cache-control')).toBe('no-store');
+      expect(res.headers.get('referrer-policy')).toBe('no-referrer');
+    }
+  });
+
+  it('lets a signed-in visitor, and a sign-in return, through', () => {
+    expect(
+      proxy(
+        req('/dashboard/orders/order_1', { headers: { cookie: SIGNED_IN } })
+      ).status
+    ).not.toBe(307);
+    // BuildBase's sign-in comes back with a code before the cookie is set.
+    const back = proxy(req('/dashboard/orders?ref=abc&code=c1&state=s1'));
+    expect(back.headers.get('location')).toBeNull();
+  });
+
+  it('moves old /order links to the dashboard, dropping a guest token', () => {
+    const cases: [string, string][] = [
+      [
+        '/order?id=6b0b3cd7f87a00bdf4bea1dc',
+        '/dashboard/orders/6b0b3cd7f87a00bdf4bea1dc',
+      ],
+      ['/order?order=o_1&token=secret', '/dashboard/orders/o_1'],
+      ['/order?ref=abc123', '/dashboard/orders?ref=abc123'],
+      ['/order', '/dashboard/orders'],
+      ['/en/order?id=o_2', '/dashboard/orders/o_2'],
+      // Not an id: no path injection, just the orders page.
+      ['/order?id=../../evil', '/dashboard/orders'],
+      ['/order?id=%2F%2Fevil.example', '/dashboard/orders'],
+    ];
+    for (const [from, to] of cases) {
+      const res = proxy(req(from));
+      expect(res.status).toBe(308);
+      expect(location(res)).toBe(to);
+      expect(res.headers.get('location')).not.toContain('token');
+      expect(new URL(res.headers.get('location')!, SITE).origin).toBe(
+        new URL(SITE).origin
+      );
+    }
+  });
+
+  it('leaves public pages alone, signed out', () => {
+    for (const path of ['/', '/pricing', '/orders-faq', '/dashboards']) {
+      expect(proxy(req(path)).headers.get('location')).toBeNull();
+    }
   });
 });

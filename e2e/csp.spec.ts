@@ -7,10 +7,11 @@ import { fakeSignIn } from './fake-sign-in';
  * page that loads zod (studio issue #193); `z.config({ jitless: true })` in
  * src/instrumentation-client.ts turns the probe off.
  */
-const publicPages = ['/', '/pricing', '/order'];
+const publicPages = ['/', '/pricing'];
 const dashboardPages = [
   '/dashboard',
   '/dashboard/licences',
+  '/dashboard/orders',
   '/dashboard/setup',
 ];
 

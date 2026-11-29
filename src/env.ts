@@ -95,7 +95,7 @@ export const env = createEnv({
     // Sentry (client-side)
     NEXT_PUBLIC_SENTRY_DSN: z.url().optional(),
 
-    // Public support address shown on /contact, /help, /order and in agent
+    // Public support address shown on /contact, /help, order pages and in agent
     // documents. Optional: without it those pages link to /contact and /help.
     NEXT_PUBLIC_SUPPORT_EMAIL: z.email().optional(),
 

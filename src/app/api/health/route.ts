@@ -22,7 +22,6 @@ interface HealthStatus {
     database?: {
       status: 'up' | 'down';
       latencyMs?: number;
-      error?: string;
     };
   };
 }
@@ -60,10 +59,9 @@ export async function GET(request: Request) {
 
       logger.debug('Health check: database up', { latencyMs: dbLatency });
     } catch (error) {
-      health.checks.database = {
-        status: 'down',
-        error: error instanceof Error ? error.message : 'Unknown error',
-      };
+      // The reason goes to the log only: this route answers anyone, and a
+      // database error can name tables, bindings or hosts.
+      health.checks.database = { status: 'down' };
       health.status = 'degraded';
 
       logger.warn('Health check: database down', {

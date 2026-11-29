@@ -5,6 +5,7 @@ import { logger } from '@/lib/logger';
 import { getSessionContext, type SessionContext } from '@/lib/server-auth';
 import { clientIp } from '@/lib/security/client-ip';
 import { rateLimit } from '@/lib/security/rate-limit';
+import { loggableEventType } from '@/lib/security/safe-errors';
 
 /**
  * Mirrors SDK lifecycle events into the local database.
@@ -210,7 +211,9 @@ export async function POST(request: NextRequest) {
       if (workspaceId) outcome = await syncWorkspace(session, workspaceId);
     } else if (!eventType.startsWith('workspace:invitation-')) {
       // Invitations mirror nothing: membership follows through user-added.
-      logger.warn('Unknown event type received', { eventType });
+      logger.warn('Unknown event type received', {
+        eventType: loggableEventType(eventType),
+      });
     }
 
     if (outcome === 'forbidden') {
@@ -220,11 +223,13 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    logger.debug('Event processed successfully', { eventType });
+    logger.debug('Event processed successfully', {
+      eventType: loggableEventType(eventType),
+    });
     return NextResponse.json({ success: true });
   } catch (error) {
     logger.error('Event handling failed', {
-      eventType,
+      eventType: loggableEventType(eventType),
       error: error instanceof Error ? error.message : 'Unknown error',
     });
     return NextResponse.json(

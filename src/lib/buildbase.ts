@@ -2,7 +2,10 @@ import BuildBase from '@buildbase/sdk';
 import { cookies } from 'next/headers';
 import { buildbaseEnvironment } from '@/env';
 
-export const SESSION_COOKIE_NAME = 'bb-session-id';
+import { SESSION_COOKIE_NAME } from '@/lib/security/private-routes';
+
+// One name for the session cookie, shared with the proxy's sign-in check.
+export { SESSION_COOKIE_NAME };
 
 export const {
   auth,
