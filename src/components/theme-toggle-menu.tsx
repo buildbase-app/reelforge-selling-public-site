@@ -7,7 +7,8 @@ import { ThemeToggleButton, type ThemeToggleLabels } from './theme-toggle';
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 
@@ -15,7 +16,8 @@ import {
  * The theme menu (Radix). Loaded by `ThemeToggle` on the first press, so
  * Radix's dropdown stays out of the public pages' first load (studio issue
  * #79); `defaultOpen` opens it on that same press. The words come from
- * the server: the public pages have no intl provider.
+ * the server: the public pages have no intl provider. The choices are a
+ * radio group with the current one checked (studio issue #750).
  */
 export default function ThemeToggleMenu({
   defaultOpen = false,
@@ -24,7 +26,7 @@ export default function ThemeToggleMenu({
   defaultOpen?: boolean;
   labels: ThemeToggleLabels;
 }) {
-  const { setTheme } = useTheme();
+  const { theme = 'system', setTheme } = useTheme();
 
   return (
     <DropdownMenu defaultOpen={defaultOpen}>
@@ -32,15 +34,21 @@ export default function ThemeToggleMenu({
         <ThemeToggleButton label={labels.toggle} />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme('light')}>
-          {labels.light}
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('dark')}>
-          {labels.dark}
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('system')}>
-          {labels.system}
-        </DropdownMenuItem>
+        <DropdownMenuRadioGroup
+          aria-label={labels.toggle}
+          value={theme}
+          onValueChange={setTheme}
+        >
+          <DropdownMenuRadioItem value="light">
+            {labels.light}
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="dark">
+            {labels.dark}
+          </DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="system">
+            {labels.system}
+          </DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );
