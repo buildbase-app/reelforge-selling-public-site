@@ -98,7 +98,7 @@ function order(overrides: Partial<BuyerOrderView> = {}): BuyerOrderView {
       {
         lineKey: 'l1',
         itemId: 'commercial',
-        itemTitle: 'ReelForge Commercial',
+        itemTitle: 'RenderWeld Commercial',
         variantId: 'studio',
         variantLabel: 'Studio',
         quantity: 1,
@@ -134,7 +134,7 @@ describe('Licences > Orders and receipts', () => {
         lines: [
           {
             lineKey: 'l1',
-            itemTitle: 'ReelForge Personal',
+            itemTitle: 'RenderWeld Personal',
             variantLabel: 'Noncommercial',
             quantity: 1,
             total: 0,
@@ -146,7 +146,7 @@ describe('Licences > Orders and receipts', () => {
     const rows = screen.getAllByRole('row').slice(1);
     expect(rows).toHaveLength(2);
     const studio = within(rows[0]);
-    expect(studio.getByText('ReelForge Commercial: Studio')).toBeVisible();
+    expect(studio.getByText('RenderWeld Commercial: Studio')).toBeVisible();
     expect(studio.getByText('$149.00')).toBeVisible();
     expect(studio.getByText('Paid')).toBeVisible();
     // A column of its own from 640 px, under the licence on a phone.

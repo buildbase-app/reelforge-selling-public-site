@@ -11,7 +11,7 @@ import {
 function serverItem(overrides: Record<string, unknown> = {}) {
   return {
     _id: 'item_1',
-    title: 'ReelForge',
+    title: 'RenderWeld',
     slug: 'reelforge',
     summary: 'Licence key.',
     status: 'published',
@@ -20,7 +20,7 @@ function serverItem(overrides: Record<string, unknown> = {}) {
     seller: {
       id: null,
       subject: { type: 'org', id: 'store' },
-      displayName: 'ReelForge',
+      displayName: 'RenderWeld',
     },
     publishedAt: '2026-11-21T00:00:00.000Z',
     updatedAt: '2026-11-21T00:00:00.000Z',
@@ -109,12 +109,12 @@ describe('buildOffers', () => {
     )!;
     expect(buildOffers([usd, jpy], 'https://x.test/pricing')).toEqual([
       expect.objectContaining({
-        name: 'ReelForge: Solo',
+        name: 'RenderWeld: Solo',
         price: '49.00',
         priceCurrency: 'USD',
       }),
       expect.objectContaining({
-        name: 'ReelForge',
+        name: 'RenderWeld',
         price: '4900',
         priceCurrency: 'JPY',
       }),
