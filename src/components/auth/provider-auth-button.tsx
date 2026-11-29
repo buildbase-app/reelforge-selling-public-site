@@ -23,6 +23,9 @@ export function ProviderAuthButton() {
   const t = useTranslations('common');
   const hasSession = useHasSession();
   const [failed, setFailed] = useState(false);
+  // Pressed before the SDK knew the session: sign-in starts once it does.
+  const [queued, setQueued] = useState(false);
+  const queuedRef = useRef(false);
   // Each press is one attempt; a late answer from an earlier one is ignored.
   const attempt = useRef(0);
   const timer = useRef<number | undefined>(undefined);
@@ -56,17 +59,40 @@ export function ProviderAuthButton() {
       .catch((error: unknown) => fail('error', error));
   };
 
+  useEffect(() => {
+    if (queuedRef.current && status === 'unauthenticated') {
+      queuedRef.current = false;
+      start();
+    }
+    // `start` changes every render; only the SDK's answer matters here.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status]);
+
   // While the SDK checks the session, the words it will most likely show
-  // (from the server's session hint), disabled: a "Loading..." label of
-  // another width moved the header's other buttons on every load of
-  // /pricing (a layout shift; studio issue #215).
+  // (from the server's session hint), enabled (studio issue #733): Dashboard
+  // is a plain link, and a press on Sign in waits for the SDK, shown as
+  // busy. The label keeps its width, so nothing in the header moves (a
+  // layout shift on /pricing; studio issue #215).
   if (
     !failed &&
     (status === 'loading' || status === 'authenticating' || isLoading)
   ) {
+    if (hasSession)
+      return (
+        <Button variant="ghost" asChild>
+          <Link href="/dashboard">{t('nav.dashboard')}</Link>
+        </Button>
+      );
     return (
-      <Button variant="ghost" disabled aria-busy>
-        {hasSession ? t('nav.dashboard') : t('buttons.signIn')}
+      <Button
+        variant="ghost"
+        aria-busy={queued || undefined}
+        onClick={() => {
+          queuedRef.current = true;
+          setQueued(true);
+        }}
+      >
+        {t('buttons.signIn')}
       </Button>
     );
   }
