@@ -15,3 +15,15 @@ describe('hero chip (studio issue #726)', () => {
     );
   });
 });
+
+describe('long links and code (studio issue #727)', () => {
+  it('wrap inside FAQ answers and notices', () => {
+    const md = src('src/components/content/markdown-html.tsx');
+    expect(md).toContain('[overflow-wrap:anywhere]');
+    expect(md).toContain('[&_code]:[overflow-wrap:anywhere]');
+    expect(md).toContain('[&_pre_code]:[overflow-wrap:normal]');
+    expect(src('src/components/remotion-notice.tsx')).toContain(
+      'className="max-w-measure min-w-0"'
+    );
+  });
+});
