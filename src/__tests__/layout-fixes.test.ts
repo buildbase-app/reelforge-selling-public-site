@@ -27,3 +27,11 @@ describe('long links and code (studio issue #727)', () => {
     );
   });
 });
+
+describe('FAQ rows (studio issue #728)', () => {
+  it('show one marker and keep the hover inside the corners', () => {
+    const faq = src('src/components/help/faq-section.tsx');
+    expect(faq).toContain('overflow-hidden rounded-xl border');
+    expect(faq).toContain('[&::-webkit-details-marker]:hidden');
+  });
+});
