@@ -43,7 +43,7 @@ export default async function BlogIndexPage({ params }: BlogIndexPageProps) {
   const tags = tagsOf(posts);
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16 md:py-24">
+    <div className="mx-auto max-w-3xl px-4 py-16 md:px-6 md:py-24">
       <BlogJsonLd
         posts={posts.map((p) => ({
           slug: p.slug,

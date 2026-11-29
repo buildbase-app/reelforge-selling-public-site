@@ -22,7 +22,7 @@ export default async function SignInRoute({ params }: SignInRouteProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   return (
-    <div className="mx-auto w-full max-w-md px-6 py-16 text-center md:py-24">
+    <div className="mx-auto w-full max-w-md px-4 py-16 text-center md:px-6 md:py-24">
       <Suspense fallback={null}>
         <SignInPage />
       </Suspense>

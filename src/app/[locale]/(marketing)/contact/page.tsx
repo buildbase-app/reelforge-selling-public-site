@@ -70,7 +70,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
   setRequestLocale(locale);
   const form = await getPublicForm();
   return (
-    <div className="mx-auto w-full max-w-3xl px-6 py-16 md:py-24">
+    <div className="mx-auto w-full max-w-3xl px-4 py-16 md:px-6 md:py-24">
       <BreadcrumbJsonLd items={[{ name: TITLE, url: '/contact' }]} />
       <h1 className="text-foreground text-3xl font-medium tracking-tight md:text-5xl">
         {TITLE}

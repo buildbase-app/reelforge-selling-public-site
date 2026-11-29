@@ -44,3 +44,19 @@ describe('contact fields (studio issue #729)', () => {
     expect(src('src/components/ui/input.tsx')).toContain('dark:bg-input/30');
   });
 });
+
+describe('side margins (studio issue #730)', () => {
+  it('are px-4 md:px-6 on every page frame', () => {
+    for (const file of [
+      'src/app/[locale]/(marketing)/feedback/page.tsx',
+      'src/app/[locale]/(marketing)/blog/page.tsx',
+      'src/app/[locale]/(marketing)/contact/page.tsx',
+      'src/app/[locale]/(marketing)/help/page.tsx',
+      'src/app/[locale]/(marketing)/changelog/page.tsx',
+      'src/app/[locale]/(app)/(store)/signin/page.tsx',
+      'src/components/marketing/legal-page.tsx',
+      'src/components/site-footer.tsx',
+    ])
+      expect(src(file), file).toMatch(/"[^"]*\bpx-4\b[^"]*\bmd:px-6\b[^"]*"/);
+  });
+});

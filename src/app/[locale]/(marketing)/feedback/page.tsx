@@ -55,7 +55,7 @@ export default async function FeedbackPage({ params }: FeedbackPageProps) {
   const hasRoadmap = ROADMAP_STATUSES.some((s) => roadmap[s].length > 0);
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-6 py-16 md:py-24">
+    <div className="mx-auto w-full max-w-3xl px-4 py-16 md:px-6 md:py-24">
       <BreadcrumbJsonLd items={[{ name: TITLE, url: '/feedback' }]} />
       <h1 className="text-foreground text-3xl font-medium tracking-tight md:text-5xl">
         {TITLE}
