@@ -13,6 +13,7 @@ vi.mock('@/env', () => ({
 import security from '@/content/pages/security/en';
 import { DEFAULT_FAQS } from '@/lib/platform/faqs';
 import { PRODUCT_FACTS } from '@/lib/agent/content';
+import en from '@/i18n/messages/en';
 
 /** Copy fixes from the content review (studio issues #618 to #700). */
 
@@ -34,5 +35,14 @@ describe('demo length (studio issue #632)', () => {
     const home = src('src/components/product/home-sections.tsx');
     expect(home).not.toMatch(/18-second/);
     expect(home).toContain('<code className="rf-chip">{DEMO.prompt}</code>');
+  });
+});
+
+describe('help page (studio issue #636)', () => {
+  it('has the new description and no empty-state line', () => {
+    expect(en.help.description).toBe(
+      "Answers to common questions about RenderWeld, licences and orders. Setup steps are in the docs. Can't find what you need? Contact us."
+    );
+    expect(JSON.stringify(en.help)).not.toMatch(/will (appear|be published)/);
   });
 });

@@ -627,13 +627,6 @@ const messages: DraftMessages = {
     title: "Centre d'aide",
     description:
       'Tout sur cette page a été écrit dans la console : une politique, des docs, une FAQ et des témoignages. Modifiez-le là-bas, rechargez ici.',
-    notConfigured: {
-      title: 'Pas encore de contenu',
-      token:
-        "Cette app n'a pas de jeton d'API d'organisation, elle ne peut donc pas lire le contenu de la console. Définissez BUILDBASE_API_TOKEN.",
-      empty:
-        "L'organisation n'a pas encore le contenu de démo. Initialisez-le avec :",
-    },
     from: {
       richContent: 'contenu riche',
       docs: 'docs',

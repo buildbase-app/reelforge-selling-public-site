@@ -605,12 +605,6 @@ const messages: DraftMessages = {
     title: '帮助中心',
     description:
       '本页的所有内容都写在控制台里：政策、文档、常见问题和客户评价。在那里修改，在这里刷新。',
-    notConfigured: {
-      title: '还没有内容',
-      token:
-        '此应用没有组织 API 令牌，无法读取控制台内容。请设置 BUILDBASE_API_TOKEN。',
-      empty: '该组织还没有演示内容。用以下命令生成：',
-    },
     from: {
       richContent: '富文本内容',
       docs: '文档',

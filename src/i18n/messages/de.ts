@@ -626,12 +626,6 @@ const messages: DraftMessages = {
     title: 'Hilfe-Center',
     description:
       'Alles auf dieser Seite wurde in der Konsole geschrieben: eine Richtlinie, Docs, FAQs und Referenzen. Dort ändern, hier neu laden.',
-    notConfigured: {
-      title: 'Noch kein Inhalt',
-      token:
-        'Diese App hat kein Organisations-API-Token und kann daher keine Konsoleninhalte lesen. BUILDBASE_API_TOKEN setzen.',
-      empty: 'Die Organisation hat noch keinen Demo-Inhalt. Anlegen mit:',
-    },
     from: {
       richContent: 'Rich Content',
       docs: 'Docs',
