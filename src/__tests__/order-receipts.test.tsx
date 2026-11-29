@@ -38,12 +38,6 @@ vi.mock('@buildbase/sdk/react', () => ({
   }),
   useMyOrder: () => ({ order: orders.one, loading: false, error: null }),
   useHoldings: () => ({ holdings: orders.holdings, refetch: vi.fn() }),
-  useOrderByToken: () => ({
-    order: orders.one,
-    holdings: [],
-    loading: false,
-    error: null,
-  }),
   useSaaSAuth: () => ({
     isAuthenticated: true,
     status: 'authenticated',
@@ -163,7 +157,7 @@ describe('Licences > Orders and receipts', () => {
     ).toHaveLength(2);
     expect(studio.getByRole('link', { name: 'View receipt' })).toHaveAttribute(
       'href',
-      '/order?id=order_studio'
+      '/dashboard/orders/order_studio'
     );
     expect(within(rows[1]).getByText('$0.00')).toBeVisible();
   });
@@ -202,14 +196,13 @@ describe('Licences > Orders and receipts', () => {
   });
 });
 
-describe('/order after paying for a key (studio issue #581)', () => {
+describe('the order page after paying for a key (studio issue #581)', () => {
   it('names the key, thanks the buyer and lists the next steps with the Quick start', () => {
-    search = 'id=order_studio';
     orders.one = order();
     orders.holdings = [
       { _id: 'h1', kind: 'license_key', state: 'available', itemId: 'x' },
     ];
-    render(<OrderView />);
+    render(<OrderView id="order_studio" />);
     expect(
       screen.getByRole('heading', { name: 'Your licence key' })
     ).toBeVisible();
@@ -226,19 +219,17 @@ describe('/order after paying for a key (studio issue #581)', () => {
   });
 
   it('shows no next steps when the order delivered no key', () => {
-    search = 'id=order_studio';
     orders.one = order();
     orders.holdings = [];
-    render(<OrderView />);
+    render(<OrderView id="order_studio" />);
     expect(screen.queryByRole('heading', { name: 'Next steps' })).toBeNull();
   });
 });
 
-describe('/order as the receipt', () => {
+describe('the order page as the receipt', () => {
   it('a signed-in buyer: who bought, "this page is your receipt", print, and a link to all orders', () => {
-    search = 'id=order_studio';
     orders.one = order();
-    render(<OrderView />);
+    render(<OrderView id="order_studio" />);
     expect(screen.getByText('Sample Buyer (buyer@example.com)')).toBeVisible();
     expect(screen.getByText(/This page is your receipt/)).toBeVisible();
     expect(
@@ -249,32 +240,23 @@ describe('/order as the receipt', () => {
     ).toHaveAttribute('href', '/dashboard/licences#orders');
   });
 
-  it('a guest: the receipt and print, no dashboard link', () => {
+  it('ignores an old guest link: no order is read by its token', () => {
+    // The proxy sends /order?order=&token= to sign-in and the dashboard;
+    // the page itself never reads an order by a token from the address.
     search = 'order=order_guest&token=tok';
-    orders.one = order({
-      _id: 'order_guest',
-      buyer: { type: 'guest', id: 'g@example.com', email: 'g@example.com' },
-    } as Partial<BuyerOrderView>);
+    orders.list = [];
+    orders.one = order({ _id: 'order_guest' });
     render(<OrderView />);
-    // The link can be forwarded: the email is masked (studio issue #580).
-    expect(screen.getByText('g****@example.com')).toBeVisible();
-    expect(screen.queryByText('g@example.com')).toBeNull();
-    expect(screen.getByRole('note')).toHaveTextContent(
-      "Keep this page's link private"
-    );
-    expect(screen.getByText(/This page is your receipt/)).toBeVisible();
     expect(
-      screen.getByRole('button', { name: /Print or save as PDF/ })
+      screen.getByRole('heading', { name: 'No orders yet' })
     ).toBeVisible();
-    expect(
-      screen.queryByRole('link', { name: 'Orders and receipts' })
-    ).toBeNull();
+    expect(screen.queryByText(/order_guest/)).toBeNull();
+    search = '';
   });
 
   it('names the seller and its address on a paid order', () => {
-    search = 'id=order_studio';
     orders.one = order();
-    render(<OrderView />);
+    render(<OrderView id="order_studio" />);
     const seller = screen.getByTestId('receipt-seller');
     expect(seller).toHaveTextContent('Sold by');
     expect(seller).toHaveTextContent('Jagodana LLC');
@@ -282,7 +264,6 @@ describe('/order as the receipt', () => {
   });
 
   it('breaks the total into subtotal, discount, tax and total', () => {
-    search = 'id=order_studio';
     orders.one = order({
       subtotal: 14900,
       discount: 1490,
@@ -290,7 +271,7 @@ describe('/order as the receipt', () => {
       tax: 2682,
       total: 16092,
     } as Partial<BuyerOrderView>);
-    render(<OrderView />);
+    render(<OrderView id="order_studio" />);
     const amounts = screen.getByTestId('receipt-amounts');
     expect(amounts).toHaveTextContent('Subtotal$149.00');
     expect(amounts).toHaveTextContent('Discount (LAUNCH)−$14.90');
@@ -299,9 +280,8 @@ describe('/order as the receipt', () => {
   });
 
   it('leaves out the tax line when the platform reports no tax figure', () => {
-    search = 'id=order_studio';
     orders.one = order();
-    render(<OrderView />);
+    render(<OrderView id="order_studio" />);
     const amounts = screen.getByTestId('receipt-amounts');
     expect(amounts).not.toHaveTextContent('Tax');
     expect(amounts).not.toHaveTextContent('Discount');
@@ -309,9 +289,8 @@ describe('/order as the receipt', () => {
   });
 
   it('a signed-in buyer sees their own email in full and no link warning', () => {
-    search = 'id=order_studio';
     orders.one = order();
-    render(<OrderView />);
+    render(<OrderView id="order_studio" />);
     expect(screen.getByText('Sample Buyer (buyer@example.com)')).toBeVisible();
     expect(document.querySelector('[data-private-link]')).toBeNull();
   });
@@ -321,7 +300,7 @@ describe('/order as the receipt', () => {
     expect(maskEmail('not-an-email')).toBe('****');
   });
 
-  it('is never indexed', () => {
+  it('is never indexed, and its metadata names no order', () => {
     const page = readFileSync(
       join(
         __dirname,
@@ -329,34 +308,33 @@ describe('/order as the receipt', () => {
         'app',
         '[locale]',
         '(app)',
-        '(store)',
-        'order',
-        'page.tsx'
+        'dashboard',
+        'orders',
+        'order-page.tsx'
       ),
       'utf8'
     );
     expect(page).toMatch(/robots:\s*\{\s*index:\s*false/);
+    expect(page).not.toMatch(/generateMetadata/);
   });
 
   it('an unpaid order shows no receipt yet', () => {
-    search = 'id=open';
     orders.one = order({
       _id: 'open',
       checkout: 'open',
       paymentStatus: 'unpaid',
       paidAt: null,
     } as Partial<BuyerOrderView>);
-    render(<OrderView />);
+    render(<OrderView id="open" />);
     expect(screen.queryByText(/This page is your receipt/)).toBeNull();
   });
 
   it('shows what was refunded', () => {
-    search = 'id=order_studio';
     orders.one = order({
       refunded: 14900,
       paymentStatus: 'refunded',
     } as Partial<BuyerOrderView>);
-    render(<OrderView />);
+    render(<OrderView id="order_studio" />);
     expect(screen.getByText('Refunded', { selector: 'dt' })).toBeVisible();
   });
 });

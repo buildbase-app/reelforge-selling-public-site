@@ -33,12 +33,6 @@ export const PAGES: PageEntry[] = [
       'How to connect Claude Code, Codex, any MCP client or plain REST to a self-hosted RenderWeld server: checked configs, API key scopes, a prompt cookbook with real renders, and every MCP tool grouped by job. As Markdown: /agents.md.',
   },
   {
-    title: 'Order',
-    path: '/order',
-    summary:
-      'Where a buyer lands after checkout or a free claim: order status and the licence key, labelled Personal or Commercial. Guests open it with the link from their receipt.',
-  },
-  {
     title: 'Docs',
     path: '/docs',
     summary:

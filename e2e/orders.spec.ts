@@ -75,7 +75,27 @@ test('one-time orders are listed with a link to their receipt', async ({
   await expect(row).toContainText('Paid');
   await expect(row.getByRole('link', { name: 'View receipt' })).toHaveAttribute(
     'href',
-    '/order?id=order_e2e'
+    '/dashboard/orders/order_e2e'
   );
   await expect(page.locator('main')).not.toContainText(/paid plan/i);
+});
+
+test('order pages open only after sign-in, under /dashboard', async ({
+  page,
+}) => {
+  // Signed out: the server sends the visitor to sign in first, and the
+  // order page comes back after it.
+  const signedOut = await page.request.get('/dashboard/orders/order_e2e', {
+    maxRedirects: 0,
+  });
+  expect(signedOut.status()).toBe(307);
+  expect(signedOut.headers()['location']).toBe(
+    '/signin?next=%2Fdashboard%2Forders%2Forder_e2e'
+  );
+  // An old order address moves to the dashboard and drops a guest token.
+  const old = await page.request.get('/order?order=order_e2e&token=secret', {
+    maxRedirects: 0,
+  });
+  expect(old.status()).toBe(308);
+  expect(old.headers()['location']).toMatch(/\/dashboard\/orders\/order_e2e$/);
 });

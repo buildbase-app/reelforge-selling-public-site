@@ -14,8 +14,8 @@ import { useStoreItems } from './use-store-items';
 import { newCheckoutRef, orderReturnUrl, rememberOrder } from './last-order';
 import { pricingCancelUrl } from './checkout-cancelled';
 import { copy, OfferGrid, type OfferActionProps } from './offer-grid';
-import { GuestCheckout } from './guest-checkout';
 import { FREE_CLAIM_RETURN, wantsFreeClaim } from './free-claim';
+import { orderPath } from '@/lib/security/private-routes';
 
 /**
  * What can be bought, with checkout: the offer cards (`OfferGrid`) with a
@@ -54,15 +54,15 @@ function LiveCatalog() {
 }
 
 /**
- * Signed in: the SDK's checkout. Signed out: a paid offer can be bought as
- * a guest ("Buy now", studio issue #257) or after signing in; the free
- * Personal licence needs an account, so it signs in first.
+ * Signed in: the SDK's checkout. Signed out: every offer needs an account
+ * first ("Sign in to buy", or "Get it free" for the Personal licence), so
+ * an order, its receipt and its keys only ever open after sign-in, under
+ * /dashboard. There is no guest checkout.
  *
- * The card's action. The guest path ("Buy now" with a name and email, or
- * "Get it free", which signs in) shows straight away, also while sign-in
- * is still loading or if it never loads, so nobody is left without a way
- * to buy (studio issue #555). The SDK's signed-in Buy button replaces it
- * only once sign-in confirms the visitor.
+ * The card's action. The signed-out buttons show straight away, also while
+ * sign-in is still loading or if it never loads, so nobody is left without
+ * a way to buy (studio issue #555). The SDK's signed-in Buy button replaces
+ * them only once sign-in confirms the visitor.
  */
 function BuyAction({ item, variant, price, free, label }: OfferActionProps) {
   const { signIn, status } = useSaaSAuth();
@@ -91,9 +91,7 @@ function BuyAction({ item, variant, price, free, label }: OfferActionProps) {
       }}
       onComplete={(order) => {
         rememberOrder(order._id, ref);
-        window.location.assign(
-          `${origin}/order?id=${encodeURIComponent(order._id)}`
-        );
+        window.location.assign(`${origin}${orderPath(order._id)}`);
       }}
     />
   );
@@ -125,19 +123,13 @@ function BuyAction({ item, variant, price, free, label }: OfferActionProps) {
     );
   }
   return (
-    <>
-      {origin && (
-        <GuestCheckout
-          item={item}
-          variant={variant}
-          price={price}
-          origin={origin}
-        />
-      )}
-      <Button variant="outline" onClick={() => signIn()}>
-        {copy.signInToBuy}
-      </Button>
-    </>
+    <Button
+      onClick={() =>
+        signIn(origin ? new URL('/pricing', origin).href : undefined)
+      }
+    >
+      {copy.signInToBuy}
+    </Button>
   );
 }
 
@@ -146,7 +138,7 @@ const CLAIM_FAILED = "Your free key didn't come through. Try again.";
 
 /**
  * Back from "Get it free" with `?claim=personal`, signed in: claims the
- * free licence at once and goes to its /order page, so there is no second
+ * free licence at once and goes to its order page, so there is no second
  * click here (studio issue #599). `replace`, so Back doesn't land on the
  * claim address again. If the claim is refused, says so and shows the
  * card's usual button to try again.
@@ -186,8 +178,7 @@ function FreeClaim({
         }
         rememberOrder(start.order._id, checkoutRef);
         window.location.replace(
-          start.url ??
-            `${origin}/order?id=${encodeURIComponent(start.order._id)}`
+          start.url ?? `${origin}${orderPath(start.order._id)}`
         );
       })
       .catch(() => setFailed(true));

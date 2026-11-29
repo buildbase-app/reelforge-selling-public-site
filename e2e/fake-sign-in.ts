@@ -3,9 +3,20 @@ import type { Page } from '@playwright/test';
 /**
  * A signed-in dashboard without an account: the session endpoint and the
  * BuildBase API answer with made-up data, so the account pages render
- * instead of redirecting a signed-out visitor home.
+ * instead of redirecting a signed-out visitor home. The session cookie is
+ * set too, because the server sends a visitor without one to /signin
+ * before any /dashboard page renders.
  */
 export async function fakeSignIn(page: Page) {
+  await page.context().addCookies([
+    {
+      name: 'bb-session-id',
+      value: 'e2e-session',
+      url: 'http://localhost:3000',
+      httpOnly: true,
+      sameSite: 'Lax',
+    },
+  ]);
   const user = {
     _id: 'u_e2e',
     name: 'Sample Buyer',

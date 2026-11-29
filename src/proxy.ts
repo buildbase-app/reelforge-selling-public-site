@@ -9,6 +9,11 @@ import {
   pageScope,
 } from './lib/security/csp';
 import { refuseCrossSiteRequest } from './lib/security/request-guard';
+import {
+  oldOrderRedirect,
+  SESSION_COOKIE_NAME,
+  signInRedirect,
+} from './lib/security/private-routes';
 
 const intlMiddleware = createIntlMiddleware(routing);
 
@@ -101,6 +106,27 @@ export function proxy(request: NextRequest): Response {
     // header prevents accidental indexing if a crawler ignores robots.txt.
     response.headers.set('X-Robots-Tag', 'noindex, nofollow');
     return withHeaders(response, apiSecurityHeaders(pathname));
+  }
+
+  // --- Private pages: orders under /dashboard, and sign-in first ---
+  // Checked here, on the server, before a private page renders anything.
+  // Which account owns an order is checked by BuildBase on every read.
+  const search = request.nextUrl.search;
+  const privateRedirect =
+    oldOrderRedirect(pathname, search) ??
+    signInRedirect(
+      pathname,
+      search,
+      Boolean(request.cookies.get(SESSION_COOKIE_NAME)?.value)
+    );
+  if (privateRedirect) {
+    const response = NextResponse.redirect(
+      new URL(privateRedirect, request.url),
+      // An old /order link moved for good; a sign-in detour did not.
+      privateRedirect.startsWith('/signin') ? 307 : 308
+    );
+    response.headers.set('Cache-Control', 'no-store');
+    return withHeaders(response, baseSecurityHeaders('private'));
   }
 
   // --- Propagate request-id for observability ---

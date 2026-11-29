@@ -19,6 +19,7 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/routing';
+import { orderPath } from '@/lib/security/private-routes';
 import { ORDER_STATUS } from './order-status';
 
 const PAGE = 20;
@@ -45,7 +46,7 @@ export function orderItems(order: BuyerOrderView): string {
 /**
  * The signed-in buyer's orders (studio issue #258): one-time purchases and
  * free claims, newest first, each with its date, what it bought, its total
- * and a link to its receipt, the order page (`/order?id=`). A checkout left
+ * and a link to its receipt, the order page (`/dashboard/orders/<id>`). A checkout left
  * without paying (`not_completed`, nothing charged) is not listed.
  */
 export function OrderList() {
@@ -134,7 +135,7 @@ export function OrderList() {
                       </td>
                       <td className="py-2 text-right">
                         <Link
-                          href={`/order?id=${encodeURIComponent(order._id)}`}
+                          href={orderPath(order._id)}
                           className="text-primary hover:text-primary/80 text-xs whitespace-nowrap underline-offset-2 hover:underline"
                         >
                           {t('view')}

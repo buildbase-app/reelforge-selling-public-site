@@ -19,7 +19,7 @@ import { getDocsSite } from '@/lib/docs/source';
  * path. English only for now, so there are no hreflang
  * alternates. `lastModified` is set only where a real date exists (a post's
  * date, a legal page's "last updated"); routes without one omit it rather
- * than claim a date. Never listed: /api, /dashboard, /order (per buyer),
+ * than claim a date. Never listed: /api, /dashboard (orders and keys, per buyer),
  * drafts, feeds.
  */
 

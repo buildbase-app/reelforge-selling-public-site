@@ -1,7 +1,7 @@
 import type { OrderDisplayStatus } from '@buildbase/sdk';
 
 /**
- * Where an order stands, as a buyer reads it: on /order and in the
+ * Where an order stands, as a buyer reads it: on its order page and in the
  * dashboard's order list (`orderDisplayStatus(order)` picks the entry).
  */
 // English only for now (src/i18n/config.ts); kept together for translation.

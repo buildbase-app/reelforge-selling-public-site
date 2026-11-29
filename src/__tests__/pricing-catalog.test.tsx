@@ -5,7 +5,7 @@ import type { PublicItemView } from '@buildbase/sdk';
 /**
  * The pricing page shows only what the store's published items say: no
  * items, no prices (a "prices are not showing" state with a contact link); an item,
- * its own price and a Buy button that returns to /order. The free Personal
+ * its own price and a Buy button that returns to /dashboard/orders. The free Personal
  * licence comes first ("Free", "Get it free"), then the Commercial tiers.
  */
 
@@ -20,12 +20,6 @@ let signedIn = true;
 let authLoading = false;
 const buyProps: Record<string, unknown>[] = [];
 const signIn = vi.fn();
-const guest = {
-  checkout: vi.fn(),
-  starting: false,
-  error: null as string | null,
-  reset: vi.fn(),
-};
 const claim = {
   checkout: vi.fn(),
   error: null as string | null,
@@ -44,7 +38,6 @@ vi.mock('@buildbase/sdk/react', () => ({
         ? 'authenticated'
         : 'unauthenticated',
   }),
-  useGuestCheckout: () => ({ ...guest, problems: [] }),
   useCheckout: () => ({
     ...claim,
     starting: false,
@@ -96,14 +89,9 @@ beforeEach(() => {
   signedIn = true;
   authLoading = false;
   signIn.mockReset();
-  guest.checkout.mockReset();
-  guest.reset.mockReset();
-  guest.error = null;
   claim.checkout.mockReset();
   claim.error = null;
   window.history.replaceState(null, '', '/pricing');
-  // jsdom has no layout: the guest form scrolls itself into view.
-  Element.prototype.scrollIntoView = vi.fn();
 });
 
 afterEach(() => {
@@ -176,7 +164,7 @@ describe('PricingCatalog', () => {
     expect(document.body.textContent).not.toMatch(/[€$£]\s?\d/);
   });
 
-  it('shows the item price and a Buy button returning to /order', () => {
+  it('shows the item price and a Buy button returning to /dashboard/orders', () => {
     state.items = [item()];
     render(<PricingCatalog />);
     expect(screen.getByText('ReelForge: Solo')).toBeInTheDocument();
@@ -186,7 +174,7 @@ describe('PricingCatalog', () => {
       itemId: 'item_1',
       variantId: 'solo',
       priceId: 'eur',
-      successUrl: expect.stringMatching(/\/order\?ref=[a-z0-9]+$/),
+      successUrl: expect.stringMatching(/\/dashboard\/orders\?ref=[a-z0-9]+$/),
       cancelUrl: `${window.location.origin}/pricing?checkout=cancelled`,
     });
   });
@@ -269,7 +257,7 @@ describe('PricingCatalog: Personal first, then Commercial', () => {
       priceId: 'free',
       free: true,
       label: 'Get it free',
-      successUrl: expect.stringMatching(/\/order\?ref=[a-z0-9]+$/),
+      successUrl: expect.stringMatching(/\/dashboard\/orders\?ref=[a-z0-9]+$/),
     });
   });
 
@@ -294,7 +282,7 @@ describe('PricingCatalog: Personal first, then Commercial', () => {
     ]);
   });
 
-  it('signed out: "Get it free" signs in; each paid tier offers "Buy now" and "Sign in to buy"', () => {
+  it('signed out: "Get it free" signs in; each paid tier offers only "Sign in to buy"', () => {
     signedIn = false;
     state.items = [commercialItem(), personalItem()];
     render(<PricingCatalog />);
@@ -312,13 +300,9 @@ describe('PricingCatalog: Personal first, then Commercial', () => {
     ];
     for (const card of commercial) {
       const buttons = within(card).getAllByRole('button');
-      expect(buttons.map((b) => b.textContent)).toEqual([
-        'Buy now',
-        'Sign in to buy',
-      ]);
-      // "Buy now" is the card's primary action.
+      expect(buttons.map((b) => b.textContent)).toEqual(['Sign in to buy']);
+      // Signing in is the card's primary action: there is no guest checkout.
       expect(buttons[0]).toHaveAttribute('data-variant', 'default');
-      expect(buttons[1]).toHaveAttribute('data-variant', 'outline');
     }
     fireEvent.click(within(personal).getByRole('button'));
     fireEvent.click(
@@ -358,103 +342,43 @@ describe('PricingCatalog: Personal first, then Commercial', () => {
   });
 });
 
-describe('PricingCatalog: guest checkout (studio issue #257)', () => {
-  function studioCard() {
-    return [
-      ...document.querySelectorAll<HTMLElement>('[data-edition="commercial"]'),
-    ].find((c) => c.textContent?.includes('Studio'))!;
-  }
-
-  it('"Buy now" asks for a name and email, then opens Stripe with a return to /order', async () => {
-    signedIn = false;
-    state.items = [commercialItem(), personalItem()];
-    const assign = vi.fn();
-    vi.spyOn(window, 'location', 'get').mockReturnValue({
-      ...window.location,
-      origin: window.location.origin,
-      search: '',
-      assign,
-    } as Location);
-    guest.checkout.mockResolvedValue({
-      url: 'https://checkout.stripe.com/c/pay/cs_test_1',
-      token: 'tok',
-      order: { _id: 'order_1' },
-    });
-    render(<PricingCatalog />);
-    const card = studioCard();
-    fireEvent.click(within(card).getByRole('button', { name: 'Buy now' }));
-    fireEvent.change(within(card).getByLabelText('Name'), {
-      target: { value: ' Ada Lovelace ' },
-    });
-    fireEvent.change(within(card).getByLabelText('Email'), {
-      target: { value: 'ada@example.com' },
-    });
-    await act(async () => {
-      fireEvent.click(
-        within(card).getByRole('button', { name: 'Continue to payment' })
-      );
-    });
-    expect(guest.checkout).toHaveBeenCalledWith('commercial', {
-      variantId: 'studio',
-      priceId: 'studio-usd',
-      amount: undefined,
-      name: 'Ada Lovelace',
-      email: 'ada@example.com',
-      successUrl: `${window.location.origin}/order`,
-      cancelUrl: `${window.location.origin}/pricing?checkout=cancelled`,
-    });
-    expect(assign).toHaveBeenCalledWith(
-      'https://checkout.stripe.com/c/pay/cs_test_1'
-    );
-  });
-
-  it('shows why a guest checkout was refused, and stays on the page', async () => {
+describe('PricingCatalog: no guest checkout (orders open only after sign-in)', () => {
+  it('signed out, "Sign in to buy" signs in and comes back to /pricing', () => {
     signedIn = false;
     state.items = [commercialItem()];
-    guest.error = 'Guests cannot buy here yet.';
     render(<PricingCatalog />);
-    const card = studioCard();
-    fireEvent.click(within(card).getByRole('button', { name: 'Buy now' }));
-    expect(within(card).getByRole('alert')).toHaveTextContent(
-      'Guests cannot buy here yet.'
+    expect(screen.queryByRole('button', { name: 'Buy now' })).toBeNull();
+    expect(screen.queryByLabelText('Email')).toBeNull();
+    fireEvent.click(
+      screen.getAllByRole('button', { name: 'Sign in to buy' })[0]
     );
-    fireEvent.click(within(card).getByRole('button', { name: 'Cancel' }));
-    expect(guest.reset).toHaveBeenCalled();
-    expect(within(card).getByRole('button', { name: 'Buy now' })).toBeVisible();
+    expect(signIn).toHaveBeenCalledWith(`${window.location.origin}/pricing`);
   });
 
-  it('opens the card named by ?buy= (the home page\'s "Buy now")', () => {
+  it('an old ?buy= link opens no guest form', () => {
     signedIn = false;
     window.history.replaceState(null, '', '/pricing?buy=commercial%3Astudio');
     state.items = [commercialItem(), personalItem()];
     render(<PricingCatalog />);
-    expect(within(studioCard()).getByLabelText('Email')).toBeVisible();
-    expect(document.activeElement).toBe(
-      within(studioCard()).getByLabelText('Name')
-    );
-    expect(Element.prototype.scrollIntoView).toHaveBeenCalled();
-    const others = [
-      ...document.querySelectorAll<HTMLElement>('[data-edition="commercial"]'),
-    ].filter((c) => c !== studioCard());
-    for (const card of others) {
-      expect(within(card).queryByLabelText('Email')).toBeNull();
-    }
+    expect(screen.queryByLabelText('Email')).toBeNull();
+    expect(screen.queryByLabelText('Name')).toBeNull();
   });
 
-  it('shows the guest buttons while sign-in is still loading, or never loads', () => {
+  it('shows the sign-in buttons while sign-in is still loading, or never loads', () => {
     authLoading = true;
     state.items = [commercialItem(), personalItem()];
     render(<PricingCatalog />);
     expect(buyProps).toHaveLength(0);
-    expect(screen.getAllByRole('button', { name: 'Buy now' })).toHaveLength(3);
+    expect(
+      screen.getAllByRole('button', { name: 'Sign in to buy' })
+    ).toHaveLength(3);
     expect(screen.getByRole('button', { name: 'Get it free' })).toBeVisible();
   });
 
-  it("signed in: no guest checkout, the SDK's Buy button", () => {
+  it("signed in: the SDK's Buy button", () => {
     state.items = [commercialItem()];
     render(<PricingCatalog />);
-    expect(screen.queryByRole('button', { name: 'Buy now' })).toBeNull();
-    expect(guest.checkout).not.toHaveBeenCalled();
+    expect(screen.queryByRole('button', { name: 'Sign in to buy' })).toBeNull();
     expect(buyProps).toHaveLength(3);
   });
 });
@@ -574,7 +498,7 @@ describe('PricingCatalog: the free licence in one trip (studio issue #599)', () 
     );
   });
 
-  it('back signed in with ?claim=personal, claims at once and goes to /order', async () => {
+  it('back signed in with ?claim=personal, claims at once and goes to its order page', async () => {
     window.history.replaceState(null, '', '/pricing?claim=personal');
     claim.checkout.mockResolvedValue({
       order: { _id: 'order_free' },
