@@ -95,7 +95,7 @@ export function LicenceEdition({ edition }: { edition: KeyEdition }) {
       {edition === 'personal' && (
         <p
           role="note"
-          className="rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-900 dark:text-amber-200"
+          className="border-warning/40 bg-warning/10 text-foreground rounded-md border px-3 py-2 text-sm"
         >
           Noncommercial use only: upgrade for commercial use.{' '}
           <Link href="/pricing" className="font-medium underline">
