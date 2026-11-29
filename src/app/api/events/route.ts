@@ -4,6 +4,7 @@ import { mirrorUser } from '@/lib/user-mirror';
 import { logger } from '@/lib/logger';
 import { getSessionContext, type SessionContext } from '@/lib/server-auth';
 import { clientIp } from '@/lib/security/client-ip';
+import { rateLimit } from '@/lib/security/rate-limit';
 import { loggableEventType } from '@/lib/security/safe-errors';
 
 /**
@@ -158,6 +159,10 @@ async function removeWorkspace(
 }
 
 export async function POST(request: NextRequest) {
+  // Signed-out callers reach the sign-in failure log below.
+  const limited = await rateLimit(request, 'RL_PUBLIC', 'events');
+  if (limited) return limited;
+
   let eventType: EventType;
   let data: unknown;
   try {

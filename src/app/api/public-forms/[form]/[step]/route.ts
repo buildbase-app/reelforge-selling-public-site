@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server';
 import { logger } from '@/lib/logger';
 import { formIdFor, upstreamEndpoint } from '@/lib/platform/forms';
+import { rateLimit } from '@/lib/security/rate-limit';
 
 /**
  * The site's own door to its BuildBase forms (`ContactForm` calls it):
@@ -66,11 +67,13 @@ function unreachable(form: string, step: string, error: unknown): Response {
   return json({ success: false, message: DEFAULT_ERROR }, 502);
 }
 
-export async function GET(_req: NextRequest, { params }: Params) {
+export async function GET(req: NextRequest, { params }: Params) {
   const { form, step, endpoint } = await endpointFor(params);
   if (!endpoint || step !== 'challenge') {
     return json({ success: false, message: 'Not found' }, 404);
   }
+  const limited = await rateLimit(req, 'RL_FORMS', 'forms-challenge');
+  if (limited) return limited;
   try {
     const res = await fetch(`${endpoint}/challenge`, {
       cache: 'no-store',
@@ -87,6 +90,10 @@ export async function POST(req: NextRequest, { params }: Params) {
   if (!endpoint || step !== 'submit') {
     return json({ success: false, message: 'Not found' }, 404);
   }
+  // Per visitor, before BuildBase's own per-IP limit, which sees only the
+  // Worker's address (src/lib/security/rate-limit.ts).
+  const limited = await rateLimit(req, 'RL_FORMS', 'forms-submit');
+  if (limited) return limited;
 
   const text = await req.text();
   if (new TextEncoder().encode(text).length > MAX_BODY_BYTES) {

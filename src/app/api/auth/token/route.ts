@@ -8,6 +8,7 @@ import { environmentId, refuseCrossSiteAuthPost } from '@buildbase/sdk';
 import { buildbaseEnvironment, env } from '@/env';
 import { logger } from '@/lib/logger';
 import { clientIp } from '@/lib/security/client-ip';
+import { rateLimit } from '@/lib/security/rate-limit';
 
 /**
  * Trades the hosted sign-in page's code for a session and keeps it in an
@@ -26,6 +27,8 @@ import { clientIp } from '@/lib/security/client-ip';
 export async function POST(request: NextRequest) {
   const refused = refuseCrossSiteAuthPost(request);
   if (refused) return refused;
+  const limited = await rateLimit(request, 'RL_AUTH', 'auth-token');
+  if (limited) return limited;
 
   // Validate request body with Zod
   const validationResult = await validateBody(request, authCodeSchema);

@@ -51,6 +51,29 @@
       "database_id": "6fad82f7-b6da-49d0-8b6a-91d0c34494d7",
     },
   ],
+  // Per-visitor rate limits for the API routes anyone can call
+  // (src/lib/security/rate-limit.ts). `namespace_id` is any number unique
+  // in the Cloudflare account; `period` is 10 or 60 seconds.
+  "ratelimits": [
+    // /api/public-forms: a challenge and a submit per message.
+    {
+      "name": "RL_FORMS",
+      "namespace_id": "4201",
+      "simple": { "limit": 6, "period": 60 },
+    },
+    // /api/auth/token: the sign-in code exchange.
+    {
+      "name": "RL_AUTH",
+      "namespace_id": "4202",
+      "simple": { "limit": 10, "period": 60 },
+    },
+    // /api/events, /api/health?deep=true.
+    {
+      "name": "RL_PUBLIC",
+      "namespace_id": "4203",
+      "simple": { "limit": 60, "period": 60 },
+    },
+  ],
   "observability": {
     "enabled": true,
   },
@@ -81,6 +104,24 @@
           "binding": "NEXT_TAG_CACHE_D1",
           "database_name": "reelforge-store-dev-tag-cache",
           "database_id": "46780042-a678-4608-b812-61c42422f4b2",
+        },
+      ],
+      // Own counters for the test copy (see "ratelimits" above).
+      "ratelimits": [
+        {
+          "name": "RL_FORMS",
+          "namespace_id": "4211",
+          "simple": { "limit": 6, "period": 60 },
+        },
+        {
+          "name": "RL_AUTH",
+          "namespace_id": "4212",
+          "simple": { "limit": 10, "period": 60 },
+        },
+        {
+          "name": "RL_PUBLIC",
+          "namespace_id": "4213",
+          "simple": { "limit": 60, "period": 60 },
         },
       ],
       // Runtime values for server code; they override .env.production.
