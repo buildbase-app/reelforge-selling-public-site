@@ -16,8 +16,11 @@ import { PricingCatalogFallback } from './pricing-catalog-fallback';
  */
 export function LitePricingCatalog({
   serverItems,
+  headingLevel,
 }: {
   serverItems: PublicItemView[] | null;
+  /** Passed to `OfferGrid`: 3 inside the home page's Pricing section. */
+  headingLevel?: 2 | 3;
 }) {
   if (!serverItems) return <PricingCatalogFallback />;
   return (
@@ -25,6 +28,7 @@ export function LitePricingCatalog({
       items={serverItems}
       unreachable={false}
       Action={LiteOfferAction}
+      headingLevel={headingLevel}
     />
   );
 }

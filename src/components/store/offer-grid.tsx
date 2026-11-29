@@ -69,10 +69,13 @@ export function OfferGrid({
   items,
   unreachable,
   Action,
+  headingLevel = 2,
 }: {
   items: PublicItemView[];
   unreachable: boolean;
   Action: React.ComponentType<OfferActionProps>;
+  /** The "not on sale" heading's level: 3 under a section's own h2. */
+  headingLevel?: 2 | 3;
 }) {
   const offers = orderByEdition(items).flatMap((item) =>
     item.variants
@@ -81,7 +84,7 @@ export function OfferGrid({
   );
 
   if (offers.length === 0) {
-    return <NotOnSale unreachable={unreachable} />;
+    return <NotOnSale unreachable={unreachable} headingLevel={headingLevel} />;
   }
 
   return (
@@ -200,12 +203,24 @@ function OfferCard({
   );
 }
 
-export function NotOnSale({ unreachable }: { unreachable: boolean }) {
+/**
+ * Shown while nothing is on sale. Its heading is an h2 on /pricing and an h3
+ * in the home page's Pricing section, so two headings of one level never
+ * follow each other (studio issue #735).
+ */
+export function NotOnSale({
+  unreachable,
+  headingLevel = 2,
+}: {
+  unreachable: boolean;
+  headingLevel?: 2 | 3;
+}) {
+  const Heading = headingLevel === 3 ? 'h3' : 'h2';
   return (
     <div className="bg-muted/40 mx-auto max-w-2xl rounded-2xl border px-6 py-12 text-center">
-      <h2 className="text-2xl font-medium tracking-tight">
+      <Heading className="text-2xl font-medium tracking-tight">
         {copy.notOnSaleTitle}
-      </h2>
+      </Heading>
       <p className="text-muted-foreground mx-auto mt-3 max-w-xl">
         {copy.notOnSaleBody}
       </p>

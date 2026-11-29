@@ -135,7 +135,7 @@ export default async function HomePage({ params }: HomePageProps) {
             {tPricing(PRICING_SUBTITLE_KEY[state])}
           </p>
         </div>
-        <LitePricingCatalog serverItems={serverItems} />
+        <LitePricingCatalog serverItems={serverItems} headingLevel={3} />
         <LaunchPriceNote
           className="mt-6"
           onSale={paidCommercialOnSale(store)}
