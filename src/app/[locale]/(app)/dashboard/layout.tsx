@@ -1,5 +1,5 @@
 import { Metadata } from 'next';
-import { Toaster } from 'sonner';
+import { Toaster } from '@/components/ui/toaster';
 import { DashboardLayoutClient } from '@/components/dashboard-layout-client';
 import { CookieConsent } from '@/components/cookie-consent';
 
@@ -19,7 +19,7 @@ export default function DashboardLayout({
   return (
     <>
       <DashboardLayoutClient>{children}</DashboardLayoutClient>
-      <Toaster richColors position="bottom-right" />
+      <Toaster />
       <CookieConsent />
     </>
   );
