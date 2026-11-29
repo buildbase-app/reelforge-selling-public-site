@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed: dark mode and accessibility from the content review
+
+- Toasts follow the light or dark theme, and the error page that replaces
+  the whole site follows the system's dark mode.
+- Screen readers read headings without the anchor's "#", never reach the
+  contact form's spam trap, hear the form's errors and its thanks (focus
+  moves to the thanks), and hear which field each error belongs to.
+- Input borders reach 3:1 contrast in both themes; the orange buttons keep
+  4.5:1 on hover.
+- Focused controls and in-page links land clear of the sticky header.
+- The theme menu shows which theme is on. The header's navigation, the
+  phone menu and "On this page" are named, and opening the phone menu moves
+  focus to its first link.
+- The "Measured" table stays a table on phones, the "Not this" list stays
+  a list in Safari, and gallery clips that start on their own on a touch
+  screen have a pause button.
+- Success, warning and info colours are kept for icons, never text.
+
 ### Fixed: layout and loading from the phone and desktop review
 
 - Long words, links and code in the hero chip, Markdown pages, the Remotion
