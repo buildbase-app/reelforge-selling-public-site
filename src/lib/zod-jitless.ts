@@ -7,7 +7,7 @@ import { z } from 'zod';
  * with `new Function("")`. The store's nonce CSP (store #17) has no
  * `'unsafe-eval'`, so the browser blocks that call and reports a
  * `script-src 'eval'` violation on every page that runs zod (`/pricing`,
- * `/order`, `/dashboard/*`), even though zod catches the error. With
+ * `/dashboard/*`), even though zod catches the error. With
  * `jitless` zod never makes the call. It already ran without its JIT under
  * this CSP, so parsing is unchanged.
  *

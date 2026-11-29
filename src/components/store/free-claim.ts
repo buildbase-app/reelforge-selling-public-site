@@ -3,7 +3,7 @@
 /**
  * The free Personal licence in one trip (studio issue #599): "Get it free"
  * signs in and comes back to /pricing with `?claim=personal`, and /pricing
- * then claims the free licence at once and goes on to /order. Kept apart
+ * then claims the free licence at once and goes on to its order page. Kept apart
  * from the catalog so the provider-free cards can import it cheaply.
  */
 export const FREE_CLAIM_PARAM = 'claim';

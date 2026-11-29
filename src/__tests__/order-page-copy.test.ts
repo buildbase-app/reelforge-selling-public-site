@@ -17,9 +17,9 @@ describe('order page copy (Content C42, C43, C44)', () => {
   });
 
   it('C43: the order page promises an order and a licence key, not downloads', () => {
-    const page = read('src/app/[locale]/(app)/(store)/order/page.tsx');
+    const page = read('src/app/[locale]/(app)/dashboard/orders/order-page.tsx');
     expect(page).toContain(
-      "description: 'Your RenderWeld order and licence key.'"
+      "description: 'Your RenderWeld order, receipt and licence key.'"
     );
     const view = read('src/components/store/order-view.tsx');
     expect(view).toContain(
@@ -28,11 +28,10 @@ describe('order page copy (Content C42, C43, C44)', () => {
     expect(view).not.toContain('downloads and licence keys appear');
   });
 
-  it('C44: a signed-out buyer is told both ways back to the order', () => {
+  it('C44: a signed-out buyer is sent to sign in, with no link-only way in', () => {
     const view = read('src/components/store/order-view.tsx');
-    expect(view).toContain(
-      'Sign in with the account you used, or open the link in your receipt email.'
-    );
+    expect(view).toContain('Sign in with the account you used to buy.');
+    expect(view).not.toMatch(/useOrderByToken|link in your receipt/);
     expect(view).not.toContain(
       'Your order is in the account you bought it with.'
     );

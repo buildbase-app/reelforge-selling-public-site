@@ -8,7 +8,6 @@ import {
   useHoldings,
   useMyOrder,
   useMyOrders,
-  useOrderByToken,
   useSaaSAuth,
 } from '@buildbase/sdk/react';
 import {
@@ -26,39 +25,18 @@ import { recallOrder } from './last-order';
 import { ORDER_STATUS as STATUS } from './order-status';
 
 /**
- * The page Stripe sends a buyer back to. A guest arrives with `?order=` and
- * `?token=` and reads the order by its token. A signed-in buyer arrives
- * with `?ref=`, the checkout's reference: `?id=` if given, else the order
- * that reference became, else the order this tab last started, else their
- * newest order.
+ * One order, for the signed-in buyer only, under /dashboard (the proxy
+ * sends anyone without a session to sign in first). `/dashboard/orders/<id>`
+ * passes `id`; `/dashboard/orders`, where checkout comes back, has `?ref=`,
+ * the checkout's reference: the order that reference became, else the order
+ * this browser last started, else their newest order. Every read is
+ * BuildBase's `me/orders`, so an id that is not this account's shows
+ * "Order not found", never someone else's order.
  */
-export function OrderView() {
+export function OrderView({ id }: { id?: string | null }) {
   const params = useSearchParams();
-  const orderId = params.get('order');
-  const token = params.get('token');
-  if (orderId && token) {
-    return <GuestOrder link={{ orderId, token }} />;
-  }
   return (
-    <SignedInOrder
-      requestedId={params.get('id')}
-      checkoutRef={params.get('ref')}
-    />
-  );
-}
-
-function GuestOrder({ link }: { link: { orderId: string; token: string } }) {
-  const { order, holdings, loading, error } = useOrderByToken(link, {
-    waitForPayment: true,
-  });
-  return (
-    <OrderLayout
-      order={order}
-      holdings={holdings ?? []}
-      loading={loading}
-      error={error}
-      guestOrder={link}
-    />
+    <SignedInOrder requestedId={id ?? null} checkoutRef={params.get('ref')} />
   );
 }
 
@@ -80,10 +58,7 @@ function SignedInOrder({
   if (!isAuthenticated) {
     return (
       <Message title="Sign in to see your order">
-        <p>
-          Sign in with the account you used, or open the link in your receipt
-          email.
-        </p>
+        <p>Sign in with the account you used to buy.</p>
         <Button className="mt-4" onClick={() => signIn()}>
           Sign in
         </Button>
@@ -146,13 +121,11 @@ function OrderLayout({
   holdings,
   loading,
   error,
-  guestOrder,
 }: {
   order: BuyerOrderView | null;
   holdings: HoldingView[];
   loading: boolean;
   error: string | null;
-  guestOrder?: { orderId: string; token: string };
 }) {
   if (!order) {
     if (loading) return <Pending />;
@@ -212,10 +185,10 @@ function OrderLayout({
               <dd>{new Date(order.paidAt).toLocaleString()}</dd>
             </>
           )}
-          {buyerLabel(order, !!guestOrder) && (
+          {buyerLabel(order) && (
             <>
               <dt className="text-muted-foreground">Bought by</dt>
-              <dd>{buyerLabel(order, !!guestOrder)}</dd>
+              <dd>{buyerLabel(order)}</dd>
             </>
           )}
           {order.refunded > 0 && (
@@ -249,17 +222,7 @@ function OrderLayout({
             <ReceiptSeller />
           </div>
         )}
-        {guestOrder && (
-          <p
-            role="note"
-            data-private-link
-            className="text-muted-foreground mt-4 text-sm"
-          >
-            Keep this page&apos;s link private: anyone who has it can see this
-            order and its licence keys.
-          </p>
-        )}
-        {order.paidAt && <Receipt signedIn={!guestOrder} />}
+        {order.paidAt && <Receipt />}
       </section>
 
       {holdings.length > 0 && (
@@ -276,7 +239,7 @@ function OrderLayout({
               Your downloads and keys
             </h2>
           )}
-          <OrderHoldings holdings={holdings} guestOrder={guestOrder} />
+          <OrderHoldings holdings={holdings} />
           {hasKey(holdings) && <NextSteps />}
         </section>
       )}
@@ -337,9 +300,9 @@ function NextSteps() {
 }
 
 /**
- * "Ada Lovelace (ada@example.com)", or whichever of the two the order has.
- * On a guest's order link the email is masked ("a****@example.com"): the
- * link is a credential that can be forwarded (studio issue #580).
+ * "Ada Lovelace (ada@example.com)", or whichever of the two the order has,
+ * with the email masked ("a****@example.com") when `masked` (studio issue
+ * #580).
  */
 export function buyerLabel(
   order: Pick<BuyerOrderView, 'buyer'>,
@@ -364,25 +327,18 @@ export function maskEmail(email: string): string {
 /**
  * BuildBase gives a buyer no Stripe receipt link for a one-time order (the
  * order read has none; asked upstream, studio issue #100), so this page is
- * the receipt: it prints, and the receipt email links back to it (studio
- * issue #258).
+ * the receipt: it prints, and opens only after sign-in (studio issue #258).
  */
-function Receipt({ signedIn }: { signedIn: boolean }) {
+function Receipt() {
   return (
     <div className="mt-4 flex flex-col gap-3 border-t pt-4 text-sm sm:flex-row sm:items-center sm:justify-between">
       <p className="text-muted-foreground">
-        This page is your receipt. Keep its link: the receipt email links back
-        here.
-        {signedIn && (
-          <>
-            {' '}
-            All your orders are under{' '}
-            <Link href="/dashboard/licences#orders" className="underline">
-              Orders and receipts
-            </Link>
-            .
-          </>
-        )}
+        This page is your receipt, and opens only when you are signed in. All
+        your orders are under{' '}
+        <Link href="/dashboard/licences#orders" className="underline">
+          Orders and receipts
+        </Link>
+        .
       </p>
       <Button
         variant="outline"

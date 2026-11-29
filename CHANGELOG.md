@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security: orders, receipts and keys open only after sign-in, under /dashboard
+
+- One order's page, its receipt and its licence key are now
+  `/dashboard/orders/<id>`; checkout comes back to `/dashboard/orders?ref=`.
+  `/order` is gone: old `/order?id=` and `?ref=` links redirect there, and a
+  guest link's `?token=` is dropped and never travels on.
+- The server checks for a session before any `/dashboard` page renders and
+  sends a signed-out visitor to `/signin?next=`, then back. Each order is
+  still read with the buyer's own session, so another account's order id
+  shows "Order not found".
+- Guest checkout is removed: "Sign in to buy" is the only way to buy, so
+  every order belongs to an account.
+- `/signin` gets the private page headers too (no third-party scripts,
+  `no-referrer`), since its `?next=` can carry an order id.
+
 ### Removed: the waitlist (RenderWeld is on sale)
 
 - `/waitlist`, its form and its messages are gone; `/waitlist` redirects

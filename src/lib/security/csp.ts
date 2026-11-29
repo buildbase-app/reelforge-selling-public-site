@@ -13,8 +13,12 @@
  * HTML), so a nonce costs no caching.
  */
 
-/** Pages that show licence keys, order tokens or account data. */
-const PRIVATE_PREFIXES = ['/order', '/dashboard'] as const;
+/**
+ * Pages that show licence keys or account data, and /signin, whose `?next=`
+ * can name an order: no third-party scripts and no referrer on these.
+ * `/order` only redirects now, but stays private in case an old link lands.
+ */
+const PRIVATE_PREFIXES = ['/order', '/dashboard', '/signin'] as const;
 
 /** Third-party scripts allowed on public pages only. */
 const PUBLIC_SCRIPT_HOSTS = [
@@ -147,7 +151,7 @@ export function baseSecurityHeaders(scope: PageScope): Record<string, string> {
   return {
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
-    // Private pages carry an order token in the address: send no referrer.
+    // Private pages can carry an order id in the address: send no referrer.
     'Referrer-Policy':
       scope === 'private' ? 'no-referrer' : 'strict-origin-when-cross-origin',
     'Permissions-Policy':

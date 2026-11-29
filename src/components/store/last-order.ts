@@ -1,14 +1,17 @@
 'use client';
 
+import { ORDERS_PATH } from '@/lib/security/private-routes';
+
 /**
- * The order a checkout just started, kept in this browser so /order can
+ * The order a checkout just started, kept in this browser so
+ * /dashboard/orders can
  * show it when Stripe sends the buyer back. Local storage, not session
  * storage: the BuildBase sign-in round trip can come back in a new tab
  * (studio issue #599). A signed-in buyer's return
  * URL can't carry the order id (the order doesn't exist when the URL is
  * set), so it carries a checkout reference (`?ref=`) instead, and the
  * checkout's start records which order that reference became. Losing it is
- * harmless: /order then shows the newest order.
+ * harmless: the orders page then shows the newest order.
  */
 const KEY = 'renderweld:last-order';
 const REF_KEY = 'renderweld:checkout-ref:';
@@ -22,9 +25,12 @@ export function newCheckoutRef(): string {
   }
 }
 
-/** The /order address a checkout returns to, naming its reference. */
+/**
+ * The address a checkout returns to, naming its reference: the dashboard's
+ * orders page, which needs sign-in.
+ */
 export function orderReturnUrl(origin: string, ref: string): string {
-  return `${origin}/order?ref=${encodeURIComponent(ref)}`;
+  return `${origin}${ORDERS_PATH}?ref=${encodeURIComponent(ref)}`;
 }
 
 export function rememberOrder(orderId: string, ref?: string | null) {
@@ -32,7 +38,7 @@ export function rememberOrder(orderId: string, ref?: string | null) {
     localStorage.setItem(KEY, orderId);
     if (ref) localStorage.setItem(REF_KEY + ref, orderId);
   } catch {
-    /* storage blocked: /order falls back to the newest order */
+    /* storage blocked: the orders page falls back to the newest order */
   }
 }
 

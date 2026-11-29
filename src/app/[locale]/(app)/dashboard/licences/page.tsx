@@ -9,6 +9,7 @@ import { Link } from '@/i18n/routing';
 import { OrderHoldings } from '@/components/store/order-holdings';
 import { OrderList } from '@/components/store/order-list';
 import { SupportContact } from '@/components/support-contact';
+import { orderPath } from '@/lib/security/private-routes';
 
 /**
  * Everything the signed-in person holds from what they bought: downloads
@@ -69,7 +70,7 @@ export default function LicencesPage() {
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h2 className="text-lg font-medium">{list[0].itemTitle}</h2>
                 <Link
-                  href={`/order?id=${encodeURIComponent(orderId)}`}
+                  href={orderPath(orderId)}
                   className="text-muted-foreground text-sm underline"
                 >
                   Order {orderId}
