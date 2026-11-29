@@ -18,9 +18,9 @@ import { renderMarkdown } from '@/lib/platform/markdown';
 function apiPost(over: Partial<BuildBaseBlogPost> = {}): BuildBaseBlogPost {
   return {
     _id: 'p1',
-    title: 'Introducing ReelForge (early access)',
+    title: 'Introducing RenderWeld (early access)',
     slug: 'introducing-reelforge',
-    description: 'What ReelForge is.',
+    description: 'What RenderWeld is.',
     content:
       '## How it is licensed\n\nSource-available. ' + 'word '.repeat(398),
     image: 'https://placehold.co/1200x630.png',
@@ -40,7 +40,7 @@ function apiPost(over: Partial<BuildBaseBlogPost> = {}): BuildBaseBlogPost {
     authors: [
       {
         _id: 'a1',
-        name: 'ReelForge team',
+        name: 'RenderWeld team',
         username: 'team',
         image: '',
         links: { twitter: '@reelforge' },
@@ -70,14 +70,14 @@ describe('toBlogPost (BuildBase Blogs -> page post)', () => {
       id: 'p1',
       kind: 'blog',
       slug: 'introducing-reelforge',
-      title: 'Introducing ReelForge (early access)',
-      description: 'What ReelForge is.',
+      title: 'Introducing RenderWeld (early access)',
+      description: 'What RenderWeld is.',
       date: '2026-11-21T19:23:33.161Z',
       readingTime: '2 min read',
       authors: [
         {
           username: 'team',
-          name: 'ReelForge team',
+          name: 'RenderWeld team',
           links: { twitter: '@reelforge' },
         },
       ],
@@ -218,7 +218,7 @@ describe('buildFeed (RSS)', () => {
     }),
   ]);
   const xml = buildFeed(posts, {
-    title: 'ReelForge Blog',
+    title: 'RenderWeld Blog',
     description: 'Posts',
     siteUrl: 'https://reelforge.example/blog',
     feedUrl: 'https://reelforge.example/blog/feed.xml',
@@ -240,7 +240,7 @@ describe('buildFeed (RSS)', () => {
     );
     expect(xml).toContain('<pubDate>Sat, 21 Nov 2026 19:23:33 GMT</pubDate>');
     expect(xml).toContain(
-      '<dc:creator><![CDATA[ReelForge team]]></dc:creator>'
+      '<dc:creator><![CDATA[RenderWeld team]]></dc:creator>'
     );
     expect(xml).toContain('<category><![CDATA[Announcement]]></category>');
     expect(xml).toContain(
@@ -260,13 +260,13 @@ describe('postMarkdown (Markdown twin)', () => {
   it('has the title, summary, facts and the body as written', () => {
     const post = toBlogPost(apiPost())!;
     const md = postMarkdown(post, 'https://reelforge.example/blog/x');
-    expect(md.startsWith('# Introducing ReelForge (early access)\n')).toBe(
+    expect(md.startsWith('# Introducing RenderWeld (early access)\n')).toBe(
       true
     );
-    expect(md).toContain('> What ReelForge is.');
+    expect(md).toContain('> What RenderWeld is.');
     expect(md).toContain('**URL:** https://reelforge.example/blog/x');
     expect(md).toContain('**Published:** 2026-11-21');
-    expect(md).toContain('**Author:** ReelForge team');
+    expect(md).toContain('**Author:** RenderWeld team');
     expect(md).toContain('**Tags:** Announcement, Early access');
     expect(md).toContain('## How it is licensed');
   });

@@ -171,14 +171,14 @@ export function versionFromSlug(slug) {
   return m ? `${m[1]}.${m[2]}.${m[3]}` : null;
 }
 
-/** Words that must never describe ReelForge (it is source-available). */
+/** Words that must never describe RenderWeld (it is source-available). */
 const FORBIDDEN = [/\bopen[- ]source\b/i];
 
 function checkWording(text, where, issues) {
   for (const re of FORBIDDEN) {
     if (re.test(text)) {
       issues.push(
-        `${where}: says "open source"; ReelForge is source-available`
+        `${where}: says "open source"; RenderWeld is source-available`
       );
     }
   }

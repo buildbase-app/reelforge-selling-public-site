@@ -12,7 +12,7 @@ vi.mock('server-only', () => ({}));
 
 const guestItem = {
   _id: 'item_1',
-  title: 'ReelForge Commercial',
+  title: 'RenderWeld Commercial',
   slug: 'reelforge-commercial',
   status: 'published',
   typeKey: 'software',

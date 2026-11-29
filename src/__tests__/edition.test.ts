@@ -17,7 +17,7 @@ function item(
 ): PublicItemView {
   return {
     _id,
-    title: 'ReelForge Personal Commercial', // titles never decide
+    title: 'RenderWeld Personal Commercial', // titles never decide
     slug: _id,
     variants: [{ id: 'v', prices, stock: { mode: 'none' }, data: {} }],
     data: {},
