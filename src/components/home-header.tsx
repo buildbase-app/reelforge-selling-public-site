@@ -32,7 +32,7 @@ interface HomeHeaderProps {
 /**
  * The one header on every public page (studio issues #79 and #215): sticky,
  * on the solid page background, `--header-h` tall (globals.css), which is
- * also the in-page anchors' `scroll-margin-top`. A server component: only
+ * also the page's `scroll-padding-top`. A server component: only
  * its buttons and the menu's close-on-click are client code.
  */
 export async function HomeHeader({ title, auth, action }: HomeHeaderProps) {

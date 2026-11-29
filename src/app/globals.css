@@ -142,8 +142,8 @@
   /* Depth: neutral and small on light, surface steps on dark. */
   --shadow-sm: 0 1px 2px rgb(20 20 19 / 0.06);
 
-  /* The site header's height (HomeHeader), which in-page anchors use as
-     their scroll-margin-top so a heading lands just below it. */
+  /* The site header's height (HomeHeader), which the page's
+     scroll-padding-top keeps anchors and focused controls clear of. */
   --header-h: 4rem;
 
   /* Motion: one curve (a strong ease-out; never ease-in for UI), four
@@ -207,6 +207,12 @@
   html,
   body {
     @apply bg-background text-foreground m-0 min-h-screen w-full p-0;
+  }
+  /* Whatever scrolls into view, by Tab, an anchor or find-in-page, lands
+     clear of the sticky header (studio issue #749). Elements add their own
+     scroll-margin-top only for room beyond that. */
+  html {
+    scroll-padding-top: calc(var(--header-h) + 0.5rem);
   }
   /* One focus ring for every control (studio #284): 2px in the accent,
      2px off the edge, for keyboard focus only (a mouse press shows none).

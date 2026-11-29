@@ -54,7 +54,7 @@
 }
 
 .prose :global(:is(h2, h3, h4, h5)) {
-  scroll-margin-top: calc(var(--header-h, 4rem) + 1.5rem);
+  scroll-margin-top: 1rem;
 }
 
 /* The heading's link to itself reads as the heading; a # appears on hover
