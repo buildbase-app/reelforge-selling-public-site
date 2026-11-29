@@ -2,12 +2,13 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { Input, inputClassName } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
 import type { PublicForm } from '@/lib/platform/forms';
 import { buildFormPayload, inputType, submitErrors } from './form-payload';
 
-const FIELD =
-  'border-input focus-visible:border-ring w-full min-w-0 rounded-md border bg-transparent px-3 py-2 text-base shadow-xs md:text-sm';
+/** The textarea looks like the inputs, in both themes (studio issue #729). */
+const TEXTAREA = cn(inputClassName, 'h-auto min-h-24 py-2');
 
 /**
  * The contact form, rendered from a BuildBase form's published fields and
@@ -80,7 +81,7 @@ export function ContactForm({
                 type="checkbox"
                 required={field.required}
                 aria-describedby={help}
-                className="mt-1"
+                className="accent-primary mt-1 size-4 shrink-0"
               />
               <label htmlFor={id} className="text-sm">
                 {field.title}
@@ -112,7 +113,7 @@ export function ContactForm({
                 rows={6}
                 maxLength={field.max}
                 aria-describedby={help}
-                className={FIELD}
+                className={TEXTAREA}
               />
             ) : (
               <Input
