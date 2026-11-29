@@ -143,3 +143,31 @@ describe('#750: the theme menu shows which theme is on', () => {
     ).toHaveAttribute('aria-checked', 'false');
   });
 });
+
+describe('#751: the navigations are named and the menu focuses its first link', () => {
+  it('names the header navigation and the menu navigation', () => {
+    const header = src('src/components/home-header.tsx');
+    expect(header).toContain("aria-label={t('nav.main')}");
+    expect(header).toContain("aria-label={t('nav.mainMenu')}");
+  });
+
+  it('moves focus to the first link when the menu opens', async () => {
+    const { act } = await import('@testing-library/react');
+    const { SiteMenu } = await import('@/components/site-menu');
+    const { container } = render(
+      <SiteMenu label="Menu" icon={null}>
+        <nav aria-label="Main menu">
+          <a href="#docs">Docs</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+      </SiteMenu>
+    );
+    const panel = container.querySelector<HTMLElement>('#site-menu')!;
+    expect(panel).not.toHaveAttribute('aria-label');
+    const toggle = Object.assign(new Event('toggle'), { newState: 'open' });
+    act(() => {
+      panel.dispatchEvent(toggle);
+    });
+    expect(container.querySelector('a[href="#docs"]')).toHaveFocus();
+  });
+});

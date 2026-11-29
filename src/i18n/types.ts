@@ -9,6 +9,9 @@ export interface CommonMessages {
     notifications: string;
     settings: string;
     menu: string;
+    /** The header's navigation, and the same links in the phone menu. */
+    main: string;
+    mainMenu: string;
     selectWorkspace: string;
     profile: string;
     security: string;
