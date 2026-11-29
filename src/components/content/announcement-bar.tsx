@@ -13,7 +13,7 @@ export async function AnnouncementBar() {
       role="status"
       className="bg-muted/60 text-foreground w-full border-b px-6 py-2 text-center text-sm"
     >
-      <MarkdownHtml html={block.html} className="mx-auto max-w-4xl" />
+      <MarkdownHtml html={block.html} className="mx-auto max-w-4xl min-w-0" />
     </div>
   );
 }
