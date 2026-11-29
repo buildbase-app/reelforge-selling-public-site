@@ -24,7 +24,7 @@ export const PAGES: PageEntry[] = [
     title: 'Pricing',
     path: '/pricing',
     summary:
-      'The free Personal licence (noncommercial use, claimed with no payment page) first, then the Commercial licence tiers and their prices, read from the store and rendered on the server. Also: which licence you need. While nothing is on sale, it says so and links to the waitlist.',
+      'The free Personal licence (noncommercial use, claimed with no payment page) first, then the Commercial licence tiers and their prices, read from the store and rendered on the server. Also: which licence you need.',
   },
   {
     title: 'Connect your agent',
@@ -37,11 +37,6 @@ export const PAGES: PageEntry[] = [
     path: '/order',
     summary:
       'Where a buyer lands after checkout or a free claim: order status and the licence key, labelled Personal or Commercial. Guests open it with the link from their receipt.',
-  },
-  {
-    title: 'Waitlist',
-    path: '/waitlist',
-    summary: 'Leave a name and email to hear when RenderWeld can be bought.',
   },
   {
     title: 'Docs',
@@ -128,7 +123,7 @@ export function buildLlmsTxt(): string {
 
 > ${siteConfig.description}
 
-This is the ${siteConfig.name} store: where people learn about RenderWeld, claim a free Personal licence key or buy a Commercial licence, and manage their keys. The source itself is on GitHub. RenderWeld is early access; nothing here should be read as a promise of features that are not listed.
+This is the ${siteConfig.name} store: where people learn about RenderWeld, claim a free Personal licence key or buy a Commercial licence, and manage their keys. The source itself is on GitHub. Nothing here should be read as a promise of features that are not listed.
 
 ## The product
 

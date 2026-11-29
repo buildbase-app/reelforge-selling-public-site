@@ -22,7 +22,6 @@ export async function SiteFooter({ title }: SiteFooterProps) {
         // (studio issue #649).
         { label: t('footer.links.pricing'), href: '/pricing' },
         { label: t('footer.links.agents'), href: '/agents' },
-        { label: t('footer.links.waitlist'), href: '/waitlist' },
         { label: t('footer.links.dashboard'), href: '/dashboard' },
       ],
     },

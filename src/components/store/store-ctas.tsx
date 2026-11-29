@@ -5,7 +5,6 @@ import { Link } from '@/i18n/link';
 import type { SaleState } from '@/lib/store/sale-copy';
 
 export interface StoreCtaLabels {
-  waitlist: string;
   pricing: string;
   buy: string;
   free: string;
@@ -18,7 +17,6 @@ export async function getStoreCtaLabels(
 ): Promise<StoreCtaLabels> {
   const t = await getTranslations({ locale, namespace: 'home' });
   return {
-    waitlist: t('hero.waitlist'),
     pricing: t('hero.pricing'),
     buy: t('hero.buy'),
     free: t('hero.free'),
@@ -27,13 +25,13 @@ export async function getStoreCtaLabels(
 }
 
 /**
- * The two main buttons: "Join the waitlist" and "See pricing" until the
- * store has something on sale, then "Buy RenderWeld" and "Read the FAQ".
- * While only the free Personal key can be claimed (`freeKey`, nothing
- * paid on sale): "Get the free Personal licence" and "Join the waitlist".
- * Decided from the published items the page read on the server, so it
- * changes without a deploy. When the server could not read them (`onSale`
- * undefined), it shows the first pair: both still lead to the prices.
+ * The two main buttons: "Buy RenderWeld" and "Read the FAQ" while a paid
+ * licence is on sale, "Get the free Personal licence" and "Read the FAQ"
+ * while only the free Personal key can be claimed (`freeKey`), and "See
+ * pricing" and "Read the FAQ" when the store lists nothing or could not be
+ * read (`onSale` undefined). Decided from the published items the page read
+ * on the server, so it changes without a deploy. Every primary button
+ * leads to the prices.
  * No browser read and no BuildBase provider: the home page renders without
  * one (studio issue #79). A server component: nothing here runs in the
  * browser, so the buttons' classes and icons cost no JavaScript.
@@ -65,7 +63,7 @@ export function StoreCtas({
 
 export type { SaleState };
 
-/** Unknown (undefined) counts as nothing on sale: both buttons still lead to the prices. */
+/** Unknown (undefined) counts as nothing listed: the primary button still leads to the prices. */
 export function saleState(onSale?: boolean, freeKey?: boolean): SaleState {
   if (onSale) return 'paid';
   if (freeKey) return 'free';
@@ -73,24 +71,22 @@ export function saleState(onSale?: boolean, freeKey?: boolean): SaleState {
 }
 
 /**
- * The page's primary action: "Join the waitlist" until the store has
- * something on sale, "Get the free Personal licence" while only the free
- * key can be claimed, then "Buy RenderWeld". The hero, the final call to
- * action and the header (`HeaderCta`) all decide it here.
+ * The page's primary action, always to the prices: "Buy RenderWeld" while a
+ * paid licence is on sale, "Get the free Personal licence" while only the
+ * free key can be claimed, otherwise "See pricing". The hero, the final call
+ * to action and the header (`HeaderCta`) all decide it here.
  */
 export function primaryCta(labels: StoreCtaLabels, state: SaleState) {
   if (state === 'paid')
     return { href: '/pricing', label: labels.buy, target: 'pricing' };
   if (state === 'free')
     return { href: '/pricing', label: labels.free, target: 'pricing' };
-  return { href: '/waitlist', label: labels.waitlist, target: 'waitlist' };
+  return { href: '/pricing', label: labels.pricing, target: 'pricing' };
 }
 
-/** The second button, beside `primaryCta`. */
-export function secondaryCta(labels: StoreCtaLabels, state: SaleState) {
-  if (state === 'paid') return { href: '/help', label: labels.faq };
-  if (state === 'free') return { href: '/waitlist', label: labels.waitlist };
-  return { href: '/pricing', label: labels.pricing };
+/** The second button, beside `primaryCta`: the FAQ in every state. */
+export function secondaryCta(labels: StoreCtaLabels) {
+  return { href: '/help', label: labels.faq };
 }
 
 /**
@@ -133,7 +129,7 @@ function Ctas({
   goalSection?: string;
 }) {
   const primary = primaryCta(labels, state);
-  const secondary = secondaryCta(labels, state);
+  const secondary = secondaryCta(labels);
 
   return (
     <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">

@@ -27,11 +27,11 @@ describe('SEO copy (Content C45 to C48)', () => {
   it('C45: page titles do not repeat the name the template adds', () => {
     expect(aboutPage.seoTitle).toBe('About');
     expect(licencePage.seoTitle).toBe('Licences');
-    expect(messages.waitlist.title).toBe('Join the waitlist');
+    expect(messages.pricing.title).toBe('Pricing');
     for (const title of [
       aboutPage.seoTitle,
       licencePage.seoTitle,
-      messages.waitlist.title,
+      messages.pricing.title,
     ]) {
       expect(title).not.toMatch(/RenderWeld/);
     }

@@ -354,18 +354,19 @@ describe('/agents', () => {
 
 /**
  * Buy-related sentences follow the same sale state as the buttons (studio
- * issue #553): before launch nothing says buy or claim.
+ * issue #553): with nothing listed nothing says buy or claim, and no copy
+ * mentions a waitlist.
  */
 describe('buy copy follows the sale state', () => {
-  it('says coming soon and the waitlist while nothing is on sale', () => {
+  it('points to the prices, with no waitlist, while the store lists nothing', () => {
     const { container } = render(
       <>
         <HowItWorks state="none" />
         <FinalCta state="none" ctas={<button>Join</button>} />
       </>
     );
-    expect(container.textContent).toContain('go on sale on this site soon');
-    expect(container.textContent).toContain('Join the waitlist');
+    expect(container.textContent).toContain('on the pricing page');
+    expect(container.textContent).not.toMatch(/waitlist|on sale soon/i);
     expect(container.textContent).not.toMatch(/\bbuy\b|claim/i);
   });
 

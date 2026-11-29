@@ -50,8 +50,8 @@ export async function generateMetadata({
 /**
  * What can be bought, from the store's published BuildBase items (prices
  * are never written here), read on the server so they are in the HTML.
- * Before anything is published it says RenderWeld is not on sale yet and
- * links to the waitlist, and emits no Offer JSON-LD.
+ * When the store lists nothing it says the prices are not showing and
+ * links to the contact page, and emits no Offer JSON-LD.
  */
 export default async function PricingPageRoute({ params }: PricingPageProps) {
   const { locale } = await params;
@@ -83,20 +83,10 @@ export default async function PricingPageRoute({ params }: PricingPageProps) {
             {t('title')}
           </h1>
           <p className="text-muted-foreground max-w-measure mx-auto mt-3 text-lg">
-            {t.rich(
+            {t(
               PRICING_SUBTITLE_KEY[
                 saleState(onSaleFrom(store), freeKeyFrom(store))
-              ],
-              {
-                waitlist: (chunks) => (
-                  <Link
-                    href="/waitlist"
-                    className="underline underline-offset-2"
-                  >
-                    {chunks}
-                  </Link>
-                ),
-              }
+              ]
             )}
           </p>
         </div>

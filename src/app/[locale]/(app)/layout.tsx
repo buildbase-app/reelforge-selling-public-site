@@ -4,7 +4,7 @@ import { SaaSProvider } from '@/components/saas-provider';
 
 /**
  * The pages that run the BuildBase SDK and translate in the browser: the
- * `(store)` group (`/pricing`, `/order`, `/waitlist`) and `/dashboard`
+ * `(store)` group (`/pricing`, `/order`, `/signin`) and `/dashboard`
  * (studio issue #79). The intl and BuildBase providers live here, once,
  * not in the locale layout: the public pages in `(marketing)` have neither.
  *

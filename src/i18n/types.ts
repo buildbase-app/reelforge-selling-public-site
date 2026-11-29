@@ -60,7 +60,6 @@ export interface CommonMessages {
       pricing: string;
       docs: string;
       dashboard: string;
-      waitlist: string;
       help: string;
       contact: string;
       feedback: string;
@@ -112,7 +111,6 @@ export interface HomeMessages {
     badge: string;
     heading: string;
     description: string;
-    waitlist: string;
     pricing: string;
     buy: string;
     free: string;
@@ -532,7 +530,7 @@ export interface PricingMessages {
   title: string;
   subtitle: string;
   subtitleFree: string;
-  subtitleComingSoon: string;
+  subtitleNoPrices: string;
   legal: string;
   meta: {
     title: string;
@@ -650,22 +648,6 @@ export interface HelpMessages {
   testimonials: {
     title: string;
   };
-}
-
-export interface WaitlistMessages {
-  title: string;
-  description: string;
-  /** The form's own heading, above its fields (studio issue #630). */
-  heading: string;
-  nameLabel: string;
-  emailLabel: string;
-  submit: string;
-  submitting: string;
-  success: string;
-  failed: string;
-  /** The note under the button; `privacyLink` follows it as a link. */
-  note: string;
-  privacyLink: string;
 }
 
 // Combined messages type
@@ -793,7 +775,6 @@ export interface Messages {
   changelog: ChangelogMessages;
   inbox: InboxMessages;
   help: HelpMessages;
-  waitlist: WaitlistMessages;
   account: AccountMessages;
 }
 

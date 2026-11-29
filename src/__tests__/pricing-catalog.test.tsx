@@ -4,7 +4,7 @@ import type { PublicItemView } from '@buildbase/sdk';
 
 /**
  * The pricing page shows only what the store's published items say: no
- * items, no prices (a "not on sale yet" state with the waitlist); an item,
+ * items, no prices (a "prices are not showing" state with a contact link); an item,
  * its own price and a Buy button that returns to /order. The free Personal
  * licence comes first ("Free", "Get it free"), then the Commercial tiers.
  */
@@ -163,12 +163,16 @@ function cardTitles(): string[] {
 }
 
 describe('PricingCatalog', () => {
-  it('says ReelForge is not on sale and links the waitlist when nothing is published', () => {
+  it('says the prices are not showing and links contact when nothing is published', () => {
     render(<PricingCatalog />);
-    expect(screen.getByText('Not on sale yet')).toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: /join the waitlist/i })
-    ).toHaveAttribute('href', '/waitlist');
+      screen.getByText('Prices are not showing right now')
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /contact us/i })).toHaveAttribute(
+      'href',
+      '/contact'
+    );
+    expect(document.body.textContent).not.toMatch(/waitlist/i);
     expect(document.body.textContent).not.toMatch(/[€$£]\s?\d/);
   });
 
@@ -222,7 +226,9 @@ describe('PricingCatalog', () => {
       }),
     ];
     render(<PricingCatalog />);
-    expect(screen.getByText('Not on sale yet')).toBeInTheDocument();
+    expect(
+      screen.getByText('Prices are not showing right now')
+    ).toBeInTheDocument();
   });
 });
 
@@ -462,9 +468,11 @@ describe('PricingCatalog with server-read items', () => {
     expect(browserReads).toBe(0);
   });
 
-  it('says not on sale when the server read found nothing published', () => {
+  it('says the prices are not showing when the server read found nothing published', () => {
     render(<PricingCatalog serverItems={[]} />);
-    expect(screen.getByText('Not on sale yet')).toBeInTheDocument();
+    expect(
+      screen.getByText('Prices are not showing right now')
+    ).toBeInTheDocument();
     expect(browserReads).toBe(0);
   });
 

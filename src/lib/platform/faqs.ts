@@ -61,7 +61,7 @@ const Q = {
     id: 'buy',
     question: 'Can I buy it now?',
     answer:
-      'RenderWeld is in early access. The [pricing page](/pricing) shows the free Personal licence and the Commercial licences, straight from the store; while it says "Not on sale yet", [join the waitlist](/waitlist) to hear first.',
+      'Yes. The [pricing page](/pricing) shows the free Personal licence and the Commercial licences, straight from the store. Claim the free key or buy a Commercial one there; your key shows on your order page and in your receipt email.',
   },
   delivery: {
     id: 'delivery',

@@ -23,10 +23,10 @@ import { isLaunchPriceActive, LAUNCH_PRICE_ENDS_DAY } from '@/lib/store/launch';
 // English only for now (src/i18n/config.ts); kept together for translation.
 export const copy = {
   loading: 'Loading what is on sale…',
-  notOnSaleTitle: 'Not on sale yet',
+  notOnSaleTitle: 'Prices are not showing right now',
   notOnSaleBody:
-    'RenderWeld is in early access and cannot be bought yet. Prices and what each option includes will appear here as soon as they are published. Join the waitlist to hear first.',
-  joinWaitlist: 'Join the waitlist',
+    'The licences and their prices come straight from the store, and it listed none just now. Contact us and we will get you a key.',
+  contactUs: 'Contact us',
   storeUnreachable:
     "We couldn't load prices just now. Refresh the page in a minute.",
   includes: 'What is included',
@@ -215,8 +215,8 @@ export function NotOnSale({ unreachable }: { unreachable: boolean }) {
         </p>
       )}
       <Button size="lg" className="mt-6 gap-2" asChild>
-        <Link href="/waitlist">
-          {copy.joinWaitlist}
+        <Link href="/contact">
+          {copy.contactUs}
           <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </Button>

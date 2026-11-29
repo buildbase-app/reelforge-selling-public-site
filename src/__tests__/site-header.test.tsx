@@ -41,7 +41,6 @@ import { LiteAuthButton } from '@/components/auth/lite-auth-button';
 import { SessionHintProvider } from '@/components/auth/session-hint';
 
 const labels = {
-  waitlist: 'Join the waitlist',
   pricing: 'See pricing',
   buy: 'Buy ReelForge',
   free: 'Get the free Personal licence',
@@ -64,11 +63,11 @@ async function renderHeader(action?: React.ReactNode) {
 }
 
 describe('primaryCta', () => {
-  it('is the waitlist until the store is on sale, then the buy action', () => {
+  it('is the prices until the store lists something, then the buy action', () => {
     expect(primaryCta(labels, 'none')).toEqual({
-      href: '/waitlist',
-      label: 'Join the waitlist',
-      target: 'waitlist',
+      href: '/pricing',
+      label: 'See pricing',
+      target: 'pricing',
     });
     expect(primaryCta(labels, 'paid')).toEqual({
       href: '/pricing',
@@ -83,9 +82,9 @@ describe('primaryCta', () => {
       label: 'Get the free Personal licence',
       target: 'pricing',
     });
-    expect(secondaryCta(labels, 'free')).toEqual({
-      href: '/waitlist',
-      label: 'Join the waitlist',
+    expect(secondaryCta(labels)).toEqual({
+      href: '/help',
+      label: 'Read the FAQ',
     });
   });
 });
@@ -102,10 +101,10 @@ describe('saleState', () => {
 
 describe('HeaderCta', () => {
   it.each([
-    [false, 'Join the waitlist', '/waitlist'],
+    [false, 'See pricing', '/pricing'],
     [true, 'Buy ReelForge', '/pricing'],
     // The store read failed: the same fallback as the hero's buttons.
-    [undefined, 'Join the waitlist', '/waitlist'],
+    [undefined, 'See pricing', '/pricing'],
   ])('onSale=%s shows %s', (onSale, label, href) => {
     render(<HeaderCta labels={labels} onSale={onSale} />);
     const link = screen.getByRole('link', { name: label });
@@ -130,7 +129,7 @@ describe('HomeHeader', () => {
     await renderHeader(<HeaderCta labels={labels} onSale={false} />);
     const banner = screen.getByRole('banner');
     expect(
-      within(banner).getByRole('link', { name: 'Join the waitlist' })
+      within(banner).getByRole('link', { name: 'See pricing' })
     ).toBeInTheDocument();
     expect(
       within(banner).getByRole('button', { name: 'Sign in' })
@@ -161,7 +160,7 @@ describe('HomeHeader', () => {
     const banner = screen.getByRole('banner');
     expect(banner.querySelector('[data-header-cta]')).toBeNull();
     expect(
-      within(banner).queryByRole('link', { name: /waitlist|buy/i })
+      within(banner).queryByRole('link', { name: /see pricing|buy|free/i })
     ).toBeNull();
   });
 
