@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed: the waitlist (RenderWeld is on sale)
+
+- `/waitlist`, its form and its messages are gone; `/waitlist` redirects
+  to `/pricing`. The footer, sitemap, agent page list and FAQ no longer
+  link it.
+- The buttons always lead to the prices: "Buy RenderWeld", "Get the free
+  Personal licence", or "See pricing" when the store lists nothing or
+  cannot be read, with "Read the FAQ" beside them. Sign-in, the dashboard,
+  buying and free claims are unchanged.
+- With nothing listed, pricing says "Prices are not showing right now" and
+  links to the contact page instead of the waitlist. "Early access" is gone
+  from the copy.
+
 ### Changed (studio issue #461): marketing content in the BuildBase CMS
 
 - The changelog is the BuildBase collection `changelog` (title, slug,

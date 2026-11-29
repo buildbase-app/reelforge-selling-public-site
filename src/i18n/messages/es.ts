@@ -653,14 +653,6 @@ const messages: DraftMessages = {
       title: 'Lo que dicen los clientes',
     },
   },
-  waitlist: {
-    title: 'Únete a la lista de espera',
-    description:
-      'El formulario beta de la plataforma: deja tu nombre y correo, un administrador te aprueba en la consola.',
-    success:
-      'Estás en la lista. Un administrador te aprobará desde la consola.',
-    note: 'El formulario y sus textos vienen de la configuración beta de la organización (consola → Users → Beta).',
-  },
   account: {
     exports: {
       csv: 'Exportar CSV',

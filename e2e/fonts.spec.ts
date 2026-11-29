@@ -11,7 +11,6 @@ const publicPages = [
   '/',
   '/agents',
   '/pricing',
-  '/waitlist',
   '/gallery',
   '/docs',
   '/blog',

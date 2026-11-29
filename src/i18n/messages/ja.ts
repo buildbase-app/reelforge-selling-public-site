@@ -640,13 +640,6 @@ const messages: DraftMessages = {
       title: 'お客様の声',
     },
   },
-  waitlist: {
-    title: 'ウェイトリストに参加',
-    description:
-      'プラットフォームのベータフォーム：名前とメールを残すと、管理者がコンソールで承認します。',
-    success: 'リストに登録されました。管理者がコンソールから承認します。',
-    note: 'フォームと文言は組織のベータ設定（コンソール → Users → Beta）から来ています。',
-  },
   account: {
     exports: {
       csv: 'CSVをエクスポート',

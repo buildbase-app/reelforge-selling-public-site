@@ -172,7 +172,7 @@ describe('<LaunchPriceNote>', () => {
 });
 
 /**
- * The note is about prices: with nothing to pay for ("Not on sale yet", as on
+ * The note is about prices: with nothing to pay for ("Prices are not showing right now", as on
  * production before the items are published) there is no note (studio issue
  * #266). When the server could not read the store it still shows, because
  * the browser may then show launch prices.

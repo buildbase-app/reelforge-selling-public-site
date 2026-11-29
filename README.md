@@ -59,20 +59,19 @@ studio and the site together.
 workspaces, billing and selling, content, notifications and agent access,
 through one SDK (`@buildbase/sdk`) and API. This site uses these modules:
 
-| Module                                                                | What it does for RenderWeld                                                           | Where                                                                                           |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| [Authentication](https://docs.buildbase.app/authentication/overview)  | Hosted sign-in, the session cookie, sessions and devices                              | `src/components/saas-provider.tsx`, `src/app/api/auth/*`, account window                        |
-| [Workspaces](https://docs.buildbase.app/workspaces/overview)          | Workspace switcher, members, invitations, seats and permissions                       | `src/components/app-sidebar.tsx`, account window                                                |
-| [Selling](https://docs.buildbase.app/billing/orders)                  | Published items and prices, BuyButton, guest checkout, orders, licence keys and files | `src/components/store/*`, `src/lib/store/items.ts`, `dashboard/licences`                        |
-| [Billing](https://docs.buildbase.app/billing/payments-end-to-end)     | Plan invoices and the billing portal, in the account window                           | `src/components/app-sidebar.tsx`                                                                |
-| [Notifications](https://docs.buildbase.app/notifications/inbox)       | Bell, inbox, browser push and preferences                                             | `src/components/dashboard-layout-client.tsx`, account window                                    |
-| [Content](https://docs.buildbase.app/content/overview)                | Blog, changelog, docs, FAQs, content blocks and testimonials                          | `src/lib/platform/content.ts`, `src/lib/blog/`, `src/lib/docs/`, `src/app/api/webhooks/content` |
-| [Collections](https://docs.buildbase.app/collections/overview)        | The `/gallery` reels, published by the studio's `pnpm gallery publish`                | `src/lib/gallery/`                                                                              |
-| [Webhooks](https://docs.buildbase.app/webhooks/overview)              | Signed events mirrored into the database                                              | `src/app/api/webhooks/buildbase`                                                                |
-| [Workflows](https://docs.buildbase.app/workflows/webhook-actions)     | A workflow's HTTP webhook action calls the provision route                            | `src/app/api/buildbase/provision`                                                               |
-| [MCP and agents](https://docs.buildbase.app/reference/mcp-agents)     | The MCP server, agent OAuth tokens, WebMCP tools and connected agents                 | `src/lib/agent/`, `src/app/api/auth/oauth2-*`, `src/components/agents/`                         |
-| [Tracking and consent](https://docs.buildbase.app/tracking/consent)   | Analytics and the cookie banner                                                       | `src/components/tracking/`, `src/components/cookie-consent.tsx`                                 |
-| [Waitlist](https://docs.buildbase.app/pre-built-ui/overview#betaform) | The sign-up form while RenderWeld is not on sale                                      | `src/components/modules/waitlist-form.tsx`                                                      |
+| Module                                                               | What it does for RenderWeld                                                           | Where                                                                                           |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| [Authentication](https://docs.buildbase.app/authentication/overview) | Hosted sign-in, the session cookie, sessions and devices                              | `src/components/saas-provider.tsx`, `src/app/api/auth/*`, account window                        |
+| [Workspaces](https://docs.buildbase.app/workspaces/overview)         | Workspace switcher, members, invitations, seats and permissions                       | `src/components/app-sidebar.tsx`, account window                                                |
+| [Selling](https://docs.buildbase.app/billing/orders)                 | Published items and prices, BuyButton, guest checkout, orders, licence keys and files | `src/components/store/*`, `src/lib/store/items.ts`, `dashboard/licences`                        |
+| [Billing](https://docs.buildbase.app/billing/payments-end-to-end)    | Plan invoices and the billing portal, in the account window                           | `src/components/app-sidebar.tsx`                                                                |
+| [Notifications](https://docs.buildbase.app/notifications/inbox)      | Bell, inbox, browser push and preferences                                             | `src/components/dashboard-layout-client.tsx`, account window                                    |
+| [Content](https://docs.buildbase.app/content/overview)               | Blog, changelog, docs, FAQs, content blocks and testimonials                          | `src/lib/platform/content.ts`, `src/lib/blog/`, `src/lib/docs/`, `src/app/api/webhooks/content` |
+| [Collections](https://docs.buildbase.app/collections/overview)       | The `/gallery` reels, published by the studio's `pnpm gallery publish`                | `src/lib/gallery/`                                                                              |
+| [Webhooks](https://docs.buildbase.app/webhooks/overview)             | Signed events mirrored into the database                                              | `src/app/api/webhooks/buildbase`                                                                |
+| [Workflows](https://docs.buildbase.app/workflows/webhook-actions)    | A workflow's HTTP webhook action calls the provision route                            | `src/app/api/buildbase/provision`                                                               |
+| [MCP and agents](https://docs.buildbase.app/reference/mcp-agents)    | The MCP server, agent OAuth tokens, WebMCP tools and connected agents                 | `src/lib/agent/`, `src/app/api/auth/oauth2-*`, `src/components/agents/`                         |
+| [Tracking and consent](https://docs.buildbase.app/tracking/consent)  | Analytics and the cookie banner                                                       | `src/components/tracking/`, `src/components/cookie-consent.tsx`                                 |
 
 The studio uses BuildBase too, for licence keys, docs publishing and the
 gallery records: see
@@ -87,8 +86,9 @@ published items on the server (`src/lib/store/items.ts`, revalidated by the
 `item.*` webhook) so prices and the `SoftwareApplication`/`Offer` JSON-LD are
 in the HTML; without a server token they fall back to the browser read
 (`usePublishedItems({ seller: { type: 'org' } })`). No price is written in this repo. Until an item is
-published, pricing says "Not on sale yet" and the buttons point to the
-waitlist. Checkout returns to `/order` (a guest with `?order=&token=`).
+published, pricing says "Prices are not showing right now" with a contact
+link, and the buttons point to the prices. There is no waitlist: `/waitlist`
+redirects to `/pricing`. Checkout returns to `/order` (a guest with `?order=&token=`).
 Selling itself (Stripe Connect, the own store, item types, items, files and
 licence keys) is set up in the BuildBase console, not here.
 

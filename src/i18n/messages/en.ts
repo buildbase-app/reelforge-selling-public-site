@@ -60,7 +60,6 @@ const messages: Messages = {
         pricing: 'Pricing',
         docs: 'Docs',
         dashboard: 'Dashboard',
-        waitlist: 'Waitlist',
         help: 'Help',
         contact: 'Contact',
         feedback: 'Feedback',
@@ -101,12 +100,11 @@ const messages: Messages = {
   home: {
     title: 'RenderWeld',
     hero: {
-      badge: 'Early access · source-available · self-hosted',
+      badge: 'Source-available · self-hosted',
       heading:
         'Agents write the manifest. <highlight>RenderWeld</highlight> renders the video.',
       description:
         'A source-available video renderer you self-host. Free for personal use; one-time Commercial licence. Your AI agent drives it over REST and MCP (any MCP client; tested with Claude Code): it writes every scene and its timing, and RenderWeld renders them with Remotion, Motion Canvas, HTML and HyperFrames at the size and frame rate you ask for.',
-      waitlist: 'Join the waitlist',
       pricing: 'See pricing',
       buy: 'Buy RenderWeld',
       free: 'Get the free Personal licence',
@@ -133,9 +131,9 @@ const messages: Messages = {
       },
     },
     cta: {
-      heading: 'Want it before launch?',
+      heading: 'Ready to render?',
       description:
-        'Get the free Personal licence, or join the waitlist to hear about releases. The source and setup guide are on GitHub, for your own computer or cloud server.',
+        'Get the free Personal licence, or buy a Commercial licence. The source and setup guide are on GitHub, for your own computer or cloud server.',
     },
     meta: {
       title: 'RenderWeld: self-hosted video rendering your AI agent drives',
@@ -585,9 +583,9 @@ const messages: Messages = {
     subtitle:
       'Free for personal projects. Pay once for commercial use: no subscription and no per-video fees. Your licence key unlocks RenderWeld on your own computer or server.',
     subtitleFree:
-      'Free for personal use: claim the Personal licence below. The one-time Commercial licence, for anything that earns money, goes on sale soon; <waitlist>join the waitlist</waitlist> to hear the day.',
-    subtitleComingSoon:
-      'Free for personal use, and a one-time Commercial licence for anything that earns money. Both go on sale soon: <waitlist>join the waitlist</waitlist> to hear the day.',
+      'Free for personal use: claim the Personal licence below. The one-time Commercial licence, for anything that earns money, goes on sale soon.',
+    subtitleNoPrices:
+      'Free for personal use, and a one-time Commercial licence for anything that earns money.',
     legal:
       'Claiming or buying a key means you accept the <licence>licence that applies</licence> and the <terms>terms of service</terms>. See the <refund>refund policy</refund>.',
     meta: {
@@ -711,21 +709,6 @@ const messages: Messages = {
     testimonials: {
       title: 'What customers say',
     },
-  },
-  waitlist: {
-    title: 'Join the waitlist',
-    description:
-      'RenderWeld is not on sale yet. Leave your name and email and we will tell you when it is, with what it costs and what you get.',
-    heading: 'Get an email when RenderWeld launches',
-    nameLabel: 'Name',
-    emailLabel: 'Email',
-    submit: 'Join the waitlist',
-    submitting: 'Joining…',
-    success:
-      'You are on the list. We will email you when RenderWeld can be bought.',
-    failed: 'That did not go through. Check your connection and try again.',
-    note: 'One email on launch day. No spam. Read our',
-    privacyLink: 'privacy policy',
   },
   account: {
     exports: {

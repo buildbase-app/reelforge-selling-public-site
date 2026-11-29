@@ -649,14 +649,6 @@ const messages: DraftMessages = {
       title: 'Was Kunden sagen',
     },
   },
-  waitlist: {
-    title: 'Auf die Warteliste',
-    description:
-      'Das Beta-Formular der Plattform: Name und E-Mail hinterlassen, ein Admin schaltet Sie in der Konsole frei.',
-    success:
-      'Sie stehen auf der Liste. Ein Admin schaltet Sie aus der Konsole frei.',
-    note: 'Formular und Texte kommen aus der Beta-Konfiguration der Organisation (Konsole → Users → Beta).',
-  },
   account: {
     exports: {
       csv: 'CSV exportieren',

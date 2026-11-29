@@ -132,13 +132,7 @@ export default async function HomePage({ params }: HomePageProps) {
             {tPricing('title')}
           </h2>
           <p className="text-muted-foreground max-w-measure mx-auto mt-4 text-lg">
-            {tPricing.rich(PRICING_SUBTITLE_KEY[state], {
-              waitlist: (chunks) => (
-                <Link href="/waitlist" className="rf-link underline">
-                  {chunks}
-                </Link>
-              ),
-            })}
+            {tPricing(PRICING_SUBTITLE_KEY[state])}
           </p>
         </div>
         <LitePricingCatalog serverItems={serverItems} />

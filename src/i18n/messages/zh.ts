@@ -628,12 +628,6 @@ const messages: DraftMessages = {
       title: '客户怎么说',
     },
   },
-  waitlist: {
-    title: '加入候补名单',
-    description: '平台的测试版表单：留下姓名和邮箱，管理员在控制台审批。',
-    success: '你已在名单中。管理员将在控制台审批。',
-    note: '表单及其文案来自组织的测试版配置（控制台 → Users → Beta）。',
-  },
   account: {
     exports: {
       csv: '导出 CSV',

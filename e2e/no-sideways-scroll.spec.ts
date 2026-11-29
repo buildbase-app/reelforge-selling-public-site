@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
  * No page scrolls sideways (studio issue #725): `w-screen` on the body
  * counted the scrollbar and made every page about 15px too wide.
  */
-const pages = ['/', '/pricing', '/contact', '/waitlist', '/no-such-page'];
+const pages = ['/', '/pricing', '/contact', '/no-such-page'];
 const widths = [375, 768, 1440];
 
 for (const scheme of ['light', 'dark'] as const) {
