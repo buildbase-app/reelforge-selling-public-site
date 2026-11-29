@@ -88,3 +88,13 @@ describe('mobile menu (studio issue #732)', () => {
       expect(menu).toContain(cls);
   });
 });
+
+describe('header sign-in (studio issue #733)', () => {
+  it('is never greyed out while the page loads', () => {
+    const provider = src('src/components/auth/provider-auth-button.tsx');
+    expect(provider).not.toMatch(/<Button variant="ghost" disabled/);
+    expect(provider).toContain('queuedRef.current = true;');
+    const lite = src('src/components/auth/lite-auth-button.tsx');
+    expect(lite).not.toMatch(/disabled=\{state === 'idle'/);
+  });
+});
