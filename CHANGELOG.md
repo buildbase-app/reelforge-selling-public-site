@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed: copy from the content review, second batch
+
+- The error page says "Try again, or contact us if it keeps happening."
+  instead of sending people to a support address they can't find.
+- A missing blog post's page has its own title and is kept out of search.
+- The tests and the blog migration script use the RenderWeld name.
+
 ### Security: orders, receipts and keys open only after sign-in, under /dashboard
 
 - One order's page, its receipt and its licence key are now
