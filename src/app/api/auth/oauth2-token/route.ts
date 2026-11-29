@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { handleAppTokenRequest, mintAgentToken } from '@buildbase/sdk';
-import { prisma, setAuditContext } from '@/lib/db';
+import { setAuditContext } from '@/lib/db';
+import { mirrorUser } from '@/lib/user-mirror';
 import { env } from '@/env';
 import { logger } from '@/lib/logger';
 import { clientIp } from '@/lib/security/client-ip';
@@ -15,7 +16,7 @@ import { clientIp } from '@/lib/security/client-ip';
  * Flow (see docs/MCP-AND-AGENT-READINESS.md in @buildbase/sdk):
  *   1. `handleAppTokenRequest` verifies the platform's call — a short-lived
  *      HS256 JWT signed with the shared client secret (alg pinned, exp required).
- *   2. We mirror the user into our own database.
+ *   2. We mirror the user into our own database, keyed by user id.
  *   3. `mintAgentToken` signs OUR access token with SYSTEM_SECRET: `aud` bound
  *      to the RFC 8707 resource the agent asked for, granted scopes carried
  *      through, and the per-grant BuildBase session embedded as an encrypted
@@ -43,32 +44,22 @@ export async function POST(request: NextRequest) {
           source: 'oauth2-token',
         });
 
-        // Local mirror — never block a grant on our own DB being unavailable.
-        await prisma.user
-          .upsert({
-            where: { email: claims.email },
-            update: {
-              id: claims.id,
-              name: claims.name ?? '',
-              image: claims.image || null,
-              role: claims.role || 'user',
-              emailVerified: claims.emailVerified || false,
-            },
-            create: {
-              id: claims.id,
-              email: claims.email,
-              name: claims.name ?? '',
-              image: claims.image || null,
-              role: claims.role || 'user',
-              emailVerified: claims.emailVerified || false,
-            },
-          })
-          .catch((err: unknown) => {
-            logger.error('Failed to mirror OAuth2 user — mint continues', {
-              error: err instanceof Error ? err.message : String(err),
-              userId: claims.id,
-            });
+        // Local mirror, keyed by BuildBase user id like the web sign-in
+        // (studio issue #601): never `where: { email }`, which would give an
+        // existing row another account's id when an address moved between
+        // accounts. Never block a grant on our own DB being unavailable.
+        await mirrorUser(claims.id, {
+          email: claims.email,
+          name: claims.name ?? '',
+          image: claims.image,
+          role: claims.role,
+          emailVerified: claims.emailVerified || false,
+        }).catch((err: unknown) => {
+          logger.error('Failed to mirror OAuth2 user — mint continues', {
+            error: err instanceof Error ? err.message : String(err),
+            userId: claims.id,
           });
+        });
 
         return mintAgentToken({
           claims,
