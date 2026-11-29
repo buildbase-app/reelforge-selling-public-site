@@ -56,3 +56,12 @@ describe('#743: the global error page follows the system theme', () => {
     expect(html).toMatch(/class="rf-global-error /);
   });
 });
+
+describe('#745: headings are read without "#"', () => {
+  it('the # has empty alternative text and only one rule draws it', () => {
+    const css = src('src/components/content/rich-text.module.css');
+    expect(css).toContain("content: '#' / '';");
+    expect(css).not.toMatch(/content: '#';/);
+    expect(src('src/app/globals.css')).not.toContain('.heading-anchor');
+  });
+});

@@ -451,18 +451,6 @@ html:has(.rf-consent) body::after {
   }
 }
 
-/* Heading anchor links — visible on hover */
-.heading-anchor {
-  text-decoration: none;
-  color: inherit;
-}
-.heading-anchor:hover::after {
-  content: ' #';
-  color: var(--muted-foreground);
-  font-weight: 400;
-  opacity: 0.5;
-}
-
 /* Print-friendly styles for blog posts and docs */
 @media print {
   /* Hide non-content UI */
