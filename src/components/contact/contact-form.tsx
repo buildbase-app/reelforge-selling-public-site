@@ -135,9 +135,14 @@ export function ContactForm({
         );
       })}
 
-      {/* Bot trap: people never see it; anything typed here is dropped. */}
-      <div aria-hidden="true" className="absolute -left-[10000px]">
-        <label htmlFor={`${idPrefix}-hp`}>Leave this field empty</label>
+      {/* Bot trap: people never see it, screen readers and keyboards never
+          reach it (inert, no label), and anything typed here is dropped
+          (studio issue #746). */}
+      <div
+        inert
+        aria-hidden="true"
+        className="absolute size-px overflow-hidden [clip-path:inset(50%)]"
+      >
         <input
           id={`${idPrefix}-hp`}
           name="_hp"

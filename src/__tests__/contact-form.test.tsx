@@ -187,3 +187,17 @@ describe('ContactForm', () => {
     fetchMock.mockRestore();
   });
 });
+
+describe('the bot trap (studio issue #746)', () => {
+  it('is inert, unlabelled and out of the accessibility tree', () => {
+    const { container } = render(
+      <ContactForm form={toPublicForm(ENDPOINT, undefined, FIELDS)!} />
+    );
+    const trap = container.querySelector('input[name="_hp"]')!;
+    const box = trap.parentElement!;
+    expect(box).toHaveAttribute('inert');
+    expect(box).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector(`label[for="${trap.id}"]`)).toBeNull();
+    expect(container.textContent).not.toContain('Leave this field empty');
+  });
+});
