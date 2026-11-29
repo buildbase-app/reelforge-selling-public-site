@@ -14,6 +14,7 @@ import security from '@/content/pages/security/en';
 import { DEFAULT_FAQS } from '@/lib/platform/faqs';
 import { PRODUCT_FACTS } from '@/lib/agent/content';
 import en from '@/i18n/messages/en';
+import tools from '@/data/mcp-tools.json';
 
 /** Copy fixes from the content review (studio issues #618 to #700). */
 
@@ -62,5 +63,17 @@ describe('engine name (studio issue #618)', () => {
     const reels = src('src/data/reels.json');
     expect(reels).not.toContain('reelforge-html');
     expect(reels).toContain('renderweld-html/0.1.0');
+  });
+});
+
+describe('tool list summaries (studio issue #639)', () => {
+  const summaries = tools.groups.flatMap((g) => g.tools.map((t) => t.summary));
+  it('are whole sentences with no ticket numbers', () => {
+    expect(summaries).toHaveLength(tools.count);
+    for (const s of summaries) {
+      expect(s).not.toMatch(/\(#\d+\)/);
+      expect(s).not.toMatch(/\.\.\.$|\bincl\.$/);
+      expect(s).toMatch(/[.)]$/);
+    }
   });
 });
