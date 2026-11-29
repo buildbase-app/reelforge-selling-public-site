@@ -86,7 +86,7 @@ export const PRODUCT_FACTS = [
   '- Storage: local disk, S3-compatible, Google Cloud Storage, Azure Blob. Database: SQLite, PostgreSQL, MySQL/MariaDB. Queue dispatch: poll, PostgreSQL notify, Redis, SQS. Deployment guides for AWS, Google Cloud, Azure and other platforms.',
   '- Isolation: the only outside service an install needs is the BuildBase licence check; installs never talk to each other; no telemetry.',
   '- Media providers today: ElevenLabs text-to-speech and faster-whisper speech-to-text. AI image and video providers are not shipped.',
-  '- Verified: an end-to-end run in Docker, and headless Claude Code making an 18-second reel with all four engines over MCP only.',
+  '- Verified: an end-to-end run in Docker, and headless Claude Code making a reel with all four engines over MCP only.',
   '- Not verified yet, so not offered as features: rendering on serverless functions (Remotion Lambda), live ElevenLabs voice-over (tested against a mock), hundreds of workers rendering at once on cloud machines (not measured), Codex and Cursor as clients.',
   '- No per-video fees to RenderWeld. Remotion is not covered by either RenderWeld licence and requires its own licence for companies over 3 people (https://www.remotion.dev/license).',
 ].join('\n');
