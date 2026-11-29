@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { ApiVersion, WorkspaceApi, environmentId } from '@buildbase/sdk';
 import { buildbaseEnvironment, env } from '@/env';
 import { getWorkspaceContext, type WorkspaceContext } from '@/lib/server-auth';
+import { preferencesFailure } from '@/lib/security/safe-errors';
 
 /**
  * The signed-in member's own notification settings in one workspace: the
@@ -41,19 +42,6 @@ async function member(workspaceId: string | null) {
   return { ctx };
 }
 
-function failure(error: unknown) {
-  const e = error as { status?: unknown; code?: unknown };
-  const status =
-    e?.code === 'NOTIFICATION_PREFERENCE_REQUIRED'
-      ? 409
-      : typeof e?.status === 'number'
-        ? e.status
-        : 500;
-  const message =
-    error instanceof Error ? error.message : 'Preferences unavailable';
-  return NextResponse.json({ error: message }, { status });
-}
-
 /** GET /api/notifications/preferences?workspaceId= */
 export async function GET(request: NextRequest) {
   const workspaceId = request.nextUrl.searchParams.get('workspaceId');
@@ -70,7 +58,7 @@ export async function GET(request: NextRequest) {
     ]);
     return NextResponse.json({ events, ...prefs });
   } catch (err) {
-    return failure(err);
+    return preferencesFailure(err);
   }
 }
 
@@ -116,6 +104,6 @@ export async function PATCH(request: NextRequest) {
     );
     return NextResponse.json(saved);
   } catch (err) {
-    return failure(err);
+    return preferencesFailure(err);
   }
 }
