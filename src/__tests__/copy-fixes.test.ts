@@ -46,3 +46,13 @@ describe('help page (studio issue #636)', () => {
     expect(JSON.stringify(en.help)).not.toMatch(/will (appear|be published)/);
   });
 });
+
+describe('contact page (studio issue #643)', () => {
+  it('asks for the order number only', () => {
+    const contact = src('src/app/[locale]/(marketing)/contact/page.tsx');
+    expect(contact).toContain(
+      'If you have an order number, please include it.'
+    );
+    expect(contact).not.toContain('Write in English');
+  });
+});
