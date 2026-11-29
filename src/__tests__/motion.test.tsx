@@ -180,4 +180,26 @@ describe('reel autoplay', () => {
     act(() => fire(video, 1));
     expect(play).toHaveBeenCalledTimes(n);
   });
+
+  // Studio issue #736: the hero reel downloads nothing before the page loads.
+  it('waits for the page to load before the video plays or preloads', async () => {
+    setReducedMotion(false);
+    const readyState = vi
+      .spyOn(document, 'readyState', 'get')
+      .mockReturnValue('loading');
+    const play = vi
+      .spyOn(HTMLMediaElement.prototype, 'play')
+      .mockResolvedValue(undefined);
+    const { ReelVideo } = await import('@/components/product/reel-video');
+    const { container } = render(<ReelVideo sources={[source]} priority />);
+    const video = container.querySelector('video')!;
+    expect(video.getAttribute('preload')).toBe('none');
+    act(() => fire(video, 1));
+    expect(play).not.toHaveBeenCalled();
+    readyState.mockReturnValue('complete');
+    act(() => {
+      window.dispatchEvent(new Event('load'));
+    });
+    expect(play).toHaveBeenCalledTimes(1);
+  });
 });
