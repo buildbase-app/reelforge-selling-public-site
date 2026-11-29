@@ -56,3 +56,11 @@ describe('contact page (studio issue #643)', () => {
     expect(contact).not.toContain('Write in English');
   });
 });
+
+describe('engine name (studio issue #618)', () => {
+  it('names the HTML engine renderweld-html', () => {
+    const reels = src('src/data/reels.json');
+    expect(reels).not.toContain('reelforge-html');
+    expect(reels).toContain('renderweld-html/0.1.0');
+  });
+});
