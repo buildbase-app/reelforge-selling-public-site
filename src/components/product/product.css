@@ -165,8 +165,9 @@ h1.rf-display {
     transform var(--dur-press) var(--rf-ease);
 }
 @media (hover: hover) and (pointer: fine) {
+  /* 92%: the ink text stays 4.5:1 (studio issue #752). */
   .rf-pill:hover {
-    background: color-mix(in oklab, var(--brand) 88%, black);
+    background: color-mix(in oklab, var(--brand) 92%, black);
   }
 }
 .rf-pill:active {

@@ -171,3 +171,15 @@ describe('#751: the navigations are named and the menu focuses its first link', 
     expect(container.querySelector('a[href="#docs"]')).toHaveFocus();
   });
 });
+
+describe('#752: the accent buttons keep 4.5:1 on hover', () => {
+  it('darkens the orange by 8% at most', () => {
+    expect(src('src/components/store/store-ctas.tsx')).toContain(
+      'hover:bg-[color-mix(in_oklab,var(--brand)_92%,black)]'
+    );
+    expect(src('src/components/product/product.css')).toContain(
+      'color-mix(in oklab, var(--brand) 92%, black)'
+    );
+    expect(src('src/components/product/product.css')).not.toContain('88%');
+  });
+});
