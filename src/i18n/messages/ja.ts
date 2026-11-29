@@ -617,12 +617,6 @@ const messages: DraftMessages = {
     title: 'ヘルプセンター',
     description:
       'このページの内容はすべてコンソールで書かれています：ポリシー、ドキュメント、FAQ、お客様の声。そこで変更し、ここで再読み込みしてください。',
-    notConfigured: {
-      title: 'まだコンテンツがありません',
-      token:
-        'このアプリには組織のAPIトークンがないため、コンソールのコンテンツを読めません。BUILDBASE_API_TOKENを設定してください。',
-      empty: '組織にはまだデモコンテンツがありません。次で作成できます：',
-    },
     from: {
       richContent: 'リッチコンテンツ',
       docs: 'ドキュメント',

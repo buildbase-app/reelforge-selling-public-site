@@ -627,11 +627,6 @@ export interface InboxMessages {
 export interface HelpMessages {
   title: string;
   description: string;
-  notConfigured: {
-    title: string;
-    token: string;
-    empty: string;
-  };
   from: {
     richContent: string;
     docs: string;
