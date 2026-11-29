@@ -43,3 +43,16 @@ describe('#742: toasts follow the theme', () => {
     }
   });
 });
+
+describe('#743: the global error page follows the system theme', () => {
+  it('ships its own prefers-color-scheme colours', async () => {
+    const { renderToStaticMarkup } = await import('react-dom/server');
+    const { default: GlobalError } = await import('@/app/global-error');
+    const html = renderToStaticMarkup(
+      <GlobalError error={new Error('boom')} reset={() => {}} />
+    );
+    expect(html).toContain('@media (prefers-color-scheme: dark)');
+    expect(html).toContain('name="color-scheme" content="light dark"');
+    expect(html).toMatch(/class="rf-global-error /);
+  });
+});
