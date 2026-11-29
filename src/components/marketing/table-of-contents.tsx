@@ -86,8 +86,13 @@ export function TableOfContents() {
   if (items.length < 2) return null;
 
   return (
-    <nav className="border-border rounded-lg border p-5">
-      <p className="text-foreground mb-3 text-sm font-medium">On this page</p>
+    <nav
+      aria-labelledby="toc-title"
+      className="border-border rounded-lg border p-5"
+    >
+      <p id="toc-title" className="text-foreground mb-3 text-sm font-medium">
+        On this page
+      </p>
       <ul className="flex flex-col gap-1.5">
         {items.map((item) => (
           <li key={item.id}>

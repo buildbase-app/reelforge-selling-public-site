@@ -183,3 +183,50 @@ describe('#752: the accent buttons keep 4.5:1 on hover', () => {
     expect(src('src/components/product/product.css')).not.toContain('88%');
   });
 });
+
+describe('#753: the smaller accessibility items', () => {
+  it('names the "On this page" navigation', () => {
+    expect(src('src/components/marketing/table-of-contents.tsx')).toMatch(
+      /aria-labelledby="toc-title"[\s\S]*id="toc-title"/
+    );
+  });
+
+  it('keeps the measured table a table when its rows stack', () => {
+    const home = src('src/components/product/home-sections.tsx');
+    for (const role of ['table', 'rowgroup', 'row', 'rowheader', 'cell'])
+      expect(home).toContain(`role="${role}"`);
+  });
+
+  it('keeps the "Not this" list a list in Safari', () => {
+    expect(src('src/components/product/home-sections.tsx')).toContain(
+      '<ul role="list" aria-label="Not this" className="contents">'
+    );
+  });
+
+  it('gives each gallery clip a pause button beside its link', async () => {
+    const { fireEvent, screen } = await import('@testing-library/react');
+    const { GalleryClipToggle } =
+      await import('@/components/gallery/gallery-card-video');
+    const { container } = render(
+      <ul>
+        <li data-gallery-card="">
+          <GalleryClipToggle title="Launch reel" />
+        </li>
+      </ul>
+    );
+    const button = screen.getByRole('button', {
+      name: 'Pause clip: Launch reel',
+    });
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('aria-pressed', 'true');
+    expect(container.querySelector('li')).toHaveAttribute('data-clip-paused');
+    fireEvent.click(button);
+    expect(container.querySelector('li')).not.toHaveAttribute(
+      'data-clip-paused'
+    );
+    expect(src('src/components/gallery/gallery-card.tsx')).toMatch(
+      /<\/Link>\s*<GalleryClipToggle/
+    );
+  });
+});
