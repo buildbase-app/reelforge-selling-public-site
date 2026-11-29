@@ -60,3 +60,19 @@ describe('side margins (studio issue #730)', () => {
       expect(src(file), file).toMatch(/"[^"]*\bpx-4\b[^"]*\bmd:px-6\b[^"]*"/);
   });
 });
+
+describe('phone header (studio issue #731)', () => {
+  it('shows the same action on every page and keeps the theme toggle in the menu', () => {
+    const slot = 'src/app/[locale]/(marketing)/@headerAction';
+    for (const file of ['page.tsx', 'default.tsx', '[...rest]/page.tsx'])
+      expect(src(`${slot}/${file}`), file).toContain('<HeaderAction');
+    const header = src('src/components/home-header.tsx');
+    expect(header).toContain(
+      '<div className="flex max-sm:hidden">{themeToggle}</div>'
+    );
+    expect(header).toMatch(
+      /sm:hidden">\s*<span[^>]*>\s*\{t\('theme.toggle'\)\}/
+    );
+    expect(header).not.toContain('group-has-[[data-header-cta]]');
+  });
+});
