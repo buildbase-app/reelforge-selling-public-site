@@ -8,9 +8,15 @@ import { CookieSettingsButton } from '@/components/tracking/cookie-settings-butt
 
 interface SiteFooterProps {
   title: string;
+  /**
+   * Whether the visitor has a session cookie (read by `MarketingShell`).
+   * The Dashboard link shows only then: signed out, it only sends people to
+   * the sign-in page (studio issue #700).
+   */
+  signedIn?: boolean;
 }
 
-export async function SiteFooter({ title }: SiteFooterProps) {
+export async function SiteFooter({ title, signedIn = false }: SiteFooterProps) {
   const t = await getTranslations('common');
   const year = new Date().getFullYear();
 
@@ -22,7 +28,9 @@ export async function SiteFooter({ title }: SiteFooterProps) {
         // (studio issue #649).
         { label: t('footer.links.pricing'), href: '/pricing' },
         { label: t('footer.links.agents'), href: '/agents' },
-        { label: t('footer.links.dashboard'), href: '/dashboard' },
+        ...(signedIn
+          ? [{ label: t('footer.links.dashboard'), href: '/dashboard' }]
+          : []),
       ],
     },
     {
