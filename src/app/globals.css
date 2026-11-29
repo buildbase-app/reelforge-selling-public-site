@@ -109,7 +109,7 @@
   --info: #6a9bcc; /* steel blue */
   --info-foreground: #141413;
   --border: #e2e0d8;
-  --input: #d6d3c9;
+  --input: #86847c; /* 3:1 on the canvas and on cards (studio issue #748) */
   --ring: #141413; /* the ink; #ff4f00 is under 3:1 on the canvas */
   --chart-1: #c2410c;
   --chart-2: #6b6b6b;
@@ -180,7 +180,7 @@
   --info: #84b4e3;
   --info-foreground: #141413;
   --border: #3a3d44;
-  --input: #464a52;
+  --input: #767a83; /* 3:1 on the canvas and on cards (studio issue #748) */
   --ring: #ff4f00;
   --chart-1: #ff4f00;
   --chart-2: #a1a3a8;
@@ -308,7 +308,7 @@
   --info-foreground: 60 2.6% 7.6%;
   --info-text: 210 48.9% 36.9%; /* #305e8c */
   --border: 48 14.7% 86.7%; /* #e2e0d8 */
-  --input: 46.2 13.7% 81.4%; /* #d6d3c9 */
+  --input: 48 4% 50.6%; /* #86847c */
   --ring: 60 2.6% 7.6%;
   --radius: 0.625rem;
 }
@@ -340,7 +340,7 @@
   --info-foreground: 60 2.6% 7.6%;
   --info-text: 209.6 63.5% 77.5%; /* #a1c6ea */
   --border: 222 7.9% 24.7%; /* #3a3d44 */
-  --input: 220 7.9% 29.8%; /* #464a52 */
+  --input: 221.5 5.2% 48.8%; /* #767a83 */
   --ring: 18.6 100% 50%; /* #ff4f00 */
 }
 
@@ -358,7 +358,7 @@
   --foreground: 60 2.6% 7.6%; /* --foreground #141413 */
   --muted-foreground: 51.4 3.4% 40.6%; /* #6b6a64 */
   --border: 48 14.7% 86.7%; /* #e2e0d8 */
-  --input: 46.2 13.7% 81.4%; /* #d6d3c9 */
+  --input: 48 4% 50.6%; /* #86847c */
   --accent: 50 16.7% 92.9%; /* #f0efea */
   --accent-foreground: 60 2.6% 7.6%;
   --primary: 18.6 100% 50%; /* --brand #ff4f00 */
@@ -371,7 +371,7 @@
   --foreground: 220 12% 95.1%; /* #f1f2f4 */
   --muted-foreground: 220 6.3% 62.7%; /* #9a9ea6 */
   --border: 222 7.9% 24.7%; /* #3a3d44 */
-  --input: 220 7.9% 29.8%; /* #464a52 */
+  --input: 221.5 5.2% 48.8%; /* #767a83 */
   --accent: 222 10.2% 19.2%; /* #2c2f36 */
   --accent-foreground: 220 12% 95.1%;
   --ring: 18.6 100% 50%; /* #ff4f00 */

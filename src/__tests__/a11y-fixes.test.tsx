@@ -65,3 +65,32 @@ describe('#745: headings are read without "#"', () => {
     expect(src('src/app/globals.css')).not.toContain('.heading-anchor');
   });
 });
+
+describe('#748: input borders reach 3:1', () => {
+  const lum = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a: string, b: string) => {
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  const token = (block: string, name: string) =>
+    block.match(new RegExp(`--${name}: (#[0-9a-f]{6})`))![1];
+
+  it.each([
+    ['light', ':root {'],
+    ['dark', '.dark {'],
+  ])('%s', (_theme, opener) => {
+    const css = src('src/app/globals.css');
+    const block = css.slice(css.indexOf(`\n${opener}`));
+    const input = token(block, 'input');
+    expect(contrast(input, token(block, 'background'))).toBeGreaterThanOrEqual(
+      3
+    );
+    expect(contrast(input, token(block, 'card'))).toBeGreaterThanOrEqual(3);
+  });
+});
