@@ -94,3 +94,22 @@ describe('#748: input borders reach 3:1', () => {
     expect(contrast(input, token(block, 'card'))).toBeGreaterThanOrEqual(3);
   });
 });
+
+describe('#749: focus never hides under the sticky header', () => {
+  it('the page keeps scrolled-to elements clear of the header', () => {
+    expect(src('src/app/globals.css')).toMatch(
+      /html \{\s*scroll-padding-top: calc\(var\(--header-h\) \+ 0\.5rem\);/
+    );
+  });
+
+  it('no section adds the header height again', () => {
+    for (const file of [
+      'src/components/product/home-sections.tsx',
+      'src/components/marketing/marketing-shell.tsx',
+      'src/app/[locale]/(marketing)/page.tsx',
+      'src/components/content/rich-text.module.css',
+    ]) {
+      expect(src(file)).not.toMatch(/scroll-m(t|argin-top)[^;\n]*header-h/);
+    }
+  });
+});

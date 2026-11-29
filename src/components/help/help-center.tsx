@@ -45,13 +45,13 @@ export async function HelpCenter({
 
   return (
     <div className="mt-10 space-y-14">
-      <section id="faq" className="scroll-mt-20">
+      <section id="faq" className="scroll-mt-2">
         <SectionHeading icon={MessageCircleQuestion} title={t('faq.title')} />
         <FaqSection items={storeFaq.items} />
       </section>
 
       {agentsFaq.items.length > 0 && (
-        <section id="agents" className="scroll-mt-20">
+        <section id="agents" className="scroll-mt-2">
           <SectionHeading icon={Bot} title="Using RenderWeld with your agent" />
           <FaqSection items={agentsFaq.items} />
         </section>
@@ -63,7 +63,7 @@ export async function HelpCenter({
         </p>
       )}
       {policy && policyHtml && (
-        <section id="policy" className="scroll-mt-20">
+        <section id="policy" className="scroll-mt-2">
           <SectionHeading icon={FileText} title={policy.title} />
           <MarkdownHtml
             html={policyHtml}
@@ -73,7 +73,7 @@ export async function HelpCenter({
       )}
 
       {docs.posts.length > 0 && (
-        <section id="docs" className="scroll-mt-20">
+        <section id="docs" className="scroll-mt-2">
           <SectionHeading icon={BookOpen} title={t('docs.title')} />
           <DocsBrowser
             labels={{ title: t('docs.title'), empty: t('docs.empty') }}
@@ -87,7 +87,7 @@ export async function HelpCenter({
       )}
 
       {testimonials.length > 0 && (
-        <section id="testimonials" className="scroll-mt-20">
+        <section id="testimonials" className="scroll-mt-2">
           <SectionHeading icon={Quote} title={t('testimonials.title')} />
           <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {testimonials.map((item) => (
