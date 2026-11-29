@@ -12,9 +12,15 @@ vi.mock('@/env', () => ({
 
 import security from '@/content/pages/security/en';
 import { DEFAULT_FAQS } from '@/lib/platform/faqs';
-import { PRODUCT_FACTS } from '@/lib/agent/content';
 import en from '@/i18n/messages/en';
 import tools from '@/data/mcp-tools.json';
+import {
+  PAGES,
+  PRODUCT_FACTS,
+  buildLlmsFullTxt,
+  buildLlmsTxt,
+  buildSkillMarkdown,
+} from '@/lib/agent/content';
 
 /** Copy fixes from the content review (studio issues #618 to #700). */
 
@@ -75,5 +81,29 @@ describe('tool list summaries (studio issue #639)', () => {
       expect(s).not.toMatch(/\.\.\.$|\bincl\.$/);
       expect(s).toMatch(/[.)]$/);
     }
+  });
+});
+
+describe('files AI assistants read (studio issue #699)', () => {
+  it('drop the old disclaimers and BuildBase wording', () => {
+    for (const text of [buildLlmsTxt(), buildLlmsFullTxt()]) {
+      expect(text).not.toContain('should be read as a promise');
+      expect(text).not.toContain('BuildBase account');
+      expect(text).not.toContain('BuildBase Docs');
+      expect(text).not.toMatch(/the studio's/);
+    }
+    expect(buildSkillMarkdown()).toContain('orders and profile');
+    expect(buildSkillMarkdown()).not.toMatch(/workspaces|invoices/);
+  });
+
+  it('describe the account as orders, not team or workspace settings', () => {
+    const account = PAGES.find((p) => p.path === '/dashboard');
+    expect(account?.summary).not.toMatch(/team|notification/);
+  });
+
+  it('offer no workspace, seat or plan prompt', () => {
+    const code = src('src/lib/agent/tools.ts');
+    expect(code).not.toMatch(/defineMcpPrompt|name: 'summarize_workspace'/);
+    expect(code).toContain('Read your RenderWeld orders and profile');
   });
 });
