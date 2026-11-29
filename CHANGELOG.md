@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed: starter copy in the account area
+
+- The trial, subscription, seat, credit, workspace-settings, feature-flag,
+  test-notification and developer instruction messages are gone, and so
+  are the seven unused translation files (hi, es, fr, de, ja, zh, ar), so
+  no page ships them in its HTML any more.
+- The dashboard sidebar no longer offers workspace settings, user
+  management or billing, and shows the workspace switcher only to someone
+  in more than one workspace.
+- A wrong address shows "Page not found | RenderWeld", is kept out of
+  search, links to Docs, Pricing and Help, and no longer claims the home
+  page as its canonical. A wrong /dashboard address gets its own not-found
+  page inside the dashboard.
+
 ### Security: orders, receipts and keys open only after sign-in, under /dashboard
 
 - One order's page, its receipt and its licence key are now
