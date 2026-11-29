@@ -123,7 +123,31 @@
  * (src/lib/motion-fallback.ts, `.rf-io` on <html>) plays the same move once.
  */
 .gl-card {
+  position: relative;
   transform-origin: 50% 100%;
+}
+
+/* The touch-screen pause button, over the frame's top corner (studio
+   issue #753). Clips only play on hover or focus where there is a mouse,
+   and never under reduced motion, so it shows only on touch screens. */
+.gl-clip-toggle {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: rgb(20 20 19 / 0.6);
+  color: #fff;
+}
+@media (hover: hover), (prefers-reduced-motion: reduce) {
+  .gl-clip-toggle {
+    display: none;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {

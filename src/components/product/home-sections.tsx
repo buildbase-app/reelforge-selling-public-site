@@ -315,7 +315,9 @@ export function ReelMarquee() {
               rendered it.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-              <ul aria-label="Not this" className="contents">
+              {/* display: contents drops the list in Safari, so the role
+                  is spelled out (studio issue #753). */}
+              <ul role="list" aria-label="Not this" className="contents">
                 {['Prompt packs', 'Per-video credits', 'A hosted editor'].map(
                   (item) => (
                     <li key={item} className="rf-not">
@@ -917,23 +919,37 @@ export function NumbersBand() {
             <Fn n={8} />.
           </p>
         </div>
-        <table className="rf-measured mt-12 w-full">
+        {/* On phones the rows stack (display: block), which drops table
+            semantics, so the roles are spelled out (studio issue #753). */}
+        <table role="table" className="rf-measured mt-12 w-full">
           <caption className="sr-only">
             Measured load-test results and their conditions
           </caption>
-          <thead className="sr-only">
-            <tr>
-              <th scope="col">Area</th>
-              <th scope="col">Result</th>
-              <th scope="col">Conditions</th>
+          <thead role="rowgroup" className="sr-only">
+            <tr role="row">
+              <th role="columnheader" scope="col">
+                Area
+              </th>
+              <th role="columnheader" scope="col">
+                Result
+              </th>
+              <th role="columnheader" scope="col">
+                Conditions
+              </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {MEASURED.map((row) => (
-              <tr key={row.area}>
-                <th scope="row">{row.area}</th>
-                <td className="rf-measured-result">{row.result}</td>
-                <td className="text-muted-foreground">{row.detail}</td>
+              <tr key={row.area} role="row">
+                <th role="rowheader" scope="row">
+                  {row.area}
+                </th>
+                <td role="cell" className="rf-measured-result">
+                  {row.result}
+                </td>
+                <td role="cell" className="text-muted-foreground">
+                  {row.detail}
+                </td>
               </tr>
             ))}
           </tbody>
