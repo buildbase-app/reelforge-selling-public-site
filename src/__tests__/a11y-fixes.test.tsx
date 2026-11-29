@@ -113,3 +113,33 @@ describe('#749: focus never hides under the sticky header', () => {
     }
   });
 });
+
+describe('#750: the theme menu shows which theme is on', () => {
+  it('is a radio group with the current theme checked', async () => {
+    vi.doMock('next-themes', () => ({
+      useTheme: () => ({ theme: 'dark', setTheme: () => {} }),
+    }));
+    const { screen } = await import('@testing-library/react');
+    const { default: ThemeToggleMenu } =
+      await import('@/components/theme-toggle-menu');
+    render(
+      <ThemeToggleMenu
+        defaultOpen
+        labels={{
+          toggle: 'Theme',
+          light: 'Light',
+          dark: 'Dark',
+          system: 'System',
+        }}
+      />
+    );
+    expect(screen.getByRole('group', { name: 'Theme' })).toBeInTheDocument();
+    expect(screen.getByRole('menuitemradio', { name: 'Dark' })).toHaveAttribute(
+      'aria-checked',
+      'true'
+    );
+    expect(
+      screen.getByRole('menuitemradio', { name: 'Light' })
+    ).toHaveAttribute('aria-checked', 'false');
+  });
+});
