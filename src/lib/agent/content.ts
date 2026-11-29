@@ -36,7 +36,7 @@ export const PAGES: PageEntry[] = [
     title: 'Docs',
     path: '/docs',
     summary:
-      'RenderWeld documentation, published from the source repository to BuildBase Docs: quick start (Docker, first API key, connecting an agent over MCP), install and licence, the REST API, every MCP tool, providers, manifest v0.2, a prompt cookbook, privacy and network egress, troubleshooting. Every page also as Markdown (add .md to its URL; index at /docs.md).',
+      'RenderWeld documentation: set up RenderWeld, connect your AI agent and make your first video. Every page also as Markdown (add .md to its URL; index at /docs.md).',
   },
   {
     title: 'Help',
@@ -48,7 +48,7 @@ export const PAGES: PageEntry[] = [
     title: 'Account',
     path: '/dashboard',
     summary:
-      'Signed-in customers: licence keys (Personal or Commercial), downloads, orders with receipts, and how to set RenderWeld up with a key. Profile, security, team and notification settings open in the account window.',
+      'Signed-in customers: licence keys (Personal or Commercial), downloads, orders with receipts, and how to set RenderWeld up with a key. Profile and sign-in settings open in the account window.',
   },
   {
     title: 'Licences',
@@ -76,15 +76,15 @@ export const PAGES: PageEntry[] = [
 export const PRODUCT_FACTS = [
   '- RenderWeld is a source-available video renderer that the buyer self-hosts on their own machine or cloud server. The code is public to read; the licence limits how it may be used.',
   `- Source: ${siteConfig.repo.url} (licensing: ${siteConfig.repo.licensing}).`,
-  '- Personal use is free under the PolyForm Noncommercial License 1.0.0, with a free Personal licence key claimed with a BuildBase account. Any commercial use needs a paid RenderWeld Commercial License (one-time; tiers and prices read from the store).',
-  '- Every released Docker image activates with a licence key from BuildBase. No resale, redistribution, rebranding or competing hosted service under either licence; forks must be renamed.',
+  '- Personal use is free under the PolyForm Noncommercial License 1.0.0, with a free Personal licence key claimed with a RenderWeld account on this site. Any commercial use needs a paid RenderWeld Commercial License (one-time; tiers and prices read from the store).',
+  '- Every released Docker image activates with a RenderWeld licence key. No resale, redistribution, rebranding or competing hosted service under either licence; forks must be renamed.',
   "- The buyer's own AI agent drives it over a REST API and an MCP server running on the buyer's machine (any MCP client; tested with Claude Code). The agent plans every scene and its timing.",
   '- Four rendering engines: Remotion, Motion Canvas, HTML and HyperFrames, mixed per scene in one project.',
   '- Output: any even width and height from 16 to 4096 px, frame rates 23.976 to 60 including exact NTSC rates; MP4, ProRes MOV (with alpha), WebM (VP9, AV1), GIF, PNG sequence, or audio only (M4A, WAV). One render call can produce several variants (sizes and formats) with one batch id. Layouts: split screen, picture-in-picture, lower thirds, grids.',
   '- Captions: off, burned in, sidecar files (SRT, WebVTT, ASS) or both, per render.',
   '- Workspaces: one install can host several teams; each key sees only its own workspace (scopes read, write, render, approve, admin, owner).',
   '- Storage: local disk, S3-compatible, Google Cloud Storage, Azure Blob. Database: SQLite, PostgreSQL, MySQL/MariaDB. Queue dispatch: poll, PostgreSQL notify, Redis, SQS. Deployment guides for AWS, Google Cloud, Azure and other platforms.',
-  '- Isolation: the only outside service an install needs is the BuildBase licence check; installs never talk to each other; no telemetry.',
+  '- Isolation: the only outside service an install needs is the RenderWeld licence check; installs never talk to each other; no telemetry.',
   '- Media providers today: ElevenLabs text-to-speech and faster-whisper speech-to-text. AI image and video providers are not shipped.',
   '- Verified: an end-to-end run in Docker, and headless Claude Code making a reel with all four engines over MCP only.',
   '- Not verified yet, so not offered as features: rendering on serverless functions (Remotion Lambda), live ElevenLabs voice-over (tested against a mock), hundreds of workers rendering at once on cloud machines (not measured), Codex and Cursor as clients.',
@@ -117,7 +117,7 @@ export function buildLlmsTxt(): string {
 
 > ${siteConfig.description}
 
-This is the ${siteConfig.name} store: where people learn about RenderWeld, claim a free Personal licence key or buy a Commercial licence, and manage their keys. The source itself is on GitHub. Nothing here should be read as a promise of features that are not listed.
+This is the ${siteConfig.name} store: where people learn about RenderWeld, claim a free Personal licence key or buy a Commercial licence, and manage their keys. The source itself is on GitHub.
 
 ## The product
 
@@ -134,7 +134,7 @@ ${licensingLinks(b)}
 - [Auth instructions](${b}/auth.md): how to register a client and get a token.
 - [OpenAPI](${b}/openapi.json): the REST routes this site exposes.
 - [Full guide](${b}/llms-full.txt): every page, route and tool.
-- [Connect your agent to RenderWeld](${b}/agents.md): client configs, prompt cookbook and the studio's MCP tools, as Markdown.
+- [Connect your agent to RenderWeld](${b}/agents.md): client configs, prompt cookbook and RenderWeld's MCP tools, as Markdown.
 
 ## Pages
 
@@ -168,7 +168,7 @@ ${PRODUCT_FACTS}
 
 ## What this site is
 
-The RenderWeld store. RenderWeld itself runs on the buyer's own computer or cloud server; this site does not render video. Here people claim the free Personal licence key or buy a Commercial licence, then find their keys on the order page and under Dashboard, Licences. The store runs on BuildBase (${siteConfig.buildbase.url}) for sign-in, checkout and downloads. Prices and what each option includes are read from the store's items at runtime; while none are published, the pricing page says RenderWeld is not on sale yet.
+The RenderWeld store. RenderWeld itself runs on the buyer's own computer or cloud server; this site does not render video. Here people claim the free Personal licence key or buy a Commercial licence, then find their keys on the order page and under Dashboard, Licences. Sign-in, checkout and downloads happen on this site. Prices and what each option includes are read from the store at runtime.
 
 ## Licensing
 
@@ -230,7 +230,7 @@ description: Read a RenderWeld customer's account over MCP (read-only).
 # RenderWeld store skill
 
 ## When to use
-The user asks about their RenderWeld account on ${b}: invoices, workspaces, profile.
+The user asks about their RenderWeld account on ${b}: orders and profile.
 
 ## Connect
 1. Add the MCP server \`${b}/api/mcp\` to your client (Streamable HTTP).
