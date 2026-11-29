@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { logger } from '@/lib/logger';
+import { rateLimit } from '@/lib/security/rate-limit';
 
 /**
  * Health Check Endpoint
@@ -39,8 +40,11 @@ export async function GET(request: Request) {
     uptime: process.uptime(),
   };
 
-  // Deep health check includes database connectivity
+  // Deep health check includes database connectivity. It queries the
+  // database for anyone who asks, so it is rate-limited per visitor.
   if (deep) {
+    const limited = await rateLimit(request, 'RL_PUBLIC', 'health-deep');
+    if (limited) return limited;
     health.checks = {};
 
     // Check database
