@@ -190,14 +190,64 @@ const reference = args.includes('--reference') ? refArg : null;
 const forceGithub = args.includes('--github');
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
-/** The first sentence (two if the first is a stub like "Start here."). */
-function summary(description = '') {
-  const parts = description.split(
-    /(?<=[.!?])(?<!\be\.g\.|\bi\.e\.)\s+(?=[A-Z])/
-  );
-  let first = parts[0].trim();
-  if (first.length < 25 && parts[1]) first = `${first} ${parts[1].trim()}`;
-  return first.length > 180 ? `${first.slice(0, 177).trimEnd()}...` : first;
+/**
+ * The first sentence (two if the first is a stub like "Start here."), never
+ * cut mid-word: a sentence over MAX ends at its last clause break (":", ";"
+ * or ",", outside brackets) before MAX, with a full stop. Ticket numbers
+ * such as "(#304)" are the studio's own and are dropped (studio issue #639).
+ */
+const MAX_SUMMARY = 180;
+const ABBREV = /\b(?:e\.g|i\.e|incl|etc|approx|vs|cf|[A-Za-z])\.$/;
+const DANGLING =
+  /\b(?:and|or|with|any|the|a|an|of|to|for|in|on|by|from|as|its|than)$/i;
+
+export function summary(description = '') {
+  const text = description.replace(/\s*\(#\d+\)/g, '').trim();
+  const sentences = [];
+  let from = 0;
+  for (const m of text.matchAll(/[.!?](?=\s+\S)/g)) {
+    const end = m.index + 1;
+    if (ABBREV.test(text.slice(from, end))) continue;
+    sentences.push(text.slice(from, end).trim());
+    from = end;
+  }
+  sentences.push(text.slice(from).trim());
+  let first = sentences[0];
+  if (first.length < 25 && sentences[1]) first = `${first} ${sentences[1]}`;
+  return shorten(first);
+}
+
+/** A sentence over MAX_SUMMARY ends at a clause break, never mid-word. */
+function shorten(sentence) {
+  if (sentence.length <= MAX_SUMMARY) return sentence;
+  const strong = [];
+  const comma = [];
+  let depth = 0;
+  for (let i = 0; i < sentence.length - 1; i++) {
+    const c = sentence[i];
+    if ('([{'.includes(c)) depth++;
+    else if (')]}'.includes(c)) depth = Math.max(0, depth - 1);
+    else if (depth === 0 && sentence[i + 1] === ' ') {
+      const head = sentence.slice(0, i).trimEnd();
+      if ((c === ':' || c === ';') && head.length >= 25) strong.push(i);
+      // A comma cut must leave a clause, not a list's first item or a
+      // dangling "and" ("... allowlist and, after a rotation,").
+      else if (
+        c === ',' &&
+        head.length >= 60 &&
+        !DANGLING.test(head) &&
+        !/\b(?:and|or),[^,]*$/i.test(head)
+      )
+        comma.push(i);
+    }
+  }
+  const before = (list) => list.filter((i) => i < MAX_SUMMARY).at(-1);
+  const cut =
+    before(strong) ??
+    before(comma) ??
+    [...strong, ...comma].sort((x, y) => x - y)[0];
+  if (cut === undefined) return sentence;
+  return `${sentence.slice(0, cut).trimEnd()}.`;
 }
 
 async function github(path) {
