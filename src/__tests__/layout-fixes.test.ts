@@ -76,3 +76,15 @@ describe('phone header (studio issue #731)', () => {
     expect(header).not.toContain('group-has-[[data-header-cta]]');
   });
 });
+
+describe('mobile menu (studio issue #732)', () => {
+  it('scrolls on a landscape phone', () => {
+    const menu = src('src/components/site-menu.tsx');
+    for (const cls of [
+      'max-h-[calc(100dvh-var(--header-h))]',
+      'overflow-y-auto',
+      'overscroll-contain',
+    ])
+      expect(menu).toContain(cls);
+  });
+});
