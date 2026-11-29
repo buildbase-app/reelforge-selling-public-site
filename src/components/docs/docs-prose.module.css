@@ -60,8 +60,11 @@
   opacity: 1;
 }
 
+/* "Copied" stays in the ink: the success colour is too light for text
+   (studio issue #754). */
 .copy :global(.docs-copy[data-copied]) {
-  color: var(--success);
+  color: var(--foreground);
+  opacity: 1;
 }
 
 .copy :global(.docs-code > pre) {

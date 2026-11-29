@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { render } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -228,5 +228,35 @@ describe('#753: the smaller accessibility items', () => {
     expect(src('src/components/gallery/gallery-card.tsx')).toMatch(
       /<\/Link>\s*<GalleryClipToggle/
     );
+  });
+});
+
+describe('#754: success, warning and info colour icons, never text', () => {
+  const files = (dir: string): string[] =>
+    readdirSync(join(process.cwd(), dir), { withFileTypes: true }).flatMap(
+      (e) =>
+        e.isDirectory()
+          ? files(`${dir}/${e.name}`)
+          : /\.(tsx|ts|css)$/.test(e.name)
+            ? [`${dir}/${e.name}`]
+            : []
+    );
+
+  it('no stylesheet sets text in them', () => {
+    for (const file of files('src').filter((f) => f.endsWith('.css')))
+      expect(src(file), file).not.toMatch(
+        /(^|[^-])color: var\(--(success|warning|info)\)/m
+      );
+  });
+
+  it('a text-success, -warning or -info class sits only on an icon', () => {
+    for (const file of files('src').filter(
+      (f) => f.endsWith('.tsx') && !f.includes('__tests__')
+    )) {
+      for (const line of src(file).split('\n')) {
+        if (!/\btext-(success|warning|info)\b/.test(line)) continue;
+        expect(line.trim(), file).toMatch(/^<[A-Z]\w* className="[^"]*\bsize-/);
+      }
+    }
   });
 });

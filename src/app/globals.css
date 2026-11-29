@@ -102,6 +102,8 @@
   --brand-ink: #141413; /* on light the accent's text role is the ink (BRAND.md §4) */
   --destructive: #b3433b; /* crimson, deepened for text on light: 5.6:1 on white, 5.0:1 on canvas; white on it 5.6:1 */
   --destructive-foreground: #ffffff;
+  /* Success, warning and info are for icons, hairlines and faint tints only,
+     never text: 2.3 to 3.3:1 on the canvas (studio issue #754). */
   --success: #788c5d; /* olive */
   --success-foreground: #141413;
   --warning: #d4955a; /* ochre */
