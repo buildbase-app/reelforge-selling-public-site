@@ -17,3 +17,17 @@ describe('#645: the generic error says what to do', () => {
     );
   });
 });
+
+describe('#701: search previews', () => {
+  it('the blog 404 has its own title and is kept out of search', async () => {
+    const { metadata } =
+      await import('@/app/[locale]/(marketing)/blog/not-found');
+    expect(metadata.title).toBe('Post not found');
+    expect(metadata.robots).toEqual({ index: false, follow: false });
+  });
+
+  it('no blog description calls RenderWeld a studio', () => {
+    const blog = JSON.stringify(en.blog);
+    expect(blog).not.toMatch(/\bstudio\b/i);
+  });
+});
