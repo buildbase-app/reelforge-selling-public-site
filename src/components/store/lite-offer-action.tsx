@@ -6,7 +6,7 @@ import { SignInButton } from '@/components/auth/lite-auth-button';
 import { useHasSession } from '@/components/auth/session-hint';
 import type { OfferActionProps } from './offer-grid';
 import { FREE_CLAIM_RETURN } from './free-claim';
-import { NoncommercialConsent } from './noncommercial-consent';
+import { PurchaseConsent } from './purchase-consent';
 
 // The same words as `copy` in ./offer-grid, kept here so the browser does
 // not load that module (and the price formatting it imports).
@@ -18,9 +18,10 @@ const GET_FREE = 'Get it free';
  * Signed out, every offer needs an account first: a paid offer has "Sign in
  * to buy", which comes back to /pricing to buy there; the free licence
  * signs in and comes back to /pricing, which claims it at once (studio
- * issue #599), and only once its noncommercial box is ticked (studio issue
- * #768). There is no guest checkout: orders and keys open only after
- * sign-in.
+ * issue #599), and only once its boxes are ticked: the licence and terms
+ * (studio issue #565) and the noncommercial promise (#768). A paid offer's
+ * box is on /pricing, where the order is made. There is no guest checkout:
+ * orders and keys open only after sign-in.
  */
 export function LiteOfferAction({ free, label }: OfferActionProps) {
   const hasSession = useHasSession();
@@ -39,13 +40,13 @@ export function LiteOfferAction({ free, label }: OfferActionProps) {
   }
   if (free) {
     return (
-      <NoncommercialConsent>
+      <PurchaseConsent free>
         {(agreed) => (
           <SignInButton returnTo={FREE_CLAIM_RETURN} disabled={!agreed}>
             {GET_FREE}
           </SignInButton>
         )}
-      </NoncommercialConsent>
+      </PurchaseConsent>
     );
   }
   return <SignInButton returnTo="/pricing">{SIGN_IN_TO_BUY}</SignInButton>;

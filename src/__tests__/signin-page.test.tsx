@@ -67,6 +67,10 @@ describe('signInNext', () => {
     expect(signInNext('/pricing?claim=personal&noncommercial=yes')).toBe(
       '/pricing?claim=personal&noncommercial=yes'
     );
+    // So do its licence and terms tick (#565).
+    expect(
+      signInNext('/pricing?claim=personal&terms=yes&noncommercial=yes')
+    ).toBe('/pricing?claim=personal&terms=yes&noncommercial=yes');
   });
 
   it('refuses other sites and falls back to the dashboard', () => {

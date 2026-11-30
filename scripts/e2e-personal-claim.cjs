@@ -75,14 +75,19 @@ function expect(ok, what) {
   expect(/\bFree\b/.test(cardText), 'the Personal card shows no "Free" price');
   out('0. pricing: Personal first | ' + cardText.slice(0, 120));
 
-  // "Get it free" works only once the noncommercial box is ticked.
+  // "Get it free" works only once the licence and terms box (#565) and the
+  // noncommercial box (#768) are ticked.
   const consent = firstCard.getByRole('checkbox', { name: CONSENT });
+  const terms = firstCard.locator('input[data-terms-consent]');
   const getFree = firstCard.getByRole('button', { name: 'Get it free' });
   expect(!(await consent.isChecked()), 'the noncommercial box starts ticked');
-  expect(await getFree.isDisabled(), '"Get it free" works without the tick');
+  expect(!(await terms.isChecked()), 'the terms box starts ticked');
+  expect(await getFree.isDisabled(), '"Get it free" works without the ticks');
   await consent.check();
-  expect(await getFree.isEnabled(), '"Get it free" stays off after the tick');
-  out('0b. noncommercial box ticked, "Get it free" enabled');
+  expect(await getFree.isDisabled(), '"Get it free" works without the terms');
+  await terms.check();
+  expect(await getFree.isEnabled(), '"Get it free" stays off after the ticks');
+  out('0b. both boxes ticked, "Get it free" enabled');
   await getFree.click();
   await page.waitForURL(/auth\.buildbase\.app/, { timeout: 30000 });
   out('1. signed out: "Get it free" sent us to sign in first');
@@ -136,8 +141,9 @@ function expect(ok, what) {
   await page.waitForURL(/dev\.renderweld\.com/, { timeout: 45000 });
   out('4. signed in on the site → ' + new URL(page.url()).pathname);
 
-  // Back on /pricing with the tick on the return address, the site claims
-  // the free licence at once and opens its order (studio issues #599, #768).
+  // Back on /pricing with the ticks on the return address, the site claims
+  // the free licence at once and opens its order (studio issues #599, #565,
+  // #768).
   await page.waitForURL(/\/dashboard\/orders/, { timeout: 60000 }).catch(() => {
     throw new Error(
       'the free claim did not run on return from sign-in (' +

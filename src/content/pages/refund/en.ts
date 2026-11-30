@@ -1,4 +1,5 @@
 import { siteConfig } from '@/config/site';
+import { LEGAL_VERSIONS } from '@/content/legal-versions';
 import type { LegalPageContent } from '../page-loader';
 
 const { company, contact } = siteConfig;
@@ -13,7 +14,7 @@ const page: LegalPageContent = {
   seoTitle: 'Refund policy',
   seoDescription:
     'The refund policy for RenderWeld, the self-hosted video renderer. Draft pending review.',
-  lastUpdated: '2026-11-30',
+  lastUpdated: LEGAL_VERSIONS.refund,
   pendingReview: true,
   body: `This policy applies to paid purchases from this store, such as a RenderWeld Commercial licence, sold by **${company.legalName}**. It sits alongside the [terms of service](/terms).
 

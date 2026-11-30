@@ -1,4 +1,5 @@
 import { siteConfig } from '@/config/site';
+import { LEGAL_VERSIONS } from '@/content/legal-versions';
 import type { LegalPageContent } from '../page-loader';
 
 const { company, contact } = siteConfig;
@@ -13,7 +14,7 @@ const page: LegalPageContent = {
   seoTitle: 'Licences',
   seoDescription:
     'RenderWeld is source-available. Free for noncommercial use under the PolyForm Noncommercial License 1.0.0; any commercial use needs the RenderWeld Commercial License. Summary, draft pending review.',
-  lastUpdated: '2026-11-30',
+  lastUpdated: LEGAL_VERSIONS.licence,
   pendingReview: true,
   body: `RenderWeld is **source-available**: anyone can read its code on [GitHub](https://github.com/buildbase-app/reelforge-studio). It is developed, maintained and licensed by **${company.legalName}**. What you may do with it depends on how you use it. This page summarises the two licences; the full texts in the repository are what apply. Nothing here is legal advice.
 
