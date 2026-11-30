@@ -95,3 +95,19 @@ describe('refund details (studio issue #713)', () => {
     expect(refund).toContain('If it ends in ours, the keys work again.');
   });
 });
+
+describe('EU and UK withdrawal (studio issue #586)', () => {
+  it('has a short section on the 14-day right and when it ends', () => {
+    expect(refund).toContain('## EU and UK consumers: the right to withdraw');
+    expect(refund).toContain(
+      'the law gives you 14 days from the purchase to withdraw'
+    );
+    expect(refund).toContain('that legal right ends once we deliver the key');
+  });
+
+  it('says our own 14-day refund still applies after delivery', () => {
+    expect(refund).toContain(
+      'you can still get a full refund within 14 days of your purchase, even after you have received and used your key'
+    );
+  });
+});

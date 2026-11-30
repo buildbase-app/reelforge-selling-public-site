@@ -11,6 +11,10 @@ import type { LegalPageContent } from '../page-loader';
  *
  * OWNER: "We reply within a few working days" has no number yet; set one
  * (for example 3 working days) when support hours are known.
+ *
+ * LAWYER: the EU and UK withdrawal section must match the checkout's
+ * right-to-cancel box (Pricing C2), whose wording is set in the BuildBase
+ * checkout, not in this repository (studio issue #586).
  */
 const page: LegalPageContent = {
   locale: 'en',
@@ -60,6 +64,10 @@ When we issue the refund, that purchase's licence ends and its licence keys stop
 ## Chargebacks
 
 Please email us before you dispute a charge with your bank: we can usually fix it faster. While a dispute is open, the licence keys of that order are suspended. If the dispute ends in your favour, it counts as a refund: the licence ends and its keys stop working. If it ends in ours, the keys work again.
+
+## EU and UK consumers: the right to withdraw
+
+If you are a consumer in the EU or the UK, the law gives you 14 days from the purchase to withdraw from it. For digital content such as a licence key, that legal right ends once we deliver the key, if at checkout you asked us to deliver it straight away and confirmed you knew you would lose the right. Our own refund above does not end that way: you can still get a full refund within 14 days of your purchase, even after you have received and used your key.
 
 ## Your legal rights
 
