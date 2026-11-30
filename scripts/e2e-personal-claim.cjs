@@ -45,6 +45,22 @@ const CONSENT = "I'll use this key for noncommercial purposes only.";
 function expect(ok, what) {
   if (!ok) throw new Error(what);
 }
+// On a failure, say what the browser was looking at: a challenge page from
+// the CDN, an error page and a slow page all fail the same way otherwise.
+const seen = { page: null, status: null, mitigated: null };
+async function describePage() {
+  const page = seen.page;
+  if (!page) return 'no page opened';
+  const title = await page.title().catch(() => '?');
+  const text = clean(
+    await page.innerText('body', { timeout: 2000 }).catch(() => '')
+  ).slice(0, 200);
+  return (
+    `at ${page.url()} | first response ${seen.status ?? '?'}` +
+    (seen.mitigated ? ` (cf-mitigated: ${seen.mitigated})` : '') +
+    ` | title "${title}" | text "${text}"`
+  );
+}
 (async () => {
   const browser = await chromium.launch({
     ...(process.env.CHROMIUM_PATH
@@ -61,7 +77,13 @@ function expect(ok, what) {
     { name: 'bb_consent', value: '1', domain: new URL(SITE).host, path: '/' },
   ]);
   const page = await ctx.newPage();
-  await page.goto(SITE + '/pricing', { waitUntil: 'load', timeout: 60000 });
+  seen.page = page;
+  const first = await page.goto(SITE + '/pricing', {
+    waitUntil: 'load',
+    timeout: 60000,
+  });
+  seen.status = first ? first.status() : null;
+  seen.mitigated = first ? first.headers()['cf-mitigated'] || null : null;
   await page.waitForTimeout(5000);
 
   // Personal first: the first card is the free Personal licence.
@@ -207,7 +229,8 @@ function expect(ok, what) {
   if (process.env.SHOTS) assertNoKeysInDir(SHOTS);
   out('PASSED: free Personal claim (' + EMAIL + ')');
   await browser.close();
-})().catch((e) => {
+})().catch(async (e) => {
   console.error('FAILED:', maskText(e.message.split('\n')[0]));
+  console.error('PAGE:', await describePage());
   process.exit(1);
 });
