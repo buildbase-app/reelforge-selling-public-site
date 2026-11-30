@@ -69,6 +69,9 @@ const messages: Messages = {
     },
     pages: {
       lastUpdated: 'Last updated:',
+      effective: 'Takes effect:',
+      notYetInEffect:
+        'Not yet in effect: this draft takes effect on the date shown here once it is published.',
       draft: 'Draft – pending review',
     },
     redirecting: 'Redirecting...',

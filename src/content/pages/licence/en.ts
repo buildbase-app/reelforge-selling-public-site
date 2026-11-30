@@ -119,7 +119,12 @@ RenderWeld's third-party components keep their own licences (listed in the repos
 ${F.seller} Commercial, partner or licensing questions: [${contact.legal}](mailto:${contact.legal}), or see the [contact page](/contact). ${F.support} The full licensing overview is [LICENSING.md](https://github.com/buildbase-app/reelforge-studio/blob/main/LICENSING.md).`,
 ];
 
-/** The licence page, English. The body is Markdown, rendered on the server. */
+/**
+ * The licence page, English. The body is Markdown, rendered on the server.
+ *
+ * The Commercial License says it takes effect on the date shown on this
+ * page. OWNER: set `effectiveDate` (YYYY-MM-DD) when it is published.
+ */
 const page: LegalPageContent = {
   locale: 'en',
   heroEyebrow: 'Legal',

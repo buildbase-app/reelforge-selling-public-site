@@ -129,3 +129,10 @@ export const REFUND_RULE =
 /** Charges made in error, refunded whenever they are found. */
 export const WRONG_CHARGE_RULE =
   'A charge you did not make, or a duplicate or wrong charge, is refunded in full at any time.';
+
+/**
+ * Currency and tax (studio issue #716). OWNER: confirm US dollars is the
+ * only currency the store charges in.
+ */
+export const PRICES =
+  'Prices are in US dollars and are shown on the [pricing page](/pricing) before you pay. Any sales tax or VAT is worked out at checkout from your billing country and shown before you pay. Payments are processed by Stripe.';

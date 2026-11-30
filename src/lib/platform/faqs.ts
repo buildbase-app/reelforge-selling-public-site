@@ -4,6 +4,7 @@ import {
   COMMERCIAL_USE,
   DEPLOYMENT_DEFINITION,
   LEGAL_FACTS as F,
+  PRICES,
   REFUND_RULE,
   REMOTION_LICENCE,
   WRONG_CHARGE_RULE,
@@ -184,7 +185,7 @@ const Q = {
   seller: {
     id: 'seller',
     question: 'Who is the seller, and do you charge tax?',
-    answer: `${F.seller} Payments are processed by Stripe. Sales tax or VAT is calculated at checkout from your country and shown before you pay.`,
+    answer: `${F.seller} ${PRICES}`,
   },
 } satisfies Record<string, FaqEntry>;
 

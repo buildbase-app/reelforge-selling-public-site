@@ -2,13 +2,19 @@ import { companyAddressLine, siteConfig } from '@/config/site';
 import {
   ACCOUNT_DELETION,
   LEGAL_FACTS as F,
+  PRICES,
   supportLink,
 } from '@/content/legal-facts';
 import type { LegalPageContent } from '../page-loader';
 
 const { company, contact } = siteConfig;
 
-/** The terms page, English. The body is Markdown, rendered on the server. */
+/**
+ * The terms page, English. The body is Markdown, rendered on the server.
+ *
+ * OWNER: set `effectiveDate` (YYYY-MM-DD) when the reviewed terms are
+ * published; until then the page says it is not yet in effect.
+ */
 const page: LegalPageContent = {
   locale: 'en',
   heroEyebrow: 'Legal',
@@ -38,7 +44,8 @@ What you may do with the RenderWeld software itself is set by its [licences](/li
 
 ## 3. Buying
 
-- Prices are shown on the [pricing page](/pricing) before you pay, with any tax added at checkout. Payments are processed by Stripe.
+- ${PRICES}
+- Each payment gets a receipt by email. If you enter billing details at checkout (a company name, billing address or VAT ID), we issue an invoice with them.
 - A Commercial licence is a one-time purchase for the tier you choose. ${F.keyDelivery}
 - Refunds follow the [refund policy](/refund). Nothing in these terms limits the rights you have as a consumer where you live.
 - We may change prices for future purchases; a change never affects a licence you already bought.

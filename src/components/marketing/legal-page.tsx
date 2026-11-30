@@ -47,6 +47,12 @@ export async function LegalPage<T extends LegalPageContent>({
         <p className="text-muted-foreground mt-2 text-sm">
           {t('pages.lastUpdated')} {content.lastUpdated}
         </p>
+        <EffectiveDate
+          date={content.effectiveDate}
+          draft={content.pendingReview}
+          label={t('pages.effective')}
+          notYet={t('pages.notYetInEffect')}
+        />
       </header>
 
       <ArticleHtml html={html} />
@@ -62,6 +68,30 @@ export function DraftNotice({ date, label }: { date: string; label: string }) {
       className="mb-8 inline-flex items-center gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-800 dark:text-amber-300"
     >
       {label} · {date}
+    </p>
+  );
+}
+
+/**
+ * The day a legal text takes effect (studio issue #716). A draft without
+ * a date says it is not yet in effect; a reviewed page without one shows
+ * nothing, as before.
+ */
+export function EffectiveDate({
+  date,
+  draft,
+  label,
+  notYet,
+}: {
+  date?: string;
+  draft?: boolean;
+  label: string;
+  notYet: string;
+}) {
+  if (!date && !draft) return null;
+  return (
+    <p className="text-muted-foreground mt-1 text-sm" data-effective-date>
+      {date ? `${label} ${date}` : notYet}
     </p>
   );
 }

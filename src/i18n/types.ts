@@ -70,6 +70,8 @@ export interface CommonMessages {
   };
   pages: {
     lastUpdated: string;
+    effective: string;
+    notYetInEffect: string;
     draft: string;
   };
   redirecting: string;

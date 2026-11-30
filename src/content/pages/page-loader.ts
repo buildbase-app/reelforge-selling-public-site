@@ -30,6 +30,11 @@ export interface LegalPageContent extends LocalizedDoc {
   seoDescription?: string;
   /** `YYYY-MM-DD`. */
   lastUpdated: string;
+  /**
+   * `YYYY-MM-DD`: the day this version takes effect. Left out on a draft,
+   * which then says it is not yet in effect.
+   */
+  effectiveDate?: string;
   /** Shows a "Draft – pending review" note above the page. */
   pendingReview?: boolean;
   /** Markdown. */
