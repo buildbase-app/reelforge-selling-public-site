@@ -140,11 +140,12 @@ export function SetupGuide() {
       </ol>
 
       <p className="text-muted-foreground text-sm">
-        Moving to another server? Run{' '}
+        Replacing this deployment with a new one (a fresh database)? Run{' '}
         <code>
           docker compose exec renderweld renderweld licence deactivate
         </code>{' '}
-        on the old one first. Stuck? <SupportContact />
+        on the old one first. Moving the same database to another server keeps
+        its activation. Stuck? <SupportContact />
       </p>
     </div>
   );

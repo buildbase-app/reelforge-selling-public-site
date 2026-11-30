@@ -156,7 +156,7 @@ const Q = {
     id: 'included',
     question: 'What does a licence include?',
     answer:
-      'A licence key that activates the released RenderWeld Docker image. The Personal key is free and for noncommercial use on one deployment; Commercial tiers differ by how many deployments their key allows, and what each adds is listed on its card, straight from the store. Every tier runs the same code.',
+      'A licence key that activates the released RenderWeld Docker image. The Personal key is free and for noncommercial use on one deployment; Commercial tiers differ by how many deployments their key allows. A deployment is one RenderWeld database and every server that uses it. What each tier adds is listed on its card, straight from the store. Every tier runs the same code.',
   },
   otherCosts: {
     id: 'other-costs',

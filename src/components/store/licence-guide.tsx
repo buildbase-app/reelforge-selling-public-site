@@ -47,8 +47,9 @@ export function LicenceGuide({ className }: { className?: string }) {
       </h2>
       <p className="text-muted-foreground mt-2 text-sm">
         RenderWeld is source-available: anyone can read the code. What you may
-        do with it depends on how you use it. Each install is activated with
-        your RenderWeld licence key.
+        do with it depends on how you use it. Each deployment is activated with
+        your RenderWeld licence key. A deployment is one RenderWeld database and
+        every server that uses it.
       </p>
       <div className="mt-6 overflow-x-auto">
         <table className="w-full text-left text-sm">
