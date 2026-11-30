@@ -128,6 +128,8 @@ describe('POST /api/store/consent', () => {
       { ...PAID, versions: { ...PAID.versions, terms: 'latest' } },
       { ...PAID, versions: { terms: '2026-11-30', licence: '2026-11-30' } },
       { ...PAID, kind: 'gift' },
+      // A free Personal claim without the noncommercial promise (#768).
+      { ...FREE, noncommercial: false },
     ]) {
       const res = await POST(post(body));
       expect(res.status).toBe(400);
@@ -145,9 +147,19 @@ describe('POST /api/store/consent', () => {
 describe('orderConsentSchema', () => {
   it('needs the refund version on a paid order', () => {
     expect(orderConsentSchema.safeParse(PAID).success).toBe(true);
-    expect(orderConsentSchema.safeParse(FREE).success).toBe(true);
     expect(
       orderConsentSchema.safeParse({ ...PAID, versions: FREE.versions }).success
     ).toBe(false);
+  });
+
+  it('needs the noncommercial promise on a free Personal claim (#768)', () => {
+    expect(orderConsentSchema.safeParse(FREE).success).toBe(true);
+    expect(
+      orderConsentSchema.safeParse({ ...FREE, noncommercial: false }).success
+    ).toBe(false);
+    // A paid order makes no such promise, and needs none.
+    expect(
+      orderConsentSchema.safeParse({ ...PAID, noncommercial: false }).success
+    ).toBe(true);
   });
 });

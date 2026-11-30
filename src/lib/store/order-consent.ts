@@ -25,10 +25,16 @@ export const orderConsentSchema = z
     }),
     noncommercial: z.boolean(),
   })
-  // A paid order agrees to the refund policy too.
+  // A paid order agrees to the refund policy too; a free Personal claim
+  // needs the noncommercial promise (#768), which the server will not
+  // record as missing.
   .refine((r) => r.kind !== 'checkout' || r.versions.refund !== undefined, {
     path: ['versions', 'refund'],
     message: 'A paid order records the refund policy version',
+  })
+  .refine((r) => r.kind !== 'free_claim' || r.noncommercial, {
+    path: ['noncommercial'],
+    message: 'A free Personal claim needs the noncommercial promise',
   });
 
 export type OrderConsentInput = z.infer<typeof orderConsentSchema>;
