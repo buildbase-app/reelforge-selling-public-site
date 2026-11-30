@@ -39,6 +39,8 @@ describe('MCP tool catalog', () => {
       expect(source.reference).toBe('docs/public/mcp/tools.md');
       expect(source.commit).toMatch(/^[0-9a-f]{40}$/);
     }
+    // The MCP server's own name, not the repository's (studio issue #619).
+    expect(source.server).toBe('renderweld');
     expect(source.version).toMatch(/^\d+\.\d+\.\d+$/);
     expect(source.fetchedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(toolCatalogSource()).toContain(source.fetchedOn);

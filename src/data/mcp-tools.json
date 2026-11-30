@@ -1,6 +1,6 @@
 {
   "source": {
-    "server": "reelforge-studio",
+    "server": "renderweld",
     "version": "0.1.0",
     "method": "reference",
     "reference": "docs/public/mcp/tools.md",

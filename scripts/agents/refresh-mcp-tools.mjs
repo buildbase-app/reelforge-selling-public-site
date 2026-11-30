@@ -181,6 +181,9 @@ const GROUPS = [
 ];
 
 const STUDIO_REPO = 'buildbase-app/reelforge-studio';
+// The name the MCP server announces (serverInfo.name), not the repository's
+// name: agents see this one (studio issue #619).
+const MCP_SERVER_NAME = 'renderweld';
 const REFERENCE_PATH = 'docs/public/mcp/tools.md';
 const args = process.argv.slice(2);
 const check = args.includes('--check');
@@ -345,7 +348,7 @@ function fromStudioCheckout() {
   return {
     tools: parseReference(readFileSync(file, 'utf8')),
     source: {
-      server: STUDIO_REPO.split('/')[1],
+      server: MCP_SERVER_NAME,
       ...(version ? { version } : {}),
       method: 'reference',
       reference: REFERENCE_PATH,
@@ -379,7 +382,7 @@ async function fromReference() {
   return {
     tools: parseReference(md),
     source: {
-      server: STUDIO_REPO.split('/')[1],
+      server: MCP_SERVER_NAME,
       version: server.version,
       method: 'reference',
       reference: REFERENCE_PATH,
