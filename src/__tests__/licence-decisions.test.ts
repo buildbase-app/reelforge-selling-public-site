@@ -36,7 +36,9 @@ describe('licence wording', () => {
       'A deployment is one RenderWeld database and every server that uses it.';
     // JSX may wrap the sentence over lines; compare with whitespace collapsed.
     expect(GUIDE.replace(/\s+/g, ' ')).toContain(definition);
-    expect(GUIDE).toContain('Each deployment is activated');
+    expect(GUIDE.replace(/\s+/g, ' ')).toContain(
+      'Each deployment is activated'
+    );
     expect(GUIDE).not.toMatch(/Each install/);
     expect(FAQS).toContain(definition);
   });
