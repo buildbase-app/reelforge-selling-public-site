@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed: licence and policy wording (draft, for lawyer review)
+
+- A Commercial licence counts deployments (one database and every server
+  using it), and covers every update within the major version bought.
+- Refunds: 14 days for any reason; upgrading to a higher tier within 12
+  months refunds the lower one.
+- The terms say a paid key keeps working after account deletion, the
+  privacy policy states how long each kind of data is kept, and the Ship or
+  Die script has an end date.
+
 ### Removed: the launch price
 
 - There is no launch price: the home page and /pricing no longer show the
