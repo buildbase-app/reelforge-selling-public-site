@@ -13,6 +13,8 @@ import { siteUrl } from '@/env';
 const supportEmail: string | null =
   process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || null;
 
+import { RENDERWELD_IMAGE } from './image';
+
 const REPO = 'https://github.com/buildbase-app/reelforge-studio';
 
 /**
@@ -57,6 +59,9 @@ export const siteConfig = {
     trademark: `${REPO}/blob/main/TRADEMARK.md`,
     notice: `${REPO}/blob/main/NOTICE`,
   },
+  /** The published Docker image buyers install (src/config/image.ts). */
+  image: RENDERWELD_IMAGE,
+
   /** The canonical text of the licence Personal use is under. */
   polyformNoncommercial:
     'https://polyformproject.org/licenses/noncommercial/1.0.0/',
