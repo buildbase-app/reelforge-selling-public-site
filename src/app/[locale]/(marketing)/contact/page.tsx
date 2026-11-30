@@ -53,6 +53,11 @@ const CHANNELS = [
     about: 'The terms of service, the licences and commercial use.',
   },
   {
+    title: 'Security',
+    email: contact.security,
+    about: 'Found a security problem? Report it privately here.',
+  },
+  {
     title: 'Everything else',
     email: contact.general,
     about: 'Partnerships, press and general questions.',

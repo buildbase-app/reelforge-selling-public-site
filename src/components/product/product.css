@@ -235,6 +235,21 @@ h1.rf-display {
   border-radius: 16px;
 }
 /*
+ * The far layer's clip (studio issue #734): the card's own box. Whatever the
+ * parallax or the viewport does, the frames never draw past the card.
+ */
+.rf-hero-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Without the demo window, the frames' column gets the window's shape, so
+   the clip has a box to draw them in. */
+.rf-hero-art {
+  aspect-ratio: 16 / 9;
+}
+/*
  * The hero's far layer: the mark's two frames (portrait and landscape,
  * sharing a wall, welded at the dot), drawn in the stage's hairline colour
  * behind the demo window. It stays inside the hero card (studio issue

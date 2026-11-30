@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed: cookie banner background
+
+- The cookie banner's first view fills with the page colour in light and
+  dark themes, without depending on the SDK stylesheet's rule to be solid.
+
+### Changed: legal page dates
+
+- Legal pages show their dates in a long format ("Last updated 30 November
+  2026"), and an effective date before it once a page has one. No page has
+  an effective date yet: they are filled in at the lawyer's sign-off.
+
+### Changed: security reports go to security@renderweld.com
+
+- `/security.txt` and `/.well-known/security.txt` give
+  `mailto:security@renderweld.com` as the contact, with
+  `Preferred-Languages: en` and the `/security` page as the policy. llms-full.txt, the contact page
+  and SECURITY.md name the same address; SECURITY.md's scope now names
+  checkout and licence keys.
+
 ### Changed: install from the Docker image only
 
 - The home page and the dashboard's setup guide install RenderWeld from the

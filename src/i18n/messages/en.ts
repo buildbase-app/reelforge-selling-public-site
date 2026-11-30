@@ -68,7 +68,8 @@ const messages: Messages = {
       system: 'System',
     },
     pages: {
-      lastUpdated: 'Last updated:',
+      effective: 'Effective',
+      lastUpdated: 'Last updated',
       draft: 'Draft – pending review',
     },
     redirecting: 'Redirecting...',
