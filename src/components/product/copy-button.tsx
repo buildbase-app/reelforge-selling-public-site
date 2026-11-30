@@ -1,10 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Copy } from '@/components/icons/lite';
+import { AlertCircle, Check, Copy } from '@/components/icons/lite';
+import { toast } from '@/components/feedback/toast-store';
+
+export const COPIED = 'Copied to clipboard';
+export const COPY_FAILED =
+  "Couldn't copy. Your browser blocked it: select the text and copy it yourself.";
 
 /**
- * Copies `text` and says "Copied" for two seconds (announced politely).
+ * Copies `text`, says "Copied" on the button for two seconds and in a
+ * toast (read out), or that copying failed (issue #133).
  * It takes its text colour from where it sits (the stage or the page), with
  * a hairline in the same colour.
  * `goal` and `goalProps` become `data-bb-goal` attributes, which BuildBase
@@ -26,7 +32,7 @@ export function CopyButton({
   goalProps?: Record<string, string>;
   className?: string;
 }) {
-  const [copied, setCopied] = useState(false);
+  const [state, setState] = useState<'idle' | 'copied' | 'failed'>('idle');
   const goalAttrs = goal
     ? Object.fromEntries([
         ['data-bb-goal', goal],
@@ -37,11 +43,13 @@ export function CopyButton({
   async function copy() {
     try {
       await navigator.clipboard.writeText(text);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      setState('copied');
+      toast.success(COPIED);
     } catch {
-      setCopied(false);
+      setState('failed');
+      toast.error(COPY_FAILED);
     }
+    window.setTimeout(() => setState('idle'), 2000);
   }
 
   return (
@@ -52,12 +60,20 @@ export function CopyButton({
       {...goalAttrs}
       className={`inline-flex h-8 items-center gap-1.5 rounded-lg border border-current/20 px-3 text-xs font-medium transition-colors hover:bg-current/10 ${className ?? ''}`}
     >
-      {copied ? (
+      {state === 'copied' ? (
         <Check className="h-3.5 w-3.5" />
+      ) : state === 'failed' ? (
+        <AlertCircle className="h-3.5 w-3.5" />
       ) : (
         <Copy className="h-3.5 w-3.5" />
       )}
-      <span aria-live="polite">{copied ? 'Copied' : label}</span>
+      <span>
+        {state === 'copied'
+          ? 'Copied'
+          : state === 'failed'
+            ? "Couldn't copy"
+            : label}
+      </span>
     </button>
   );
 }

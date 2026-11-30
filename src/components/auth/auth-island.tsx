@@ -3,6 +3,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { clientOnly } from '@/components/client-only';
 import { isAuthCallback } from '@/lib/auth-callback';
+import { markSignInStall } from './sign-in-stall';
 import type { AuthRequest } from './auth-island-sdk';
 
 /**
@@ -45,6 +46,7 @@ export type SignInFailure = 'timeout' | 'error';
  * message or user data. Best effort: a failed report is dropped.
  */
 export function reportSignInFailure(kind: SignInFailure, error?: unknown) {
+  markSignInStall();
   const errorName =
     error instanceof Error ? error.name.slice(0, 64) : undefined;
   try {

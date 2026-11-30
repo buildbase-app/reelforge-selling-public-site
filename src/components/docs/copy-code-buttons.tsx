@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { toast } from '@/components/feedback/toast-store';
 
 /**
  * Wires the Copy buttons that src/lib/docs/markdown.ts puts on every code
@@ -22,6 +23,7 @@ export function CopyCodeButtons({ containerId }: { containerId: string }) {
         await navigator.clipboard.writeText(text.replace(/\n$/, ''));
         button.textContent = 'Copied';
         button.setAttribute('data-copied', '');
+        toast.success('Code copied');
       } catch {
         // No clipboard permission: select the code so the reader can copy it.
         if (code) {
@@ -31,6 +33,9 @@ export function CopyCodeButtons({ containerId }: { containerId: string }) {
           window.getSelection()?.addRange(range);
         }
         button.textContent = 'Selected';
+        toast.info(
+          "Couldn't copy, so the code is selected: press Ctrl+C or ⌘C."
+        );
       }
       window.setTimeout(() => {
         button.textContent = 'Copy';

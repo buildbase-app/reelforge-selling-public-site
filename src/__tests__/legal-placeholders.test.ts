@@ -31,6 +31,8 @@ const PAGES = [
   'about',
   'cookies',
   'licence',
+  'licence-commercial',
+  'licence-personal',
   'privacy',
   'refund',
   'security',

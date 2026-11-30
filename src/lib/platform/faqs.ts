@@ -1,6 +1,15 @@
 import 'server-only';
 import { siteConfig } from '@/config/site';
 import {
+  COMMERCIAL_USE,
+  DEPLOYMENT_DEFINITION,
+  LEGAL_FACTS as F,
+  PRICES,
+  REFUND_RULE,
+  REMOTION_LICENCE,
+  WRONG_CHARGE_RULE,
+} from '@/content/legal-facts';
+import {
   FAQ_COLLECTIONS,
   getFaqs,
   type FaqCollectionKey,
@@ -67,8 +76,7 @@ const Q = {
   delivery: {
     id: 'delivery',
     question: 'What do I get?',
-    answer:
-      'A licence key, shown on your order page and in your receipt email. RenderWeld runs on your own computer or server and your key activates it. There is no hosted service to sign up for.',
+    answer: `A licence key for RenderWeld. ${F.keyDelivery} RenderWeld runs on your own computer or server and your key activates it. There is no hosted service to sign up for.`,
   },
   sourceCode: {
     id: 'source-code',
@@ -78,14 +86,12 @@ const Q = {
   commercialUse: {
     id: 'commercial-use',
     question: 'What counts as commercial use?',
-    answer:
-      'Any use by or for a business, or any use meant to earn money, directly or indirectly. For example: videos for a monetised social account, client or agency work, marketing for a business, use inside a company, or as part of a paid product or service. When in doubt, it is commercial, or [ask us](/contact). Charities, schools, public research and government bodies using it noncommercially can use the free Personal licence.',
+    answer: `${COMMERCIAL_USE} For example: a channel that earns money, client or agency work, portfolio pieces as a freelancer, marketing for a business, use inside a company, or as part of a paid product or service. A personal channel that earns no money, study, and a charity's own videos are not commercial. Charities, schools and universities, public research, public safety or health and environmental protection bodies, and government institutions can use the free Personal licence, however they are funded (PolyForm's "Noncommercial Organizations" section). More examples are on [the licences page](/licence#what-counts-as-commercial-use); if you're not sure, [ask us](/contact).`,
   },
   personalFree: {
     id: 'personal-free',
     question: 'Is the Personal licence free?',
-    answer:
-      'Yes. Create a free account, claim the Personal licence on the [pricing page](/pricing), and your key appears straight away. It covers one deployment, for noncommercial use.',
+    answer: `Yes. ${F.personalKey}`,
   },
   ai: {
     id: 'ai',
@@ -96,14 +102,12 @@ const Q = {
   remotion: {
     id: 'remotion',
     question: 'Do I need a Remotion licence?',
-    answer:
-      'RenderWeld includes Remotion-based templates. Remotion is free for individuals and companies of up to 3 people; larger companies need their own Remotion licence ([remotion.dev/license](https://www.remotion.dev/license)). RenderWeld also includes Motion Canvas, HTML and HyperFrames engines.',
+    answer: `${REMOTION_LICENCE} RenderWeld's Motion Canvas, HTML and HyperFrames engines need no Remotion licence.`,
   },
   refund: {
     id: 'refund',
     question: 'Can I get a refund?',
-    answer:
-      'For a Commercial licence, yes: within 14 days of buying, for any reason, with no questions asked. A duplicate or wrong charge is always refunded. Personal keys are free, so there is nothing to refund. See the [refund policy](/refund) (draft, pending review).',
+    answer: `For a Commercial licence, yes. ${REFUND_RULE} ${WRONG_CHARGE_RULE} A refunded key stops working. Personal keys are free, so there is nothing to refund. See the [refund policy](/refund) (draft, pending review).`,
   },
   contact: {
     id: 'contact',
@@ -155,8 +159,7 @@ const Q = {
   whatIncluded: {
     id: 'included',
     question: 'What does a licence include?',
-    answer:
-      'A licence key that activates the released RenderWeld Docker image. The Personal key is free and for noncommercial use on one deployment; Commercial tiers differ by how many deployments their key allows. A deployment is one RenderWeld database and every server that uses it. What each tier adds is listed on its card, straight from the store. Every tier runs the same code.',
+    answer: `A licence key that activates the released RenderWeld Docker image. The Personal key is free and for noncommercial use on one deployment; Commercial tiers differ by how many deployments their key allows. ${DEPLOYMENT_DEFINITION} What each tier adds is listed on its card, straight from the store. Every tier runs the same code.`,
   },
   otherCosts: {
     id: 'other-costs',
@@ -167,26 +170,22 @@ const Q = {
   online: {
     id: 'online',
     question: 'Do I need to be online?',
-    answer:
-      "Only for a daily licence check. If RenderWeld can't reach our licence server, it keeps working for 14 days. After that, new renders pause until a check succeeds. Your projects and finished videos stay available.",
+    answer: `Only for the licence check. ${F.dailyCheck} ${F.offline}`,
   },
   moveServer: {
     id: 'move-server',
     question: 'Can I move to a new server?',
-    answer:
-      'Yes. Move your database and the activation moves with it. For a fresh install, run `renderweld licence deactivate` on the old one, then activate the new one.',
+    answer: `Yes. ${F.moving}`,
   },
   updates: {
     id: 'updates',
     question: 'How long do I get updates?',
-    answer:
-      'Every release of the major version you bought (every 1.x release for RenderWeld 1). A new major version is a new purchase, discounted for existing buyers. The releases you have keep working.',
+    answer: F.updates,
   },
   seller: {
     id: 'seller',
     question: 'Who is the seller, and do you charge tax?',
-    answer:
-      'Jagodana LLC in Cheyenne, Wyoming, USA. Payments are processed by Stripe. Sales tax or VAT is calculated at checkout from your country and shown before you pay.',
+    answer: `${F.seller} ${PRICES}`,
   },
 } satisfies Record<string, FaqEntry>;
 

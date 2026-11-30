@@ -10,12 +10,18 @@ import type {
   VariantPrice,
 } from '@buildbase/sdk';
 import { Button } from '@/components/ui/button';
+import { BusyLabel } from '@/components/feedback/spinner';
+import {
+  SIGN_IN_DIDNT_OPEN,
+  useSignInStart,
+} from '@/components/auth/use-sign-in-start';
 import { useStoreItems } from './use-store-items';
 import { newCheckoutRef, orderReturnUrl, rememberOrder } from './last-order';
 import { pricingCancelUrl } from './checkout-cancelled';
 import { copy, OfferGrid, type OfferActionProps } from './offer-grid';
 import { FREE_CLAIM_RETURN, wantsFreeClaim } from './free-claim';
-import { NoncommercialConsent } from './noncommercial-consent';
+import { PurchaseConsent } from './purchase-consent';
+import { recordConsent } from './record-consent';
 import { FreeKeyOnce } from './free-key-once';
 import { CheckoutInvoiceDetails } from './invoice-details';
 import { attachPendingBilling } from './order-billing';
@@ -76,9 +82,13 @@ function LiveCatalog() {
  * a way to buy (studio issue #555). The SDK's signed-in Buy button replaces
  * them only once sign-in confirms the visitor.
  *
- * The free licence's button stays disabled until the noncommercial box is
- * ticked (studio issue #768); the tick goes through sign-in on the return
- * address, so the claim back on /pricing runs only with it.
+ * Every button that makes an order stays disabled until its boxes are
+ * ticked (`PurchaseConsent`): the licence, terms and refund policy on a
+ * paid offer (studio issue #565), and on the free licence the licence and
+ * terms and the noncommercial promise (#768). The ticks go through sign-in
+ * on the return address, so the claim back on /pricing runs only with
+ * them. Once the order exists, what was agreed is recorded against it
+ * (`recordConsent`) before the buyer moves on to Stripe or the order page.
  */
 function BuyAction({ item, variant, price, free, label }: OfferActionProps) {
   const { signIn, status } = useSaaSAuth();
@@ -106,23 +116,33 @@ function BuyAction({ item, variant, price, free, label }: OfferActionProps) {
         label={label}
         onStarted={(start: CheckoutStart) => {
           rememberOrder(start.order._id, ref);
-          if (!free) attachPendingBilling(start.order._id);
+          // A free claim completes here (`onComplete`); a paid one is sent
+          // on to Stripe once its consent is recorded.
+          if (free) return;
+          attachPendingBilling(start.order._id);
+          const next = start.url ?? `${origin}${orderPath(start.order._id)}`;
+          void recordConsent(start.order._id, 'checkout').then(() =>
+            window.location.assign(next)
+          );
+          return false;
         }}
         onComplete={(order) => {
           rememberOrder(order._id, ref);
-          window.location.assign(`${origin}${orderPath(order._id)}`);
+          void recordConsent(order._id, 'free_claim').then(() =>
+            window.location.assign(`${origin}${orderPath(order._id)}`)
+          );
         }}
       />
     );
   if (status === 'authenticated') {
     if (!origin) return null;
-    if (!free) return buyButton(false);
     const gated = (
-      <NoncommercialConsent>
+      <PurchaseConsent free={free}>
         {(agreed) => buyButton(!agreed)}
-      </NoncommercialConsent>
+      </PurchaseConsent>
     );
-    // One free key per account; back from "Get it free" with the box
+    if (!free) return gated;
+    // One free key per account; back from "Get it free" with the boxes
     // ticked and no key yet: claim at once.
     return (
       <FreeKeyOnce itemId={item._id} claimRequested={claimRequested}>
@@ -143,30 +163,63 @@ function BuyAction({ item, variant, price, free, label }: OfferActionProps) {
   }
   if (free) {
     return (
-      <NoncommercialConsent>
+      <PurchaseConsent free>
         {(agreed) => (
-          <Button
+          <SignInFirst
             disabled={!agreed}
-            onClick={() =>
+            signIn={() =>
               signIn(
                 origin ? new URL(FREE_CLAIM_RETURN, origin).href : undefined
               )
             }
           >
             {copy.getFree}
-          </Button>
+          </SignInFirst>
         )}
-      </NoncommercialConsent>
+      </PurchaseConsent>
     );
   }
   return (
-    <Button
-      onClick={() =>
+    <SignInFirst
+      signIn={() =>
         signIn(origin ? new URL('/pricing', origin).href : undefined)
       }
     >
       {copy.signInToBuy}
-    </Button>
+    </SignInFirst>
+  );
+}
+
+/**
+ * "Sign in to buy" or "Get it free" while signed out: a spinner from the
+ * press until sign-in opens, and a message if it doesn't (issue #133).
+ */
+function SignInFirst({
+  signIn,
+  disabled,
+  children,
+}: {
+  signIn: () => unknown;
+  disabled?: boolean;
+  children: React.ReactNode;
+}) {
+  const { pending, failed, start } = useSignInStart(signIn);
+  return (
+    <div className="space-y-2">
+      <Button
+        className="relative w-full"
+        disabled={disabled}
+        aria-busy={pending || undefined}
+        onClick={start}
+      >
+        <BusyLabel busy={pending}>{children}</BusyLabel>
+      </Button>
+      {failed ? (
+        <p role="alert" className="text-destructive text-sm">
+          {SIGN_IN_DIDNT_OPEN}
+        </p>
+      ) : null}
+    </div>
   );
 }
 
@@ -174,11 +227,12 @@ const CLAIMING = 'Getting your free key…';
 const CLAIM_FAILED = "Your free key didn't come through. Try again.";
 
 /**
- * Back from "Get it free" with `?claim=personal&noncommercial=yes`, signed
- * in: claims the free licence at once and goes to its order page, so there
- * is no second click here (studio issue #599). `replace`, so Back doesn't
- * land on the claim address again. If the claim is refused, says so and
- * shows the card's usual button (with its tick box) to try again.
+ * Back from "Get it free" with `?claim=personal&terms=yes&noncommercial=yes`,
+ * signed in: claims the free licence at once, records what was ticked
+ * against the new order, and goes to its order page, so there is no second
+ * click here (studio issue #599). `replace`, so Back doesn't land on the
+ * claim address again. If the claim is refused, says so and shows the
+ * card's usual button (with its boxes) to try again.
  */
 function FreeClaim({
   itemId,
@@ -214,8 +268,9 @@ function FreeClaim({
           return;
         }
         rememberOrder(start.order._id, checkoutRef);
-        window.location.replace(
-          start.url ?? `${origin}${orderPath(start.order._id)}`
+        const next = start.url ?? `${origin}${orderPath(start.order._id)}`;
+        return recordConsent(start.order._id, 'free_claim').then(() =>
+          window.location.replace(next)
         );
       })
       .catch(() => setFailed(true));
@@ -251,7 +306,8 @@ function useOrigin(): string | null {
 
 /**
  * True when the address asks to finish the free claim and carries the
- * noncommercial tick (`?claim=personal&noncommercial=yes`).
+ * licence, terms and noncommercial ticks
+ * (`?claim=personal&terms=yes&noncommercial=yes`).
  */
 function useFreeClaimRequested(): boolean {
   return useSyncExternalStore(

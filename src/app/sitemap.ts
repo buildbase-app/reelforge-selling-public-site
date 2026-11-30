@@ -6,6 +6,8 @@ import { getGallery } from '@/lib/gallery';
 import { getPosts } from '@/lib/blog/source';
 import { cookies } from '@/content/pages/cookies';
 import { licence } from '@/content/pages/licence';
+import { licenceCommercial } from '@/content/pages/licence-commercial';
+import { licencePersonal } from '@/content/pages/licence-personal';
 import { privacy } from '@/content/pages/privacy';
 import { refund } from '@/content/pages/refund';
 import { terms } from '@/content/pages/terms';
@@ -52,6 +54,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     privacy.get(defaultLocale),
     terms.get(defaultLocale),
     cookies.get(defaultLocale),
+    licencePersonal.get(defaultLocale),
+    licenceCommercial.get(defaultLocale),
   ]);
 
   const pages: MetadataRoute.Sitemap = [
@@ -104,7 +108,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: url('/feedback'), changeFrequency: 'weekly', priority: 0.5 },
   ];
 
-  const legalPaths = ['/licence', '/refund', '/privacy', '/terms', '/cookies'];
+  const legalPaths = [
+    '/licence',
+    '/refund',
+    '/privacy',
+    '/terms',
+    '/cookies',
+    '/licence/personal',
+    '/licence/commercial',
+  ];
   const legalPages: MetadataRoute.Sitemap = legalPaths.map((path, i) => ({
     url: url(path),
     lastModified: toIso(legal[i]?.lastUpdated),

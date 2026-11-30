@@ -3,7 +3,7 @@
 import { FileText } from 'lucide-react';
 import type { BuyerOrderView, HoldingView } from '@buildbase/sdk';
 import { Button } from '@/components/ui/button';
-import { downloadPdf } from '@/lib/pdf/simple-pdf';
+import { savePdf } from '@/components/feedback/download';
 import type { BillingDetails } from '@/lib/store/billing-details';
 import { editionOfHolding } from '@/lib/store/edition';
 import { licenceCertificatePdf } from '@/lib/store/licence-certificate';
@@ -48,14 +48,16 @@ export function LicenceCertificates({
             variant="outline"
             disabled={loading}
             onClick={() =>
-              downloadPdf(
-                licenceCertificatePdf({
-                  order,
-                  holding,
-                  edition: editionOfHolding(holding.itemId, items),
-                  billing,
-                }),
-                `RenderWeld-licence-certificate-${order._id}${keys.length > 1 ? `-${i + 1}` : ''}.pdf`
+              savePdf(
+                () =>
+                  licenceCertificatePdf({
+                    order,
+                    holding,
+                    edition: editionOfHolding(holding.itemId, items),
+                    billing,
+                  }),
+                `RenderWeld-licence-certificate-${order._id}${keys.length > 1 ? `-${i + 1}` : ''}.pdf`,
+                'Licence certificate'
               )
             }
           >

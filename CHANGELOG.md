@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added: loading, error and success feedback
+
+- Toasts say when something worked ("Copied to clipboard", "Invoice details
+  saved", "Invoice downloaded") or failed, with "Try again" where it helps.
+  Errors are read out at once and stay until closed.
+- Back from sign-in, "Signing you in…" shows until the session is known,
+  then "You're signed in.", or "Sign-in didn't finish" (never longer than
+  20 seconds). The dashboard no longer sends a visitor to /signin while a
+  sign-in is still finishing.
+- Sign-in buttons, "Sign in to buy", "Get it free", Save, Load more and the
+  contact form show a spinner while they work. Sign-out says it is signing
+  out, lands on the home page with "You're signed out.", or says it failed.
+- Invoice details that can't be loaded say so, with "Try again".
+
+### Changed: one entry per licence on the licences page
+
+- /dashboard/licences lists keys per licence ("RenderWeld Personal",
+  "RenderWeld Commercial"), not per order, with one "Getting started" block
+  naming `RENDERWELD_LICENCE_KEY`. Every key has the same card, and revoked
+  or expired keys are folded away below the working ones.
+
 ### Fixed: cookie banner background
 
 - The cookie banner's first view fills with the page colour in light and

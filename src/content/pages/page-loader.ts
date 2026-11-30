@@ -30,7 +30,8 @@ export interface LegalPageContent extends LocalizedDoc {
   seoDescription?: string;
   /**
    * `YYYY-MM-DD` the page takes effect. Left unset until the owner fills it
-   * in at the lawyer's sign-off; nothing is shown while it is unset.
+   * in at the lawyer's sign-off; while it is unset a draft says it is not
+   * yet in effect, and a reviewed page shows only the last-updated date.
    */
   effectiveDate?: string;
   /** `YYYY-MM-DD`. */

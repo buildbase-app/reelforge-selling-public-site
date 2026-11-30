@@ -417,6 +417,22 @@ html:has(.rf-consent) body::after {
     height: 8rem;
   }
 }
+/* Toasts sit above the cookie banner while it is up, not under it
+   (issue #133). */
+html:has(.rf-consent) [data-toasts] {
+  bottom: 11rem;
+}
+@media (width >= 40rem) {
+  html:has(.rf-consent) [data-toasts] {
+    bottom: 8rem;
+  }
+}
+/* A sign-in that never left the page (10 seconds, then "Sign-in didn't
+   start"): the SDK's full-screen "Redirecting..." layer would stay over the
+   page and take every click, so it goes (issue #133). */
+:root[data-sign-in-stalled] .bb-fs-loader {
+  display: none !important;
+}
 /* Here --ring is a triplet, so the site-wide ring is drawn from it. */
 .rf-consent :focus-visible {
   outline: 2px solid hsl(var(--ring));

@@ -1,16 +1,36 @@
 import { companyAddressLine, siteConfig } from '@/config/site';
+import {
+  ACCOUNT_DELETION,
+  LEGAL_FACTS as F,
+  PRICES,
+  supportLink,
+} from '@/content/legal-facts';
+import { LEGAL_VERSIONS } from '@/content/legal-versions';
 import type { LegalPageContent } from '../page-loader';
 
 const { company, contact } = siteConfig;
 
-/** The terms page, English. The body is Markdown, rendered on the server. */
+/**
+ * The terms page, English. The body is Markdown, rendered on the server.
+ *
+ * OWNER: set `effectiveDate` (YYYY-MM-DD) when the reviewed terms are
+ * published; until then the page says it is not yet in effect.
+ *
+ * LAWYER: section 4 points to /security for testing permission, but that
+ * page only says how to report a vulnerability; it grants no testing
+ * permission (no safe-harbour wording) yet (studio issue #717).
+ *
+ * LAWYER: section 10 caps liability for a paid licence at the price paid
+ * (the Commercial License's cap) and keeps the 12-month / 100 US dollar cap
+ * for other claims; confirm the two caps.
+ */
 const page: LegalPageContent = {
   locale: 'en',
   heroEyebrow: 'Legal',
   heroTitle: 'Terms of service',
   heroDescription:
     'The terms for using this website, your account and the store. Draft, pending review.',
-  lastUpdated: '2026-11-30',
+  lastUpdated: LEGAL_VERSIONS.terms,
   pendingReview: true,
   body: `These terms are an agreement between you and **${company.legalName}** ("we", "us"), ${companyAddressLine}, which develops, maintains and sells RenderWeld. They cover this website, your account on it, and buying from the store. By creating an account, claiming a licence key or buying, you agree to them. If you use RenderWeld for an organisation, you agree for that organisation and confirm you may do so.
 
@@ -19,21 +39,23 @@ What you may do with the RenderWeld software itself is set by its [licences](/li
 ## 1. Your account
 
 - Give accurate details and keep them up to date.
-- Keep your sign-in secure. You are responsible for what happens under your account; tell us at once at [${contact.support}](mailto:${contact.support}) if you think someone else has used it.
+- Keep your sign-in secure. You are responsible for what happens under your account; tell us at once at ${supportLink} if you think someone else has used it.
 - One person per account. You must be at least 16, and old enough to enter a contract where you live.
-- You can delete your account at any time by emailing [${contact.privacy}](mailto:${contact.privacy}). Deleting your account doesn't end a licence you paid for. Your keys keep working where they're activated, but you can no longer see them or free an activation. Save your key and order number first.
+- You can delete your account at any time by emailing [${contact.privacy}](mailto:${contact.privacy}). ${ACCOUNT_DELETION}
+- If you bought without an account, there is no account to delete. Your licence and key stay valid; your key is in your receipt email and on your order page, and you reach us with your order number.
 
 ## 2. Licence keys and the software
 
 - RenderWeld is **source-available**: anyone may read its code, and the [licences](/licence) say who may run it and how. The free Personal licence is for noncommercial use only; any commercial use needs a paid Commercial licence.
-- Licence keys are issued to the buyer named on the order, whether or not they have an account. Do not share, sell, publish or transfer a key, and do not use a free Personal key for commercial work.
-- Do not move, disable, circumvent or remove the licence-key check, in the released images or in a modified copy.
+- Licence keys are issued to the buyer named on the order, whether or not they have an account. ${F.sharing} Do not use a free Personal key for commercial work.
+- ${F.bypass}
 - RenderWeld runs on your own machine or server. You are responsible for that machine, for backups, and for any third-party services you connect to it (AI providers, storage, voice services), which are governed by their own terms.
 
 ## 3. Buying
 
-- Prices are shown on the [pricing page](/pricing) before you pay, with any tax added at checkout. Payments are processed by Stripe.
-- A Commercial licence is a one-time purchase for the tier you choose. It is delivered as a licence key in your account as soon as the payment succeeds.
+- ${PRICES}
+- Each payment gets a receipt by email. If you enter billing details at checkout (a company name, billing address or VAT ID), we issue an invoice with them.
+- A Commercial licence is a one-time purchase for the tier you choose. ${F.keyDelivery}
 - Refunds follow the [refund policy](/refund). Nothing in these terms limits the rights you have as a consumer where you live.
 - We may change prices for future purchases; a change never affects a licence you already bought.
 
@@ -42,7 +64,7 @@ What you may do with the RenderWeld software itself is set by its [licences](/li
 When you use this website, your account and our services, do not:
 
 - break the law, or infringe anyone's intellectual property, privacy or other rights;
-- try to get into accounts, data or systems that are not yours, or probe, scan or test our systems for weaknesses except as our [security.txt](/security.txt) allows;
+- try to get into accounts, data or systems that are not yours, or probe, scan or test our systems for weaknesses except as our [security page](/security) allows;
 - overload, disrupt or attack the site, or scrape it in ways that ignore its robots rules or rate limits;
 - abuse free offers, for example by creating many accounts to claim many free keys;
 - send spam, phishing or malware through anything we run, or impersonate anyone;
@@ -62,7 +84,7 @@ RenderWeld's code, documentation and this website are owned by ${company.legalNa
 
 ## 7. Third-party services and software
 
-The store runs on BuildBase (accounts, orders, licence keys, content), Stripe (payments) and Cloudflare (hosting). RenderWeld includes third-party components under their own licences, including Remotion, which has its own licence terms for larger companies; the [licences page](/licence) explains this. We are not responsible for services we do not run.
+${F.buildbase} BuildBase handles accounts, orders, licence keys and content, Stripe handles payments, and Cloudflare hosts the site. RenderWeld includes third-party components under their own licences. Remotion is not included in the official image and is not covered by either RenderWeld licence; the [licences page](/licence#third-party-software) explains this. We are not responsible for services we do not run.
 
 ## 8. Availability and changes
 
@@ -74,7 +96,7 @@ Except as the law requires and as your licence says, the website, the services a
 
 ## 10. Limitation of liability
 
-To the extent the law allows, ${company.legalName} is not liable for indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue, data or goodwill. Our total liability for any claim about the website, the services or RenderWeld is limited to the greater of what you paid us in the 12 months before the claim and 100 US dollars. These limits do not apply where the law does not allow them, for example for fraud, or for death or personal injury caused by negligence.
+To the extent the law allows, ${company.legalName} is not liable for indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue, data or goodwill. For a paid RenderWeld licence: ${F.liabilityCap} For any other claim about the website or the services, our total liability is limited to the greater of what you paid us in the 12 months before the claim and 100 US dollars. These limits do not apply where the law does not allow them, for example for fraud, or for death or personal injury caused by negligence.
 
 ## 11. Ending this agreement
 
@@ -82,7 +104,7 @@ You can stop using the site and delete your account at any time; a licence you p
 
 ## 12. Governing law and disputes
 
-These terms are governed by the laws of the State of Wyoming, United States, without regard to its conflict-of-law rules, and disputes are resolved in the state or federal courts located in Wyoming. If you are a consumer, you also keep the protection of the mandatory laws of the country where you live and may bring a claim there.
+${F.courts} As a consumer you may also bring a claim in the courts where you live.
 
 ## 13. Changes to these terms
 
@@ -90,7 +112,7 @@ When we change these terms we update the date at the top. If a change is signifi
 
 ## 14. Contact
 
-Questions about these terms or the licences: [${contact.legal}](mailto:${contact.legal}). ${company.legalName}, ${companyAddressLine}.
+Questions about these terms or the licences: [${contact.legal}](mailto:${contact.legal}). ${F.support} ${F.seller}
 `,
 };
 

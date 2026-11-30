@@ -1,6 +1,7 @@
 'use client';
 
 import '@/lib/zod-jitless';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
@@ -25,6 +26,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarSeparator,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import {
   DropdownMenu,
@@ -41,6 +43,12 @@ import {
   WhenAuthenticated,
 } from '@buildbase/sdk/react';
 import { LanguageSwitcher } from './language-switcher';
+import {
+  setSignOutFailed,
+  setSigningOut,
+  SIGNED_OUT_PARAM,
+} from './auth/sign-in-return';
+import { dismissToast, toast } from './feedback/toast-store';
 import { BrandLogo } from './brand-logo';
 
 type NavKey = 'licences' | 'setup';
@@ -83,11 +91,76 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
   );
 }
 
+/**
+ * Whether this browser's session is really over: the site's session cookie
+ * is gone (the store answers no session id). A failed read counts as not
+ * over, so a sign-out that didn't finish is never reported as done.
+ */
+async function sessionEnded(): Promise<boolean> {
+  try {
+    await fetch('/api/auth/signout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}',
+    });
+    const res = await fetch('/api/auth/session', { cache: 'no-store' });
+    if (!res.ok) return false;
+    const body = (await res.json()) as { sessionId?: unknown };
+    return !body?.sessionId;
+  } catch {
+    return false;
+  }
+}
+
 export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
   const pathname = usePathname();
   const { user, signOut, openWorkspaceSettings } = useSaaSAuth();
   const { workspaces } = useSaaSWorkspaces();
+  const { setOpenMobile } = useSidebar();
   const t = useTranslations('common');
+  const [signingOut, setBusy] = useState(false);
+  // A ref, so the toast's retry (made by an earlier render) sees it too.
+  const busy = useRef(false);
+
+  // Says it is signing out, then lands on the home page with "You're signed
+  // out." (issue #133); a failure says so, with a retry.
+  const handleSignOut = async () => {
+    if (busy.current) return;
+    busy.current = true;
+    setBusy(true);
+    setSigningOut(true);
+    const id = toast.loading('Signing you out…');
+    try {
+      await signOut();
+    } catch {
+      // Checked below: what counts is whether the session is gone.
+    }
+    if (await sessionEnded()) {
+      window.location.assign(`/?${SIGNED_OUT_PARAM}=1`);
+      return;
+    }
+    // The SDK may say signed out while the site's cookie stays (its
+    // sign-out call failed): say so, and stay put rather than start a new
+    // sign-in from /signin (DashboardLayoutClient).
+    busy.current = false;
+    setBusy(false);
+    setSignOutFailed();
+    dismissToast(id);
+    toast.error("You're still signed in: signing out didn't finish.", {
+      action: { label: 'Try again', onClick: () => void handleSignOut() },
+    });
+  };
+
+  // On a phone the sidebar is a sheet over the page. Close it once a page is
+  // picked, and before the account window opens, so neither is left under it.
+  useEffect(() => {
+    setOpenMobile(false);
+  }, [pathname, setOpenMobile]);
+
+  const openAccount = () => {
+    setOpenMobile(false);
+    openWorkspaceSettings('profile');
+  };
 
   const getInitials = (name?: string) => {
     if (!name) return 'U';
@@ -174,7 +247,7 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
                 <SidebarMenuButton
                   tooltip={t('nav.account')}
                   className="h-9"
-                  onClick={() => openWorkspaceSettings('profile')}
+                  onClick={openAccount}
                 >
                   <UserCircle />
                   <span>{t('nav.account')}</span>
@@ -216,14 +289,18 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
                 align="start"
                 sideOffset={4}
               >
-                <DropdownMenuItem
-                  onClick={() => openWorkspaceSettings('profile')}
-                >
+                <DropdownMenuItem onClick={openAccount}>
                   <User className="mr-2 h-4 w-4" />
                   {t('nav.profile')}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={signOut}>
+                <DropdownMenuItem
+                  disabled={signingOut}
+                  onSelect={(event) => {
+                    event.preventDefault();
+                    void handleSignOut();
+                  }}
+                >
                   <LogOut className="mr-2 h-4 w-4" />
                   {t('buttons.signOut')}
                 </DropdownMenuItem>

@@ -55,7 +55,7 @@ export const PAGES: PageEntry[] = [
     title: 'Licences',
     path: '/licence',
     summary:
-      'Summary of the two licences: Personal (PolyForm Noncommercial 1.0.0) and the RenderWeld Commercial License (draft), with the trademark policy.',
+      'Summary of the two licences: Personal (PolyForm Noncommercial 1.0.0) and the RenderWeld Commercial License (draft), with the trademark policy. Full texts: /licence/personal and /licence/commercial.',
   },
   {
     title: 'Blog',
