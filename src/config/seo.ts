@@ -32,10 +32,8 @@ export const seoConfig = {
     legalName: siteConfig.company.legalName as string,
     description: siteConfig.description,
     tagline: 'Agents write the manifest. RenderWeld renders the video.',
-    /** The product's public, source-available repository. */
-    repository: siteConfig.repo.url,
     /** Licensing overview (Personal: PolyForm Noncommercial; Commercial). */
-    license: siteConfig.repo.licensing,
+    license: `${siteUrl.replace(/\/$/, '')}/licence`,
     url: siteUrl,
     /** Path relative to public/ or absolute URL. Used for Organization JSON-LD. */
     logo: '/logo.png',

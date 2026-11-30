@@ -59,7 +59,6 @@ describe('footer seller line', () => {
     );
     for (const label of [
       'Connect your agent',
-      'Source code',
       'Licence terms',
       'Privacy policy',
       'Terms of service',
@@ -69,6 +68,9 @@ describe('footer seller line', () => {
       expect(screen.getByRole('link', { name: label })).toBeInTheDocument();
     for (const href of ['/gallery', '/blog', '/changelog'])
       expect(document.querySelector(`a[href="${href}"]`)).toBeNull();
+    // Buyers install the Docker image: the footer never points at the source.
+    expect(screen.queryByRole('link', { name: 'Source code' })).toBeNull();
+    expect(document.querySelector('a[href*="github.com"]')).toBeNull();
   });
 
   it('shows the Dashboard link only to signed-in visitors (studio issue #700)', async () => {

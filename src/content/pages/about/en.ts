@@ -1,7 +1,7 @@
 import { companyAddressLine, siteConfig } from '@/config/site';
 import type { LegalPageContent } from '../page-loader';
 
-const { company, contact, repo } = siteConfig;
+const { company, contact } = siteConfig;
 
 /** The about page, English. The body is Markdown, rendered on the server. */
 const page: LegalPageContent = {
@@ -24,7 +24,7 @@ RenderWeld is developed and maintained by ${company.maintainer} at **${company.l
 
 - **It runs on your machine.** You install RenderWeld on your own computer or server. Your videos, prompts, projects and API keys stay there; the only thing sent to us is a licence-key check.
 - **Your agent does the work.** Any MCP client can drive it, and the REST API covers the same ground, so the videos come from the tools you already use.
-- **The code is public.** Anyone can read the source on [GitHub](${repo.url}). The free Personal licence covers noncommercial use; commercial use needs a one-time Commercial licence. The [licences page](/licence) explains both.
+- **One Docker image you run yourself.** The free Personal licence covers noncommercial use; commercial use needs a one-time Commercial licence. The [licences page](/licence) explains both.
 
 ## How this site is built
 

@@ -53,7 +53,6 @@ const messages: Messages = {
         terms: 'Terms of service',
         cookies: 'Cookie policy',
         cookieSettings: 'Cookie settings',
-        github: 'Source code',
       },
     },
     language: {

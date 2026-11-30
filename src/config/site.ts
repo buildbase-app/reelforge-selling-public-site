@@ -1,4 +1,5 @@
 import { siteUrl } from '@/env';
+import { RENDERWELD_IMAGE } from './image';
 
 /**
  * Store identity: the one place that says what this site is. Everything
@@ -12,8 +13,6 @@ import { siteUrl } from '@/env';
  */
 const supportEmail: string | null =
   process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || null;
-
-const REPO = 'https://github.com/buildbase-app/reelforge-studio';
 
 /**
  * The company that develops, maintains and sells RenderWeld (founder decision
@@ -43,20 +42,9 @@ export const siteConfig = {
   description:
     'RenderWeld: a source-available video renderer that your AI agent drives over REST and MCP (any MCP client; tested with Claude Code). Self-host it on your own machine or a cloud server you run. The agent writes the manifest; RenderWeld renders it with Remotion, Motion Canvas, HTML and HyperFrames at any size and frame rate, to MP4, ProRes MOV, WebM, GIF, PNG sequences or audio. Free for personal use; one-time Commercial licence.',
   url: siteUrl,
-  /**
-   * The product's public source repository (source-available under the
-   * PolyForm Noncommercial License 1.0.0 plus a paid Commercial licence;
-   * always say "source-available") and the licensing documents in it.
-   * Founder decision 2026-11-21.
-   */
-  repo: {
-    url: REPO,
-    licensing: `${REPO}/blob/main/LICENSING.md`,
-    license: `${REPO}/blob/main/LICENSE.md`,
-    commercialLicense: `${REPO}/blob/main/COMMERCIAL-LICENSE.md`,
-    trademark: `${REPO}/blob/main/TRADEMARK.md`,
-    notice: `${REPO}/blob/main/NOTICE`,
-  },
+  /** The published Docker image buyers install (src/config/image.ts). */
+  image: RENDERWELD_IMAGE,
+
   /** The canonical text of the licence Personal use is under. */
   polyformNoncommercial:
     'https://polyformproject.org/licenses/noncommercial/1.0.0/',
