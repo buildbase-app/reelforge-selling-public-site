@@ -125,39 +125,10 @@ describe('buildOffers', () => {
     expect(buildOffers([], 'https://x.test/pricing')).toEqual([]);
   });
 
-  it('says until when a paid launch price applies, and only during the launch', () => {
+  it('gives no offer an end date: there is no launch price (D4)', () => {
     const paid = toPublicItem(serverItem())!;
-    const during = buildOffers(
-      [paid],
-      'https://x.test/pricing',
-      new Date('2026-12-01T00:00:00Z')
-    );
-    expect(during[0]).toMatchObject({ priceValidUntil: '2026-12-16' });
-    const after = buildOffers(
-      [paid],
-      'https://x.test/pricing',
-      new Date('2026-12-17T00:00:00Z')
-    );
-    expect(after[0]).not.toHaveProperty('priceValidUntil');
-  });
-
-  it('gives a free offer no end date', () => {
-    const free = toPublicItem(
-      serverItem({
-        variants: [
-          {
-            id: 'personal',
-            prices: [{ id: 'free', currency: 'usd', mode: 'free' }],
-            stock: { mode: 'none' },
-          },
-        ],
-      })
-    )!;
-    const [offer] = buildOffers(
-      [free],
-      'https://x.test/pricing',
-      new Date('2026-12-01T00:00:00Z')
-    );
+    const [offer] = buildOffers([paid], 'https://x.test/pricing');
+    expect(offer).toBeDefined();
     expect(offer).not.toHaveProperty('priceValidUntil');
   });
 

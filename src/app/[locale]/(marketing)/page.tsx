@@ -9,8 +9,6 @@ import {
 import { PRICING_SUBTITLE_KEY } from '@/lib/store/sale-copy';
 import { RemotionNotice } from '@/components/remotion-notice';
 import { AnnouncementBar } from '@/components/content/announcement-bar';
-import { LaunchPriceNote } from '@/components/content/launch-price-note';
-import { paidCommercialOnSale } from '@/lib/store/launch';
 import { FaqSection } from '@/components/help/faq-section';
 import { FAQJsonLd, SoftwareApplicationJsonLd } from '@/components/seo/json-ld';
 import { AgentTabs } from '@/components/product/agent-tabs';
@@ -136,10 +134,6 @@ export default async function HomePage({ params }: HomePageProps) {
           </p>
         </div>
         <LitePricingCatalog serverItems={serverItems} headingLevel={3} />
-        <LaunchPriceNote
-          className="mt-6"
-          onSale={paidCommercialOnSale(store)}
-        />
         <RemotionNotice className="mx-auto mt-10 max-w-3xl" />
         <p className="mt-8 text-center text-sm">
           <Link href="/licence" className="rf-link underline">
