@@ -4,8 +4,6 @@ import { PricingCatalog } from '@/components/store/pricing-catalog';
 import { CheckoutCancelledNote } from '@/components/store/checkout-cancelled';
 import { RemotionNotice } from '@/components/remotion-notice';
 import { LicenceGuide } from '@/components/store/licence-guide';
-import { LaunchPriceNote } from '@/components/content/launch-price-note';
-import { paidCommercialOnSale } from '@/lib/store/launch';
 import { FaqSection } from '@/components/help/faq-section';
 import {
   BreadcrumbJsonLd,
@@ -92,10 +90,6 @@ export default async function PricingPageRoute({ params }: PricingPageProps) {
         </div>
         <CheckoutCancelledNote />
         <PricingCatalog serverItems={serverItems} />
-        <LaunchPriceNote
-          className="mt-6"
-          onSale={paidCommercialOnSale(store)}
-        />
         <LicenceGuide className="mx-auto mt-10 max-w-4xl" />
         <RemotionNotice className="mx-auto mt-10 max-w-3xl" />
         <p className="text-muted-foreground max-w-measure mx-auto mt-6 text-center text-sm">

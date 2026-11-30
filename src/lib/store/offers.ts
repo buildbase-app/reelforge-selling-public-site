@@ -1,5 +1,4 @@
 import type { PublicItemView } from '@buildbase/sdk';
-import { isLaunchPriceActive, LAUNCH_PRICE_ENDS_AT } from './launch';
 
 /**
  * schema.org `Offer`s from the store's published items, one per variant with
@@ -7,9 +6,9 @@ import { isLaunchPriceActive, LAUNCH_PRICE_ENDS_AT } from './launch';
  * in schema.org. A pay-what-you-want price is listed at its minimum, and only
  * when it has one.
  *
- * While the launch price lasts, a paid offer says until when
- * (`priceValidUntil`, from the one end-date setting in launch.ts). A variant
- * whose counted stock has run out is `SoldOut`, not `InStock` (studio
+ * There is no launch price, so no offer carries an end date
+ * (`priceValidUntil`; decision D4 in studio issue #530's decisions). A
+ * variant whose counted stock has run out is `SoldOut`, not `InStock` (studio
  * issue #563).
  */
 
@@ -19,8 +18,6 @@ export interface SchemaOffer {
   price: string;
   priceCurrency: string;
   availability: string;
-  /** `YYYY-MM-DD`: the last day this price applies. */
-  priceValidUntil?: string;
   url: string;
 }
 
@@ -54,13 +51,9 @@ function decimal(minor: number, currency: string): string {
 
 export function buildOffers(
   items: PublicItemView[],
-  url: string,
-  now: Date = new Date()
+  url: string
 ): SchemaOffer[] {
   const offers: SchemaOffer[] = [];
-  const validUntil = isLaunchPriceActive(now)
-    ? LAUNCH_PRICE_ENDS_AT.toISOString().slice(0, 10)
-    : undefined;
   for (const item of items) {
     for (const variant of item.variants) {
       const price = variant.prices.find((p) => !p.retired);
@@ -76,7 +69,6 @@ export function buildOffers(
         price: decimal(minor, price.currency),
         priceCurrency: price.currency.toUpperCase(),
         availability: availability(variant),
-        ...(validUntil && minor > 0 && { priceValidUntil: validUntil }),
         url,
       });
     }
