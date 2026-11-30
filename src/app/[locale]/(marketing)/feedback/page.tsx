@@ -21,8 +21,7 @@ interface FeedbackPageProps {
 }
 
 const TITLE = 'Feedback';
-const DESCRIPTION =
-  'Suggest a feature or a reel template for RenderWeld, and see what is planned, in progress and shipped.';
+const DESCRIPTION = 'Suggest a feature or a reel template for RenderWeld.';
 
 export async function generateMetadata({
   params,
@@ -65,18 +64,19 @@ export default async function FeedbackPage({ params }: FeedbackPageProps) {
       </p>
 
       <div className="mt-10 space-y-6">
-        <section
-          aria-labelledby="roadmap"
-          className="bg-card rounded-xl border p-6"
-        >
-          <h2
-            id="roadmap"
-            className="flex items-center gap-2 text-lg font-semibold"
+        {/* The roadmap shows only once it has items (studio issue #638). */}
+        {hasRoadmap && (
+          <section
+            aria-labelledby="roadmap"
+            className="bg-card rounded-xl border p-6"
           >
-            <MapIcon className="text-muted-foreground h-5 w-5" aria-hidden />
-            Roadmap
-          </h2>
-          {hasRoadmap ? (
+            <h2
+              id="roadmap"
+              className="flex items-center gap-2 text-lg font-semibold"
+            >
+              <MapIcon className="text-muted-foreground h-5 w-5" aria-hidden />
+              Roadmap
+            </h2>
             <div className="mt-4 space-y-6">
               {ROADMAP_STATUSES.filter((s) => roadmap[s].length > 0).map(
                 (status) => (
@@ -100,16 +100,8 @@ export default async function FeedbackPage({ params }: FeedbackPageProps) {
                 )
               )}
             </div>
-          ) : (
-            <p className="text-muted-foreground mt-2">
-              Nothing is on the public roadmap yet. Shipped work is in the{' '}
-              <Link href="/changelog" className="text-foreground underline">
-                changelog
-              </Link>
-              .
-            </p>
-          )}
-        </section>
+          </section>
+        )}
 
         <section className="bg-card rounded-xl border p-6">
           <h2 className="flex items-center gap-2 text-lg font-semibold">

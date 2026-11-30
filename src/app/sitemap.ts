@@ -75,18 +75,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
-    {
-      url: url('/blog'),
-      lastModified: toIso(posts[0]?.updated ?? posts[0]?.date),
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: url('/changelog'),
-      lastModified: toIso(entries[0]?.updated ?? entries[0]?.date),
-      changeFrequency: 'weekly',
-      priority: 0.6,
-    },
+    // Blog and Changelog are left out while they have no posts (studio
+    // issue #638), like the gallery above.
+    ...(posts.length > 0
+      ? [
+          {
+            url: url('/blog'),
+            lastModified: toIso(posts[0]?.updated ?? posts[0]?.date),
+            changeFrequency: 'weekly' as const,
+            priority: 0.7,
+          },
+        ]
+      : []),
+    ...(entries.length > 0
+      ? [
+          {
+            url: url('/changelog'),
+            lastModified: toIso(entries[0]?.updated ?? entries[0]?.date),
+            changeFrequency: 'weekly' as const,
+            priority: 0.6,
+          },
+        ]
+      : []),
     { url: url('/about'), changeFrequency: 'monthly', priority: 0.5 },
     { url: url('/security'), changeFrequency: 'monthly', priority: 0.4 },
     { url: url('/methods'), changeFrequency: 'monthly', priority: 0.3 },

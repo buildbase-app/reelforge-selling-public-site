@@ -235,6 +235,17 @@ describe('markdown twins and llms sections', () => {
     expect(md).not.toContain('Previous:');
   });
 
+  it('names RenderWeld, not "the studio", in the index twin (studio issue #625)', async () => {
+    const twin = await import('@/lib/docs/twin');
+    const src = (await import('node:fs')).readFileSync(
+      'src/lib/docs/twin.ts',
+      'utf8'
+    );
+    expect(twin).toBeTruthy();
+    expect(src).toContain('Published from the RenderWeld repository');
+    expect(src).not.toMatch(/Published from the studio/);
+  });
+
   it('builds the index twin and the llms sections from the nav', () => {
     expect(docsIndexTwin(nav, base)).toContain(
       '## Quick start\n\n- [Quick start](https://reelforge.example/docs/start/quick-start): Run it.'
