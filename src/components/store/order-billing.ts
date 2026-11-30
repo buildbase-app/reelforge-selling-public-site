@@ -57,16 +57,26 @@ export async function saveOrderBilling(
 export function useOrderBilling(orderId: string) {
   const [details, setDetails] = useState<BillingDetails | null>(null);
   const [loading, setLoading] = useState(true);
+  // A failed read is said, with a retry (issue #133), not shown as "none".
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let live = true;
+    setLoading(true);
+    setLoadFailed(false);
     fetchOrderBilling(orderId)
       .then((d) => live && setDetails(d))
-      .catch(() => live && setDetails(null))
+      .catch(() => {
+        if (!live) return;
+        setDetails(null);
+        setLoadFailed(true);
+      })
       .finally(() => live && setLoading(false));
     return () => {
       live = false;
     };
-  }, [orderId]);
+  }, [orderId, attempt]);
+  const retry = useCallback(() => setAttempt((n) => n + 1), []);
   const save = useCallback(
     async (next: BillingDetails) => {
       const saved = await saveOrderBilling(orderId, next);
@@ -75,7 +85,7 @@ export function useOrderBilling(orderId: string) {
     },
     [orderId]
   );
-  return { details, loading, save };
+  return { details, loading, loadFailed, retry, save };
 }
 
 /*

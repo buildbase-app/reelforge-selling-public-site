@@ -41,6 +41,8 @@ import {
   WhenAuthenticated,
 } from '@buildbase/sdk/react';
 import { LanguageSwitcher } from './language-switcher';
+import { setSigningOut, SIGNED_OUT_PARAM } from './auth/sign-in-return';
+import { dismissToast, toast } from './feedback/toast-store';
 import { BrandLogo } from './brand-logo';
 
 type NavKey = 'licences' | 'setup';
@@ -65,6 +67,27 @@ const items: NavItem[] = [
 
 function NavLink({ item, active }: { item: NavItem; active: boolean }) {
   const t = useTranslations('common');
+  const [signingOut, setBusy] = useState(false);
+
+  // Says it is signing out, then lands on the home page with "You're signed
+  // out." (issue #133); a failure says so, with a retry.
+  const handleSignOut = async () => {
+    if (signingOut) return;
+    setBusy(true);
+    setSigningOut(true);
+    const id = toast.loading('Signing you out…');
+    try {
+      await signOut();
+      window.location.assign(`/?${SIGNED_OUT_PARAM}=1`);
+    } catch {
+      setSigningOut(false);
+      setBusy(false);
+      dismissToast(id);
+      toast.error("You're still signed in: signing out didn't work.", {
+        action: { label: 'Try again', onClick: () => void handleSignOut() },
+      });
+    }
+  };
   const title = t(`nav.${item.navKey}`);
   return (
     <SidebarMenuItem>
@@ -223,7 +246,13 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
                   {t('nav.profile')}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={signOut}>
+                <DropdownMenuItem
+                  disabled={signingOut}
+                  onSelect={(event) => {
+                    event.preventDefault();
+                    void handleSignOut();
+                  }}
+                >
                   <LogOut className="mr-2 h-4 w-4" />
                   {t('buttons.signOut')}
                 </DropdownMenuItem>

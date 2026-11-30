@@ -21,9 +21,23 @@ import {
 import { AppSidebar } from '@/components/app-sidebar';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Separator } from '@/components/ui/separator';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Spinner } from '@/components/feedback/spinner';
+import { isSigningOut } from '@/components/auth/sign-in-return';
 import { WebMcpTools } from '@/components/agents/web-mcp-tools';
 import { notificationLinkTarget } from '@/lib/security/safe-link';
+
+/**
+ * The SDK is still finding out who the visitor is: loading a stored
+ * session, or finishing a sign-in on the way back from BuildBase. Neither
+ * means signed out, so neither sends the visitor to /signin (issue #133).
+ */
+export function isAuthPending(status: string): boolean {
+  return (
+    status === 'loading' ||
+    status === 'authenticating' ||
+    status === 'redirecting'
+  );
+}
 
 /** /signin with `next` set to the page the visitor was on. */
 export function signInPath(location: { pathname: string; search: string }) {
@@ -45,19 +59,23 @@ export function DashboardLayoutClient({
 
   // Signed out: off to sign in, then back to this page (studio issue #598).
   // `replace`, so Back doesn't return to a page that only redirects.
+  // Signing out goes to the home page instead (AppSidebar), not to a
+  // /signin that would start a sign-in again.
   useEffect(() => {
-    if (status !== 'loading' && !isAuthenticated) {
+    if (!isAuthPending(status) && !isAuthenticated && !isSigningOut()) {
       localeRouter.replace(signInPath(window.location));
     }
   }, [isAuthenticated, status, localeRouter]);
 
-  if (status === 'loading') {
+  if (isAuthPending(status)) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <Skeleton className="h-12 w-12 rounded-full" />
-          <Skeleton className="h-4 w-32" />
-        </div>
+      <div
+        role="status"
+        data-auth-pending={status}
+        className="text-muted-foreground flex min-h-screen items-center justify-center gap-2 text-sm"
+      >
+        <Spinner />
+        {status === 'loading' ? 'Loading your dashboard…' : 'Signing you in…'}
       </div>
     );
   }

@@ -10,6 +10,11 @@ import type {
   VariantPrice,
 } from '@buildbase/sdk';
 import { Button } from '@/components/ui/button';
+import { BusyLabel } from '@/components/feedback/spinner';
+import {
+  SIGN_IN_DIDNT_OPEN,
+  useSignInStart,
+} from '@/components/auth/use-sign-in-start';
 import { useStoreItems } from './use-store-items';
 import { newCheckoutRef, orderReturnUrl, rememberOrder } from './last-order';
 import { pricingCancelUrl } from './checkout-cancelled';
@@ -139,28 +144,61 @@ function BuyAction({ item, variant, price, free, label }: OfferActionProps) {
     return (
       <NoncommercialConsent>
         {(agreed) => (
-          <Button
+          <SignInFirst
             disabled={!agreed}
-            onClick={() =>
+            signIn={() =>
               signIn(
                 origin ? new URL(FREE_CLAIM_RETURN, origin).href : undefined
               )
             }
           >
             {copy.getFree}
-          </Button>
+          </SignInFirst>
         )}
       </NoncommercialConsent>
     );
   }
   return (
-    <Button
-      onClick={() =>
+    <SignInFirst
+      signIn={() =>
         signIn(origin ? new URL('/pricing', origin).href : undefined)
       }
     >
       {copy.signInToBuy}
-    </Button>
+    </SignInFirst>
+  );
+}
+
+/**
+ * "Sign in to buy" or "Get it free" while signed out: a spinner from the
+ * press until sign-in opens, and a message if it doesn't (issue #133).
+ */
+function SignInFirst({
+  signIn,
+  disabled,
+  children,
+}: {
+  signIn: () => unknown;
+  disabled?: boolean;
+  children: React.ReactNode;
+}) {
+  const { pending, failed, start } = useSignInStart(signIn);
+  return (
+    <div className="space-y-2">
+      <Button
+        className="relative w-full"
+        disabled={disabled}
+        aria-busy={pending || undefined}
+        onClick={start}
+      >
+        <BusyLabel busy={pending}>{children}</BusyLabel>
+      </Button>
+      {failed ? (
+        <p role="alert" className="text-destructive text-sm">
+          {SIGN_IN_DIDNT_OPEN}
+        </p>
+      ) : null}
+    </div>
   );
 }
 

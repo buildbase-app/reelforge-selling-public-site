@@ -14,6 +14,7 @@ import {
   readSessionId,
 } from '@/components/auth/token-exchange';
 import { SignInUnfinished } from '@/components/auth/sign-in-unfinished';
+import { SignInReturnWatcher } from '@/components/auth/sign-in-return-watcher';
 
 const config = {
   serverUrl: env.NEXT_PUBLIC_BUILDBASE_SERVER_URL,
@@ -146,6 +147,7 @@ export function SaaSProvider({
       }}
     >
       <SignInUnfinished />
+      <SignInReturnWatcher />
       {children}
     </SaaSOSProvider>
   );

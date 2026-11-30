@@ -60,16 +60,44 @@ export function OrderHoldings({
   guestOrder?: { orderId: string; token: string } | null;
 }) {
   const { items, loading } = useStoreItems();
+  // The seller's "Getting started" message is shown once, as the site's
+  // own setup pointer (issue #133): its text lives in the store's catalog
+  // and can name an old setting.
+  const hasMessage = holdings.some((h) => h.kind === 'message');
   return (
     <div className="space-y-4">
-      {holdings.map((h) => (
-        <HoldingBlock
-          key={h._id}
-          holding={h}
-          guestOrder={guestOrder}
-          edition={keyEdition(h, items, loading)}
-        />
-      ))}
+      {hasMessage && <GettingStarted />}
+      {holdings
+        .filter((h) => h.kind !== 'message')
+        .map((h) => (
+          <HoldingBlock
+            key={h._id}
+            holding={h}
+            guestOrder={guestOrder}
+            edition={keyEdition(h, items, loading)}
+          />
+        ))}
+    </div>
+  );
+}
+
+/**
+ * One setup pointer, in place of a "Getting started" message per order
+ * (issue #133). The steps themselves are on /dashboard/setup.
+ */
+export function GettingStarted() {
+  return (
+    <div data-getting-started="" className="bg-card rounded-lg border p-4">
+      <p className="font-medium">Getting started</p>
+      <p className="text-muted-foreground mt-1 text-sm">
+        Start the RenderWeld Docker image with{' '}
+        <code className="font-mono text-xs">RENDERWELD_LICENCE_KEY</code> set
+        to your key, make an API key, and connect your AI assistant.{' '}
+        <Link href="/dashboard/setup" className="text-foreground underline">
+          Set up RenderWeld
+        </Link>{' '}
+        has every step.
+      </p>
     </div>
   );
 }
@@ -134,7 +162,8 @@ export function GuestFreeInstall({ orderId }: { orderId: string }) {
   );
 }
 
-function HoldingBlock({
+/** One holding in the layout its kind takes: files, a key card, or text. */
+export function HoldingBlock({
   holding,
   guestOrder,
   edition,
@@ -147,13 +176,9 @@ function HoldingBlock({
   if (available && holding.kind === 'file') {
     return <HoldingFiles holding={holding} guestOrder={guestOrder ?? null} />;
   }
-  if (available && holding.kind === 'license_key') {
+  if (holding.kind === 'license_key') {
     return (
-      <div className="space-y-3">
-        {edition && <LicenceEdition edition={edition} />}
-        <HoldingKeys holding={holding} canRemove={!guestOrder} />
-        {guestOrder && <GuestFreeInstall orderId={guestOrder.orderId} />}
-      </div>
+      <KeyCard holding={holding} edition={edition} guestOrder={guestOrder} />
     );
   }
   const text =
@@ -191,6 +216,72 @@ function HoldingBlock({
           From {new Date(holding.availableFrom).toLocaleDateString()}
         </p>
       )}
+    </div>
+  );
+}
+
+/** Why a key that is not available can't be used. */
+const INACTIVE_NOTE: Record<HoldingView['state'], string> = {
+  available: '',
+  not_yet: 'This key is not available yet.',
+  expired: 'This key has expired and no longer works.',
+  revoked: 'This key was revoked and no longer works.',
+};
+
+/**
+ * Every licence key in one layout (issue #133): its title, licence and
+ * state on one line, then the key with its copy button and activations
+ * (BuildBase's `HoldingKeys`) while it works, or why it doesn't. `orderLink`
+ * names the order it came from, on pages that list keys from many orders.
+ * `reminder` false leaves the noncommercial reminder to the page, which
+ * shows it once per licence.
+ */
+export function KeyCard({
+  holding,
+  edition,
+  guestOrder,
+  orderLink,
+  reminder = true,
+}: {
+  holding: HoldingView;
+  edition: KeyEdition | null;
+  guestOrder?: { orderId: string; token: string } | null;
+  orderLink?: React.ReactNode;
+  reminder?: boolean;
+}) {
+  const available = holding.state === 'available';
+  return (
+    <div
+      data-key-card={holding.state}
+      className="bg-card space-y-3 rounded-lg border p-4"
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <p className="font-medium">{holding.title ?? 'Licence key'}</p>
+        <Badge variant={available ? 'default' : 'secondary'}>
+          {STATE_LABEL[holding.state] ?? holding.state}
+        </Badge>
+        {orderLink ? (
+          <span className="text-muted-foreground ms-auto text-xs">
+            {orderLink}
+          </span>
+        ) : null}
+      </div>
+      {edition && (reminder || edition === 'unknown') ? (
+        <LicenceEdition edition={edition} />
+      ) : null}
+      {available ? (
+        <HoldingKeys holding={holding} title={null} canRemove={!guestOrder} />
+      ) : (
+        <p className="text-muted-foreground text-sm">
+          {INACTIVE_NOTE[holding.state]}
+          {holding.availableFrom && holding.state === 'not_yet'
+            ? ` It opens on ${new Date(holding.availableFrom).toLocaleDateString()}.`
+            : ''}
+        </p>
+      )}
+      {available && guestOrder ? (
+        <GuestFreeInstall orderId={guestOrder.orderId} />
+      ) : null}
     </div>
   );
 }

@@ -29,6 +29,7 @@ vi.mock('@/components/agents/web-mcp-tools', () => ({
   WebMcpTools: () => null,
 }));
 
+import { setSigningOut } from '@/components/auth/sign-in-return';
 import {
   DashboardLayoutClient,
   signInPath,
@@ -69,6 +70,23 @@ describe('dashboard, signed out', () => {
     auth.status = 'loading';
     show();
     expect(replace).not.toHaveBeenCalled();
+  });
+
+  it('waits while a sign-in is finishing, back from BuildBase', () => {
+    auth.status = 'authenticating';
+    const { getByRole } = show();
+    expect(replace).not.toHaveBeenCalled();
+    expect(getByRole('status').textContent).toContain('Signing you in');
+  });
+
+  it('does not start a sign-in again while signing out', () => {
+    setSigningOut(true);
+    try {
+      show();
+      expect(replace).not.toHaveBeenCalled();
+    } finally {
+      setSigningOut(false);
+    }
   });
 
   it('stays put when signed in', () => {
