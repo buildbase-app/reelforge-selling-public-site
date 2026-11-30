@@ -4,7 +4,8 @@ import { companyAddressLine, siteConfig } from '@/config/site';
 /**
  * Who sold the order and how its total is made up, on the order page that
  * serves as the receipt (studio issue #576). The seller is the company in
- * src/config/site.ts. The amounts come from the order: subtotal, any
+ * src/config/site.ts, with its tax number when NEXT_PUBLIC_SELLER_TAX_ID is
+ * set. The amounts come from the order: subtotal, any
  * discount, the tax the platform reports, and the total. A line the
  * platform doesn't report (an older platform with no `tax`) is left out
  * rather than shown as zero.
@@ -15,6 +16,11 @@ export function ReceiptSeller() {
       <p className="text-muted-foreground">Sold by</p>
       <p className="font-medium">{siteConfig.company.legalName}</p>
       <p className="text-muted-foreground">{companyAddressLine}</p>
+      {siteConfig.company.taxId && (
+        <p className="text-muted-foreground">
+          Tax number: {siteConfig.company.taxId}
+        </p>
+      )}
     </div>
   );
 }

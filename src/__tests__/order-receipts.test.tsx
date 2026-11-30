@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { BuyerOrderView } from '@buildbase/sdk';
@@ -347,6 +347,34 @@ describe('the order page as the receipt', () => {
     vi.unstubAllGlobals();
   });
 
+  it('shows an invoice number and downloads the invoice as a PDF (studio issue #576)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify({ details: null })))
+    );
+    const created: Blob[] = [];
+    const createObjectURL = vi.fn((blob: Blob) => {
+      created.push(blob);
+      return 'blob:invoice';
+    });
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL }));
+    const click = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => {});
+    orders.one = order();
+    render(<OrderView id="order_studio" />);
+    expect(screen.getByTestId('invoice-number')).toHaveTextContent(
+      'RW-2026-ORDER_STUDIO'
+    );
+    fireEvent.click(
+      await screen.findByRole('button', { name: /Download invoice \(PDF\)/ })
+    );
+    expect(created[0].type).toBe('application/pdf');
+    expect(click).toHaveBeenCalled();
+    click.mockRestore();
+    vi.unstubAllGlobals();
+  });
+
   it('offers no company details on a free order', async () => {
     vi.stubGlobal(
       'fetch',
@@ -357,6 +385,10 @@ describe('the order page as the receipt', () => {
     await screen.findByText(/This page is your receipt/);
     expect(
       screen.queryByRole('button', { name: 'Add invoice details' })
+    ).toBeNull();
+    expect(screen.queryByTestId('invoice-number')).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: /Download invoice/ })
     ).toBeNull();
     vi.unstubAllGlobals();
   });

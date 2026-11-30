@@ -3,7 +3,14 @@
 import '@/lib/zod-jitless';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { CheckCircle2, Clock, Loader2, Printer, XCircle } from 'lucide-react';
+import {
+  CheckCircle2,
+  Clock,
+  Download,
+  Loader2,
+  Printer,
+  XCircle,
+} from 'lucide-react';
 import {
   useHoldings,
   useMyOrder,
@@ -25,6 +32,9 @@ import { recallOrder } from './last-order';
 import { ORDER_STATUS as STATUS } from './order-status';
 import { useOrderBilling } from './order-billing';
 import { OrderInvoiceDetails } from './invoice-details';
+import { invoiceNumber, invoicePdf } from '@/lib/store/invoice';
+import { downloadPdf } from '@/lib/pdf/simple-pdf';
+import type { BillingDetails } from '@/lib/store/billing-details';
 
 /**
  * One order, for the signed-in buyer only, under /dashboard (the proxy
@@ -185,6 +195,14 @@ function OrderLayout({
         <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-[10rem_1fr]">
           <dt className="text-muted-foreground">Order number</dt>
           <dd className="font-mono">{order._id}</dd>
+          {invoiced(order) && (
+            <>
+              <dt className="text-muted-foreground">Invoice number</dt>
+              <dd className="font-mono" data-testid="invoice-number">
+                {invoiceNumber(order)}
+              </dd>
+            </>
+          )}
           {order.paidAt && (
             <>
               <dt className="text-muted-foreground">Paid</dt>
@@ -228,12 +246,20 @@ function OrderLayout({
             <ReceiptSeller />
           </div>
         )}
-        {order.paidAt && order.total > 0 && (
+        {invoiced(order) && (
           <div className="mt-4 border-t pt-4">
             <OrderInvoiceDetails {...billing} />
           </div>
         )}
-        {order.paidAt && <Receipt />}
+        {order.paidAt && (
+          <Receipt
+            invoice={
+              invoiced(order) && !billing.loading
+                ? { order, billing: billing.details }
+                : null
+            }
+          />
+        )}
       </section>
 
       {holdings.length > 0 && (
@@ -274,6 +300,15 @@ function OrderLayout({
       </section>
     </div>
   );
+}
+
+/**
+ * A paid order with something to pay gets an invoice: a number, the
+ * buyer's company details and a PDF (studio issues #568, #576). A free
+ * claim keeps the receipt only.
+ */
+function invoiced(order: BuyerOrderView): boolean {
+  return !!order.paidAt && order.total > 0;
 }
 
 /** The order delivered a licence key the buyer can use now. */
@@ -339,8 +374,13 @@ export function maskEmail(email: string): string {
  * BuildBase gives a buyer no Stripe receipt link for a one-time order (the
  * order read has none; asked upstream, studio issue #100), so this page is
  * the receipt: it prints, and opens only after sign-in (studio issue #258).
+ * A paid order also downloads as an invoice PDF (studio issue #576).
  */
-function Receipt() {
+function Receipt({
+  invoice,
+}: {
+  invoice: { order: BuyerOrderView; billing: BillingDetails | null } | null;
+}) {
   return (
     <div className="mt-4 flex flex-col gap-3 border-t pt-4 text-sm sm:flex-row sm:items-center sm:justify-between">
       <p className="text-muted-foreground">
@@ -351,15 +391,26 @@ function Receipt() {
         </Link>
         .
       </p>
-      <Button
-        variant="outline"
-        size="sm"
-        className="shrink-0 print:hidden"
-        onClick={() => window.print()}
-      >
-        <Printer className="h-4 w-4" aria-hidden />
-        Print or save as PDF
-      </Button>
+      <div className="flex shrink-0 flex-wrap gap-2 print:hidden">
+        {invoice && (
+          <Button
+            size="sm"
+            onClick={() =>
+              downloadPdf(
+                invoicePdf(invoice.order, invoice.billing),
+                `RenderWeld-invoice-${invoiceNumber(invoice.order)}.pdf`
+              )
+            }
+          >
+            <Download className="h-4 w-4" aria-hidden />
+            Download invoice (PDF)
+          </Button>
+        )}
+        <Button variant="outline" size="sm" onClick={() => window.print()}>
+          <Printer className="h-4 w-4" aria-hidden />
+          Print or save as PDF
+        </Button>
+      </div>
     </div>
   );
 }

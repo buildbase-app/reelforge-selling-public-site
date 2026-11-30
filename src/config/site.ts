@@ -15,6 +15,15 @@ const supportEmail: string | null =
   process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || null;
 
 /**
+ * The seller's tax number printed on invoices (NEXT_PUBLIC_SELLER_TAX_ID,
+ * inlined at build time), for example a VAT registration number. Unset until
+ * the owner sets it: invoices then show no seller tax number. Never hard-code
+ * a guess here.
+ */
+const sellerTaxId: string | null =
+  process.env.NEXT_PUBLIC_SELLER_TAX_ID?.trim() || null;
+
+/**
  * The company that develops, maintains and sells RenderWeld (founder decision
  * 2026-11-27). The legal pages, the contact page and the Organization JSON-LD
  * read it from here.
@@ -31,6 +40,8 @@ const company = {
     country: 'US',
     countryName: 'United States',
   },
+  /** Tax number for invoices, or null when NEXT_PUBLIC_SELLER_TAX_ID is unset. */
+  taxId: sellerTaxId,
 } as const;
 
 /** The postal address on one line, for pages and machine-readable files. */
