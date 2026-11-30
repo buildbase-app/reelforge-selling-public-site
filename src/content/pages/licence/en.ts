@@ -13,7 +13,7 @@ const page: LegalPageContent = {
   seoTitle: 'Licences',
   seoDescription:
     'RenderWeld is source-available. Free for noncommercial use under the PolyForm Noncommercial License 1.0.0; any commercial use needs the RenderWeld Commercial License. Summary, draft pending review.',
-  lastUpdated: '2026-11-27',
+  lastUpdated: '2026-11-30',
   pendingReview: true,
   body: `RenderWeld is **source-available**: anyone can read its code on [GitHub](https://github.com/buildbase-app/reelforge-studio). It is developed, maintained and licensed by **${company.legalName}**. What you may do with it depends on how you use it. This page summarises the two licences; the full texts in the repository are what apply. Nothing here is legal advice.
 
@@ -44,18 +44,18 @@ In short:
 
 Between **${company.legalName}** and the person or organisation that buys a Commercial licence. In short:
 
-1. **Grant.** While your licence is valid, a non-exclusive, non-transferable licence to install, run and modify RenderWeld for your own commercial purposes, on up to the number of instances (servers, machines or containers) your licence key allows.
-2. **Licence key.** Each running instance activates with your RenderWeld licence key. You must not move, change, disable, circumvent or remove the licence-key check.
+1. **Grant.** While your licence is valid, a non-exclusive, non-transferable licence to install, run and modify RenderWeld for your own commercial purposes, on up to the number of deployments your licence key allows. A deployment is one RenderWeld database and every server, machine or container that uses it.
+2. **Licence key.** Each deployment activates with your RenderWeld licence key. You must not move, change, disable, circumvent or remove the licence-key check.
 3. **Not permitted.** Selling, reselling, sublicensing, renting, lending or redistributing RenderWeld or a modified copy, in source or binary form; offering it, or a product that substantially provides its functionality, to others as a hosted, managed or embedded service; using it to build a competing product; removing copyright, licence or trademark notices.
 4. **Your content.** The videos and projects you make are yours.
 5. **Modifications.** You may modify RenderWeld for your own use; modifications stay under the same limits.
-6. **Updates.** Included for **12 months** from purchase unless your plan says otherwise; after that, the version you have keeps working.
+6. **Updates.** Every release of the **major version you bought** (every 1.x release for RenderWeld 1). A new major version is a new purchase, discounted for existing buyers. The releases you have keep working.
 7. **Third-party software** keeps its own licences, including Remotion's (see below).
 8. **Termination.** If you breach the licence and do not fix it within 30 days of written notice, it ends and you must stop using RenderWeld. Refunds follow the [refund policy](/refund).
 9. **No warranty.** Provided as is; liability is limited to what you paid for the licence, to the extent the law allows.
 10. **Governing law.** The laws of the State of Wyoming, United States, with the courts of Wyoming, as in the [terms of service](/terms).
 
-Commercial licences are sold on the [pricing page](/pricing), one-time, in tiers that differ by how many servers the key allows. Every tier runs the same code.
+Commercial licences are sold on the [pricing page](/pricing), one-time, in tiers that differ by how many deployments the key allows. Every tier runs the same code. To cover more deployments, buy the higher tier within 12 months and email us your order number. We refund the lower tier in full, and its key stops working.
 
 ## What counts as commercial use
 

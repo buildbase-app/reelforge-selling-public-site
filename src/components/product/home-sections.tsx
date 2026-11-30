@@ -970,7 +970,7 @@ const STAYS = [
   'Installations never talk to each other: no shared cache, relay or peer discovery.',
 ];
 const LEAVES = [
-  'The licence check: your key and a random instance id, at start and once a day.',
+  'The licence check: your key and a random deployment id, at start and once a day.',
   'ElevenLabs, when you set its key and your agent asks for a voice. Speech-to-text with faster-whisper runs on your server.',
   'Web addresses you ask it to fetch: https only, private networks refused.',
   'Your storage bucket, database, queue, webhooks or OpenTelemetry collector, if you set one up.',

@@ -13,7 +13,7 @@ const page: LegalPageContent = {
   seoTitle: 'Refund policy',
   seoDescription:
     'The refund policy for RenderWeld, the self-hosted video renderer. Draft pending review.',
-  lastUpdated: '2026-11-28',
+  lastUpdated: '2026-11-30',
   pendingReview: true,
   body: `This policy applies to paid purchases from this store, such as a RenderWeld Commercial licence, sold by **${company.legalName}**. It sits alongside the [terms of service](/terms).
 
@@ -23,20 +23,17 @@ The Personal licence key is free: nothing is paid, so there is nothing to refund
 
 ## When you can get a refund
 
-You can ask for a full refund within **14 days** of your purchase when both of these are true:
+You can get a full refund within **14 days** of your purchase, for any reason, with no questions asked.
 
-1. RenderWeld does not run on a supported system, as listed in the install documentation at the time you bought it; and
-2. our support cannot make it run within a reasonable time after you report the problem with the details we ask for (your system, the steps you followed and the error you see).
+A charge you did not make, or a duplicate or wrong charge, is refunded in full at any time.
 
-A charge you did not make, or a duplicate charge for the same order, is always refunded in full.
+## Upgrading to a higher tier
 
-## Optional services
-
-Installation and support services bought on top are refunded in full if we have not started the work, and for the part not yet delivered once we have.
+To cover more deployments, buy the higher tier within 12 months and email us your order number. We refund the lower tier in full, and its key stops working.
 
 ## How to ask
 
-Email [${contact.support}](mailto:${contact.support}) with your order number (it is on your order page and in your receipt) and a description of the problem. We reply within a few working days and, once a refund is approved, issue it straight away.
+Email [${contact.support}](mailto:${contact.support}) with your order number (it is on your order page and in your receipt). You don't need to give a reason. We reply within a few working days and, once a refund is approved, issue it straight away.
 
 ## What happens after a refund
 
