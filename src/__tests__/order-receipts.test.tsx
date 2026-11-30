@@ -188,11 +188,9 @@ describe('Licences > Orders and receipts', () => {
     );
   });
 
-  it('is named "Orders and receipts", and its invoice copy no longer mentions plans', () => {
-    expect(en.common.nav.invoices).toBe('Orders and receipts');
-    expect(en.invoices.title).toBe('Orders and receipts');
-    expect(en.invoices.card.empty).not.toMatch(/plan/i);
-    expect(JSON.stringify(en.invoices)).not.toMatch(/subscribe/i);
+  it('its copy no longer mentions plans or subscriptions', () => {
+    expect(en.invoices.orders.title).toBe('Orders');
+    expect(JSON.stringify(en.invoices)).not.toMatch(/plan|subscri/i);
   });
 });
 

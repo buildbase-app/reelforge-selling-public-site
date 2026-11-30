@@ -16,7 +16,7 @@
         {
           "name": "get_capabilities",
           "title": "Get server capabilities",
-          "summary": "Start here. Returns what this RenderWeld server can do right now: installed engines (and whether each can render on this machine), templates, themes, media providers (configured...",
+          "summary": "Start here. Returns what this RenderWeld server can do right now.",
           "readOnly": true
         },
         {
@@ -58,7 +58,7 @@
         {
           "name": "list_providers",
           "title": "List media providers",
-          "summary": "Media providers (TTS, ...) installed on this server, whether each is configured for your workspace, where its settings come from (settingsFrom: \"workspace\" = your workspace's ow...",
+          "summary": "Media providers (TTS, ...) installed on this server, whether each is configured for your workspace.",
           "readOnly": true
         }
       ]
@@ -130,7 +130,7 @@
         {
           "name": "validate_project",
           "title": "Validate a project",
-          "summary": "Full validation report: errors (block rendering) and warnings (e.g. missing licence, rounding of durationSeconds, caption quality rules), plus a summary (scenes, total frames, d...",
+          "summary": "Full validation report: errors (block rendering) and warnings (e.g. missing licence, rounding of durationSeconds, caption quality rules).",
           "readOnly": true
         }
       ]
@@ -148,7 +148,7 @@
         {
           "name": "create_theme",
           "title": "Create a theme",
-          "summary": "Creates a reusable brand theme. tokens needs colors {background, surface, text, mutedText, accent, accent2} as #rrggbb and fontFamily (a CSS font-family list); optional headingW...",
+          "summary": "Creates a reusable brand theme.",
           "readOnly": false
         },
         {
@@ -172,13 +172,13 @@
         {
           "name": "add_asset_from_url",
           "title": "Import an asset from a URL",
-          "summary": "Downloads an image, audio, video or font from a public https URL into the server asset store (size-limited, private networks refused, type checked from the bytes) and, with proj...",
+          "summary": "Downloads an image, audio, video or font from a public https URL into the server asset store (size-limited, private networks refused, type checked from the bytes) and, with projectId, adds it to the project as assetId.",
           "readOnly": false
         },
         {
           "name": "upload_asset",
           "title": "Upload an asset (base64)",
-          "summary": "Uploads a small file you already have (image incl.",
+          "summary": "Uploads a small file you already have (image incl. SVG, audio, video, font) as base64, for example a logo or generated audio.",
           "readOnly": false
         },
         {
@@ -220,19 +220,19 @@
         {
           "name": "get_captions",
           "title": "Get captions for review",
-          "summary": "Returns the captions of a project (projectId) or of a finished render (renderId): for every language (BCP 47; the primary one first) the caption cues ({ start, end, text } in se...",
+          "summary": "Returns the captions of a project (projectId) or of a finished render (renderId).",
           "readOnly": true
         },
         {
           "name": "update_captions",
           "title": "Edit or approve captions",
-          "summary": "Edits the captions of a project with an optimistic-concurrency check: pass the etag from get_captions (refused with captions_conflict if anything changed since; read again and s...",
+          "summary": "Edits the captions of a project with an optimistic-concurrency check.",
           "readOnly": false
         },
         {
           "name": "transcribe_captions",
           "title": "Transcribe the voice-over (speech-to-text)",
-          "summary": "Runs the server's local speech-to-text (faster-whisper, when installed: get_capabilities captions.stt.available) on the project's voice track and stores the word timings on it;...",
+          "summary": "Runs the server's local speech-to-text (faster-whisper, when installed: get_capabilities captions.stt.available) on the project's voice track and stores the word timings on it.",
           "readOnly": false
         }
       ]
@@ -244,13 +244,13 @@
         {
           "name": "preview_scene",
           "title": "Render a quick preview",
-          "summary": "Starts a low-resolution preview render (default 1/3 size) of one scene, or of the whole project when sceneId is omitted; with variant, at that output variant's size and platform...",
+          "summary": "Starts a low-resolution preview render (default 1/3 size) of one scene, or of the whole project when sceneId is omitted.",
           "readOnly": false
         },
         {
           "name": "plan_render",
           "title": "Plan a render (estimate before rendering)",
-          "summary": "Before render_project: what the same call would render (each output with its size, frames, length and format; every variant when the project has variants and no variant is given...",
+          "summary": "Before render_project: what the same call would render (each output with its size, frames, length and format; every variant when the project has variants and no variant is given).",
           "readOnly": true
         },
         {
@@ -268,13 +268,13 @@
         {
           "name": "get_job",
           "title": "Get job status",
-          "summary": "Status of a render/preview job: queued, running (with progress stage and fraction), succeeded (result has renderId and output URLs), failed (error with code and stage) or cancel...",
+          "summary": "Status of a render/preview job.",
           "readOnly": true
         },
         {
           "name": "list_jobs",
           "title": "List jobs",
-          "summary": "Lists render and preview jobs, optionally only those of one project (projectId) and/or the units and the join of one fanned-out render (parentId: the render job's id; each unit...",
+          "summary": "Lists render and preview jobs, optionally only those of one project (projectId) and/or the units and the join of one fanned-out render (parentId: the render job's id; each unit renders one scene).",
           "readOnly": true
         },
         {
@@ -298,13 +298,13 @@
         {
           "name": "get_render_output",
           "title": "Get a render output",
-          "summary": "Returns the output of a finished render: format, codec, alpha, file and contentType (final.mp4 by default; final.mov, final.webm, final.gif, frames.zip, final.m4a or final.wav f...",
+          "summary": "Returns the output of a finished render.",
           "readOnly": true
         },
         {
           "name": "get_frames",
           "title": "Look at frames of a render",
-          "summary": "Stills of exact frames of a finished render or preview, so you can SEE what you made before calling it done: one labelled contact sheet (default) or one image per frame, taken f...",
+          "summary": "Stills of exact frames of a finished render or preview, so you can SEE what you made before calling it done.",
           "readOnly": true
         },
         {
@@ -322,7 +322,7 @@
         {
           "name": "get_analytics_summary",
           "title": "Get render analytics",
-          "summary": "Aggregates for a time range (default: the last 30 days by UTC day; at most 90 days, or 7 days with bucket \"hour\"): render and preview jobs per bucket by status (succeeded, faile...",
+          "summary": "Aggregates for a time range (default: the last 30 days by UTC day; at most 90 days, or 7 days with bucket \"hour\").",
           "readOnly": true
         }
       ]
@@ -340,25 +340,25 @@
         {
           "name": "get_config",
           "title": "Get the server configuration (owner)",
-          "summary": "Returns every server setting with its effective value and where it comes from: source \"default\", \"file\" (RENDERWELD_CONFIG), \"env\" (origin names the variable) or \"runtime\" (set w...",
+          "summary": "Returns every server setting with its effective value and where it comes from.",
           "readOnly": true
         },
         {
           "name": "update_config",
           "title": "Change runtime settings (owner)",
-          "summary": "Changes runtime settings at once and stores them in the database (they survive restarts and override the config file and environment). settings maps dotted keys from get_config...",
+          "summary": "Changes runtime settings at once and stores them in the database (they survive restarts and override the config file and environment).",
           "readOnly": false
         },
         {
           "name": "get_licence",
           "title": "Get the licence status",
-          "summary": "Returns the licence status of this server: status \"valid\" (full use), \"grace\" (the licence server is unreachable; renders keep working until graceUntil), \"invalid\" (renders and...",
+          "summary": "Returns the licence status of this server.",
           "readOnly": true
         },
         {
           "name": "activate_licence",
           "title": "Set and activate the licence key (owner)",
-          "summary": "Stores the licence key (encrypted; needs RENDERWELD_SECRET_KEY on the server) and activates it for this server with the licence server, then returns the status (see get_licence).",
+          "summary": "Stores the licence key (encrypted; needs REELFORGE_SECRET_KEY on the server) and activates it for this server with the licence server, then returns the status (see get_licence).",
           "readOnly": false
         },
         {
@@ -370,19 +370,19 @@
         {
           "name": "get_storage",
           "title": "Get storage driver, usage and health (owner)",
-          "summary": "Returns where asset and render files are stored: driver (\"local\", \"s3\", \"azure\", \"gcs\"), location (bucket/container, endpoint, prefix, credential source; never secrets), how dow...",
+          "summary": "Returns where asset and render files are stored.",
           "readOnly": true
         },
         {
           "name": "run_storage_cleanup",
           "title": "Apply the storage retention policy now (owner)",
-          "summary": "Deletes renders the retention policy no longer keeps (older than storage.retention.renderDays; the newest keepLastRendersPerProject of each project and renders of running jobs a...",
+          "summary": "Deletes renders the retention policy no longer keeps (older than storage.retention.renderDays; the newest keepLastRendersPerProject of each project and renders of running jobs are always kept).",
           "readOnly": false
         },
         {
           "name": "list_keys",
           "title": "List API keys (admin)",
-          "summary": "Lists API keys: id, name, scopes, prefix, status (active, expired, revoked), created, last used, expiry, limits, quotas, IP allowlist and, after a rotation, until when the old s...",
+          "summary": "Lists API keys: id, name, scopes, prefix, status (active, expired, revoked), created, last used, expiry, limits, quotas.",
           "readOnly": true
         },
         {
@@ -394,7 +394,7 @@
         {
           "name": "create_key",
           "title": "Create an API key (admin)",
-          "summary": "Creates an API key in this key's workspace with the given scopes (read, write, render, approve, admin; owner only from an owner key) and optional expiry, per-key rate limit, ren...",
+          "summary": "Creates an API key in this key's workspace with the given scopes (read, write, render, approve, admin; owner only from an owner key) and optional expiry, per-key rate limit.",
           "readOnly": false
         },
         {
@@ -406,7 +406,7 @@
         {
           "name": "rotate_key",
           "title": "Rotate an API key (admin)",
-          "summary": "Gives a key a new secret (returned once) and keeps the old secret working for graceHours (default: the server setting keys.rotationGraceHours, 24 h), so clients can switch witho...",
+          "summary": "Gives a key a new secret (returned once) and keeps the old secret working for graceHours (default: the server setting keys.rotationGraceHours, 24 h).",
           "readOnly": false
         },
         {
@@ -424,7 +424,7 @@
         {
           "name": "list_audit_events",
           "title": "Read the audit log (admin)",
-          "summary": "The audit trail, newest first: who (API key id and name), action (e.g. \"key.rotate\", \"project.create\", \"config.update\"), target, result (success, failure, denied), client IP, us...",
+          "summary": "The audit trail, newest first.",
           "readOnly": true
         }
       ]
@@ -436,7 +436,7 @@
         {
           "name": "get_workspace",
           "title": "Get this key's workspace",
-          "summary": "The workspace this API key belongs to (#304): id, name, status, the limits in force (renders per day/month, requests per minute, storage bytes; absent: unlimited) and its usage...",
+          "summary": "The workspace this API key belongs to.",
           "readOnly": true
         },
         {
@@ -448,19 +448,19 @@
         {
           "name": "create_workspace",
           "title": "Create a workspace (owner)",
-          "summary": "Creates a workspace for a team or customer: its projects, assets, themes, jobs, renders, keys, webhooks and audit log are invisible to every other workspace. id: 1-40 lowercase...",
+          "summary": "Creates a workspace for a team or customer: its projects, assets, themes, jobs, renders, keys, webhooks and audit log are invisible to every other workspace.",
           "readOnly": false
         },
         {
           "name": "update_workspace",
           "title": "Rename, limit, suspend or resume a workspace (owner)",
-          "summary": "Changes a workspace's name or limits (rendersPerDay, rendersPerMonth, rateLimitPerMinute, storageBytes, and the retention limits retentionMaxAgeHours, retentionKeepLast and rete...",
+          "summary": "Changes a workspace's name or limits (rendersPerDay, rendersPerMonth, rateLimitPerMinute, storageBytes, and the retention limits retentionMaxAgeHours, retentionKeepLast and retentionDeleteAfterDownloadMinutes; null clears them: the workspaces.* defaults apply).",
           "readOnly": false
         },
         {
           "name": "delete_workspace",
           "title": "Delete a workspace (owner)",
-          "summary": "Deletes a workspace: its keys stop working and its jobs are no longer run at once; its projects, renders, assets, keys, webhooks and audit log are purged for good after workspac...",
+          "summary": "Deletes a workspace: its keys stop working and its jobs are no longer run at once.",
           "readOnly": false
         },
         {
@@ -472,13 +472,13 @@
         {
           "name": "configure_workspace_provider",
           "title": "Configure your workspace's own provider account",
-          "summary": "Sets or clears your workspace's own setting for a provider, such as its ELEVENLABS_API_KEY (#480).",
+          "summary": "Sets or clears your workspace's own setting for a provider, such as its ELEVENLABS_API_KEY.",
           "readOnly": false
         },
         {
           "name": "set_workspace_retention",
           "title": "Tighten this workspace's retention (admin)",
-          "summary": "Makes this key's workspace keep renders for less (#487): maxAgeHours (renders older than this are deleted), keepLast (the newest N per project the age rule always keeps) and del...",
+          "summary": "Makes this key's workspace keep renders for less.",
           "readOnly": false
         }
       ]
@@ -490,7 +490,7 @@
         {
           "name": "list_webhooks",
           "title": "List webhooks and notification channels (admin)",
-          "summary": "Lists outbound event endpoints: signed webhooks (Standard Webhooks), Slack, Discord and Microsoft Teams incoming webhooks, and email channels (SMTP, Resend, Postmark, Amazon SES...",
+          "summary": "Lists outbound event endpoints.",
           "readOnly": true
         },
         {
@@ -502,13 +502,13 @@
         {
           "name": "create_webhook",
           "title": "Create a webhook or notification channel (admin)",
-          "summary": "Sends server events to an endpoint so automations (n8n, Zapier, Make, your backend) or people react without polling. type \"webhook\" (default): an HTTPS POST of {id, type, timest...",
+          "summary": "Sends server events to an endpoint so automations (n8n, Zapier, Make, your backend) or people react without polling.",
           "readOnly": false
         },
         {
           "name": "update_webhook",
           "title": "Change a webhook (admin)",
-          "summary": "Changes an endpoint's name, description, url, email recipients, events or enabled flag (enabling clears a \"disabled by the server\" reason, e.g. after a 410 Gone). rotateSecret:...",
+          "summary": "Changes an endpoint's name, description, url, email recipients, events or enabled flag (enabling clears a \"disabled by the server\" reason, e.g. after a 410 Gone).",
           "readOnly": false
         },
         {
@@ -526,7 +526,7 @@
         {
           "name": "list_webhook_deliveries",
           "title": "Read the delivery log (admin)",
-          "summary": "Deliveries of one endpoint, newest first: event type, webhook-id (messageId), status (pending, delivering, succeeded, dead), attempts, next attempt, last HTTP status and error,...",
+          "summary": "Deliveries of one endpoint, newest first.",
           "readOnly": true
         },
         {
@@ -550,7 +550,7 @@
         {
           "name": "get_webhook_log",
           "title": "Read a webhook delivery log",
-          "summary": "The delivery log of one endpoint, newest first, without payloads or the target URL: per delivery its event type, webhook-id, dedupeKey, status (pending, delivering, succeeded, d...",
+          "summary": "The delivery log of one endpoint, newest first, without payloads or the target URL.",
           "readOnly": true
         }
       ]

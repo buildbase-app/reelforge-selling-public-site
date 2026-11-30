@@ -64,7 +64,7 @@ export async function DELETE(request: NextRequest) {
     return NextResponse.json({
       success: true,
       message:
-        "This store's copy of your profile was removed. Your BuildBase account and its sign-in stay until you delete the account in Settings. " +
+        "This store's copy of your profile was removed. Your RenderWeld account and its sign-in stay until you delete the account under Account. " +
         KEPT_AFTER_DELETE,
       deletedAt: new Date().toISOString(),
     });

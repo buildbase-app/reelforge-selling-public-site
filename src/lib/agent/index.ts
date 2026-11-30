@@ -42,10 +42,10 @@ export const agent = createAgentStack({
     tools: [...storeTools],
     handler: {
       instructions:
-        "This is the RenderWeld store. Built-in tools read the signed-in customer's account (workspaces, invoices, profile). There are no write tools; purchases happen on the website. Ask for a workspaceId when the user has several workspaces.",
+        "This is the RenderWeld store. Built-in tools read the signed-in customer's account (orders and profile). There are no write tools; purchases happen on the website. If a tool needs a workspaceId and the customer has more than one, ask which.",
       builtinResources: true,
       resources: storeResources,
-      prompts: storePrompts,
+      prompts: [...storePrompts],
       onError: (error, ctx) => {
         logger.error('MCP error', {
           error: error instanceof Error ? error.message : String(error),

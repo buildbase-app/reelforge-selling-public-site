@@ -24,6 +24,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   h2.
 - The hero reel downloads nothing until the page has loaded.
 
+### Fixed: copy and naming from the content review
+
+- Security page: report a vulnerability through GitHub security advisories
+  or security@renderweld.com; no old repository name.
+- Home: the hero's example prompt is the replay's own prompt, and the Docker
+  test is quoted without a second, different reel length.
+- Help: a new description and no repeated "guides are on the way" line.
+- Contact: "If you have an order number, please include it."
+- Gallery: the HTML engine is named `renderweld-html`.
+- Connect your agent: tool summaries are whole sentences with no ticket
+  numbers; `scripts/agents/refresh-mcp-tools.mjs` no longer cuts mid-word.
+- llms.txt, llms-full.txt, the store skill and its MCP server describe the
+  account as orders and profile; the workspace summary prompt is removed.
+- Docs: a new landing lede, a "For AI assistants" label on `docs.md` and
+  `llms-full.txt`, and no hard-coded GitHub link.
+- Footer: the Dashboard link shows only to signed-in visitors.
+
+### Removed: starter copy in the account area
+
+- The trial, subscription, seat, credit, workspace-settings, feature-flag,
+  test-notification and developer instruction messages are gone, and so
+  are the seven unused translation files (hi, es, fr, de, ja, zh, ar), so
+  no page ships them in its HTML any more.
+- The dashboard sidebar no longer offers workspace settings, user
+  management or billing, and shows the workspace switcher only to someone
+  in more than one workspace.
+- A wrong address shows "Page not found | RenderWeld", is kept out of
+  search, links to Docs, Pricing and Help, and no longer claims the home
+  page as its canonical. A wrong /dashboard address gets its own not-found
+  page inside the dashboard.
+
 ### Security: orders, receipts and keys open only after sign-in, under /dashboard
 
 - One order's page, its receipt and its licence key are now
