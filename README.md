@@ -23,9 +23,9 @@ OpenNext. See `DEPLOY_CLOUDFLARE.md`.
 > sale yet.
 >
 > **Language:** English only for now. `locales` in `src/i18n/config.ts` is
-> `['en']`; the other message files in `src/i18n/messages/` are kept but not
-> served (they still hold starter copy). Translate one, then add its code back
-> to `locales` and to `src/i18n/messages/index.ts`.
+> `['en']`, and `src/i18n/messages/en.ts` is the only message file. To add a
+> language, translate `en.ts` into `<code>.ts`, then add the code to
+> `locales` and to `src/i18n/messages/index.ts`.
 
 ## Developer setup
 

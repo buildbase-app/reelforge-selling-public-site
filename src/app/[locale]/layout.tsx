@@ -35,7 +35,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: 'home' });
 
   const currentPath = locale === defaultLocale ? '' : `/${locale}`;
-  const canonicalUrl = `${baseUrl}${currentPath}`;
+  const homeUrl = `${baseUrl}${currentPath}`;
 
   // Get localized content for social sharing
   const title = t('meta.title');
@@ -59,18 +59,18 @@ export async function generateMetadata({
     }
   }
 
+  // No canonical here: each page sets its own (buildMarketingMetadata), so
+  // a 404 or a private page never claims to be the home page (studio
+  // issues #738, #701).
   return {
-    alternates: {
-      canonical: canonicalUrl,
-      ...(Object.keys(languages).length > 0 ? { languages } : {}),
-    },
+    ...(Object.keys(languages).length > 0 ? { alternates: { languages } } : {}),
     openGraph: {
       title,
       description,
       type: 'website',
       locale: getOgLocale(locale as Locale),
       alternateLocale: getAlternateOgLocales(locale as Locale),
-      url: canonicalUrl,
+      url: homeUrl,
       siteName: siteConfig.name,
       images: [
         {

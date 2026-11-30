@@ -90,7 +90,7 @@ describe('DELETE /api/user/delete', () => {
     expect(res.status).toBe(200);
     const body = (await res.json()) as { message: string };
     expect(body.message).not.toMatch(/all personal data/i);
-    expect(body.message).toMatch(/BuildBase account/);
+    expect(body.message).toMatch(/RenderWeld account/);
     expect(body.message).toMatch(/tax law/);
   });
 
