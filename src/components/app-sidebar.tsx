@@ -1,6 +1,7 @@
 'use client';
 
 import '@/lib/zod-jitless';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
@@ -67,27 +68,6 @@ const items: NavItem[] = [
 
 function NavLink({ item, active }: { item: NavItem; active: boolean }) {
   const t = useTranslations('common');
-  const [signingOut, setBusy] = useState(false);
-
-  // Says it is signing out, then lands on the home page with "You're signed
-  // out." (issue #133); a failure says so, with a retry.
-  const handleSignOut = async () => {
-    if (signingOut) return;
-    setBusy(true);
-    setSigningOut(true);
-    const id = toast.loading('Signing you out…');
-    try {
-      await signOut();
-      window.location.assign(`/?${SIGNED_OUT_PARAM}=1`);
-    } catch {
-      setSigningOut(false);
-      setBusy(false);
-      dismissToast(id);
-      toast.error("You're still signed in: signing out didn't work.", {
-        action: { label: 'Try again', onClick: () => void handleSignOut() },
-      });
-    }
-  };
   const title = t(`nav.${item.navKey}`);
   return (
     <SidebarMenuItem>
@@ -111,6 +91,31 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
   const { user, signOut, openWorkspaceSettings } = useSaaSAuth();
   const { workspaces } = useSaaSWorkspaces();
   const t = useTranslations('common');
+  const [signingOut, setBusy] = useState(false);
+  // A ref, so the toast's retry (made by an earlier render) sees it too.
+  const busy = useRef(false);
+
+  // Says it is signing out, then lands on the home page with "You're signed
+  // out." (issue #133); a failure says so, with a retry.
+  const handleSignOut = async () => {
+    if (busy.current) return;
+    busy.current = true;
+    setBusy(true);
+    setSigningOut(true);
+    const id = toast.loading('Signing you out…');
+    try {
+      await signOut();
+      window.location.assign(`/?${SIGNED_OUT_PARAM}=1`);
+    } catch {
+      setSigningOut(false);
+      busy.current = false;
+      setBusy(false);
+      dismissToast(id);
+      toast.error("You're still signed in: signing out didn't work.", {
+        action: { label: 'Try again', onClick: () => void handleSignOut() },
+      });
+    }
+  };
 
   const getInitials = (name?: string) => {
     if (!name) return 'U';
