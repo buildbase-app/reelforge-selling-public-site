@@ -71,7 +71,6 @@ export default async function HelpPage({ params }: HelpPageProps) {
           {t('description')}
         </p>
         <HelpCenter
-          configured={configured}
           storeFaq={storeFaq}
           agentsFaq={agentsFaq}
           policy={policy}

@@ -185,10 +185,9 @@ export function Hero({
               never waits for the mono face. */}
           <p className="rf-fade-up-2 mt-4 text-[15px] leading-loose">
             <span className="rf-muted">Like this: </span>
-            <code className="rf-chip">
-              make a <span className="whitespace-nowrap">9-second</span> reel
-              that mixes all four engines
-            </code>
+            {/* The replay's own prompt, so the chip and the session it shows
+                quote the same length (studio issue #632). */}
+            <code className="rf-chip">{DEMO.prompt}</code>
           </p>
           <div className="rf-fade-up-2 mt-8 [&>div]:items-start [&>div]:justify-start">
             {ctas}
@@ -1206,9 +1205,9 @@ export function Footnotes() {
       ).
     </>,
     <>
-      In RenderWeld&apos;s Docker test (2026-11-21), headless Claude Code made
-      an 18-second, four-engine reel over MCP only, with no other docs. Codex:
-      its config is checked, but no Codex agent run is recorded yet.
+      In RenderWeld&apos;s Docker test (2026-11-21), headless Claude Code made a
+      four-engine reel over MCP only, with no other docs. Codex: its config is
+      checked, but no Codex agent run is recorded yet.
     </>,
     <>
       Docker on Linux, tested on x64 and arm64. macOS and Windows are not tested

@@ -19,7 +19,6 @@ import { DocsBrowser } from './docs-browser';
 import { FaqSection } from './faq-section';
 
 interface HelpCenterProps {
-  configured: boolean;
   storeFaq: FaqSectionData;
   agentsFaq: FaqSectionData;
   policy: RichContent | null;
@@ -32,7 +31,6 @@ interface HelpCenterProps {
  * rendered and sanitised here on the server, never injected as HTML.
  */
 export async function HelpCenter({
-  configured,
   storeFaq,
   agentsFaq,
   policy,
@@ -41,7 +39,6 @@ export async function HelpCenter({
 }: HelpCenterProps) {
   const t = await getTranslations('help');
   const policyHtml = policy ? renderMarkdown(policy.content).html : '';
-  const empty = !policyHtml && docs.posts.length === 0;
 
   return (
     <div className="mt-10 space-y-14">
@@ -57,11 +54,6 @@ export async function HelpCenter({
         </section>
       )}
 
-      {(!configured || empty) && (
-        <p className="text-muted-foreground text-sm">
-          {configured ? t('notConfigured.empty') : t('notConfigured.token')}
-        </p>
-      )}
       {policy && policyHtml && (
         <section id="policy" className="scroll-mt-2">
           <SectionHeading icon={FileText} title={policy.title} />

@@ -63,7 +63,7 @@ export async function MarketingShell({
         >
           {children}
         </main>
-        <SiteFooter title={t('title')} />
+        <SiteFooter title={t('title')} signedIn={hasSession} />
       </div>
       {auth === undefined && (
         <>
