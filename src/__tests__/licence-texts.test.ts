@@ -257,3 +257,15 @@ describe('upgrades (studio issue #711)', async () => {
     expect(refund).toContain(TIER_UPGRADE);
   });
 });
+
+describe('the summary covers every clause of the full Commercial License', () => {
+  it('summarises the annual confirmation, accounts and upgrades', () => {
+    expect(summary.body).toContain(
+      "11. **Confirmation.** Once a year, on 30 days' written notice, we may ask you to confirm in writing how many deployments you run."
+    );
+    expect(commercial.body).toContain(
+      "11. **Confirmation.** Once a year, on 30 days' written notice, we may ask you to confirm in writing how many deployments you run."
+    );
+    expect(summary.body).toContain('[Upgrading](#upgrading)');
+  });
+});

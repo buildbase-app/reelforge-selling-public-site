@@ -55,6 +55,8 @@ Between **${company.legalName}** and the person or organisation that buys a Comm
 8. **Termination.** If you breach the licence and do not fix it within **30 days** of our written notice, it ends and you must stop using RenderWeld commercially (see [Fixing a breach](#fixing-a-breach)). Refunds follow the [refund policy](/refund).
 9. **No warranty.** Provided as is, without warranty of any kind. ${F.liabilityCap}
 10. **Governing law.** ${F.courts}
+11. **Confirmation.** Once a year, on 30 days' written notice, we may ask you to confirm in writing how many deployments you run.
+12. **Your account and upgrades.** See [How long it lasts](#how-long-it-lasts) and [Upgrading](#upgrading) below.
 
 Commercial licences are sold on the [pricing page](/pricing), one-time, in tiers that differ by how many deployments the key allows. Every tier runs the same code. ${REFUND_RULE} See the [refund policy](/refund).`,
   // OWNER: say what moving up a tier costs after the 12 months, if anything
