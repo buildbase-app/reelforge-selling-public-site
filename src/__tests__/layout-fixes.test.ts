@@ -16,6 +16,39 @@ describe('hero chip (studio issue #726)', () => {
   });
 });
 
+describe('hero frames (studio issue #734)', () => {
+  const css = src('src/components/product/product.css');
+  /** Every `.rf-hero-frames { … }` rule, media queries included. */
+  const rules = [...css.matchAll(/\.rf-hero-frames\s*\{([^}]*)\}/g)].map(
+    (m) => m[1]
+  );
+  const px = (rule: string, prop: string) => {
+    const m = rule.match(new RegExp(`(?:^|[;\\s])${prop}:\\s*([^;]+);`));
+    return m ? m[1].trim() : null;
+  };
+
+  it('stay inside the hero card: no negative offsets', () => {
+    expect(rules.length).toBeGreaterThan(0);
+    for (const rule of rules)
+      for (const prop of ['top', 'right', 'bottom', 'left', 'inset']) {
+        const value = px(rule, prop);
+        if (value !== null) expect(value, prop).not.toMatch(/(^|\s)-/);
+      }
+  });
+
+  it("leave room above for the far layer's parallax lift", () => {
+    const lift = css.match(
+      /@keyframes rf-par-far\s*\{[^}]*translate3d\(0,\s*-(\d+)px/
+    );
+    expect(lift).not.toBeNull();
+    for (const rule of rules) {
+      const top = px(rule, 'top');
+      if (top !== null)
+        expect(parseFloat(top)).toBeGreaterThanOrEqual(Number(lift![1]));
+    }
+  });
+});
+
 describe('long links and code (studio issue #727)', () => {
   it('wrap inside FAQ answers and notices', () => {
     const md = src('src/components/content/markdown-html.tsx');
