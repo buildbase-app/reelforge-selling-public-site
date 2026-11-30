@@ -60,7 +60,7 @@ export async function SiteFooter({ title, signedIn = false }: SiteFooterProps) {
 
   return (
     <footer className="bg-background w-full border-t">
-      <div className="mx-auto max-w-6xl px-6 py-12">
+      <div className="mx-auto max-w-6xl px-4 py-12 md:px-6">
         <div className="grid gap-10 md:grid-cols-4">
           {/* Brand column */}
           <div className="col-span-1 flex flex-col gap-4">

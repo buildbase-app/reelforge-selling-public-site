@@ -22,9 +22,9 @@ interface HomeHeaderProps {
    */
   auth: React.ReactNode;
   /**
-   * The page's one primary action, at the right end of the header. Only the
-   * home page has one (`HeaderCta`, from the `@headerAction` slot); it marks
-   * its link `data-header-cta`.
+   * The page's one primary action, at the right end of the header
+   * (`HeaderCta`, from the `@headerAction` slot, on every public page); it
+   * marks its link `data-header-cta`.
    */
   action?: React.ReactNode;
 }
@@ -44,6 +44,17 @@ export async function HomeHeader({ title, auth, action }: HomeHeaderProps) {
     '/agents': t('footer.links.agents'),
     '/help': t('footer.links.help'),
   };
+
+  const themeToggle = (
+    <ThemeToggle
+      labels={{
+        toggle: t('theme.toggle'),
+        light: t('theme.light'),
+        dark: t('theme.dark'),
+        system: t('theme.system'),
+      }}
+    />
+  );
 
   return (
     <header className="group/header bg-background sticky top-0 z-50 flex h-(--header-h) items-center justify-between gap-4 border-b px-4 md:px-6">
@@ -69,19 +80,10 @@ export async function HomeHeader({ title, auth, action }: HomeHeaderProps) {
       </div>
       <div className="flex items-center gap-1 sm:gap-2">
         <LanguageSwitcher label={t('language.select')} />
-        {/* On a phone the home header needs the room for its action; the
-            footer has the same toggle. */}
-        <div className="flex max-sm:group-has-[[data-header-cta]]/header:hidden">
-          <ThemeToggle
-            labels={{
-              toggle: t('theme.toggle'),
-              light: t('theme.light'),
-              dark: t('theme.dark'),
-              system: t('theme.system'),
-            }}
-          />
-        </div>
-        {/* Tighter on a phone, so the home page's action fits at 360 px. */}
+        {/* On a phone the toggle lives in the menu on every page, so the
+            header is the same from page to page (studio issue #731). */}
+        <div className="flex max-sm:hidden">{themeToggle}</div>
+        {/* Tighter on a phone, so the header's action fits at 360 px. */}
         <div className="flex max-sm:[&>[data-slot=button]]:px-2.5">{auth}</div>
         {action}
         <SiteMenu
@@ -98,6 +100,12 @@ export async function HomeHeader({ title, auth, action }: HomeHeaderProps) {
                 {NAV_LINK_KEYS[href]}
               </Link>
             ))}
+            <div className="flex h-11 items-center justify-between sm:hidden">
+              <span className="text-muted-foreground text-base font-medium">
+                {t('theme.toggle')}
+              </span>
+              {themeToggle}
+            </div>
           </nav>
         </SiteMenu>
       </div>

@@ -22,7 +22,7 @@ export async function RemotionNotice({ className }: { className?: string }) {
       )}
     >
       <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-      <MarkdownHtml html={block.html} className="max-w-measure" />
+      <MarkdownHtml html={block.html} className="max-w-measure min-w-0" />
     </div>
   );
 }

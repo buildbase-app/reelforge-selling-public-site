@@ -93,7 +93,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           { name: post.title, url: localePath(localeTyped, postPath) },
         ]}
       />
-      <article className="mx-auto max-w-3xl px-6 pt-16 pb-16 md:pt-24">
+      <article className="mx-auto max-w-3xl px-4 pt-16 pb-16 md:px-6 md:pt-24">
         <nav className="text-muted-foreground mb-8 text-sm">
           <Link
             href="/blog"

@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed: layout and loading from the phone and desktop review
+
+- Long words, links and code in the hero chip, Markdown pages, the Remotion
+  notice and the announcement bar wrap instead of pushing the page sideways.
+- FAQ rows keep their rounded corners and lose the browser's own marker.
+- The contact form's text area and checkbox share the input styles and line
+  up with the label.
+- Pages use 16 px side margins on a phone and 24 px from tablets up.
+- The header is the same on every page: the buy button shows everywhere,
+  and on a phone the theme toggle moves into the menu. The menu scrolls when
+  it is taller than the screen.
+- The Sign in button works while the session is still loading: a click is
+  kept and sign-in starts once the check finishes.
+- On the home page the "not on sale" heading is an h3 under its section's
+  h2.
+- The hero reel downloads nothing until the page has loaded.
+
 ### Fixed: copy and naming from the content review
 
 - Security page: report a vulnerability through GitHub security advisories

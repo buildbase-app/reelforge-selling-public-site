@@ -12,7 +12,9 @@ import { buttonClass } from '@/components/ui/button-classes';
  * The button says whether the menu is open (`aria-expanded`, kept in step
  * with the popover's `toggle` event, however it opened or closed) and
  * which element it opens (`aria-controls`; studio #284). Escape closes it
- * and the browser returns focus to the button.
+ * and the browser returns focus to the button. It scrolls on its own when
+ * it is taller than the screen below the header, as on a landscape phone
+ * (studio issue #732).
  * `icon` and `children` come from the server.
  */
 export function SiteMenu({
@@ -43,7 +45,7 @@ export function SiteMenu({
         ref={panel}
         popover="auto"
         aria-label={label}
-        className="bg-background text-foreground top-(--header-h) right-0 bottom-auto left-0 m-0 h-auto w-full max-w-none border-0 border-b p-0 shadow-sm lg:hidden"
+        className="bg-background text-foreground top-(--header-h) right-0 bottom-auto left-0 m-0 h-auto max-h-[calc(100dvh-var(--header-h))] w-full max-w-none overflow-y-auto overscroll-contain border-0 border-b p-0 shadow-sm lg:hidden"
         onToggle={(event) => setOpen(event.newState === 'open')}
         onClick={(event) => {
           if ((event.target as Element).closest('a'))
