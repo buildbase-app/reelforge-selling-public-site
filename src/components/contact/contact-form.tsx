@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/feedback/spinner';
 import { Input, inputClassName } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import type { PublicForm } from '@/lib/platform/forms';
@@ -188,8 +189,18 @@ export function ContactForm({
         )}
       </div>
 
-      <Button type="submit" disabled={state === 'sending'}>
-        {state === 'sending' ? 'Sending…' : submitLabel}
+      <Button
+        type="submit"
+        disabled={state === 'sending'}
+        aria-busy={state === 'sending' || undefined}
+      >
+        {state === 'sending' ? (
+          <>
+            <Spinner /> Sending…
+          </>
+        ) : (
+          submitLabel
+        )}
       </Button>
     </form>
   );

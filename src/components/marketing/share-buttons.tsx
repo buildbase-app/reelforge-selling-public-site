@@ -3,6 +3,10 @@
 import { useState, useCallback } from 'react';
 import { Check, Copy } from '@/components/icons/lite';
 import { FacebookIcon, LinkedInIcon, XIcon } from '@/components/icons/brand';
+import { toast } from '@/components/feedback/toast-store';
+import { COPY_FAILED } from '@/components/product/copy-button';
+
+const LINK_COPIED = 'Link copied';
 
 export interface ShareLabels {
   share: string;
@@ -26,9 +30,14 @@ export function ShareButtons({ url, title, labels }: ShareButtonsProps) {
   const encodedTitle = encodeURIComponent(title);
 
   const handleCopy = useCallback(async () => {
-    await navigator.clipboard.writeText(url);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      toast.success(LINK_COPIED);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error(COPY_FAILED);
+    }
   }, [url]);
 
   return (

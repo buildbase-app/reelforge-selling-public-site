@@ -18,6 +18,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { BusyLabel, Spinner } from '@/components/feedback/spinner';
 import { Link } from '@/i18n/routing';
 import { orderPath } from '@/lib/security/private-routes';
 import { ORDER_STATUS } from './order-status';
@@ -66,9 +67,16 @@ export function OrderList() {
       </CardHeader>
       <CardContent>
         {error ? (
-          <p className="text-destructive text-sm">{t('error')}</p>
+          <p role="alert" className="text-destructive text-sm">
+            {t('error')}
+          </p>
         ) : loading && orders.length === 0 ? (
-          <p className="text-muted-foreground text-sm">{t('loading')}</p>
+          <p
+            role="status"
+            className="text-muted-foreground flex items-center gap-2 text-sm"
+          >
+            <Spinner /> {t('loading')}
+          </p>
         ) : shown.length === 0 ? (
           <div className="text-muted-foreground text-sm">
             <p>{t('empty')}</p>
@@ -151,10 +159,12 @@ export function OrderList() {
                 <Button
                   variant="outline"
                   size="sm"
+                  className="relative"
                   disabled={loading}
+                  aria-busy={loading || undefined}
                   onClick={() => setLimit((n) => n + PAGE)}
                 >
-                  {t('loadMore')}
+                  <BusyLabel busy={loading}>{t('loadMore')}</BusyLabel>
                 </Button>
               </div>
             )}

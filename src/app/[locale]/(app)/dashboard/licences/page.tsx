@@ -1,31 +1,38 @@
 'use client';
 
 import '@/lib/zod-jitless';
-import { KeyRound, Loader2, Wrench } from 'lucide-react';
+import { KeyRound, Wrench } from 'lucide-react';
 import { useHoldings } from '@buildbase/sdk/react';
-import type { HoldingView } from '@buildbase/sdk';
 import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/feedback/spinner';
 import { Link } from '@/i18n/routing';
-import { OrderHoldings } from '@/components/store/order-holdings';
+import {
+  GettingStarted,
+  HoldingBlock,
+  KeyCard,
+  LicenceEdition,
+  keyEdition,
+} from '@/components/store/order-holdings';
+import { useStoreItems } from '@/components/store/use-store-items';
 import { OrderList } from '@/components/store/order-list';
 import { SupportContact } from '@/components/support-contact';
+import { groupHoldings, type LicenceGroup } from '@/lib/store/licence-groups';
 import { orderPath } from '@/lib/security/private-routes';
+import type { HoldingView } from '@buildbase/sdk';
 
 /**
- * Everything the signed-in person holds from what they bought: downloads
- * (releases of RenderWeld) and licence keys, grouped by order, then every
- * order with its receipt (BuildBase's account window lists plan invoices,
- * not one-time orders). English only for now (src/i18n/config.ts).
+ * Everything the signed-in person holds from what they bought, one section
+ * per licence (issue #133): two Personal claims are one "RenderWeld
+ * Personal" section, with the keys that work first and revoked or expired
+ * ones folded away below. One setup pointer for the page, then every order
+ * with its receipt (BuildBase's account window lists plan invoices, not
+ * one-time orders). English only for now (src/i18n/config.ts).
  */
 export default function LicencesPage() {
   const { holdings, loading, error, hasNextPage } = useHoldings({ limit: 50 });
-
-  const byOrder = new Map<string, HoldingView[]>();
-  for (const h of holdings) {
-    const list = byOrder.get(h.source.orderId) ?? [];
-    list.push(h);
-    byOrder.set(h.source.orderId, list);
-  }
+  const { items, loading: itemsLoading } = useStoreItems();
+  const groups = groupHoldings(holdings, items);
+  const busy = loading || (holdings.length > 0 && itemsLoading);
 
   return (
     <div className="space-y-6">
@@ -47,13 +54,19 @@ export default function LicencesPage() {
         )}
       </div>
 
-      {loading ? (
-        <p className="text-muted-foreground flex items-center gap-2 text-sm">
-          <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> Loading…
+      {busy ? (
+        <p
+          role="status"
+          className="text-muted-foreground flex items-center gap-2 text-sm"
+        >
+          <Spinner /> Loading your licences…
         </p>
       ) : error ? (
-        <p className="text-destructive text-sm">{error}</p>
-      ) : holdings.length === 0 ? (
+        <p role="alert" className="text-destructive text-sm">
+          We couldn&apos;t load your licences. {error} Reload the page to try
+          again.
+        </p>
+      ) : groups.length === 0 ? (
         <div className="bg-muted/40 rounded-xl border p-6">
           <p className="font-medium">No licences yet</p>
           <p className="text-muted-foreground mt-1 text-sm">
@@ -65,19 +78,14 @@ export default function LicencesPage() {
         </div>
       ) : (
         <div className="space-y-8">
-          {[...byOrder.entries()].map(([orderId, list]) => (
-            <section key={orderId} className="space-y-3">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h2 className="text-lg font-medium">{list[0].itemTitle}</h2>
-                <Link
-                  href={orderPath(orderId)}
-                  className="text-muted-foreground text-sm underline"
-                >
-                  Order {orderId}
-                </Link>
-              </div>
-              <OrderHoldings holdings={list} />
-            </section>
+          <GettingStarted />
+          {groups.map((group) => (
+            <LicenceSection
+              key={group.key}
+              group={group}
+              items={items}
+              itemsLoading={itemsLoading}
+            />
           ))}
           {hasNextPage && (
             <p className="text-muted-foreground text-sm">
@@ -95,5 +103,63 @@ export default function LicencesPage() {
         Problems with a download or key? <SupportContact />
       </p>
     </div>
+  );
+}
+
+function LicenceSection({
+  group,
+  items,
+  itemsLoading,
+}: {
+  group: LicenceGroup;
+  items: Parameters<typeof keyEdition>[1];
+  itemsLoading: boolean;
+}) {
+  const render = (h: HoldingView) => {
+    const edition = keyEdition(h, items, itemsLoading);
+    if (h.kind !== 'license_key') {
+      return <HoldingBlock key={h._id} holding={h} edition={edition} />;
+    }
+    return (
+      <KeyCard
+        key={h._id}
+        holding={h}
+        edition={edition}
+        reminder={false}
+        orderLink={
+          <Link href={orderPath(h.source.orderId)} className="underline">
+            Order details
+          </Link>
+        }
+      />
+    );
+  };
+  const headingId = `licence-${group.key}`;
+  return (
+    <section
+      aria-labelledby={headingId}
+      data-licence-group={group.key}
+      className="space-y-3"
+    >
+      <h2 id={headingId} className="text-lg font-medium">
+        {group.title}
+      </h2>
+      {group.key === 'personal' && <LicenceEdition edition="personal" />}
+      {group.current.length > 0 ? (
+        <div className="space-y-3">{group.current.map(render)}</div>
+      ) : (
+        <p className="text-muted-foreground text-sm">
+          No working key for this licence. The keys below no longer work.
+        </p>
+      )}
+      {group.past.length > 0 && (
+        <details data-past-keys className="rounded-lg border">
+          <summary className="text-muted-foreground cursor-pointer px-4 py-3 text-sm">
+            Revoked and expired ({group.past.length})
+          </summary>
+          <div className="space-y-3 border-t p-4">{group.past.map(render)}</div>
+        </details>
+      )}
+    </section>
   );
 }

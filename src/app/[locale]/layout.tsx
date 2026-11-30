@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ThemeProvider } from '@/components/theme-provider';
 import { ErrorCopyProvider } from '@/components/error-view';
 import { SkipLink } from '@/components/skip-link';
+import { FeedbackRoot } from '@/components/feedback/feedback-root';
 import {
   locales,
   defaultLocale,
@@ -138,6 +139,7 @@ export default async function LocaleLayout({
         >
           <SkipLink />
           {children}
+          <FeedbackRoot />
         </ErrorCopyProvider>
       </ThemeProvider>
     </div>

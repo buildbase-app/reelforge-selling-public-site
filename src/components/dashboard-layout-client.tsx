@@ -1,7 +1,7 @@
 'use client';
 
 import '@/lib/zod-jitless';
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { useRouter as useLocaleRouter } from '@/i18n/routing';
 import { useLocale, useTranslations } from 'next-intl';
 import { isRtlLocale, type Locale } from '@/i18n/config';
@@ -21,9 +21,34 @@ import {
 import { AppSidebar } from '@/components/app-sidebar';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Separator } from '@/components/ui/separator';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Spinner } from '@/components/feedback/spinner';
+import {
+  didSignOutFail,
+  isSignInReturn,
+  isSignInReturnPending,
+  isSigningOut,
+  onSignInReturnChange,
+  onSignOutChange,
+} from '@/components/auth/sign-in-return';
+import {
+  isSignInUnfinished,
+  onSignInUnfinishedChange,
+} from '@/components/auth/token-exchange';
 import { WebMcpTools } from '@/components/agents/web-mcp-tools';
 import { notificationLinkTarget } from '@/lib/security/safe-link';
+
+/**
+ * The SDK is still finding out who the visitor is: loading a stored
+ * session, or finishing a sign-in on the way back from BuildBase. Neither
+ * means signed out, so neither sends the visitor to /signin (issue #133).
+ */
+export function isAuthPending(status: string): boolean {
+  return (
+    status === 'loading' ||
+    status === 'authenticating' ||
+    status === 'redirecting'
+  );
+}
 
 /** /signin with `next` set to the page the visitor was on. */
 export function signInPath(location: { pathname: string; search: string }) {
@@ -45,19 +70,53 @@ export function DashboardLayoutClient({
 
   // Signed out: off to sign in, then back to this page (studio issue #598).
   // `replace`, so Back doesn't return to a page that only redirects.
+  // Back from BuildBase with a sign-in code: stay until it is known whether
+  // it worked. A failed one stays too, with "Sign-in didn't finish" and a
+  // way to sign in again, instead of /signin starting a new sign-in at once
+  // (issue #133). Signing out goes to the home page (AppSidebar).
+  const returnPending = useSyncExternalStore(
+    onSignInReturnChange,
+    isSignInReturnPending,
+    () => false
+  );
+  const unfinished = useSyncExternalStore(
+    onSignInUnfinishedChange,
+    isSignInUnfinished,
+    () => false
+  );
+  const signingOut = useSyncExternalStore(
+    onSignOutChange,
+    isSigningOut,
+    () => false
+  );
+  const signOutFailed = useSyncExternalStore(
+    onSignOutChange,
+    didSignOutFail,
+    () => false
+  );
   useEffect(() => {
-    if (status !== 'loading' && !isAuthenticated) {
-      localeRouter.replace(signInPath(window.location));
-    }
-  }, [isAuthenticated, status, localeRouter]);
+    if (isAuthPending(status) || isAuthenticated || signingOut) return;
+    if (unfinished || returnPending) return;
+    if (isSignInReturn(window.location.search)) return;
+    localeRouter.replace(signInPath(window.location));
+  }, [
+    isAuthenticated,
+    status,
+    localeRouter,
+    unfinished,
+    returnPending,
+    signingOut,
+  ]);
 
-  if (status === 'loading') {
+  if (isAuthPending(status)) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <Skeleton className="h-12 w-12 rounded-full" />
-          <Skeleton className="h-4 w-32" />
-        </div>
+      <div
+        role="status"
+        data-auth-pending={status}
+        className="text-muted-foreground flex min-h-screen items-center justify-center gap-2 text-sm"
+      >
+        <Spinner />
+        {status === 'loading' ? 'Loading your dashboard…' : 'Signing you in…'}
       </div>
     );
   }
@@ -65,8 +124,48 @@ export function DashboardLayoutClient({
   return (
     <>
       <WhenUnauthenticated>
-        <div className="flex min-h-screen items-center justify-center">
-          <div className="text-muted-foreground">{t('redirecting')}</div>
+        <div
+          role="status"
+          className="text-muted-foreground flex min-h-screen flex-col items-center justify-center gap-3 px-4 text-center text-sm"
+        >
+          {unfinished ? (
+            <>
+              <p>Sign-in didn&apos;t finish, so you&apos;re not signed in.</p>
+              <a
+                href={
+                  typeof window === 'undefined'
+                    ? '/signin'
+                    : signInPath(window.location)
+                }
+                className="text-foreground underline underline-offset-4"
+              >
+                Sign in again
+              </a>
+            </>
+          ) : signOutFailed ? (
+            <>
+              <p>
+                Signing out didn&apos;t finish, so you&apos;re still signed in.
+              </p>
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="text-foreground underline underline-offset-4"
+              >
+                Back to your dashboard
+              </button>
+            </>
+          ) : signingOut ? (
+            <p className="flex items-center gap-2">
+              <Spinner /> Signing you out…
+            </p>
+          ) : returnPending ? (
+            <p className="flex items-center gap-2">
+              <Spinner /> Signing you in…
+            </p>
+          ) : (
+            <p>{t('redirecting')}</p>
+          )}
         </div>
       </WhenUnauthenticated>
       <WhenAuthenticated>
