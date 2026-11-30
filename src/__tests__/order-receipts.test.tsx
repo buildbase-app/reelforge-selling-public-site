@@ -216,6 +216,61 @@ describe('the order page after paying for a key (studio issue #581)', () => {
     ).toHaveAttribute('href', '/docs/start/quick-start');
   });
 
+  it('offers a licence certificate PDF for the key (studio issue #787)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify({ details: null })))
+    );
+    const created: Blob[] = [];
+    vi.stubGlobal(
+      'URL',
+      Object.assign(URL, {
+        createObjectURL: (blob: Blob) => {
+          created.push(blob);
+          return 'blob:certificate';
+        },
+      })
+    );
+    const click = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => {});
+    orders.one = order();
+    orders.holdings = [
+      {
+        _id: 'h1',
+        kind: 'license_key',
+        state: 'available',
+        itemId: 'x',
+        itemTitle: 'RenderWeld Commercial',
+        source: { type: 'order', orderId: 'order_studio', lineKey: 'l1' },
+        createdAt: '2026-11-23T06:40:00.000Z',
+        content: {
+          keys: [
+            {
+              key: 'ABCDE-FGHJK-LMNPQ-RSTUV-WXYZ2',
+              activations: [],
+              activationLimit: 3,
+            },
+          ],
+        },
+      },
+    ];
+    render(<OrderView id="order_studio" />);
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: /Download licence certificate \(PDF\)/,
+      })
+    );
+    expect(created[0].type).toBe('application/pdf');
+    const text = new TextDecoder('latin1').decode(
+      await created[0].arrayBuffer()
+    );
+    expect(text).toContain('(ending in XYZ2)');
+    expect(text).not.toContain('ABCDE-FGHJK');
+    click.mockRestore();
+    vi.unstubAllGlobals();
+  });
+
   it('shows no next steps when the order delivered no key', () => {
     orders.one = order();
     orders.holdings = [];

@@ -32,6 +32,7 @@ import { recallOrder } from './last-order';
 import { ORDER_STATUS as STATUS } from './order-status';
 import { useOrderBilling } from './order-billing';
 import { OrderInvoiceDetails } from './invoice-details';
+import { LicenceCertificates } from './licence-certificate';
 import { invoiceNumber, invoicePdf } from '@/lib/store/invoice';
 import { downloadPdf } from '@/lib/pdf/simple-pdf';
 import type { BillingDetails } from '@/lib/store/billing-details';
@@ -278,6 +279,13 @@ function OrderLayout({
           )}
           <OrderHoldings holdings={holdings} />
           {hasKey(holdings) && <NextSteps />}
+          {order.paidAt && (
+            <LicenceCertificates
+              order={order}
+              holdings={holdings}
+              billing={billing.details}
+            />
+          )}
         </section>
       )}
 
