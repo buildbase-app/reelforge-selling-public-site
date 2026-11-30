@@ -38,6 +38,7 @@ vi.mock('@/lib/db', () => {
       user: { findUnique: db.findUnique, deleteMany: step('user.deleteMany') },
       userWorkspace: { deleteMany: step('userWorkspace.deleteMany') },
       appEvent: { deleteMany: step('appEvent.deleteMany') },
+      orderBilling: { deleteMany: step('orderBilling.deleteMany') },
       auditLog: {
         updateMany: step('auditLog.updateMany'),
         create: db.auditCreate,
@@ -59,13 +60,14 @@ afterEach(() => {
 });
 
 describe('eraseLocalUser', () => {
-  it('removes the profile, memberships and events and clears audit rows', async () => {
+  it('removes the profile, memberships, events and invoice details and clears audit rows', async () => {
     const { eraseLocalUser } = await import('@/lib/account-erase');
     await expect(eraseLocalUser('u1')).resolves.toBe(true);
     expect(db.transaction).toHaveBeenCalledTimes(1);
     expect(db.calls).toEqual([
       'userWorkspace.deleteMany',
       'appEvent.deleteMany',
+      'orderBilling.deleteMany',
       'auditLog.updateMany',
       'user.deleteMany',
     ]);

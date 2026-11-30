@@ -69,6 +69,7 @@ export interface CommonMessages {
     system: string;
   };
   pages: {
+    effective: string;
     lastUpdated: string;
     draft: string;
   };

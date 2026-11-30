@@ -61,3 +61,15 @@ describe('brand assets', () => {
     expect(matcher.test('/pricing')).toBe(true);
   });
 });
+
+describe('package name (studio issue #607)', () => {
+  it('names the npm package renderweld-store in package.json and the lock', () => {
+    const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+    const lock = JSON.parse(
+      readFileSync(join(ROOT, 'package-lock.json'), 'utf8')
+    );
+    expect(pkg.name).toBe('renderweld-store');
+    expect(lock.name).toBe('renderweld-store');
+    expect(lock.packages[''].name).toBe('renderweld-store');
+  });
+});
