@@ -41,6 +41,23 @@ export function formatDate(
 }
 
 /**
+ * Format a calendar day (`YYYY-MM-DD`) as a long date with the day first:
+ * "30 November 2026" in English. The day is read in UTC so it never shifts
+ * by a time zone. A value that is not a date is returned unchanged.
+ *
+ * @example
+ * formatLongDay('2026-11-30', 'en') // "30 November 2026"
+ */
+export function formatLongDay(day: string, locale: string = 'en'): string {
+  const d = new Date(`${day}T00:00:00Z`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || Number.isNaN(d.getTime())) return day;
+  return new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : locale, {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  }).format(d);
+}
+
+/**
  * Format a date with time in locale-aware format
  *
  * @param date - Date to format

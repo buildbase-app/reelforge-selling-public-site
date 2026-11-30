@@ -28,13 +28,14 @@ export interface LegalPageContent extends LocalizedDoc {
   heroDescription: string;
   seoTitle?: string;
   seoDescription?: string;
-  /** `YYYY-MM-DD`. */
-  lastUpdated: string;
   /**
-   * `YYYY-MM-DD`: the day this version takes effect. Left out on a draft,
-   * which then says it is not yet in effect.
+   * `YYYY-MM-DD` the page takes effect. Left unset until the owner fills it
+   * in at the lawyer's sign-off; while it is unset a draft says it is not
+   * yet in effect, and a reviewed page shows only the last-updated date.
    */
   effectiveDate?: string;
+  /** `YYYY-MM-DD`. */
+  lastUpdated: string;
   /** Shows a "Draft – pending review" note above the page. */
   pendingReview?: boolean;
   /** Markdown. */

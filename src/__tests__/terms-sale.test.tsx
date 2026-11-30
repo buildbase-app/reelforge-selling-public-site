@@ -9,7 +9,7 @@ vi.mock('@/env', () => ({
   buildbaseEnvironment: undefined,
 }));
 
-const { EffectiveDate } = await import('@/components/marketing/legal-page');
+const { NotYetInEffect } = await import('@/components/marketing/legal-page');
 const { PRICES } = await import('@/content/legal-facts');
 const terms = (await import('@/content/pages/terms/en')).default;
 const licence = (await import('@/content/pages/licence/en')).default;
@@ -38,31 +38,20 @@ describe('terms: currency, tax, invoice, effective date (studio issue #716)', ()
     expect(terms.effectiveDate).toBeUndefined();
     expect(licence.effectiveDate).toBeUndefined();
     const { container } = render(
-      <EffectiveDate
-        draft
-        label={messages.common.pages.effective}
-        notYet={messages.common.pages.notYetInEffect}
-      />
+      <NotYetInEffect draft notYet={messages.common.pages.notYetInEffect} />
     );
     expect(container.textContent).toBe(messages.common.pages.notYetInEffect);
   });
 
-  it('shows the effective date once one is set', () => {
+  it('says nothing once a date is set (the header shows it)', () => {
     const { container } = render(
-      <EffectiveDate
-        date="2027-01-15"
-        draft
-        label={messages.common.pages.effective}
-        notYet={messages.common.pages.notYetInEffect}
-      />
+      <NotYetInEffect date="2027-01-15" draft notYet="Not yet" />
     );
-    expect(container.textContent).toBe('Takes effect: 2027-01-15');
+    expect(container.textContent).toBe('');
   });
 
   it('shows nothing on a reviewed page without a date', () => {
-    const { container } = render(
-      <EffectiveDate label="Takes effect:" notYet="Not yet" />
-    );
+    const { container } = render(<NotYetInEffect notYet="Not yet" />);
     expect(container.textContent).toBe('');
   });
 });

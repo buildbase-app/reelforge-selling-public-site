@@ -74,7 +74,11 @@ export function LiteCookieBanner({ privacyHref }: { privacyHref: string }) {
   };
 
   // `saas-os-ui`: the SDK's stylesheet scopes its colours (light and dark)
-  // to this wrapper, exactly as its banner renders.
+  // to this wrapper, exactly as its banner renders. Inside `rf-consent`,
+  // `--background` is an HSL triplet, so the site's own `bg-background`
+  // (`var(--background)`) would be no colour at all and leave the banner
+  // see-through whenever the SDK's rule did not win; the fill is spelled
+  // `hsl(var(--background))` so it is solid in both themes (studio #744).
   return (
     <div className="saas-os-ui" style={{ backgroundColor: 'transparent' }}>
       <div
@@ -82,7 +86,7 @@ export function LiteCookieBanner({ privacyHref }: { privacyHref: string }) {
         aria-label="Cookie consent"
         tabIndex={-1}
         dir="ltr"
-        className="rf-consent border-border bg-background text-foreground fixed inset-x-0 bottom-0 z-[2147483000] flex flex-col gap-3 border-t px-4 py-3 text-sm shadow-lg outline-none sm:flex-row sm:items-end sm:justify-between"
+        className="rf-consent border-border text-foreground fixed inset-x-0 bottom-0 z-[2147483000] flex flex-col gap-3 border-t bg-[hsl(var(--background))] px-4 py-3 text-sm shadow-lg outline-none sm:flex-row sm:items-end sm:justify-between"
       >
         <div className="min-w-0 space-y-1 sm:max-w-2xl">
           <p className="font-medium">Cookies on this site</p>

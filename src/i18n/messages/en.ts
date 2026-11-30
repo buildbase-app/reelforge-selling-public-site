@@ -68,8 +68,8 @@ const messages: Messages = {
       system: 'System',
     },
     pages: {
-      lastUpdated: 'Last updated:',
-      effective: 'Takes effect:',
+      effective: 'Effective',
+      lastUpdated: 'Last updated',
       notYetInEffect:
         'Not yet in effect: this draft takes effect on the date shown here once it is published.',
       draft: 'Draft – pending review',

@@ -8,8 +8,13 @@ import type {
 } from '@/content/pages/page-loader';
 import type { Locale } from '@/i18n/config';
 import { renderRichText } from '@/lib/content/rich-text';
+import { formatLongDay } from '@/lib/format';
 
-/** A legal page: header, draft note when pending review, Markdown body. */
+/**
+ * A legal page: header, draft note when pending review, Markdown body. The
+ * header reads "Effective 30 November 2026 · Last updated 30 November 2026",
+ * or only the last-updated part while the page has no effective date.
+ */
 export async function LegalPage<T extends LegalPageContent>({
   locale,
   path,
@@ -32,7 +37,10 @@ export async function LegalPage<T extends LegalPageContent>({
     <div className="mx-auto w-full max-w-3xl px-4 py-16 md:px-6 md:py-24">
       <BreadcrumbJsonLd items={[{ name: content.heroTitle, url: path }]} />
       {content.pendingReview && (
-        <DraftNotice date={content.lastUpdated} label={t('pages.draft')} />
+        <DraftNotice
+          date={formatLongDay(content.lastUpdated, locale)}
+          label={t('pages.draft')}
+        />
       )}
       <header className="mb-12">
         <p className="text-muted-foreground text-sm font-medium">
@@ -45,12 +53,17 @@ export async function LegalPage<T extends LegalPageContent>({
           {content.heroDescription}
         </p>
         <p className="text-muted-foreground mt-2 text-sm">
-          {t('pages.lastUpdated')} {content.lastUpdated}
+          {content.effectiveDate && (
+            <>
+              {t('pages.effective')}{' '}
+              {formatLongDay(content.effectiveDate, locale)} ·{' '}
+            </>
+          )}
+          {t('pages.lastUpdated')} {formatLongDay(content.lastUpdated, locale)}
         </p>
-        <EffectiveDate
+        <NotYetInEffect
           date={content.effectiveDate}
           draft={content.pendingReview}
-          label={t('pages.effective')}
           notYet={t('pages.notYetInEffect')}
         />
       </header>
@@ -73,25 +86,22 @@ export function DraftNotice({ date, label }: { date: string; label: string }) {
 }
 
 /**
- * The day a legal text takes effect (studio issue #716). A draft without
- * a date says it is not yet in effect; a reviewed page without one shows
- * nothing, as before.
+ * A draft with no effective date says it is not yet in effect (studio issue
+ * #716); the date itself, once set, is in the header line above.
  */
-export function EffectiveDate({
+export function NotYetInEffect({
   date,
   draft,
-  label,
   notYet,
 }: {
   date?: string;
   draft?: boolean;
-  label: string;
   notYet: string;
 }) {
-  if (!date && !draft) return null;
+  if (date || !draft) return null;
   return (
     <p className="text-muted-foreground mt-1 text-sm" data-effective-date>
-      {date ? `${label} ${date}` : notYet}
+      {notYet}
     </p>
   );
 }
