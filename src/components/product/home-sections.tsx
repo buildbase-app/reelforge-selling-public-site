@@ -1,6 +1,7 @@
 import { ArrowRight, Check, ChevronRight } from 'lucide-react';
 import { Link } from '@/i18n/link';
 import { siteConfig } from '@/config/site';
+import { REMOTION_NOT_AFFILIATED } from '@/lib/remotion';
 import { FINAL_CTA, LICENCE_STEP, type SaleState } from '@/lib/store/sale-copy';
 import {
   enginesOf,
@@ -1181,7 +1182,7 @@ export function Footnotes() {
         remotion.dev/license
       </a>
       ), and a voice provider you set up bills you directly. Motion Canvas, HTML
-      and HyperFrames scenes carry no Remotion fee.
+      and HyperFrames scenes carry no Remotion fee. {REMOTION_NOT_AFFILIATED}
     </>,
     <>
       Render times are the wall-clock time in each render&apos;s
