@@ -587,10 +587,11 @@ const STEPS = [
   {
     title: 'Run the server',
     body: 'One Docker image with FFmpeg and a headless browser inside, on your computer or a server you run. Keep a copy of the secret key, and of the admin key it prints once.',
-    code: `git clone ${siteConfig.repo.url}.git renderweld
-cd renderweld
+    code: `mkdir renderweld && cd renderweld
+docker run --rm ${siteConfig.image.name}:${siteConfig.image.tag} renderweld init | tar -x
+cp .env.example .env
 echo "RENDERWELD_SECRET_KEY=$(openssl rand -base64 32)" >> .env
-docker compose up -d --build
+docker compose up -d
 docker compose ps   # wait until the server shows (healthy)
 docker compose exec renderweld renderweld keys create --name admin --scopes admin`,
     fn: 6,
@@ -1027,23 +1028,16 @@ export function Privacy() {
         </div>
         <p className="text-muted-foreground mt-10 text-sm">
           Every connection RenderWeld can make is listed in its{' '}
-          <a
-            href={`${siteConfig.repo.url}/blob/main/docs/PRIVACY.md`}
+          <Link
+            href="/docs/privacy/network-egress"
             className="rf-link underline"
-            rel="noopener noreferrer"
-            target="_blank"
           >
             privacy and egress document
-          </a>{' '}
+          </Link>{' '}
           and its{' '}
-          <a
-            href={`${siteConfig.repo.url}/blob/main/docs/ISOLATION.md`}
-            className="rf-link underline"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
+          <Link href="/docs/privacy/isolation" className="rf-link underline">
             isolation guarantees
-          </a>
+          </Link>
           .
         </p>
       </div>
@@ -1157,15 +1151,38 @@ export function FinalCta({
   );
 }
 
-/** A file in the studio repository's docs folder, on `main`. */
+/**
+ * RenderWeld's docs pages the notes cite, by their source file: the page in
+ * the docs on this site. Notes never link to the source repository.
+ */
+const DOC_PAGES: Record<string, { href?: string; label: string }> = {
+  'public/start/quick-start.md': {
+    href: '/docs/start/quick-start',
+    label: 'Quick start',
+  },
+  'public/manifest/formats.md': {
+    href: '/docs/manifest/formats',
+    label: 'Formats and layouts',
+  },
+  'public/manifest/v0-2.md': {
+    href: '/docs/manifest/v0-2',
+    label: 'Manifest v0.2',
+  },
+  'cloud/overview.md': { label: 'cloud overview' },
+  'STATUS.md': { label: 'release status notes' },
+  'CAPTIONS.md': { label: 'captions notes' },
+  'PERFORMANCE.md': { label: 'performance measurements' },
+  'SCALE.md': { label: 'scale measurements' },
+};
+
+/** A RenderWeld docs page: a link when it is in the docs, else its name. */
 function DocLink({ path }: { path: string }) {
+  const page = DOC_PAGES[path] ?? { label: path };
+  if (!page.href) return <>RenderWeld&apos;s {page.label}</>;
   return (
-    <a
-      href={`${siteConfig.repo.url}/blob/main/docs/${path}`}
-      className="underline"
-    >
-      docs/{path}
-    </a>
+    <Link href={page.href} className="underline">
+      {page.label}
+    </Link>
   );
 }
 
@@ -1219,9 +1236,9 @@ export function Footnotes() {
     <>
       <DocLink path="public/manifest/formats.md" /> and{' '}
       <DocLink path="public/manifest/v0-2.md" /> (variants). The contact sheets
-      in docs/proofs/formats were rendered at 16:9, 1:1, 4:5, 9:16 and 4K and
-      checked for overflow on their pixels; every engine renders each frame
-      rate, and the finished file&apos;s rate is checked with ffprobe (
+      were rendered at 16:9, 1:1, 4:5, 9:16 and 4K and checked for overflow on
+      their pixels; every engine renders each frame rate, and the finished
+      file&apos;s rate is checked with ffprobe (
       <DocLink path="STATUS.md" />
       ). Captions: <DocLink path="CAPTIONS.md" />.
     </>,

@@ -72,8 +72,8 @@ const Q = {
   },
   sourceCode: {
     id: 'source-code',
-    question: 'Can I read the source code?',
-    answer: `Yes. RenderWeld is source-available: every line is public on [GitHub](${siteConfig.repo.url}). You may use it for noncommercial purposes under the PolyForm Noncommercial License 1.0.0; any commercial use needs a Commercial licence. You may share it free for noncommercial use, with the licence notices, and a changed copy must use a new name. You may not sell it, rebrand it or offer it as a paid or hosted service. See [LICENSING.md](${siteConfig.repo.licensing}).`,
+    question: 'How is RenderWeld licensed?',
+    answer: `RenderWeld is source-available and comes as a Docker image. You may use it for noncommercial purposes under the PolyForm Noncommercial License 1.0.0; any commercial use needs a Commercial licence. You may share it free for noncommercial use, with the licence notices, and a changed copy must use a new name. You may not sell it, rebrand it or offer it as a paid or hosted service. See [the licences](/licence).`,
   },
   commercialUse: {
     id: 'commercial-use',

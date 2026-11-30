@@ -36,8 +36,6 @@ export async function SiteFooter({ title, signedIn = false }: SiteFooterProps) {
     {
       section: t('footer.sections.resources'),
       links: [
-        // The product's public, source-available repository.
-        { label: t('footer.links.github'), href: siteConfig.repo.url },
         { label: t('footer.links.docs'), href: '/docs' },
         { label: t('footer.links.help'), href: '/help' },
         { label: t('footer.links.about'), href: '/about' },
