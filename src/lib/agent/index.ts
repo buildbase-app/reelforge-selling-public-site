@@ -1,7 +1,7 @@
 import 'server-only';
 import { createAgentStack } from '@buildbase/sdk/mcp';
 import { env, siteUrl, buildbaseEnvironment, isNoindexSite } from '@/env';
-import { contactUri, siteConfig } from '@/config/site';
+import { securityTxtFields, siteConfig } from '@/config/site';
 import { logger } from '@/lib/logger';
 import { robotsConfig } from '@/lib/seo/robots';
 import { SCOPES, storeTools, storeResources, storePrompts } from './tools';
@@ -70,10 +70,7 @@ export const agent = createAgentStack({
         content: buildSkillMarkdown(),
       },
     ],
-    security: {
-      contact: contactUri(),
-      expires: '2027-09-01T00:00:00.000Z',
-    },
+    security: securityTxtFields(siteUrl),
     apiCatalog: [
       {
         anchor: `${siteUrl}/api`,
