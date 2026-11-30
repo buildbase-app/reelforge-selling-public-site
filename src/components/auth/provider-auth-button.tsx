@@ -5,12 +5,14 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { useSaaSAuth, WhenAuthenticated } from '@buildbase/sdk/react';
 import { Button } from '@/components/ui/button';
+import { BusyLabel } from '@/components/feedback/spinner';
 import { Link } from '@/i18n/routing';
 import {
   reportSignInFailure,
   SIGN_IN_TIMEOUT_MS,
   type SignInFailure,
 } from './auth-island';
+import { clearSignInStall } from './sign-in-stall';
 import { useHasSession } from './session-hint';
 
 /**
@@ -23,6 +25,8 @@ export function ProviderAuthButton() {
   const t = useTranslations('common');
   const hasSession = useHasSession();
   const [failed, setFailed] = useState(false);
+  // Pressed: the spinner shows until the page leaves for sign-in, or it fails.
+  const [pending, setPending] = useState(false);
   // Pressed before the SDK knew the session: sign-in starts once it does.
   const [queued, setQueued] = useState(false);
   const queuedRef = useRef(false);
@@ -47,9 +51,12 @@ export function ProviderAuthButton() {
       attempt.current += 1;
       window.clearTimeout(timer.current);
       reportSignInFailure(kind, error);
+      setPending(false);
       setFailed(true);
     };
     setFailed(false);
+    setPending(true);
+    clearSignInStall();
     timer.current = window.setTimeout(
       () => fail('timeout'),
       SIGN_IN_TIMEOUT_MS
@@ -75,9 +82,12 @@ export function ProviderAuthButton() {
   // layout shift on /pricing; studio issue #215).
   if (
     !failed &&
-    (status === 'loading' || status === 'authenticating' || isLoading)
+    (status === 'loading' ||
+      status === 'authenticating' ||
+      status === 'redirecting' ||
+      isLoading)
   ) {
-    if (hasSession)
+    if (hasSession && !pending && status !== 'redirecting')
       return (
         <Button variant="ghost" asChild>
           <Link href="/dashboard">{t('nav.dashboard')}</Link>
@@ -86,13 +96,17 @@ export function ProviderAuthButton() {
     return (
       <Button
         variant="ghost"
-        aria-busy={queued || undefined}
+        className="relative"
+        aria-busy={queued || pending || status === 'redirecting' || undefined}
         onClick={() => {
+          if (pending) return;
           queuedRef.current = true;
           setQueued(true);
         }}
       >
-        {t('buttons.signIn')}
+        <BusyLabel busy={queued || pending || status === 'redirecting'}>
+          {t('buttons.signIn')}
+        </BusyLabel>
       </Button>
     );
   }
@@ -102,8 +116,15 @@ export function ProviderAuthButton() {
   if (status === 'unauthenticated' || (failed && status !== 'authenticated')) {
     return (
       <span className="relative inline-flex">
-        <Button variant="ghost" onClick={start}>
-          {t('buttons.signIn')}
+        <Button
+          variant="ghost"
+          className="relative"
+          aria-busy={pending || undefined}
+          onClick={() => {
+            if (!pending) start();
+          }}
+        >
+          <BusyLabel busy={pending}>{t('buttons.signIn')}</BusyLabel>
         </Button>
         {failed ? (
           <span

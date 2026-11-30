@@ -34,7 +34,7 @@ import { useOrderBilling } from './order-billing';
 import { OrderInvoiceDetails } from './invoice-details';
 import { LicenceCertificates } from './licence-certificate';
 import { invoiceNumber, invoicePdf } from '@/lib/store/invoice';
-import { downloadPdf } from '@/lib/pdf/simple-pdf';
+import { savePdf } from '@/components/feedback/download';
 import type { BillingDetails } from '@/lib/store/billing-details';
 
 /**
@@ -404,9 +404,10 @@ function Receipt({
           <Button
             size="sm"
             onClick={() =>
-              downloadPdf(
-                invoicePdf(invoice.order, invoice.billing),
-                `RenderWeld-invoice-${invoiceNumber(invoice.order)}.pdf`
+              savePdf(
+                () => invoicePdf(invoice.order, invoice.billing),
+                `RenderWeld-invoice-${invoiceNumber(invoice.order)}.pdf`,
+                'Invoice'
               )
             }
           >

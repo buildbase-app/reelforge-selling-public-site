@@ -2,6 +2,8 @@
 
 import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { BusyLabel } from '@/components/feedback/spinner';
+import { toast } from '@/components/feedback/toast-store';
 import { Input, inputClassName } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import {
@@ -135,10 +137,15 @@ export function InvoiceDetailsList({ details }: { details: BillingDetails }) {
 export function OrderInvoiceDetails({
   details,
   loading,
+  loadFailed = false,
+  retry,
   save,
 }: {
   details: BillingDetails | null;
   loading: boolean;
+  /** The saved details couldn't be read: say so, with `retry`. */
+  loadFailed?: boolean;
+  retry?: () => void;
   save: (next: BillingDetails) => Promise<BillingDetails | null>;
 }) {
   const [draft, setDraft] = useState<BillingDetails | null>(null);
@@ -146,6 +153,29 @@ export function OrderInvoiceDetails({
   const [saving, setSaving] = useState(false);
 
   if (loading) return null;
+
+  if (loadFailed && !draft) {
+    return (
+      <div
+        role="alert"
+        className="flex flex-col gap-2 text-sm sm:flex-row sm:items-center sm:justify-between print:hidden"
+      >
+        <p className="text-destructive">
+          We couldn&apos;t load your invoice details.
+        </p>
+        {retry ? (
+          <Button
+            size="sm"
+            variant="outline"
+            className="shrink-0"
+            onClick={retry}
+          >
+            Try again
+          </Button>
+        ) : null}
+      </div>
+    );
+  }
 
   if (draft) {
     const submit = async (e: React.FormEvent) => {
@@ -160,6 +190,7 @@ export function OrderInvoiceDetails({
         await save(parsed.details);
         setDraft(null);
         setError(null);
+        toast.success('Invoice details saved');
       } catch (err) {
         setError(
           err instanceof Error ? err.message : 'Could not save the details.'
@@ -178,8 +209,14 @@ export function OrderInvoiceDetails({
           </p>
         )}
         <div className="flex gap-2">
-          <Button type="submit" size="sm" disabled={saving}>
-            Save
+          <Button
+            type="submit"
+            size="sm"
+            className="relative"
+            disabled={saving}
+            aria-busy={saving || undefined}
+          >
+            <BusyLabel busy={saving}>Save</BusyLabel>
           </Button>
           <Button
             type="button"
