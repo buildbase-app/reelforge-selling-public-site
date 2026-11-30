@@ -31,9 +31,9 @@ export function deploymentLimit(limit: number | null): string {
   return `${limit} deployment${limit === 1 ? '' : 's'}`;
 }
 
-/** "RenderWeld 1 (every 1.x release)", from the image tag buyers install. */
+/** "RenderWeld 1 (every 1.x release)", from the major version licence keys cover. */
 export function majorVersionCovered(
-  major: string = RENDERWELD_IMAGE.tag
+  major: string = RENDERWELD_IMAGE.major
 ): string {
   return `RenderWeld ${major} (every ${major}.x release)`;
 }
