@@ -50,7 +50,7 @@ describe('pricing copy', () => {
     expect(licence.body).toContain('free RenderWeld account');
     expect(licence.body).toContain('RenderWeld licence key');
     const guide = read('src/components/store/licence-guide.tsx');
-    expect(guide).toMatch(/anyone can read the code/);
+    expect(guide).not.toMatch(/read the code/);
     expect(guide).toMatch(/your RenderWeld licence key/);
   });
 

@@ -363,7 +363,7 @@ export function SoftwareApplicationJsonLd({
     url,
     applicationCategory,
     operatingSystem,
-    // Source-available: the public repository and the licence it is under.
+    // Source-available, under the licences on /licence.
     license: seoConfig.brand.license,
     offers: offers.length === 1 ? offers[0] : offers,
   };

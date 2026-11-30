@@ -54,7 +54,6 @@ export interface CommonMessages {
       terms: string;
       cookies: string;
       cookieSettings: string;
-      github: string;
     };
   };
   language: {

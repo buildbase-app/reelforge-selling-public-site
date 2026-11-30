@@ -1,6 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('@/env', () => ({
+  env: {},
+  siteUrl: 'https://renderweld.com',
+  isNoindexSite: false,
+  buildbaseEnvironment: undefined,
+}));
+
 import { INSTALL_COMMANDS } from '@/components/store/setup-guide';
 import { RENDERWELD_IMAGE } from '@/config/image';
 
