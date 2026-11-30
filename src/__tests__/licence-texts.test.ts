@@ -1,0 +1,106 @@
+// @vitest-environment node
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('server-only', () => ({}));
+vi.mock('@/env', () => ({
+  env: {},
+  siteUrl: 'https://renderweld.com',
+  isNoindexSite: false,
+  buildbaseEnvironment: undefined,
+}));
+
+const { renderRichText } = await import('@/lib/content/rich-text');
+const personal = (await import('@/content/pages/licence-personal/en')).default;
+const { REQUIRED_NOTICES } =
+  await import('@/content/pages/licence-personal/en');
+const commercial = (await import('@/content/pages/licence-commercial/en'))
+  .default;
+const summary = (await import('@/content/pages/licence/en')).default;
+
+/**
+ * The full licence texts are published on the site at /licence/personal and
+ * /licence/commercial, and the summary sends readers there instead of to
+ * repository files (studio issue #704).
+ */
+describe('full licence texts (studio issue #704)', () => {
+  it('publishes PolyForm Noncommercial 1.0.0 in full, with every section', () => {
+    for (const heading of [
+      'Acceptance',
+      'Copyright License',
+      'Distribution License',
+      'Notices',
+      'Changes and New Works License',
+      'Patent License',
+      'Noncommercial Purposes',
+      'Personal Uses',
+      'Noncommercial Organizations',
+      'Fair Use',
+      'No Other Rights',
+      'Patent Defense',
+      'Violations',
+      'No Liability',
+      'Definitions',
+    ])
+      expect(personal.body).toContain(`## ${heading}\n`);
+    expect(personal.body).toContain('within 32 days of receiving notice');
+  });
+
+  it('carries the Required Notice lines, naming the seller', () => {
+    expect(REQUIRED_NOTICES).toHaveLength(3);
+    for (const line of REQUIRED_NOTICES) {
+      expect(line).toMatch(/^Required Notice: /);
+      expect(personal.body).toContain(line);
+    }
+    expect(REQUIRED_NOTICES.join('\n')).toContain('Jagodana LLC');
+  });
+
+  it("keeps PolyForm's in-page links working", async () => {
+    const { html } = await renderRichText(personal.body);
+    for (const id of [
+      'distribution-license',
+      'changes-and-new-works-license',
+    ]) {
+      expect(html).toContain(`href="#${id}"`);
+      expect(html).toContain(`id="${id}"`);
+    }
+  });
+
+  it('publishes the Commercial License in full, all fourteen sections', () => {
+    for (const title of [
+      'Grant',
+      'Deployments and licence keys',
+      'Not permitted',
+      'Your content',
+      'Modifications',
+      'Updates and versions',
+      'Upgrades',
+      'Your account',
+      'Third-party software',
+      'Termination and refunds',
+      'Confirmation',
+      'No warranty; limitation of liability',
+      'Governing law',
+      'Versions of this licence',
+    ])
+      expect(commercial.body).toContain(`**${title}.**`);
+    expect(commercial.body).toContain(
+      'Jagodana LLC**, 1021 E Lincolnway, 7463, Cheyenne, WY 82001, United States'
+    );
+    expect(commercial.pendingReview).toBe(true);
+  });
+
+  it('names neither the old product name nor a blank', () => {
+    for (const body of [personal.body, commercial.body]) {
+      expect(body).not.toMatch(/reelforge|\[\s*\]|_{3,}/i);
+    }
+  });
+
+  it('the summary links to both full texts, not repository files', () => {
+    expect(summary.body).toContain('(/licence/personal)');
+    expect(summary.body).toContain('(/licence/commercial)');
+    expect(summary.body).not.toMatch(
+      /blob\/main\/(LICENSE|COMMERCIAL-LICENSE|NOTICE)\b/
+    );
+    expect(summary.body).not.toContain('full texts in the repository');
+  });
+});

@@ -16,7 +16,7 @@ const page: LegalPageContent = {
     'RenderWeld is source-available. Free for noncommercial use under the PolyForm Noncommercial License 1.0.0; any commercial use needs the RenderWeld Commercial License. Summary, draft pending review.',
   lastUpdated: '2026-11-30',
   pendingReview: true,
-  body: `RenderWeld is **source-available**: anyone can read its code on [GitHub](https://github.com/buildbase-app/reelforge-studio). It is developed, maintained and licensed by **${company.legalName}**. What you may do with it depends on how you use it. This page summarises the two licences; the full texts in the repository are what apply. Nothing here is legal advice.
+  body: `RenderWeld is **source-available**: anyone can read its code on [GitHub](https://github.com/buildbase-app/reelforge-studio). It is developed, maintained and licensed by **${company.legalName}**. What you may do with it depends on how you use it. This page summarises the two licences. The full texts are on this site, and they are what apply: the [Personal licence](/licence/personal) and the [Commercial licence](/licence/commercial). Nothing here is legal advice.
 
 | You want to…                                                                                            | You need                                                                                 |
 | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -30,18 +30,18 @@ Every released RenderWeld Docker image activates with a RenderWeld licence key: 
 
 ## Personal licence: PolyForm Noncommercial 1.0.0
 
-The Personal licence is the **PolyForm Noncommercial License 1.0.0**, unmodified. Read the [canonical text](https://polyformproject.org/licenses/noncommercial/1.0.0/) or the copy in the repository, [LICENSE.md](https://github.com/buildbase-app/reelforge-studio/blob/main/LICENSE.md).
+The Personal licence is the **PolyForm Noncommercial License 1.0.0**, unmodified. Read the [full text](/licence/personal) on this site, or the [canonical text](${siteConfig.polyformNoncommercial}) at polyformproject.org.
 
 In short:
 
 - You may use, change and share RenderWeld for any **noncommercial** purpose: personal use, hobby projects, study, research and evaluation, and use by charities, schools, public research bodies and government institutions.
-- Anyone you share it with must get the licence terms and the \`Required Notice:\` lines from the repository's [NOTICE](https://github.com/buildbase-app/reelforge-studio/blob/main/NOTICE).
+- Anyone you share it with must get the licence terms and the \`Required Notice:\` lines listed with the [full text](/licence/personal).
 - It includes a patent licence, gives you 32 days to fix a violation after notice, and comes with no warranty.
 - ${F.personalKey}
 
 ## Commercial licence
 
-> **Draft – pending review.** The RenderWeld Commercial License is a plain-language draft that a lawyer must review before launch. Full draft: [COMMERCIAL-LICENSE.md](https://github.com/buildbase-app/reelforge-studio/blob/main/COMMERCIAL-LICENSE.md).
+> **Draft – pending review.** The RenderWeld Commercial License is a plain-language draft that a lawyer must review before launch. Read the [full text](/licence/commercial).
 
 Between **${company.legalName}** and the person or organisation that buys a Commercial licence. In short:
 
