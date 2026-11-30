@@ -66,3 +66,32 @@ describe('the 14 days (studio issue #712)', () => {
     expect(refund).toContain('it is not a condition of a refund');
   });
 });
+
+describe('refund details (studio issue #713)', () => {
+  it('covers a change of mind', () => {
+    expect(refund).toContain('A change of mind is a reason too.');
+  });
+
+  it('covers tax and currency', () => {
+    expect(refund).toContain(
+      'The full amount you paid, including any sales tax or VAT, goes back to the payment method you used, in the currency you paid in.'
+    );
+  });
+
+  it('says when the key stops', () => {
+    expect(refund).toContain('## What happens to your key');
+    expect(refund).toContain(
+      'A deployment that is online stops at its next daily check.'
+    );
+  });
+
+  it('says what each chargeback outcome means', () => {
+    expect(refund).toContain(
+      'While a dispute is open, the licence keys of that order are suspended.'
+    );
+    expect(refund).toContain(
+      'If the dispute ends in your favour, it counts as a refund'
+    );
+    expect(refund).toContain('If it ends in ours, the keys work again.');
+  });
+});

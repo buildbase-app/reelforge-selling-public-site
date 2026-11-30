@@ -33,7 +33,7 @@ The Personal licence key is free: nothing is paid, so there is nothing to refund
 
 ${REFUND_RULE}
 
-The 14 days are the time to ask. Your request must reach us within 14 days of the purchase date on your receipt; we then refund it even if we reply after the 14 days have passed.
+A change of mind is a reason too. The 14 days are the time to ask. Your request must reach us within 14 days of the purchase date on your receipt; we then refund it even if we reply after the 14 days have passed.
 
 You don't need to show that anything is wrong, and we won't ask you to try a fix first. What RenderWeld needs to run is in the [install docs](/docs/install/docker), so you can check before you buy, but it is not a condition of a refund.
 
@@ -49,13 +49,17 @@ ${TIER_UPGRADE} See the [licences](/licence#upgrading).
 
 ${F.support} Your order number is on your order page and in your receipt email. You don't need to give a reason. We reply within a few working days and, once a refund is approved, issue it straight away.
 
-## What happens after a refund
+## What you get back
 
-The money goes back to the payment method you used; how long it takes to appear depends on your bank. Your Commercial licence ends: its licence keys stop working, and you must stop using RenderWeld commercially (see the [licences](/licence)). A refunded key stops working within about two weeks, because an install that is offline checks its key again only when it next connects. Noncommercial use stays possible under the free Personal licence.
+The full amount you paid, including any sales tax or VAT, goes back to the payment method you used, in the currency you paid in. If your bank converted the payment from another currency, the amount that reaches you can differ a little because of exchange rates or your bank's fees, which we don't control. How long it takes to appear depends on your bank.
+
+## What happens to your key
+
+When we issue the refund, that purchase's licence ends and its licence keys stop working: you must stop using RenderWeld commercially (see the [licences](/licence)). A deployment that is online stops at its next daily check. A refunded key stops working within about two weeks, because a deployment that is offline checks its key again only when it next connects, and renders for at most 14 days after its last check. Noncommercial use stays possible under the free Personal licence.
 
 ## Chargebacks
 
-Please email us before you dispute a charge with your bank: we can usually fix it faster. A disputed charge suspends the licence keys of that order until the dispute is settled.
+Please email us before you dispute a charge with your bank: we can usually fix it faster. While a dispute is open, the licence keys of that order are suspended. If the dispute ends in your favour, it counts as a refund: the licence ends and its keys stop working. If it ends in ours, the keys work again.
 
 ## Your legal rights
 
