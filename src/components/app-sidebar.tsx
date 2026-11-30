@@ -5,12 +5,9 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
 import {
-  Settings,
-  Users,
   LogOut,
   ChevronUp,
   ChevronsUpDown,
-  CreditCard,
   User,
   UserCircle,
   Building2,
@@ -32,15 +29,14 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   useSaaSAuth,
+  useSaaSWorkspaces,
   WorkspaceSwitcher,
   WhenAuthenticated,
 } from '@buildbase/sdk/react';
@@ -56,8 +52,11 @@ type NavItem = {
 };
 
 /**
- * The account area is two pages. Profile, security, team, billing and
- * notifications are BuildBase's account window, opened by Account below.
+ * The account area is two pages. Profile, security and notifications are
+ * BuildBase's account window, opened by Account below. A RenderWeld buyer
+ * has one account and no team, seats or subscription, so the sidebar shows
+ * no workspace settings, and the workspace switcher only to someone who
+ * belongs to more than one workspace (studio issue #763).
  */
 const items: NavItem[] = [
   { navKey: 'licences', url: '/dashboard/licences', icon: KeyRound },
@@ -87,6 +86,7 @@ function NavLink({ item, active }: { item: NavItem; active: boolean }) {
 export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
   const pathname = usePathname();
   const { user, signOut, openWorkspaceSettings } = useSaaSAuth();
+  const { workspaces } = useSaaSWorkspaces();
   const t = useTranslations('common');
 
   const getInitials = (name?: string) => {
@@ -114,44 +114,46 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
           </SidebarMenuItem>
         </SidebarMenu>
         <WhenAuthenticated>
-          <WorkspaceSwitcher
-            trigger={(isLoading, currentWorkspace) => {
-              if (isLoading) {
+          {workspaces.length > 1 && (
+            <WorkspaceSwitcher
+              trigger={(isLoading, currentWorkspace) => {
+                if (isLoading) {
+                  return (
+                    <div className="bg-sidebar-accent text-muted-foreground flex h-10 items-center gap-2 rounded-md px-3 text-sm">
+                      <div className="bg-muted h-6 w-6 rounded" />
+                      <span className="flex-1">{t('buttons.loading')}</span>
+                    </div>
+                  );
+                }
                 return (
-                  <div className="bg-sidebar-accent text-muted-foreground flex h-10 items-center gap-2 rounded-md px-3 text-sm">
-                    <div className="bg-muted h-6 w-6 rounded" />
-                    <span className="flex-1">{t('buttons.loading')}</span>
+                  <div className="hover:bg-sidebar-accent group flex h-10 w-full cursor-pointer items-center gap-2 rounded-md px-3 transition-colors">
+                    {currentWorkspace?.image ? (
+                      <Image
+                        src={currentWorkspace.image}
+                        alt={currentWorkspace.name}
+                        width={20}
+                        height={20}
+                        className="rounded"
+                      />
+                    ) : (
+                      <div className="bg-primary/10 text-primary flex h-5 w-5 shrink-0 items-center justify-center rounded">
+                        <Building2 className="h-3 w-3" />
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm leading-none font-medium">
+                        {currentWorkspace?.name ?? t('nav.selectWorkspace')}
+                      </p>
+                      <p className="text-muted-foreground mt-0.5 text-xs leading-none">
+                        {t('nav.workspace')}
+                      </p>
+                    </div>
+                    <ChevronsUpDown className="text-muted-foreground h-4 w-4 shrink-0 opacity-60 group-hover:opacity-100" />
                   </div>
                 );
-              }
-              return (
-                <div className="hover:bg-sidebar-accent group flex h-10 w-full cursor-pointer items-center gap-2 rounded-md px-3 transition-colors">
-                  {currentWorkspace?.image ? (
-                    <Image
-                      src={currentWorkspace.image}
-                      alt={currentWorkspace.name}
-                      width={20}
-                      height={20}
-                      className="rounded"
-                    />
-                  ) : (
-                    <div className="bg-primary/10 text-primary flex h-5 w-5 shrink-0 items-center justify-center rounded">
-                      <Building2 className="h-3 w-3" />
-                    </div>
-                  )}
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm leading-none font-medium">
-                      {currentWorkspace?.name ?? t('nav.selectWorkspace')}
-                    </p>
-                    <p className="text-muted-foreground mt-0.5 text-xs leading-none">
-                      {t('nav.workspace')}
-                    </p>
-                  </div>
-                  <ChevronsUpDown className="text-muted-foreground h-4 w-4 shrink-0 opacity-60 group-hover:opacity-100" />
-                </div>
-              );
-            }}
-          />
+              }}
+            />
+          )}
         </WhenAuthenticated>
       </SidebarHeader>
 
@@ -220,30 +222,6 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
                   <User className="mr-2 h-4 w-4" />
                   {t('nav.profile')}
                 </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuGroup>
-                  <DropdownMenuLabel>
-                    {t('nav.manageWorkspace')}
-                  </DropdownMenuLabel>
-                  <DropdownMenuItem
-                    onClick={() => openWorkspaceSettings('general')}
-                  >
-                    <Settings className="mr-2 h-4 w-4" />
-                    {t('nav.generalSettings')}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onClick={() => openWorkspaceSettings('users')}
-                  >
-                    <Users className="mr-2 h-4 w-4" />
-                    {t('nav.userManagement')}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onClick={() => openWorkspaceSettings('subscription')}
-                  >
-                    <CreditCard className="mr-2 h-4 w-4" />
-                    {t('nav.billingPayments')}
-                  </DropdownMenuItem>
-                </DropdownMenuGroup>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={signOut}>
                   <LogOut className="mr-2 h-4 w-4" />
