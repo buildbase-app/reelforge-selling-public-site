@@ -1,7 +1,8 @@
 import { siteConfig } from '@/config/site';
+import { LEGAL_FACTS as F } from '@/content/legal-facts';
 import type { LegalPageContent } from '../page-loader';
 
-const { company, contact } = siteConfig;
+const { company } = siteConfig;
 
 /** The refund page, English. The body is Markdown, rendered on the server. */
 const page: LegalPageContent = {
@@ -33,7 +34,7 @@ To cover more deployments, buy the higher tier within 12 months and email us you
 
 ## How to ask
 
-Email [${contact.support}](mailto:${contact.support}) with your order number (it is on your order page and in your receipt). You don't need to give a reason. We reply within a few working days and, once a refund is approved, issue it straight away.
+${F.support} Your order number is on your order page and in your receipt email. You don't need to give a reason. We reply within a few working days and, once a refund is approved, issue it straight away.
 
 ## What happens after a refund
 

@@ -1,3 +1,4 @@
+import { LEGAL_FACTS as F } from '@/content/legal-facts';
 import type { LegalPageContent } from '../page-loader';
 
 /** The security page, English. The body is Markdown, rendered on the server. */
@@ -15,7 +16,7 @@ const page: LegalPageContent = {
 
 RenderWeld is self-hosted. Rendering happens on your own computer or server, and your videos, prompts, projects and the API keys of any AI provider you connect never reach us.
 
-The one thing an install sends us is its licence-key check: your licence key and a random deployment id, so a key runs on no more deployments than it allows. You choose where to install RenderWeld and who can reach it, so keep it behind your own firewall or sign-in. RenderWeld's [Docker guide](/docs/install/docker) lists the safe defaults and how to put an install behind HTTPS.
+The one thing an install sends us is its licence-key check, so a key runs on no more deployments than it allows. ${F.dailyCheck} You choose where to install RenderWeld and who can reach it, so keep it behind your own firewall or sign-in. RenderWeld's [Docker guide](/docs/install/docker) lists the safe defaults and how to put an install behind HTTPS.
 
 ## Your account and payments on this store
 

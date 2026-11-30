@@ -1,3 +1,4 @@
+import { DEPLOYMENT_DEFINITION } from '@/content/legal-facts';
 import { Link } from '@/i18n/link';
 import { cn } from '@/lib/utils';
 
@@ -44,8 +45,8 @@ export function LicenceGuide({ className }: { className?: string }) {
       </h2>
       <p className="text-muted-foreground mt-2 text-sm">
         What you may do with RenderWeld depends on how you use it. Each
-        deployment is activated with your RenderWeld licence key. A deployment
-        is one RenderWeld database and every server that uses it.
+        deployment is activated with your RenderWeld licence key.{' '}
+        {DEPLOYMENT_DEFINITION}
       </p>
       <div className="mt-6 overflow-x-auto">
         <table className="w-full text-left text-sm">

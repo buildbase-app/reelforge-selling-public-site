@@ -32,7 +32,7 @@ describe('default FAQ answers (Content C19, C20, C23, C24)', () => {
     const e = find('delivery');
     expect(e.question).toBe('What do I get?');
     expect(e.answer).toBe(
-      'A licence key, shown on your order page and in your receipt email. RenderWeld runs on your own computer or server and your key activates it. There is no hosted service to sign up for.'
+      'A licence key for RenderWeld. Your licence key is delivered as soon as the payment succeeds: it is shown on your order page and in your receipt email, whether or not you have an account. RenderWeld runs on your own computer or server and your key activates it. There is no hosted service to sign up for.'
     );
   });
 

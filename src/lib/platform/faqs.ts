@@ -1,5 +1,6 @@
 import 'server-only';
 import { siteConfig } from '@/config/site';
+import { DEPLOYMENT_DEFINITION, LEGAL_FACTS as F } from '@/content/legal-facts';
 import {
   FAQ_COLLECTIONS,
   getFaqs,
@@ -67,8 +68,7 @@ const Q = {
   delivery: {
     id: 'delivery',
     question: 'What do I get?',
-    answer:
-      'A licence key, shown on your order page and in your receipt email. RenderWeld runs on your own computer or server and your key activates it. There is no hosted service to sign up for.',
+    answer: `A licence key for RenderWeld. ${F.keyDelivery} RenderWeld runs on your own computer or server and your key activates it. There is no hosted service to sign up for.`,
   },
   sourceCode: {
     id: 'source-code',
@@ -84,8 +84,7 @@ const Q = {
   personalFree: {
     id: 'personal-free',
     question: 'Is the Personal licence free?',
-    answer:
-      'Yes. Create a free account, claim the Personal licence on the [pricing page](/pricing), and your key appears straight away. It covers one deployment, for noncommercial use.',
+    answer: `Yes. ${F.personalKey}`,
   },
   ai: {
     id: 'ai',
@@ -155,8 +154,7 @@ const Q = {
   whatIncluded: {
     id: 'included',
     question: 'What does a licence include?',
-    answer:
-      'A licence key that activates the released RenderWeld Docker image. The Personal key is free and for noncommercial use on one deployment; Commercial tiers differ by how many deployments their key allows. A deployment is one RenderWeld database and every server that uses it. What each tier adds is listed on its card, straight from the store. Every tier runs the same code.',
+    answer: `A licence key that activates the released RenderWeld Docker image. The Personal key is free and for noncommercial use on one deployment; Commercial tiers differ by how many deployments their key allows. ${DEPLOYMENT_DEFINITION} What each tier adds is listed on its card, straight from the store. Every tier runs the same code.`,
   },
   otherCosts: {
     id: 'other-costs',
@@ -167,26 +165,22 @@ const Q = {
   online: {
     id: 'online',
     question: 'Do I need to be online?',
-    answer:
-      "Only for a daily licence check. If RenderWeld can't reach our licence server, it keeps working for 14 days. After that, new renders pause until a check succeeds. Your projects and finished videos stay available.",
+    answer: `Only for the licence check. ${F.dailyCheck} ${F.offline}`,
   },
   moveServer: {
     id: 'move-server',
     question: 'Can I move to a new server?',
-    answer:
-      'Yes. Move your database and the activation moves with it. For a fresh install, run `renderweld licence deactivate` on the old one, then activate the new one.',
+    answer: `Yes. ${F.moving}`,
   },
   updates: {
     id: 'updates',
     question: 'How long do I get updates?',
-    answer:
-      'Every release of the major version you bought (every 1.x release for RenderWeld 1). A new major version is a new purchase, discounted for existing buyers. The releases you have keep working.',
+    answer: F.updates,
   },
   seller: {
     id: 'seller',
     question: 'Who is the seller, and do you charge tax?',
-    answer:
-      'Jagodana LLC in Cheyenne, Wyoming, USA. Payments are processed by Stripe. Sales tax or VAT is calculated at checkout from your country and shown before you pay.',
+    answer: `${F.seller} Payments are processed by Stripe. Sales tax or VAT is calculated at checkout from your country and shown before you pay.`,
   },
 } satisfies Record<string, FaqEntry>;
 

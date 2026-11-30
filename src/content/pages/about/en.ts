@@ -1,4 +1,5 @@
 import { companyAddressLine, siteConfig } from '@/config/site';
+import { supportLink } from '@/content/legal-facts';
 import type { LegalPageContent } from '../page-loader';
 
 const { company, contact } = siteConfig;
@@ -32,7 +33,7 @@ The store runs on [BuildBase](https://www.buildbase.app) for sign-in, orders, li
 
 ## Get in touch
 
-Questions about RenderWeld or your licence: [${contact.support}](mailto:${contact.support}). Everything else, including partnerships and press: [${contact.general}](mailto:${contact.general}). The [contact page](/contact) lists every address.
+Questions about RenderWeld or your licence: ${supportLink}. Everything else, including partnerships and press: [${contact.general}](mailto:${contact.general}). The [contact page](/contact) lists every address.
 `,
 };
 
