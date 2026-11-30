@@ -24,6 +24,12 @@ const claim = {
   checkout: vi.fn(),
   error: null as string | null,
 };
+/** The signed-in buyer's orders, as `useMyOrders` reads them. */
+const myOrders: {
+  orders: unknown[];
+  loading: boolean;
+  error: string | null;
+} = { orders: [], loading: false, error: null };
 
 vi.mock('@buildbase/sdk/react', () => ({
   usePublishedItems: () => {
@@ -44,6 +50,7 @@ vi.mock('@buildbase/sdk/react', () => ({
     problems: [],
     reset: vi.fn(),
   }),
+  useMyOrders: () => ({ ...myOrders, hasNextPage: false, refetch: vi.fn() }),
   BuyButton: (props: Record<string, unknown>) => {
     buyProps.push(props);
     return <button type="button">{String(props.label)}</button>;
@@ -59,6 +66,7 @@ vi.mock('@/i18n/link', () => ({
 import { PricingCatalog } from '@/components/store/pricing-catalog';
 import { priceLabel, priceParts } from '@/components/store/price';
 import { recallOrder } from '@/components/store/last-order';
+import { freeKeyOrderId } from '@/components/store/free-key-once';
 
 const CONSENT = "I'll use this key for noncommercial purposes only.";
 
@@ -93,6 +101,9 @@ beforeEach(() => {
   signIn.mockReset();
   claim.checkout.mockReset();
   claim.error = null;
+  myOrders.orders = [];
+  myOrders.loading = false;
+  myOrders.error = null;
   window.history.replaceState(null, '', '/pricing');
 });
 
@@ -597,5 +608,103 @@ describe('PricingCatalog: the noncommercial promise (studio issue #768)', () => 
     const box = screen.getByRole('checkbox', { name: CONSENT });
     const label = document.querySelector(`label[for="${box.id}"]`);
     expect(label?.textContent).toBe(CONSENT);
+  });
+});
+
+/** An order of `itemId` in the shape `useMyOrders` gives. */
+function order(
+  _id: string,
+  itemId: string,
+  paymentStatus = 'paid',
+  checkout = 'complete'
+) {
+  return { _id, checkout, paymentStatus, lines: [{ itemId }] };
+}
+
+describe('PricingCatalog: one free key per account', () => {
+  it('signed in with the free key already held: links to it, offers no second one', () => {
+    myOrders.orders = [
+      order('order_paid', 'commercial'),
+      order('order_free', 'personal'),
+    ];
+    state.items = [commercialItem(), personalItem()];
+    render(<PricingCatalog />);
+    expect(
+      screen.getByText('You already have your free Personal key.')
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'See your key' })).toHaveAttribute(
+      'href',
+      '/dashboard/orders/order_free'
+    );
+    expect(buyProps.some((p) => p.itemId === 'personal')).toBe(false);
+    expect(screen.queryByRole('checkbox', { name: CONSENT })).toBeNull();
+    // The paid tiers are untouched.
+    expect(buyProps.filter((p) => p.itemId === 'commercial')).toHaveLength(3);
+  });
+
+  it('back from "Get it free" with the key already held, claims nothing', async () => {
+    window.history.replaceState(
+      null,
+      '',
+      '/pricing?claim=personal&noncommercial=yes'
+    );
+    myOrders.orders = [order('order_free', 'personal')];
+    state.items = [personalItem()];
+    render(<PricingCatalog />);
+    await act(async () => {});
+    expect(claim.checkout).not.toHaveBeenCalled();
+    expect(
+      screen.getByRole('link', { name: 'See your key' })
+    ).toBeInTheDocument();
+  });
+
+  it('waits for the orders before claiming', async () => {
+    window.history.replaceState(
+      null,
+      '',
+      '/pricing?claim=personal&noncommercial=yes'
+    );
+    myOrders.loading = true;
+    state.items = [personalItem()];
+    render(<PricingCatalog />);
+    await act(async () => {});
+    expect(claim.checkout).not.toHaveBeenCalled();
+    expect(
+      screen.getByRole('button', { name: 'Checking your keys…' })
+    ).toBeDisabled();
+  });
+
+  it('claims as before when the orders could not be read', async () => {
+    window.history.replaceState(
+      null,
+      '',
+      '/pricing?claim=personal&noncommercial=yes'
+    );
+    myOrders.error = 'down';
+    claim.checkout.mockResolvedValue({
+      order: { _id: 'order_new' },
+      url: null,
+    });
+    state.items = [personalItem()];
+    render(<PricingCatalog />);
+    await act(async () => {});
+    expect(claim.checkout).toHaveBeenCalledTimes(1);
+  });
+
+  it('a refunded or unfinished free order does not count as a key', () => {
+    expect(
+      freeKeyOrderId(
+        [
+          order('refunded', 'personal', 'refunded'),
+          order('left', 'personal', 'unpaid', 'expired'),
+          order('open', 'personal', 'unpaid', 'open'),
+          order('other', 'commercial'),
+        ] as never,
+        'personal'
+      )
+    ).toBeNull();
+    expect(
+      freeKeyOrderId([order('kept', 'personal')] as never, 'personal')
+    ).toBe('kept');
   });
 });

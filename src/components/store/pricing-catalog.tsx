@@ -16,6 +16,7 @@ import { pricingCancelUrl } from './checkout-cancelled';
 import { copy, OfferGrid, type OfferActionProps } from './offer-grid';
 import { FREE_CLAIM_RETURN, wantsFreeClaim } from './free-claim';
 import { NoncommercialConsent } from './noncommercial-consent';
+import { FreeKeyOnce } from './free-key-once';
 import { CheckoutInvoiceDetails } from './invoice-details';
 import { attachPendingBilling } from './order-billing';
 import { orderPath } from '@/lib/security/private-routes';
@@ -121,18 +122,23 @@ function BuyAction({ item, variant, price, free, label }: OfferActionProps) {
         {(agreed) => buyButton(!agreed)}
       </NoncommercialConsent>
     );
-    // Back from "Get it free" with the box ticked: claim at once.
-    return claimRequested ? (
-      <FreeClaim
-        itemId={item._id}
-        variantId={variant.id}
-        price={price}
-        origin={origin}
-        checkoutRef={ref}
-        fallback={gated}
-      />
-    ) : (
-      gated
+    // One free key per account; back from "Get it free" with the box
+    // ticked and no key yet: claim at once.
+    return (
+      <FreeKeyOnce itemId={item._id} claimRequested={claimRequested}>
+        {claimRequested ? (
+          <FreeClaim
+            itemId={item._id}
+            variantId={variant.id}
+            price={price}
+            origin={origin}
+            checkoutRef={ref}
+            fallback={gated}
+          />
+        ) : (
+          gated
+        )}
+      </FreeKeyOnce>
     );
   }
   if (free) {
