@@ -6,7 +6,12 @@ import {
 } from '@/content/legal-facts';
 import type { LegalPageContent } from '../page-loader';
 
-/** The refund page, English. The body is Markdown, rendered on the server. */
+/**
+ * The refund page, English. The body is Markdown, rendered on the server.
+ *
+ * OWNER: "We reply within a few working days" has no number yet; set one
+ * (for example 3 working days) when support hours are known.
+ */
 const page: LegalPageContent = {
   locale: 'en',
   heroEyebrow: 'Legal',
@@ -27,6 +32,10 @@ The Personal licence key is free: nothing is paid, so there is nothing to refund
 ## When you can get a refund
 
 ${REFUND_RULE}
+
+The 14 days are the time to ask. Your request must reach us within 14 days of the purchase date on your receipt; we then refund it even if we reply after the 14 days have passed.
+
+You don't need to show that anything is wrong, and we won't ask you to try a fix first. What RenderWeld needs to run is in the [install docs](/docs/install/docker), so you can check before you buy, but it is not a condition of a refund.
 
 ${WRONG_CHARGE_RULE}
 

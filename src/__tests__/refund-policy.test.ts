@@ -52,3 +52,17 @@ describe('refund page names the seller (studio issue #714)', () => {
     );
   });
 });
+
+describe('the 14 days (studio issue #712)', () => {
+  it('are the time to ask, not to finish anything', () => {
+    expect(refund).toContain(
+      'The 14 days are the time to ask. Your request must reach us within 14 days of the purchase date on your receipt'
+    );
+  });
+
+  it('need no fix first, and link what RenderWeld needs to run', () => {
+    expect(refund).toContain("we won't ask you to try a fix first");
+    expect(refund).toContain('[install docs](/docs/install/docker)');
+    expect(refund).toContain('it is not a condition of a refund');
+  });
+});
