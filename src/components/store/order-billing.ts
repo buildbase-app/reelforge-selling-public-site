@@ -82,29 +82,15 @@ export function useOrderBilling(orderId: string) {
  * What the buyer typed on /pricing, shared by every Buy button there. Kept
  * in this tab's session storage too, so it survives a reload.
  */
-const PENDING_KEY = 'renderweld:invoice-details';
-let pending: BillingDetails = readPending();
+/**
+ * What the buyer typed at checkout, kept in memory only (never in browser
+ * storage), and sent with the order when the checkout starts.
+ */
+let pending: BillingDetails = EMPTY_BILLING;
 const listeners = new Set<() => void>();
-
-function readPending(): BillingDetails {
-  try {
-    const raw =
-      typeof sessionStorage === 'undefined'
-        ? null
-        : sessionStorage.getItem(PENDING_KEY);
-    return raw ? { ...EMPTY_BILLING, ...JSON.parse(raw) } : EMPTY_BILLING;
-  } catch {
-    return EMPTY_BILLING;
-  }
-}
 
 export function setPendingBilling(next: BillingDetails) {
   pending = next;
-  try {
-    sessionStorage.setItem(PENDING_KEY, JSON.stringify(next));
-  } catch {
-    /* storage blocked: kept in memory for this page */
-  }
   listeners.forEach((l) => l());
 }
 
