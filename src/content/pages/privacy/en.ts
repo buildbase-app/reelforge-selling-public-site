@@ -57,8 +57,6 @@ The controller of your personal data is **${company.legalName}**, ${companyAddre
 
 Analytics or advertising vendors that you accept in the cookie banner process data as independent controllers under their own policies; the banner lists each one before you choose. The [cookie policy](/cookies) lists the cookies.
 
-While RenderWeld takes part in the Ship or Die hackathon, and until 31 December 2026 at the latest, public pages (not order or account pages) load a verification script from ship-or-die.com so the organisers can check the site's traffic. It sends page-view information to Ship or Die under their own privacy information.
-
 ## 5. When we share it
 
 We share personal data only with the processors above, when the law requires it (for example a valid court order), to protect the rights, property or safety of our users or the public, or as part of a merger or sale of the business, in which case the buyer must honour this policy. We never sell personal data.

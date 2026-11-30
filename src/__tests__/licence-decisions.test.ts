@@ -67,9 +67,9 @@ describe('terms and privacy wording', () => {
     expect(PRIVACY).toContain('deleted within 30 days');
   });
 
-  it('gives the Ship or Die script an end date (D9)', () => {
+  it('no longer mentions the Ship or Die script after its end date (D9)', () => {
     for (const text of [PRIVACY, COOKIES]) {
-      expect(text).toContain('until 31 December 2026 at the latest');
+      expect(text).not.toContain('Ship or Die');
     }
   });
 });

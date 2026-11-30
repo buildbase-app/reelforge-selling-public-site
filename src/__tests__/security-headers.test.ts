@@ -74,9 +74,10 @@ describe('pageCsp (production)', () => {
 
   it('keeps third-party scripts and their hosts off private pages', () => {
     expect(directive(pub, 'script-src')).toContain(
-      'https://www.ship-or-die.com'
+      'https://static.cloudflareinsights.com'
     );
-    expect(priv).not.toContain('ship-or-die');
+    // The hackathon verification script is gone after its end date (#739).
+    expect(pub).not.toContain('ship-or-die');
     expect(priv).not.toContain('cloudflareinsights');
   });
 

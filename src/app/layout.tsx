@@ -50,19 +50,6 @@ export default async function RootLayout({
       <head>
         {/* Geist sets every page's text (see src/lib/fonts.tsx). */}
         <FontPreload href={GEIST_CORE_URL} />
-        {/* Ship or Die hackathon traffic verification, on public pages,
-            before any cookie choice; disclosed under "Analytics and
-            verification scripts" in src/content/pages/privacy/en.ts. Never
-            on order or account pages, which show licence keys. The URL is
-            not versioned, so it cannot carry an integrity hash. */}
-        {!isPrivatePage && (
-          <script
-            defer
-            nonce={nonce}
-            src="https://www.ship-or-die.com/hackathon/verify.js"
-            data-site="acd9464b4008fa9c064ce0868a60633db7128deb"
-          />
-        )}
         <meta
           name="theme-color"
           content="#f4f3ef"

@@ -22,17 +22,12 @@ const PRIVATE_PREFIXES = ['/order', '/dashboard', '/signin'] as const;
 
 /** Third-party scripts allowed on public pages only. */
 const PUBLIC_SCRIPT_HOSTS = [
-  // The Ship or Die hackathon's traffic verification script.
-  'https://www.ship-or-die.com',
   // Cloudflare Web Analytics, which the zone can inject.
   'https://static.cloudflareinsights.com',
 ] as const;
 
 /** Where those scripts report to. */
-const PUBLIC_CONNECT_HOSTS = [
-  'https://www.ship-or-die.com',
-  'https://cloudflareinsights.com',
-] as const;
+const PUBLIC_CONNECT_HOSTS = ['https://cloudflareinsights.com'] as const;
 
 /** Reels and posters (the R2 bucket's custom domain). */
 const MEDIA_HOST = 'https://media.reelforge.buildbase.app';
