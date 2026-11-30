@@ -12,6 +12,10 @@ import { ORDERS_PATH } from '@/lib/security/private-routes';
  * set), so it carries a checkout reference (`?ref=`) instead, and the
  * checkout's start records which order that reference became. Losing it is
  * harmless: the orders page then shows the newest order.
+ *
+ * The browser may be shared by more than one account, so sign-out forgets
+ * it all (`forgetOrders`), and an order remembered here that the signed-in
+ * account can't read gives way to that account's newest order.
  */
 const KEY = 'renderweld:last-order';
 const REF_KEY = 'renderweld:checkout-ref:';
@@ -54,5 +58,20 @@ export function recallOrder(ref?: string | null): string | null {
     );
   } catch {
     return null;
+  }
+}
+
+/**
+ * Forget every order this browser remembers, so the next account to sign in
+ * here isn't sent to the last one's order. Called on sign-out.
+ */
+export function forgetOrders() {
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const key = localStorage.key(i);
+      if (key === KEY || key?.startsWith(REF_KEY)) localStorage.removeItem(key);
+    }
+  } catch {
+    /* storage blocked: nothing was remembered */
   }
 }

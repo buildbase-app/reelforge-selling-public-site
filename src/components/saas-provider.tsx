@@ -15,6 +15,7 @@ import {
 } from '@/components/auth/token-exchange';
 import { SignInUnfinished } from '@/components/auth/sign-in-unfinished';
 import { SignInReturnWatcher } from '@/components/auth/sign-in-return-watcher';
+import { forgetOrders } from '@/components/store/last-order';
 
 const config = {
   serverUrl: env.NEXT_PUBLIC_BUILDBASE_SERVER_URL,
@@ -98,6 +99,8 @@ export function SaaSProvider({
           },
           onSignOut: async () => {
             setClientAuthToken(null);
+            // The next account on this browser starts from its own orders.
+            forgetOrders();
             // JSON, same-origin: the store refuses anything else (SEC-14).
             await fetch('/api/auth/signout', {
               method: 'POST',
