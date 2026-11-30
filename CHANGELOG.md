@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed: leftovers from earlier Milestone 1 fixes
+
+- The gallery's version fact reads "RenderWeld version", and the docs
+  index for AI assistants names the RenderWeld repository.
+- The sitemap leaves out Blog and Changelog while they have no posts, and
+  /feedback shows the roadmap only once it has items.
+
 ### Fixed: copy from the content review, second batch
 
 - The error page says "Try again, or contact us if it keeps happening."
