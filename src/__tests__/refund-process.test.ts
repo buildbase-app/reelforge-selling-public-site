@@ -30,4 +30,16 @@ describe('refund page', () => {
       'A refunded key stops working within about two weeks'
     );
   });
+
+  it('refunds any purchase within 14 days, no questions asked (D3)', () => {
+    expect(REFUND).toContain(
+      'within **14 days** of your purchase, for any reason, with no questions asked'
+    );
+    expect(REFUND).not.toMatch(/supported system|Optional services/);
+  });
+
+  it('explains upgrading to a higher tier (D6)', () => {
+    expect(REFUND).toContain('## Upgrading to a higher tier');
+    expect(REFUND).toMatch(/We refund the lower tier in full/);
+  });
 });

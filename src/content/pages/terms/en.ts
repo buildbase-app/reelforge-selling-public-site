@@ -10,7 +10,7 @@ const page: LegalPageContent = {
   heroTitle: 'Terms of service',
   heroDescription:
     'The terms for using this website, your account and the store. Draft, pending review.',
-  lastUpdated: '2026-11-27',
+  lastUpdated: '2026-11-30',
   pendingReview: true,
   body: `These terms are an agreement between you and **${company.legalName}** ("we", "us"), ${companyAddressLine}, which develops, maintains and sells RenderWeld. They cover this website, your account on it, and buying from the store. By creating an account, claiming a licence key or buying, you agree to them. If you use RenderWeld for an organisation, you agree for that organisation and confirm you may do so.
 
@@ -21,7 +21,7 @@ What you may do with the RenderWeld software itself is set by its [licences](/li
 - Give accurate details and keep them up to date.
 - Keep your sign-in secure. You are responsible for what happens under your account; tell us at once at [${contact.support}](mailto:${contact.support}) if you think someone else has used it.
 - One person per account. You must be at least 16, and old enough to enter a contract where you live.
-- You can delete your account at any time by emailing [${contact.privacy}](mailto:${contact.privacy}).
+- You can delete your account at any time by emailing [${contact.privacy}](mailto:${contact.privacy}). Deleting your account doesn't end a licence you paid for. Your keys keep working where they're activated, but you can no longer see them or free an activation. Save your key and order number first.
 
 ## 2. Licence keys and the software
 
@@ -78,7 +78,7 @@ To the extent the law allows, ${company.legalName} is not liable for indirect, i
 
 ## 11. Ending this agreement
 
-You can stop using the site and delete your account at any time. We may suspend or end your account if you seriously or repeatedly break these terms, or if the law requires it. What you already paid for is handled under the [refund policy](/refund) and your [licence](/licence). Sections that by their nature should survive (such as 5, 6, 9, 10 and 12) continue after the agreement ends.
+You can stop using the site and delete your account at any time; a licence you paid for keeps working, as section 1 says. We may suspend or end your account if you seriously or repeatedly break these terms, or if the law requires it. What you already paid for is handled under the [refund policy](/refund) and your [licence](/licence). Sections that by their nature should survive (such as 5, 6, 9, 10 and 12) continue after the agreement ends.
 
 ## 12. Governing law and disputes
 

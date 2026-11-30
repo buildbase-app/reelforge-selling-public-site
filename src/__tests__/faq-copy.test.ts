@@ -64,7 +64,9 @@ describe('default FAQ answers (Content C19, C20, C23, C24)', () => {
     expect(find('move-server').answer).toContain(
       '`renderweld licence deactivate`'
     );
-    expect(find('updates').answer).toContain('12 months after you buy');
+    expect(find('updates').answer).toContain(
+      'Every release of the major version you bought'
+    );
     expect(find('seller').answer).toContain('Jagodana LLC');
   });
 
