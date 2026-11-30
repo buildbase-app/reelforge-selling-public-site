@@ -99,3 +99,24 @@ model AppEvent {
   @@index([eventType])
 }
 
+/// What the buyer agreed to for one order (studio issues #565, #588, #768):
+/// the version of each legal document they ticked, and when, kept as
+/// evidence for a dispute. One row per BuildBase order; the first
+/// acceptance is kept. No personal data: the order names the buyer.
+model OrderConsent {
+  id             String   @id @default(cuid())
+  /// The BuildBase order id.
+  orderId        String   @unique
+  /// `checkout` (a paid order) or `free_claim` (the free Personal licence).
+  kind           String
+  /// `YYYY-MM-DD`, from src/content/legal-versions.ts.
+  termsVersion   String
+  licenceVersion String
+  /// Null on a free claim: there is nothing to refund.
+  refundVersion  String?
+  /// The free claim's "noncommercial purposes only" promise (#768).
+  noncommercial  Boolean  @default(false)
+  acceptedAt     DateTime @default(now())
+
+  @@index([acceptedAt])
+}
