@@ -88,3 +88,11 @@ export type LegalFact = keyof typeof LEGAL_FACTS;
  */
 export const ACCOUNT_DELETION =
   'Deleting your RenderWeld account does not end a licence you paid for. Your keys keep working where they are activated, but you can no longer see them or free an activation. Save your key and order number before you delete your account.';
+
+/**
+ * Who PolyForm's "Noncommercial Organizations" section covers, in its own
+ * words (studio issue #707): their use is a permitted purpose whatever their
+ * funding, not only when it is noncommercial.
+ */
+export const NONCOMMERCIAL_ORGANIZATIONS =
+  'Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.';

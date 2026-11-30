@@ -135,3 +135,17 @@ describe('licence summary sections (studio issue #705)', async () => {
     );
   });
 });
+
+describe('noncommercial organisations (studio issue #707)', async () => {
+  const { NONCOMMERCIAL_ORGANIZATIONS } = await import('@/content/legal-facts');
+  const personalText = personal.body;
+
+  it("quotes PolyForm's Noncommercial Organizations section word for word", () => {
+    expect(personalText).toContain(NONCOMMERCIAL_ORGANIZATIONS);
+    expect(summary.body).toContain(`"${NONCOMMERCIAL_ORGANIZATIONS}"`);
+  });
+
+  it('no longer narrows it to noncommercial use', () => {
+    expect(summary.body).not.toMatch(/government use, noncommercially/);
+  });
+});

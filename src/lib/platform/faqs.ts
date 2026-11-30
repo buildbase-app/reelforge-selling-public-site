@@ -79,7 +79,7 @@ const Q = {
     id: 'commercial-use',
     question: 'What counts as commercial use?',
     answer:
-      'Any use by or for a business, or any use meant to earn money, directly or indirectly. For example: videos for a monetised social account, client or agency work, marketing for a business, use inside a company, or as part of a paid product or service. When in doubt, it is commercial, or [ask us](/contact). Charities, schools, public research and government bodies using it noncommercially can use the free Personal licence.',
+      'Any use by or for a business, or any use meant to earn money, directly or indirectly. For example: videos for a monetised social account, client or agency work, marketing for a business, use inside a company, or as part of a paid product or service. When in doubt, it is commercial, or [ask us](/contact). Charities, schools and universities, public research, public safety or health and environmental protection bodies, and government institutions can use the free Personal licence, however they are funded (PolyForm\'s "Noncommercial Organizations" section).',
   },
   personalFree: {
     id: 'personal-free',

@@ -1,5 +1,9 @@
 import { siteConfig } from '@/config/site';
-import { ACCOUNT_DELETION, LEGAL_FACTS as F } from '@/content/legal-facts';
+import {
+  ACCOUNT_DELETION,
+  LEGAL_FACTS as F,
+  NONCOMMERCIAL_ORGANIZATIONS,
+} from '@/content/legal-facts';
 import type { LegalPageContent } from '../page-loader';
 
 const { company, contact } = siteConfig;
@@ -15,7 +19,7 @@ const SECTIONS = [
 | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | Read the code, learn from it, or run it for yourself as a hobby, for study, research or evaluation      | The free **Personal** licence (a Personal licence key, claimed with a free RenderWeld account) |
 | Make videos for anything that earns money: a monetised channel, client work, ads, a business, an agency | A paid **Commercial** licence                                                            |
-| Charity, school, public research or government use, noncommercially                                     | The free **Personal** licence                                                            |
+| Use it at a charity, school or university, public research body, public safety or health body, environmental protection body or government institution, however it is funded | The free **Personal** licence (PolyForm's "Noncommercial Organizations" section) |
 | Resell, rebrand, redistribute, or offer RenderWeld (or a modified copy) as a product or hosted service   | Not permitted under either licence                                                       |
 | Use the name "RenderWeld" or its logo for a fork or product                                              | Not permitted: forks must be renamed                                                     |
 
@@ -26,7 +30,8 @@ The Personal licence is the **PolyForm Noncommercial License 1.0.0**, unmodified
 
 In short:
 
-- You may use, change and share RenderWeld for any **noncommercial** purpose: personal use, hobby projects, study, research and evaluation, and use by charities, schools, public research bodies and government institutions.
+- You may use, change and share RenderWeld for any **noncommercial** purpose: personal use, hobby projects, study, research and evaluation.
+- Some organisations are covered however they are funded. PolyForm's "Noncommercial Organizations" section says: "${NONCOMMERCIAL_ORGANIZATIONS}"
 - Anyone you share it with must get the licence terms and the \`Required Notice:\` lines listed with the [full text](/licence/personal).
 - It includes a patent licence, gives you 32 days to fix a violation after notice, and comes with no warranty.
 - ${F.personalKey}`,

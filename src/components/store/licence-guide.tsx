@@ -18,7 +18,7 @@ const ROWS: { want: string; need: string }[] = [
     need: 'A paid Commercial licence: one-time, per deployment, in the tier that fits.',
   },
   {
-    want: 'Use it at a charity, school, public research body or government, noncommercially',
+    want: 'Use it at a charity, school or university, public research body, public safety or health body, environmental protection body or government institution, however it is funded',
     need: 'Free under PolyForm Noncommercial (its "Noncommercial Organizations" section).',
   },
   {
