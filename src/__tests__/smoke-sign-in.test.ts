@@ -113,3 +113,50 @@ describe('npm scripts', () => {
     );
   });
 });
+
+describe('workflows', () => {
+  /** One job's block in a workflow: from `  <name>:` to the next job. */
+  const job = (workflow: string, name: string) => {
+    const start = workflow.indexOf(`\n  ${name}:\n`);
+    expect(start, name).toBeGreaterThan(-1);
+    const rest = workflow.slice(start + 1);
+    const next = rest.slice(1).search(/\n {2}[a-z][\w-]*:\n/);
+    return next === -1 ? rest : rest.slice(0, next + 1);
+  };
+
+  it('runs the sign-in smoke test after each deploy', () => {
+    const deploy = readFileSync('.github/workflows/deploy.yml', 'utf8');
+    for (const [name, needs, site] of [
+      ['smoke-sign-in-test', 'deploy-test', 'https://dev.renderweld.com'],
+      ['smoke-sign-in', 'deploy', 'https://renderweld.com'],
+    ]) {
+      const block = job(deploy, name);
+      expect(block).toContain(`needs: ${needs}\n`);
+      expect(block).toContain(`SITE: ${site}\n`);
+      expect(block).toContain('npx playwright install --with-deps chromium');
+      expect(block).toContain('run: npm run smoke:sign-in');
+      expect(block).toContain(
+        'ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}'
+      );
+    }
+  });
+
+  it('runs the alerting e2e:personal every night against the test site', () => {
+    const nightly = readFileSync(
+      '.github/workflows/nightly-sign-in.yml',
+      'utf8'
+    );
+    expect(nightly).toMatch(/\n {2}schedule:\n {4}- cron: '[^']+'\n/);
+    expect(nightly).toContain('\n  workflow_dispatch:\n');
+    expect(nightly).toContain('\npermissions:\n  contents: read\n');
+    expect(nightly).toContain('SITE: https://dev.renderweld.com\n');
+    expect(nightly).not.toMatch(/SITE: https:\/\/renderweld\.com/);
+    expect(nightly).toContain(
+      'ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}'
+    );
+    expect(nightly).toContain('run: npm run e2e:personal:nightly');
+    // Actions pinned to a full commit, as in every workflow (#114).
+    for (const [, ref] of nightly.matchAll(/uses: [^@\s]+@(\S+)/g))
+      expect(ref).toMatch(/^[0-9a-f]{40}$/);
+  });
+});
