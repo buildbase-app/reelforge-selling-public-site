@@ -26,6 +26,16 @@ import {
 
 const src = (path: string) => readFileSync(join(process.cwd(), path), 'utf8');
 
+describe('demo reel end card (studio issue #616)', () => {
+  it('says who drives RenderWeld, not the protocol', () => {
+    const script = src('scripts/reels/render-demo-reels.mjs');
+    expect(script).toContain(
+      "subline: 'Self-hosted. Driven by your AI agent.'"
+    );
+    expect(script).not.toContain('Driven over MCP');
+  });
+});
+
 describe('security page (studio issue #622)', () => {
   it('names security@renderweld.com and no old repository', () => {
     expect(security.body).toContain('security@renderweld.com');
