@@ -100,6 +100,8 @@ describe('pageCsp (production)', () => {
       expect(directive(csp, 'frame-ancestors')).toBe("frame-ancestors 'none'");
       expect(directive(csp, 'form-action')).toBe("form-action 'self'");
       expect(directive(csp, 'frame-src')).toBe("frame-src 'self'");
+      // Sentry Replay's compression worker starts from a blob: URL (#739).
+      expect(directive(csp, 'worker-src')).toBe("worker-src 'self' blob:");
       expect(directive(csp, 'media-src')).toContain(
         'https://media.reelforge.buildbase.app'
       );
