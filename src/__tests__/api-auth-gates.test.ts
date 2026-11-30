@@ -111,6 +111,21 @@ describe('API routes refuse callers without a session', () => {
     expect(res.status).toBe(401);
   });
 
+  it('GET and PUT /api/orders/:id/billing', async () => {
+    const { GET, PUT } = await import('@/app/api/orders/[id]/billing/route');
+    const context = { params: Promise.resolve({ id: 'order_1' }) };
+    const read = await GET(request('/api/orders/order_1/billing'), context);
+    expect(read.status).toBe(401);
+    const write = await PUT(
+      request('/api/orders/order_1/billing', {
+        method: 'PUT',
+        body: { company: 'Studio Ltd' },
+      }),
+      context
+    );
+    expect(write.status).toBe(401);
+  });
+
   it('POST /api/events', async () => {
     const { POST } = await import('@/app/api/events/route');
     const res = await POST(

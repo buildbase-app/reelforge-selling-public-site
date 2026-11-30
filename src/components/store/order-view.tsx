@@ -23,6 +23,8 @@ import { OrderHoldings } from './order-holdings';
 import { ReceiptAmounts, ReceiptSeller } from './receipt-amounts';
 import { recallOrder } from './last-order';
 import { ORDER_STATUS as STATUS } from './order-status';
+import { useOrderBilling } from './order-billing';
+import { OrderInvoiceDetails } from './invoice-details';
 
 /**
  * One order, for the signed-in buyer only, under /dashboard (the proxy
@@ -101,6 +103,7 @@ function NewestOrder() {
 function SignedInOrderById({ id }: { id: string }) {
   const { order, loading, error } = useMyOrder(id, { waitForPayment: true });
   const { holdings, refetch } = useHoldings({ orderId: id });
+  const billing = useOrderBilling(id);
   // Holdings are granted when the payment lands: read them again then.
   const paid = !!order?.paidAt;
   useEffect(() => {
@@ -110,6 +113,7 @@ function SignedInOrderById({ id }: { id: string }) {
     <OrderLayout
       order={order}
       holdings={holdings}
+      billing={billing}
       loading={loading}
       error={error}
     />
@@ -119,11 +123,13 @@ function SignedInOrderById({ id }: { id: string }) {
 function OrderLayout({
   order,
   holdings,
+  billing,
   loading,
   error,
 }: {
   order: BuyerOrderView | null;
   holdings: HoldingView[];
+  billing: ReturnType<typeof useOrderBilling>;
   loading: boolean;
   error: string | null;
 }) {
@@ -220,6 +226,11 @@ function OrderLayout({
         {order.paidAt && (
           <div className="mt-4 border-t pt-4">
             <ReceiptSeller />
+          </div>
+        )}
+        {order.paidAt && order.total > 0 && (
+          <div className="mt-4 border-t pt-4">
+            <OrderInvoiceDetails {...billing} />
           </div>
         )}
         {order.paidAt && <Receipt />}

@@ -327,6 +327,40 @@ describe('the order page as the receipt', () => {
     expect(screen.queryByText(/This page is your receipt/)).toBeNull();
   });
 
+  it("shows the buyer's company details on a paid order (studio issue #568)", async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              details: { company: 'Studio Ltd', address: '', vatId: 'DE123' },
+            })
+          )
+      )
+    );
+    orders.one = order();
+    render(<OrderView id="order_studio" />);
+    expect(await screen.findByTestId('invoice-details')).toHaveTextContent(
+      'CompanyStudio LtdVAT IDDE123'
+    );
+    vi.unstubAllGlobals();
+  });
+
+  it('offers no company details on a free order', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify({ details: null })))
+    );
+    orders.one = order({ subtotal: 0, total: 0 });
+    render(<OrderView id="order_studio" />);
+    await screen.findByText(/This page is your receipt/);
+    expect(
+      screen.queryByRole('button', { name: 'Add invoice details' })
+    ).toBeNull();
+    vi.unstubAllGlobals();
+  });
+
   it('shows what was refunded', () => {
     orders.one = order({
       refunded: 14900,
