@@ -45,7 +45,13 @@ type Fact = keyof typeof LEGAL_FACTS;
 const WHERE: Record<Fact, string[]> = {
   unit: [pages.licence],
   personalKey: [pages.licence, faq('personal-free')],
-  seller: [pages.licence, pages.terms, pages.privacy, faq('seller')],
+  seller: [
+    pages.licence,
+    pages.refund,
+    pages.terms,
+    pages.privacy,
+    faq('seller'),
+  ],
   dailyCheck: [pages.licence, pages.security, pages.privacy, faq('online')],
   offline: [pages.licence, faq('online')],
   moving: [pages.licence, faq('move-server')],

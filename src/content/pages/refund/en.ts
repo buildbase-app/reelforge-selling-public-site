@@ -1,4 +1,3 @@
-import { siteConfig } from '@/config/site';
 import {
   LEGAL_FACTS as F,
   REFUND_RULE,
@@ -6,8 +5,6 @@ import {
   WRONG_CHARGE_RULE,
 } from '@/content/legal-facts';
 import type { LegalPageContent } from '../page-loader';
-
-const { company } = siteConfig;
 
 /** The refund page, English. The body is Markdown, rendered on the server. */
 const page: LegalPageContent = {
@@ -21,7 +18,7 @@ const page: LegalPageContent = {
     'The refund policy for RenderWeld, the self-hosted video renderer. Draft pending review.',
   lastUpdated: '2026-11-30',
   pendingReview: true,
-  body: `This policy applies to paid purchases from this store, such as a RenderWeld Commercial licence, sold by **${company.legalName}**. It sits alongside the [terms of service](/terms).
+  body: `This policy applies to paid purchases from this store, such as a RenderWeld Commercial licence. ${F.seller} It sits alongside the [terms of service](/terms).
 
 ## Free Personal licence keys
 

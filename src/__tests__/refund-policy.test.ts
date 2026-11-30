@@ -44,3 +44,11 @@ describe('one refund policy (studio issues #585 and #669)', () => {
     expect(faq).toContain('[refund policy](/refund)');
   });
 });
+
+describe('refund page names the seller (studio issue #714)', () => {
+  it('gives the seller name and postal address', () => {
+    expect(refund).toContain(
+      'RenderWeld is sold by Jagodana LLC, 1021 E Lincolnway, 7463, Cheyenne, WY 82001, United States.'
+    );
+  });
+});
