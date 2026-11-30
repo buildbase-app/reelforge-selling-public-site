@@ -14,8 +14,8 @@ const sampleOrder = {
   seller: { id: null, subject: { type: 'org', id: 'store' }, displayName: '' },
   shape: 'storefront',
   currency: 'usd',
-  subtotal: 14900,
-  total: 14900,
+  subtotal: 2900,
+  total: 2900,
   refunded: 0,
   refunds: [],
   dispute: null,
@@ -34,10 +34,10 @@ const sampleOrder = {
       variantLabel: 'Studio',
       priceId: 'studio-usd',
       priceMode: 'fixed',
-      unitAmount: 14900,
+      unitAmount: 2900,
       quantity: 1,
-      subtotal: 14900,
-      total: 14900,
+      subtotal: 2900,
+      total: 2900,
       fulfilment: 'none',
       refunded: 0,
       fulfilledAt: null,
@@ -71,7 +71,7 @@ test('one-time orders are listed with a link to their receipt', async ({
   await expect(page.locator('#orders')).toContainText('Orders and receipts');
   const row = page.locator('[data-order="order_e2e"]');
   await expect(row).toContainText('ReelForge Commercial: Studio');
-  await expect(row).toContainText('$149.00');
+  await expect(row).toContainText('$29.00');
   await expect(row).toContainText('Paid');
   await expect(row.getByRole('link', { name: 'View receipt' })).toHaveAttribute(
     'href',
