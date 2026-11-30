@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { Pause, Play } from 'lucide-react';
 
 /**
  * A gallery card's media: the poster (AVIF with a JPEG fallback) and a muted
@@ -68,8 +69,11 @@ export function GalleryCardVideo({
     const v = ref.current;
     const card = v?.closest('[data-gallery-card]');
     if (!v || !card) return;
+    let inView = false;
     const play = () => {
       if (!canAutoplay() || document.hidden) return;
+      // The visitor paused this card's clip (studio issue #753).
+      if (card.hasAttribute('data-clip-paused')) return;
       claim(v);
       v.play().catch(() => undefined);
     };
@@ -89,12 +93,25 @@ export function GalleryCardVideo({
       });
     } else if (typeof IntersectionObserver !== 'undefined') {
       const io = new IntersectionObserver(
-        ([e]) => (e && e.intersectionRatio >= 0.8 ? play() : stop()),
+        ([e]) => {
+          inView = !!e && e.intersectionRatio >= 0.8;
+          if (inView) play();
+          else stop();
+        },
         { threshold: [0, 0.8], rootMargin: '-20% 0px -20% 0px' }
       );
       io.observe(card);
       cleanups.push(() => io.disconnect());
     }
+    // The pause button below: stop now, or play again if still in view.
+    const onClipToggle = () => {
+      if (card.hasAttribute('data-clip-paused')) stop();
+      else if (inView) play();
+    };
+    card.addEventListener('gl-clip-toggle', onClipToggle);
+    cleanups.push(() =>
+      card.removeEventListener('gl-clip-toggle', onClipToggle)
+    );
     const onVisibility = () => document.hidden && stop();
     document.addEventListener('visibilitychange', onVisibility);
     cleanups.push(() =>
@@ -135,5 +152,37 @@ export function GalleryCardVideo({
         <source src={media.mp4} type="video/mp4" />
       </video>
     </>
+  );
+}
+
+/**
+ * On touch screens a card's clip starts on its own when it scrolls into
+ * view, so each card has a pause button (studio issue #753). It sits beside
+ * the card's link, not inside it, and is hidden where clips only play on
+ * hover or focus, or never play (reduced motion).
+ */
+export function GalleryClipToggle({ title }: { title: string }) {
+  const [paused, setPaused] = useState(false);
+  return (
+    <button
+      type="button"
+      aria-pressed={paused}
+      aria-label={`Pause clip: ${title}`}
+      className="gl-clip-toggle"
+      onClick={(event) => {
+        const card = event.currentTarget.closest('[data-gallery-card]');
+        if (!card) return;
+        const next = !paused;
+        card.toggleAttribute('data-clip-paused', next);
+        setPaused(next);
+        card.dispatchEvent(new Event('gl-clip-toggle'));
+      }}
+    >
+      {paused ? (
+        <Play className="size-4" aria-hidden />
+      ) : (
+        <Pause className="size-4" aria-hidden />
+      )}
+    </button>
   );
 }

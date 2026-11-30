@@ -1,4 +1,4 @@
-import { Toaster } from 'sonner';
+import { Toaster } from '@/components/ui/toaster';
 import { MarketingShell } from '@/components/marketing/marketing-shell';
 import { ProviderAuthButton } from '@/components/auth/provider-auth-button';
 import { CookieConsent } from '@/components/cookie-consent';
@@ -17,7 +17,7 @@ export default function StoreLayout({
   return (
     <>
       <MarketingShell auth={<ProviderAuthButton />}>{children}</MarketingShell>
-      <Toaster richColors position="bottom-right" />
+      <Toaster />
       <CookieConsent />
     </>
   );

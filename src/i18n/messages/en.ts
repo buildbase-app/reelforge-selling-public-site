@@ -6,6 +6,8 @@ const messages: Messages = {
       home: 'Home',
       dashboard: 'Dashboard',
       menu: 'Menu',
+      main: 'Main',
+      mainMenu: 'Main menu',
       selectWorkspace: 'Select workspace',
       profile: 'Profile',
       workspace: 'Workspace',

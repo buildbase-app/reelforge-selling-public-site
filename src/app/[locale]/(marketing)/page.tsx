@@ -125,7 +125,7 @@ export default async function HomePage({ params }: HomePageProps) {
       <section
         id="pricing"
         aria-labelledby="pricing-title"
-        className="w-full max-w-6xl scroll-mt-(--header-h) px-4 py-24 md:px-6 md:py-32"
+        className="w-full max-w-6xl px-4 py-24 md:px-6 md:py-32"
       >
         <div className="mb-12 text-center">
           <h2 id="pricing-title" className="rf-headline">
@@ -149,7 +149,7 @@ export default async function HomePage({ params }: HomePageProps) {
       </section>
       <section
         id="faq"
-        className="w-full max-w-3xl scroll-mt-(--header-h) px-4 pb-24 md:px-6"
+        className="w-full max-w-3xl px-4 pb-24 md:px-6"
         aria-labelledby="home-faq-title"
       >
         <h2 id="home-faq-title" className="rf-headline text-center">

@@ -1,6 +1,6 @@
 import { Link } from '@/i18n/link';
 import { ENGINE_LABELS, type GalleryReel } from '@/lib/gallery/model';
-import { GalleryCardVideo } from './gallery-card-video';
+import { GalleryCardVideo, GalleryClipToggle } from './gallery-card-video';
 
 /** "Remotion · HTML · 16 s · rendered in 142 s": the reel's render receipt. */
 export function receipt(reel: GalleryReel): string {
@@ -52,6 +52,7 @@ export function GalleryCard({
           {receipt(reel)}
         </p>
       </Link>
+      <GalleryClipToggle title={reel.title} />
     </li>
   );
 }

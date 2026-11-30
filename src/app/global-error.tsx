@@ -10,6 +10,22 @@ import { captureErrorSync } from '@/lib/sentry';
 const GLOBAL_ERROR_BUTTON_CLASS =
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive bg-brand text-brand-foreground hover:bg-brand/90 h-9 px-4 py-2 has-[>svg]:px-3";
 
+// This page renders outside the theme provider, so the `.dark` class (and
+// with it every `dark:` class) never reaches it. The system setting picks
+// the colours instead (studio issue #743). Unlayered, so it wins over the
+// light utilities.
+const DARK_CSS = `@media (prefers-color-scheme: dark) {
+  html { color-scheme: dark; }
+  .rf-global-error { background: #111827; }
+  .rf-global-error h1 { color: #f3f4f6; }
+  .rf-global-error p { color: #9ca3af; }
+  .rf-global-error .rf-global-error-icon { background: rgb(127 29 29 / 0.2); }
+  .rf-global-error .lucide-circle-alert { color: #f87171; }
+  .rf-global-error .rf-global-error-details { background: #1f2937; }
+  .rf-global-error .rf-global-error-details p:first-child { color: #f3f4f6; }
+  .rf-global-error .rf-global-error-details code { color: #d1d5db; }
+}`;
+
 const SVG = {
   xmlns: 'http://www.w3.org/2000/svg',
   width: '24',
@@ -48,11 +64,15 @@ export default function GlobalError({
 
   return (
     <html lang="en">
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <style>{DARK_CSS}</style>
+      </head>
       <body>
-        <div className="flex min-h-screen flex-col items-center justify-center bg-gray-50 p-6 dark:bg-gray-900">
+        <div className="rf-global-error flex min-h-screen flex-col items-center justify-center bg-gray-50 p-6 dark:bg-gray-900">
           <div className="text-center">
             <div className="mb-6 flex justify-center">
-              <div className="rounded-full bg-red-100 p-4 dark:bg-red-900/20">
+              <div className="rf-global-error-icon rounded-full bg-red-100 p-4 dark:bg-red-900/20">
                 <svg
                   {...SVG}
                   className="lucide lucide-circle-alert h-12 w-12 text-red-600 dark:text-red-400"
@@ -75,7 +95,7 @@ export default function GlobalError({
             </p>
 
             {process.env.NODE_ENV === 'development' ? (
-              <div className="mb-6 max-w-lg rounded-lg bg-gray-100 p-4 text-left dark:bg-gray-800">
+              <div className="rf-global-error-details mb-6 max-w-lg rounded-lg bg-gray-100 p-4 text-left dark:bg-gray-800">
                 <p className="mb-2 text-sm font-medium text-gray-900 dark:text-gray-100">
                   Error Details:
                 </p>

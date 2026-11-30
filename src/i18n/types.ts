@@ -6,6 +6,9 @@ export interface CommonMessages {
     home: string;
     dashboard: string;
     menu: string;
+    /** The header's navigation, and the same links in the phone menu. */
+    main: string;
+    mainMenu: string;
     selectWorkspace: string;
     profile: string;
     workspace: string;
