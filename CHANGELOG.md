@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed: cookie banner background
+
+- The cookie banner's first view fills with the page colour in light and
+  dark themes, without depending on the SDK stylesheet's rule to be solid.
+
 ### Changed: legal page dates
 
 - Legal pages show their dates in a long format ("Last updated 30 November

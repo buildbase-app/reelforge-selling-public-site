@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PublicItemView } from '@buildbase/sdk';
@@ -73,6 +75,23 @@ describe('LiteCookieBanner', () => {
       'Choose',
       'Accept all',
     ]);
+  });
+
+  it('has a solid background in both themes (studio issue #744)', () => {
+    render(<LiteCookieBanner privacyHref="/privacy" />);
+    const banner = screen.getByRole('region', { name: 'Cookie consent' });
+    // `--background` is an HSL triplet inside `rf-consent` (globals.css), in
+    // light and dark, so only `hsl(var(--background))` makes a colour.
+    expect(banner).toHaveClass('rf-consent', 'bg-[hsl(var(--background))]');
+    expect(banner).not.toHaveClass('bg-background');
+    const css = readFileSync(
+      join(process.cwd(), 'src/app/globals.css'),
+      'utf8'
+    );
+    expect(css).toMatch(/\.rf-consent \{\s*--background: 48 18\.5% 94\.7%;/);
+    expect(css).toMatch(
+      /\.dark \.rf-consent \{\s*--background: 220 10\.7% 11%;/
+    );
   });
 
   it('records "Accept all" on the tracker and in the bb_consent cookie, then hides', () => {
