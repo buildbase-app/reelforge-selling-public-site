@@ -42,7 +42,11 @@ import {
   WhenAuthenticated,
 } from '@buildbase/sdk/react';
 import { LanguageSwitcher } from './language-switcher';
-import { setSigningOut, SIGNED_OUT_PARAM } from './auth/sign-in-return';
+import {
+  setSignOutFailed,
+  setSigningOut,
+  SIGNED_OUT_PARAM,
+} from './auth/sign-in-return';
 import { dismissToast, toast } from './feedback/toast-store';
 import { BrandLogo } from './brand-logo';
 
@@ -138,6 +142,7 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
     // sign-in from /signin (DashboardLayoutClient).
     busy.current = false;
     setBusy(false);
+    setSignOutFailed();
     dismissToast(id);
     toast.error("You're still signed in: signing out didn't finish.", {
       action: { label: 'Try again', onClick: () => void handleSignOut() },

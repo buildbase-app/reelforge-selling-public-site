@@ -23,10 +23,12 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { Separator } from '@/components/ui/separator';
 import { Spinner } from '@/components/feedback/spinner';
 import {
+  didSignOutFail,
   isSignInReturn,
   isSignInReturnPending,
   isSigningOut,
   onSignInReturnChange,
+  onSignOutChange,
 } from '@/components/auth/sign-in-return';
 import {
   isSignInUnfinished,
@@ -82,12 +84,29 @@ export function DashboardLayoutClient({
     isSignInUnfinished,
     () => false
   );
+  const signingOut = useSyncExternalStore(
+    onSignOutChange,
+    isSigningOut,
+    () => false
+  );
+  const signOutFailed = useSyncExternalStore(
+    onSignOutChange,
+    didSignOutFail,
+    () => false
+  );
   useEffect(() => {
-    if (isAuthPending(status) || isAuthenticated || isSigningOut()) return;
+    if (isAuthPending(status) || isAuthenticated || signingOut) return;
     if (unfinished || returnPending) return;
     if (isSignInReturn(window.location.search)) return;
     localeRouter.replace(signInPath(window.location));
-  }, [isAuthenticated, status, localeRouter, unfinished, returnPending]);
+  }, [
+    isAuthenticated,
+    status,
+    localeRouter,
+    unfinished,
+    returnPending,
+    signingOut,
+  ]);
 
   if (isAuthPending(status)) {
     return (
@@ -123,7 +142,20 @@ export function DashboardLayoutClient({
                 Sign in again
               </a>
             </>
-          ) : isSigningOut() ? (
+          ) : signOutFailed ? (
+            <>
+              <p>
+                Signing out didn&apos;t finish, so you&apos;re still signed in.
+              </p>
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="text-foreground underline underline-offset-4"
+              >
+                Back to your dashboard
+              </button>
+            </>
+          ) : signingOut ? (
             <p className="flex items-center gap-2">
               <Spinner /> Signing you out…
             </p>

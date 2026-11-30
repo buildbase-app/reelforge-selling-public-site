@@ -85,9 +85,34 @@ export function resetSignInReturn(): void {
  * again the moment the session ends (it goes to the home page instead).
  */
 let signingOut = false;
+let signOutFailed = false;
+const signOutListeners = new Set<() => void>();
+function emitSignOut() {
+  for (const listener of signOutListeners) listener();
+}
 export function setSigningOut(value: boolean): void {
   signingOut = value;
+  if (value) signOutFailed = false;
+  emitSignOut();
 }
 export function isSigningOut(): boolean {
   return signingOut;
+}
+/**
+ * Sign-out didn't finish: the page has already dropped the session while
+ * the site's cookie stays. The dashboard says so (and offers a reload)
+ * instead of "Signing you out…".
+ */
+export function setSignOutFailed(): void {
+  signOutFailed = true;
+  emitSignOut();
+}
+export function didSignOutFail(): boolean {
+  return signOutFailed;
+}
+export function onSignOutChange(listener: () => void): () => void {
+  signOutListeners.add(listener);
+  return () => {
+    signOutListeners.delete(listener);
+  };
 }
