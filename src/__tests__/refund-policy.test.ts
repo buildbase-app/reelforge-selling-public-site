@@ -1,0 +1,46 @@
+// @vitest-environment node
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('server-only', () => ({}));
+vi.mock('@/env', () => ({
+  env: {},
+  siteUrl: 'https://renderweld.com',
+  isNoindexSite: false,
+  buildbaseEnvironment: undefined,
+}));
+vi.mock('@/lib/platform/content', () => ({
+  FAQ_COLLECTIONS: {
+    store: 'store-faq',
+    home: 'home-faq',
+    pricing: 'pricing-faq',
+    agents: 'agents-faq',
+  },
+  getFaqs: vi.fn().mockResolvedValue([]),
+}));
+
+const { REFUND_RULE, WRONG_CHARGE_RULE } =
+  await import('@/content/legal-facts');
+const { DEFAULT_FAQS } = await import('@/lib/platform/faqs');
+const refund = (await import('@/content/pages/refund/en')).default.body;
+const faq = DEFAULT_FAQS.store.find((e) => e.id === 'refund')!.answer;
+
+describe('one refund policy (studio issues #585 and #669)', () => {
+  it('states the decided rule on the page and in the FAQ, worded the same', () => {
+    for (const text of [refund, faq]) {
+      expect(text).toContain(REFUND_RULE);
+      expect(text).toContain(WRONG_CHARGE_RULE);
+    }
+  });
+
+  it('has no unmet conditions and no services section', () => {
+    expect(refund).not.toMatch(
+      /supported system|install documentation|reasonable time|Optional services|services we/i
+    );
+    expect(refund).toContain('This is the only refund policy');
+  });
+
+  it('the FAQ says a refunded key stops working and links the policy', () => {
+    expect(faq).toContain('A refunded key stops working.');
+    expect(faq).toContain('[refund policy](/refund)');
+  });
+});

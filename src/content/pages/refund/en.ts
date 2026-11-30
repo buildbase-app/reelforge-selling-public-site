@@ -1,5 +1,10 @@
 import { siteConfig } from '@/config/site';
-import { LEGAL_FACTS as F, TIER_UPGRADE } from '@/content/legal-facts';
+import {
+  LEGAL_FACTS as F,
+  REFUND_RULE,
+  TIER_UPGRADE,
+  WRONG_CHARGE_RULE,
+} from '@/content/legal-facts';
 import type { LegalPageContent } from '../page-loader';
 
 const { company } = siteConfig;
@@ -24,9 +29,11 @@ The Personal licence key is free: nothing is paid, so there is nothing to refund
 
 ## When you can get a refund
 
-You can get a full refund within **14 days** of your purchase, for any reason, with no questions asked.
+${REFUND_RULE}
 
-A charge you did not make, or a duplicate or wrong charge, is refunded in full at any time.
+${WRONG_CHARGE_RULE}
+
+This is the only refund policy: no other condition applies, and nothing else is sold here that it does not cover.
 
 ## Upgrading to a higher tier
 

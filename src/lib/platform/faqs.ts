@@ -4,7 +4,9 @@ import {
   COMMERCIAL_USE,
   DEPLOYMENT_DEFINITION,
   LEGAL_FACTS as F,
+  REFUND_RULE,
   REMOTION_LICENCE,
+  WRONG_CHARGE_RULE,
 } from '@/content/legal-facts';
 import {
   FAQ_COLLECTIONS,
@@ -104,8 +106,7 @@ const Q = {
   refund: {
     id: 'refund',
     question: 'Can I get a refund?',
-    answer:
-      'For a Commercial licence, yes: within 14 days of buying, for any reason, with no questions asked. A duplicate or wrong charge is always refunded. Personal keys are free, so there is nothing to refund. See the [refund policy](/refund) (draft, pending review).',
+    answer: `For a Commercial licence, yes. ${REFUND_RULE} ${WRONG_CHARGE_RULE} A refunded key stops working. Personal keys are free, so there is nothing to refund. See the [refund policy](/refund) (draft, pending review).`,
   },
   contact: {
     id: 'contact',

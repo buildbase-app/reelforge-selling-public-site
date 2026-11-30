@@ -118,3 +118,14 @@ export const REMOTION_LICENCE = `Remotion is not covered by either RenderWeld li
  */
 export const TIER_UPGRADE =
   'To cover more deployments, buy the higher tier within 12 months of buying the lower tier and email us your order number. We refund the lower tier in full, and its licence key stops working.';
+
+/**
+ * The one refund rule (decision D3; studio issues #585 and #669), on /refund
+ * and in the FAQ.
+ */
+export const REFUND_RULE =
+  'You can get a full refund within **14 days** of your purchase, for any reason, with no questions asked.';
+
+/** Charges made in error, refunded whenever they are found. */
+export const WRONG_CHARGE_RULE =
+  'A charge you did not make, or a duplicate or wrong charge, is refunded in full at any time.';
