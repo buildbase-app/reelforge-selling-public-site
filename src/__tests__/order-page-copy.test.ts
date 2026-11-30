@@ -16,6 +16,16 @@ describe('order page copy (Content C42, C43, C44)', () => {
     );
   });
 
+  it('a checkout left on the payment page does not read as a payment on its way', () => {
+    const open = ORDER_STATUS.checkout_open;
+    expect(open.label).toBe('Not paid yet');
+    expect(open.label).not.toMatch(/waiting/i);
+    expect(open.hint).toContain('Nothing has been charged.');
+    expect(open.hint).toContain('If you left the payment page');
+    // A bank debit still on its way reads the same, so it keeps its line.
+    expect(open.hint).toContain('bank debit');
+  });
+
   it('C43: the order page promises an order and a licence key, not downloads', () => {
     const page = read('src/app/[locale]/(app)/dashboard/orders/order-page.tsx');
     expect(page).toContain(

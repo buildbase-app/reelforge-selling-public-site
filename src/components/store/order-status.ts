@@ -19,9 +19,11 @@ export const ORDER_STATUS: Record<
     hint: "Part of the payment has arrived. We'll email you when the rest does.",
     tone: 'ok',
   },
+  // Both a checkout left on the payment page and a bank debit still on its
+  // way read as `checkout_open`, so this says what is true of both.
   checkout_open: {
-    label: 'Waiting for payment',
-    hint: 'This page updates by itself when the payment arrives. A bank debit can take a few business days.',
+    label: 'Not paid yet',
+    hint: 'Nothing has been charged. If you left the payment page, this order closes by itself and you can start again from Pricing. If you paid by bank debit, this page updates when the money arrives, which can take a few business days.',
     tone: 'wait',
   },
   not_completed: {
