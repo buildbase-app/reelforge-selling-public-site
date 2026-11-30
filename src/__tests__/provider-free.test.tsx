@@ -45,6 +45,9 @@ import { LiteCookieBanner } from '@/components/tracking/lite-cookie-banner';
 import { LitePricingCatalog } from '@/components/store/pricing-catalog-lite';
 import { SessionHintProvider } from '@/components/auth/session-hint';
 
+const TERMS_FREE =
+  'I agree to the RenderWeld licence (version 2026-11-30) and the terms of service.';
+
 beforeEach(() => {
   consent.state = null;
   consent.set.mockReset();
@@ -164,7 +167,8 @@ describe('LitePricingCatalog (home page, no provider)', () => {
       `${window.location.origin}/pricing`
     );
     // The free licence comes back to finish its claim (studio issue #599),
-    // once its noncommercial box is ticked (studio issue #768).
+    // once its licence and terms box (#565) and its noncommercial box
+    // (#768) are ticked.
     const getFree = screen.getByRole('button', { name: 'Get it free' });
     expect(getFree).toBeDisabled();
     fireEvent.click(
@@ -172,10 +176,12 @@ describe('LitePricingCatalog (home page, no provider)', () => {
         name: "I'll use this key for noncommercial purposes only.",
       })
     );
+    expect(getFree).toBeDisabled();
+    fireEvent.click(screen.getByRole('checkbox', { name: TERMS_FREE }));
     expect(getFree).toBeEnabled();
     fireEvent.click(getFree);
     expect(requestSignIn).toHaveBeenLastCalledWith(
-      `${window.location.origin}/pricing?claim=personal&noncommercial=yes`
+      `${window.location.origin}/pricing?claim=personal&terms=yes&noncommercial=yes`
     );
   });
 
@@ -191,8 +197,12 @@ describe('LitePricingCatalog (home page, no provider)', () => {
     expect(box).not.toBeChecked();
     fireEvent.click(screen.getByRole('button', { name: 'Get it free' }));
     expect(requestSignIn).not.toHaveBeenCalled();
-    // Only the free card has the box.
-    expect(screen.getAllByRole('checkbox')).toHaveLength(1);
+    // Only the free card has boxes: a paid offer's box is on /pricing,
+    // where the order is made.
+    expect(screen.getAllByRole('checkbox')).toHaveLength(2);
+    expect(
+      screen.getByRole('checkbox', { name: TERMS_FREE })
+    ).not.toBeChecked();
   });
 
   it('signed out: no guest "Buy now": every card needs sign-in first', () => {

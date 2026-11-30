@@ -8,6 +8,7 @@ import {
   REMOTION_LICENCE,
   TIER_UPGRADE,
 } from '@/content/legal-facts';
+import { LEGAL_VERSIONS } from '@/content/legal-versions';
 import type { LegalPageContent } from '../page-loader';
 
 const { company, contact } = siteConfig;
@@ -136,7 +137,7 @@ const page: LegalPageContent = {
   seoTitle: 'Licences',
   seoDescription:
     'RenderWeld is source-available. Free for noncommercial use under the PolyForm Noncommercial License 1.0.0; any commercial use needs the RenderWeld Commercial License. Summary, draft pending review.',
-  lastUpdated: '2026-11-30',
+  lastUpdated: LEGAL_VERSIONS.licence,
   pendingReview: true,
   body: `${SECTIONS.join('\n\n')}\n`,
 };

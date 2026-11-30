@@ -5,6 +5,7 @@ import {
   PRICES,
   supportLink,
 } from '@/content/legal-facts';
+import { LEGAL_VERSIONS } from '@/content/legal-versions';
 import type { LegalPageContent } from '../page-loader';
 
 const { company, contact } = siteConfig;
@@ -29,7 +30,7 @@ const page: LegalPageContent = {
   heroTitle: 'Terms of service',
   heroDescription:
     'The terms for using this website, your account and the store. Draft, pending review.',
-  lastUpdated: '2026-11-30',
+  lastUpdated: LEGAL_VERSIONS.terms,
   pendingReview: true,
   body: `These terms are an agreement between you and **${company.legalName}** ("we", "us"), ${companyAddressLine}, which develops, maintains and sells RenderWeld. They cover this website, your account on it, and buying from the store. By creating an account, claiming a licence key or buying, you agree to them. If you use RenderWeld for an organisation, you agree for that organisation and confirm you may do so.
 
