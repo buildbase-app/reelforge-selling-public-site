@@ -111,3 +111,29 @@ describe('EU and UK withdrawal (studio issue #586)', () => {
     );
   });
 });
+
+describe('one refund window and one updates rule (studio issue #589)', async () => {
+  const licence = (await import('@/content/pages/licence/en')).default.body;
+  const { LEGAL_FACTS } = await import('@/content/legal-facts');
+  const all = [
+    refund,
+    licence,
+    ...Object.values(DEFAULT_FAQS)
+      .flat()
+      .map((e) => e.answer),
+  ];
+
+  it('never offers another refund window or a timed update period', () => {
+    for (const text of all)
+      expect(text).not.toMatch(
+        /30[- ]day refund|refund within 30|one year of updates|12 months of updates|updates for 12 months/i
+      );
+  });
+
+  it('the licence page states the refund window and the updates rule', () => {
+    expect(licence).toContain('[refund policy](/refund)');
+    expect(licence).toContain(LEGAL_FACTS.updates);
+    expect(refund).toContain(REFUND_RULE);
+    expect(licence).toContain(REFUND_RULE);
+  });
+});

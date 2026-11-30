@@ -4,6 +4,7 @@ import {
   COMMERCIAL_USE,
   LEGAL_FACTS as F,
   NONCOMMERCIAL_ORGANIZATIONS,
+  REFUND_RULE,
   REMOTION_LICENCE,
   TIER_UPGRADE,
 } from '@/content/legal-facts';
@@ -55,7 +56,7 @@ Between **${company.legalName}** and the person or organisation that buys a Comm
 9. **No warranty.** Provided as is, without warranty of any kind. ${F.liabilityCap}
 10. **Governing law.** ${F.courts}
 
-Commercial licences are sold on the [pricing page](/pricing), one-time, in tiers that differ by how many deployments the key allows. Every tier runs the same code.`,
+Commercial licences are sold on the [pricing page](/pricing), one-time, in tiers that differ by how many deployments the key allows. Every tier runs the same code. ${REFUND_RULE} See the [refund policy](/refund).`,
   // OWNER: say what moving up a tier costs after the 12 months, if anything
   // other than the full price of the higher tier.
   `## Upgrading
