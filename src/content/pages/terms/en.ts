@@ -14,6 +14,14 @@ const { company, contact } = siteConfig;
  *
  * OWNER: set `effectiveDate` (YYYY-MM-DD) when the reviewed terms are
  * published; until then the page says it is not yet in effect.
+ *
+ * LAWYER: section 4 points to /security for testing permission, but that
+ * page only says how to report a vulnerability; it grants no testing
+ * permission (no safe-harbour wording) yet (studio issue #717).
+ *
+ * LAWYER: section 10 caps liability for a paid licence at the price paid
+ * (the Commercial License's cap) and keeps the 12-month / 100 US dollar cap
+ * for other claims; confirm the two caps.
  */
 const page: LegalPageContent = {
   locale: 'en',
@@ -55,7 +63,7 @@ What you may do with the RenderWeld software itself is set by its [licences](/li
 When you use this website, your account and our services, do not:
 
 - break the law, or infringe anyone's intellectual property, privacy or other rights;
-- try to get into accounts, data or systems that are not yours, or probe, scan or test our systems for weaknesses except as our [security.txt](/security.txt) allows;
+- try to get into accounts, data or systems that are not yours, or probe, scan or test our systems for weaknesses except as our [security page](/security) allows;
 - overload, disrupt or attack the site, or scrape it in ways that ignore its robots rules or rate limits;
 - abuse free offers, for example by creating many accounts to claim many free keys;
 - send spam, phishing or malware through anything we run, or impersonate anyone;

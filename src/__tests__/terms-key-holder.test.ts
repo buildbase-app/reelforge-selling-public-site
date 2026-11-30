@@ -35,3 +35,10 @@ describe('terms: account deletion and guest buyers (studio issue #715)', () => {
     );
   });
 });
+
+describe('terms: testing permission (studio issue #717)', () => {
+  it('points to /security, not security.txt', () => {
+    expect(TERMS).toContain('except as our [security page](/security) allows');
+    expect(TERMS).not.toContain('security.txt');
+  });
+});
