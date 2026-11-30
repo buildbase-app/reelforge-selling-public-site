@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed: the launch price
+
+- There is no launch price: the home page and /pricing no longer show the
+  16 December end date or a "Goes up to" price, and the store's structured
+  data gives no price end date.
+
 ### Removed: unused walkthrough videos
 
 - Three walkthrough recordings the site never shows (about 9 MB) are no
