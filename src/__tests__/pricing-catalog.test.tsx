@@ -51,8 +51,14 @@ vi.mock('@buildbase/sdk/react', () => ({
 }));
 
 vi.mock('@/i18n/link', () => ({
-  Link: ({ href, children }: { href: string; children: React.ReactNode }) => (
-    <a href={href}>{children}</a>
+  Link: ({
+    href,
+    children,
+    ...rest
+  }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
+    <a href={href} {...rest}>
+      {children}
+    </a>
   ),
 }));
 
@@ -61,6 +67,25 @@ import { priceLabel, priceParts } from '@/components/store/price';
 import { recallOrder } from '@/components/store/last-order';
 
 const CONSENT = "I'll use this key for noncommercial purposes only.";
+const TERMS_PAID =
+  'I agree to the RenderWeld licence (version 2026-11-30), the terms of service and the refund policy.';
+const TERMS_FREE =
+  'I agree to the RenderWeld licence (version 2026-11-30) and the terms of service.';
+const CLAIM_RETURN = '/pricing?claim=personal&terms=yes&noncommercial=yes';
+const fetchMock = vi.fn<typeof fetch>();
+
+/** The bodies the page sent to record what was ticked (studio issue #565). */
+function consentPosts(): unknown[] {
+  return fetchMock.mock.calls
+    .filter(([url]) => url === '/api/store/consent')
+    .map(([, init]) => JSON.parse(String(init?.body)));
+}
+
+/** Ticks every box on the free Personal card. */
+function tickFree(scope: HTMLElement = document.body) {
+  fireEvent.click(within(scope).getByRole('checkbox', { name: TERMS_FREE }));
+  fireEvent.click(within(scope).getByRole('checkbox', { name: CONSENT }));
+}
 
 function item(overrides: Partial<PublicItemView> = {}): PublicItemView {
   return {
@@ -94,10 +119,14 @@ beforeEach(() => {
   claim.checkout.mockReset();
   claim.error = null;
   window.history.replaceState(null, '', '/pricing');
+  fetchMock.mockReset();
+  fetchMock.mockResolvedValue(new Response('{}', { status: 201 }));
+  vi.stubGlobal('fetch', fetchMock);
 });
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 /** The two store items as the dev environment has them (test prices). */
@@ -305,14 +334,11 @@ describe('PricingCatalog: Personal first, then Commercial', () => {
       expect(buttons.map((b) => b.textContent)).toEqual(['Sign in to buy']);
       // Signing in is the card's primary action: there is no guest checkout.
       expect(buttons[0]).toHaveAttribute('data-variant', 'default');
-      // Only the free licence asks for the noncommercial promise (#768).
+      // Signed out, a paid card only signs in: its licence and terms box
+      // is on the card once signed in, where the order is made (#565).
       expect(within(card).queryByRole('checkbox')).toBeNull();
     }
-    fireEvent.click(
-      within(personal).getByRole('checkbox', {
-        name: "I'll use this key for noncommercial purposes only.",
-      })
-    );
+    tickFree(personal);
     fireEvent.click(within(personal).getByRole('button'));
     fireEvent.click(
       within(commercial[0]).getByRole('button', { name: 'Sign in to buy' })
@@ -483,19 +509,15 @@ describe('PricingCatalog: the free licence in one trip (studio issue #599)', () 
     signedIn = false;
     state.items = [personalItem()];
     render(<PricingCatalog />);
-    fireEvent.click(screen.getByRole('checkbox', { name: CONSENT }));
+    tickFree();
     fireEvent.click(screen.getByRole('button', { name: 'Get it free' }));
     expect(signIn).toHaveBeenCalledWith(
-      `${window.location.origin}/pricing?claim=personal&noncommercial=yes`
+      `${window.location.origin}${CLAIM_RETURN}`
     );
   });
 
-  it('back signed in with ?claim=personal&noncommercial=yes, claims at once and goes to its order page', async () => {
-    window.history.replaceState(
-      null,
-      '',
-      '/pricing?claim=personal&noncommercial=yes'
-    );
+  it('back signed in with both ticks on the address, claims at once and goes to its order page', async () => {
+    window.history.replaceState(null, '', CLAIM_RETURN);
     claim.checkout.mockResolvedValue({
       order: { _id: 'order_free' },
       url: null,
@@ -509,6 +531,15 @@ describe('PricingCatalog: the free licence in one trip (studio issue #599)', () 
       expect.objectContaining({ variantId: 'noncommercial', priceId: 'free' })
     );
     expect(recallOrder()).toBe('order_free');
+    // What was ticked is recorded against the new order (#565, #768).
+    expect(consentPosts()).toEqual([
+      {
+        orderId: 'order_free',
+        kind: 'free_claim',
+        versions: { terms: '2026-11-30', licence: '2026-11-30' },
+        noncommercial: true,
+      },
+    ]);
     // Only the free card claims; the paid cards keep their Buy buttons.
     expect(
       buyProps.filter((p) => p.itemId === 'personal' && p.free)
@@ -516,11 +547,7 @@ describe('PricingCatalog: the free licence in one trip (studio issue #599)', () 
   });
 
   it('a refused claim says so and shows the usual button to try again', async () => {
-    window.history.replaceState(
-      null,
-      '',
-      '/pricing?claim=personal&noncommercial=yes'
-    );
+    window.history.replaceState(null, '', CLAIM_RETURN);
     claim.checkout.mockResolvedValue(null);
     state.items = [personalItem()];
     render(<PricingCatalog />);
@@ -529,8 +556,13 @@ describe('PricingCatalog: the free licence in one trip (studio issue #599)', () 
       "Your free key didn't come through. Try again."
     );
     expect(buyProps.some((p) => p.itemId === 'personal')).toBe(true);
-    // The button to try again still needs the noncommercial tick (#768).
+    // The button to try again still needs both ticks (#565, #768).
     expect(screen.getByRole('checkbox', { name: CONSENT })).not.toBeChecked();
+    expect(
+      screen.getByRole('checkbox', { name: TERMS_FREE })
+    ).not.toBeChecked();
+    // Nothing was ordered, so nothing is recorded.
+    expect(consentPosts()).toEqual([]);
   });
 
   it('without ?claim=personal, a signed-in visitor still clicks to claim', () => {
@@ -552,50 +584,199 @@ describe('PricingCatalog: the free licence in one trip (studio issue #599)', () 
 });
 
 describe('PricingCatalog: the noncommercial promise (studio issue #768)', () => {
-  it('signed out: "Get it free" stays disabled until the box is ticked', () => {
+  it('signed out: "Get it free" stays disabled until both boxes are ticked', () => {
     signedIn = false;
     state.items = [personalItem()];
     render(<PricingCatalog />);
     const box = screen.getByRole('checkbox', { name: CONSENT });
+    const terms = screen.getByRole('checkbox', { name: TERMS_FREE });
     const button = screen.getByRole('button', { name: 'Get it free' });
     expect(box).not.toBeChecked();
+    expect(terms).not.toBeChecked();
     expect(button).toBeDisabled();
     fireEvent.click(button);
     expect(signIn).not.toHaveBeenCalled();
     fireEvent.click(box);
+    expect(button).toBeDisabled();
+    fireEvent.click(terms);
     expect(button).toBeEnabled();
     fireEvent.click(box);
     expect(button).toBeDisabled();
   });
 
-  it("signed in: the SDK's free Buy button is disabled until the box is ticked", () => {
+  it("signed in: the SDK's free Buy button is disabled until both boxes are ticked", () => {
     state.items = [commercialItem(), personalItem()];
     render(<PricingCatalog />);
+    const personal = document.querySelector<HTMLElement>(
+      '[data-edition="personal"]'
+    )!;
     const free = () => buyProps.filter((p) => p.itemId === 'personal').at(-1);
     expect(free()).toMatchObject({ free: true, disabled: true });
-    // Paid tiers need no tick.
-    expect(
-      buyProps.filter((p) => p.itemId === 'commercial').map((p) => p.disabled)
-    ).toEqual([false, false, false]);
-    fireEvent.click(screen.getByRole('checkbox', { name: CONSENT }));
+    fireEvent.click(within(personal).getByRole('checkbox', { name: CONSENT }));
+    expect(free()).toMatchObject({ free: true, disabled: true });
+    fireEvent.click(
+      within(personal).getByRole('checkbox', { name: TERMS_FREE })
+    );
     expect(free()).toMatchObject({ free: true, disabled: false });
   });
 
-  it('back from sign-in with ?claim=personal but no tick, claims nothing', async () => {
-    window.history.replaceState(null, '', '/pricing?claim=personal');
-    state.items = [personalItem()];
-    render(<PricingCatalog />);
-    await act(async () => {});
-    expect(claim.checkout).not.toHaveBeenCalled();
-    expect(screen.getByRole('checkbox', { name: CONSENT })).not.toBeChecked();
+  it('back from sign-in without both ticks on the address, claims nothing', async () => {
+    for (const search of [
+      '?claim=personal',
+      '?claim=personal&noncommercial=yes',
+      '?claim=personal&terms=yes',
+    ]) {
+      window.history.replaceState(null, '', `/pricing${search}`);
+      state.items = [personalItem()];
+      const { unmount } = render(<PricingCatalog />);
+      await act(async () => {});
+      expect(claim.checkout).not.toHaveBeenCalled();
+      expect(screen.getByRole('checkbox', { name: CONSENT })).not.toBeChecked();
+      unmount();
+    }
   });
 
-  it('the box has a visible label tied to it', () => {
+  it('records the promise with a free claim made with the Buy button', async () => {
+    state.items = [personalItem()];
+    render(<PricingCatalog />);
+    const props = buyProps.at(-1) as {
+      onComplete: (order: { _id: string }) => void;
+    };
+    await act(async () => props.onComplete({ _id: 'order_click' }));
+    expect(consentPosts()).toEqual([
+      {
+        orderId: 'order_click',
+        kind: 'free_claim',
+        versions: { terms: '2026-11-30', licence: '2026-11-30' },
+        noncommercial: true,
+      },
+    ]);
+  });
+
+  it('the boxes have visible labels tied to them', () => {
     signedIn = false;
     state.items = [personalItem()];
     render(<PricingCatalog />);
     const box = screen.getByRole('checkbox', { name: CONSENT });
     const label = document.querySelector(`label[for="${box.id}"]`);
     expect(label?.textContent).toBe(CONSENT);
+    const terms = screen.getByRole('checkbox', { name: TERMS_FREE });
+    expect(
+      document.querySelector(`label[for="${terms.id}"]`)?.textContent
+    ).toBe(TERMS_FREE);
+  });
+});
+
+describe('PricingCatalog: the licence and terms box (studio issue #565)', () => {
+  it('signed in: each paid Buy button stays disabled until its box is ticked', () => {
+    state.items = [commercialItem()];
+    render(<PricingCatalog />);
+    const cards = [
+      ...document.querySelectorAll<HTMLElement>('[data-edition="commercial"]'),
+    ];
+    const last = (variantId: string) =>
+      buyProps.filter((p) => p.variantId === variantId).at(-1);
+    expect(['solo', 'studio', 'agency'].map((v) => last(v)?.disabled)).toEqual([
+      true,
+      true,
+      true,
+    ]);
+    const box = within(cards[1]!).getByRole('checkbox', { name: TERMS_PAID });
+    expect(box).not.toBeChecked();
+    expect(box).toBeRequired();
+    fireEvent.click(box);
+    // Only that card's button: every offer is agreed to on its own.
+    expect(['solo', 'studio', 'agency'].map((v) => last(v)?.disabled)).toEqual([
+      true,
+      false,
+      true,
+    ]);
+    // A paid offer makes no noncommercial promise.
+    expect(
+      within(cards[1]!).queryByRole('checkbox', { name: CONSENT })
+    ).toBeNull();
+  });
+
+  it('links the licence, the terms and the refund policy, and names the licence version', () => {
+    state.items = [commercialItem()];
+    render(<PricingCatalog />);
+    const card = document.querySelector<HTMLElement>(
+      '[data-edition="commercial"]'
+    )!;
+    const label = card.querySelector('label')!;
+    expect(label.textContent).toContain('(version 2026-11-30)');
+    expect(
+      [...label.querySelectorAll('a')].map((a) => [
+        a.textContent,
+        a.getAttribute('href'),
+        a.getAttribute('target'),
+      ])
+    ).toEqual([
+      ['RenderWeld licence', '/licence', '_blank'],
+      ['terms of service', '/terms', '_blank'],
+      ['refund policy', '/refund', '_blank'],
+    ]);
+  });
+
+  it('the free card links the licence and the terms, not the refund policy', () => {
+    state.items = [personalItem()];
+    render(<PricingCatalog />);
+    const label = screen
+      .getByRole('checkbox', { name: TERMS_FREE })
+      .closest('div')!
+      .querySelector('label')!;
+    expect(
+      [...label.querySelectorAll('a')].map((a) => a.getAttribute('href'))
+    ).toEqual(['/licence', '/terms']);
+  });
+
+  it('records the versions against a paid order before going on to Stripe', async () => {
+    state.items = [commercialItem()];
+    render(<PricingCatalog />);
+    const props = buyProps.at(-1) as {
+      onStarted: (start: {
+        order: { _id: string };
+        url: string | null;
+      }) => boolean | void;
+    };
+    let handled: boolean | void = undefined;
+    await act(async () => {
+      handled = props.onStarted({
+        order: { _id: 'order_paid' },
+        url: 'https://checkout.stripe.test/pay',
+      });
+    });
+    // The page sends the buyer on itself, once the record is sent.
+    expect(handled).toBe(false);
+    expect(consentPosts()).toEqual([
+      {
+        orderId: 'order_paid',
+        kind: 'checkout',
+        versions: {
+          terms: '2026-11-30',
+          licence: '2026-11-30',
+          refund: '2026-11-30',
+        },
+        noncommercial: false,
+      },
+    ]);
+  });
+
+  it('a failed record does not stop the purchase', async () => {
+    fetchMock.mockRejectedValue(new Error('offline'));
+    state.items = [commercialItem()];
+    render(<PricingCatalog />);
+    const props = buyProps.at(-1) as {
+      onStarted: (start: {
+        order: { _id: string };
+        url: string | null;
+      }) => boolean | void;
+    };
+    await act(async () => {
+      expect(props.onStarted({ order: { _id: 'order_x' }, url: null })).toBe(
+        false
+      );
+    });
+    expect(recallOrder()).toBe('order_x');
   });
 });

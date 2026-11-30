@@ -122,11 +122,15 @@ const clean = (t) => maskText(t.replace(/\s+/g, ' '));
       )
   );
   // The Studio tier's own card (Personal comes first, so never count buttons).
-  await page
+  // Buy works only once its licence and terms box is ticked (#565).
+  const studio = page
     .locator('[data-edition="commercial"]')
-    .filter({ hasText: 'Studio' })
-    .getByRole('button', { name: /^Buy/ })
-    .click();
+    .filter({ hasText: 'Studio' });
+  const buy = studio.getByRole('button', { name: /^Buy/ });
+  if (!(await buy.isDisabled()))
+    throw new Error('Buy works without the terms tick');
+  await studio.locator('input[data-terms-consent]').check();
+  await buy.click();
   await page.waitForURL(/checkout\.stripe\.com/, { timeout: 45000 });
   out('4. Stripe Checkout opened (Studio)');
   await page.waitForTimeout(15000);
