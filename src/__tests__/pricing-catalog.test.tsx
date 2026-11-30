@@ -60,6 +60,8 @@ import { PricingCatalog } from '@/components/store/pricing-catalog';
 import { priceLabel, priceParts } from '@/components/store/price';
 import { recallOrder } from '@/components/store/last-order';
 
+const CONSENT = "I'll use this key for noncommercial purposes only.";
+
 function item(overrides: Partial<PublicItemView> = {}): PublicItemView {
   return {
     _id: 'item_1',
@@ -303,7 +305,14 @@ describe('PricingCatalog: Personal first, then Commercial', () => {
       expect(buttons.map((b) => b.textContent)).toEqual(['Sign in to buy']);
       // Signing in is the card's primary action: there is no guest checkout.
       expect(buttons[0]).toHaveAttribute('data-variant', 'default');
+      // Only the free licence asks for the noncommercial promise (#768).
+      expect(within(card).queryByRole('checkbox')).toBeNull();
     }
+    fireEvent.click(
+      within(personal).getByRole('checkbox', {
+        name: "I'll use this key for noncommercial purposes only.",
+      })
+    );
     fireEvent.click(within(personal).getByRole('button'));
     fireEvent.click(
       within(commercial[0]).getByRole('button', { name: 'Sign in to buy' })
@@ -474,14 +483,19 @@ describe('PricingCatalog: the free licence in one trip (studio issue #599)', () 
     signedIn = false;
     state.items = [personalItem()];
     render(<PricingCatalog />);
+    fireEvent.click(screen.getByRole('checkbox', { name: CONSENT }));
     fireEvent.click(screen.getByRole('button', { name: 'Get it free' }));
     expect(signIn).toHaveBeenCalledWith(
-      `${window.location.origin}/pricing?claim=personal`
+      `${window.location.origin}/pricing?claim=personal&noncommercial=yes`
     );
   });
 
-  it('back signed in with ?claim=personal, claims at once and goes to its order page', async () => {
-    window.history.replaceState(null, '', '/pricing?claim=personal');
+  it('back signed in with ?claim=personal&noncommercial=yes, claims at once and goes to its order page', async () => {
+    window.history.replaceState(
+      null,
+      '',
+      '/pricing?claim=personal&noncommercial=yes'
+    );
     claim.checkout.mockResolvedValue({
       order: { _id: 'order_free' },
       url: null,
@@ -502,7 +516,11 @@ describe('PricingCatalog: the free licence in one trip (studio issue #599)', () 
   });
 
   it('a refused claim says so and shows the usual button to try again', async () => {
-    window.history.replaceState(null, '', '/pricing?claim=personal');
+    window.history.replaceState(
+      null,
+      '',
+      '/pricing?claim=personal&noncommercial=yes'
+    );
     claim.checkout.mockResolvedValue(null);
     state.items = [personalItem()];
     render(<PricingCatalog />);
@@ -511,6 +529,8 @@ describe('PricingCatalog: the free licence in one trip (studio issue #599)', () 
       "Your free key didn't come through. Try again."
     );
     expect(buyProps.some((p) => p.itemId === 'personal')).toBe(true);
+    // The button to try again still needs the noncommercial tick (#768).
+    expect(screen.getByRole('checkbox', { name: CONSENT })).not.toBeChecked();
   });
 
   it('without ?claim=personal, a signed-in visitor still clicks to claim', () => {
@@ -528,5 +548,54 @@ describe('PricingCatalog: the free licence in one trip (studio issue #599)', () 
     };
     props.onStarted({ order: { _id: 'order_tab' } });
     expect(localStorage.getItem('renderweld:last-order')).toBe('order_tab');
+  });
+});
+
+describe('PricingCatalog: the noncommercial promise (studio issue #768)', () => {
+  it('signed out: "Get it free" stays disabled until the box is ticked', () => {
+    signedIn = false;
+    state.items = [personalItem()];
+    render(<PricingCatalog />);
+    const box = screen.getByRole('checkbox', { name: CONSENT });
+    const button = screen.getByRole('button', { name: 'Get it free' });
+    expect(box).not.toBeChecked();
+    expect(button).toBeDisabled();
+    fireEvent.click(button);
+    expect(signIn).not.toHaveBeenCalled();
+    fireEvent.click(box);
+    expect(button).toBeEnabled();
+    fireEvent.click(box);
+    expect(button).toBeDisabled();
+  });
+
+  it("signed in: the SDK's free Buy button is disabled until the box is ticked", () => {
+    state.items = [commercialItem(), personalItem()];
+    render(<PricingCatalog />);
+    const free = () => buyProps.filter((p) => p.itemId === 'personal').at(-1);
+    expect(free()).toMatchObject({ free: true, disabled: true });
+    // Paid tiers need no tick.
+    expect(
+      buyProps.filter((p) => p.itemId === 'commercial').map((p) => p.disabled)
+    ).toEqual([false, false, false]);
+    fireEvent.click(screen.getByRole('checkbox', { name: CONSENT }));
+    expect(free()).toMatchObject({ free: true, disabled: false });
+  });
+
+  it('back from sign-in with ?claim=personal but no tick, claims nothing', async () => {
+    window.history.replaceState(null, '', '/pricing?claim=personal');
+    state.items = [personalItem()];
+    render(<PricingCatalog />);
+    await act(async () => {});
+    expect(claim.checkout).not.toHaveBeenCalled();
+    expect(screen.getByRole('checkbox', { name: CONSENT })).not.toBeChecked();
+  });
+
+  it('the box has a visible label tied to it', () => {
+    signedIn = false;
+    state.items = [personalItem()];
+    render(<PricingCatalog />);
+    const box = screen.getByRole('checkbox', { name: CONSENT });
+    const label = document.querySelector(`label[for="${box.id}"]`);
+    expect(label?.textContent).toBe(CONSENT);
   });
 });

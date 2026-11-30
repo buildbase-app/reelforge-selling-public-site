@@ -144,11 +144,36 @@ describe('LitePricingCatalog (home page, no provider)', () => {
     expect(requestSignIn).toHaveBeenCalledWith(
       `${window.location.origin}/pricing`
     );
-    // The free licence comes back to finish its claim (studio issue #599).
-    fireEvent.click(screen.getByRole('button', { name: 'Get it free' }));
-    expect(requestSignIn).toHaveBeenLastCalledWith(
-      `${window.location.origin}/pricing?claim=personal`
+    // The free licence comes back to finish its claim (studio issue #599),
+    // once its noncommercial box is ticked (studio issue #768).
+    const getFree = screen.getByRole('button', { name: 'Get it free' });
+    expect(getFree).toBeDisabled();
+    fireEvent.click(
+      screen.getByRole('checkbox', {
+        name: "I'll use this key for noncommercial purposes only.",
+      })
     );
+    expect(getFree).toBeEnabled();
+    fireEvent.click(getFree);
+    expect(requestSignIn).toHaveBeenLastCalledWith(
+      `${window.location.origin}/pricing?claim=personal&noncommercial=yes`
+    );
+  });
+
+  it('signed out: an unticked "Get it free" does not sign in (studio issue #768)', () => {
+    render(
+      <SessionHintProvider hasSession={false}>
+        <LitePricingCatalog serverItems={items()} />
+      </SessionHintProvider>
+    );
+    const box = screen.getByRole('checkbox', {
+      name: "I'll use this key for noncommercial purposes only.",
+    });
+    expect(box).not.toBeChecked();
+    fireEvent.click(screen.getByRole('button', { name: 'Get it free' }));
+    expect(requestSignIn).not.toHaveBeenCalled();
+    // Only the free card has the box.
+    expect(screen.getAllByRole('checkbox')).toHaveLength(1);
   });
 
   it('signed out: no guest "Buy now": every card needs sign-in first', () => {
