@@ -118,14 +118,14 @@ export function LicenceEdition({ edition }: { edition: KeyEdition }) {
 
 /**
  * A guest's order link can't give an activation back (BuildBase allows it
- * only from an account), so it says how to free an install instead: ask
- * support with the order number (studio issue #583). The app's
+ * only from an account), so it says how to free a deployment instead: ask
+ * support with the order number (studio issues #583, #660). The app's
  * "limit reached" message points here.
  */
 export function GuestFreeInstall({ orderId }: { orderId: string }) {
   return (
     <p role="note" data-free-install className="text-muted-foreground text-sm">
-      Need to move this key to another server? To free an install,{' '}
+      Need to move this key to another deployment? To free a deployment,{' '}
       <Link href="/contact" className="font-medium underline">
         contact support
       </Link>{' '}

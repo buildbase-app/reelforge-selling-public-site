@@ -5,7 +5,7 @@ import type { HoldingView } from '@buildbase/sdk';
 /**
  * Guests can't give a key activation back from their order link, so the
  * page gives them the support path with their order number (studio issue
- * #583). Signed-in buyers free an install themselves.
+ * #583). Signed-in buyers free a deployment themselves.
  */
 
 const keysProps: { canRemove?: boolean }[] = [];
@@ -36,7 +36,7 @@ const key = {
   title: 'Licence key',
 } as unknown as HoldingView;
 
-describe('freeing an install', () => {
+describe('freeing a deployment', () => {
   it('a guest gets the support path with the order number', () => {
     keysProps.length = 0;
     render(
@@ -48,6 +48,11 @@ describe('freeing an install', () => {
     expect(keysProps[0].canRemove).toBe(false);
     const note = document.querySelector('[data-free-install]')!;
     expect(note.textContent).toContain('ord_guest_1');
+    // The licence unit is a deployment, not a server (studio issue #660).
+    expect(note.textContent).toContain(
+      'Need to move this key to another deployment? To free a deployment,'
+    );
+    expect(note.textContent).not.toMatch(/server|install/);
     expect(
       screen.getByRole('link', { name: 'contact support' })
     ).toHaveAttribute('href', '/contact');
