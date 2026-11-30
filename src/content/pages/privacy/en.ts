@@ -11,6 +11,8 @@ const { company, contact } = siteConfig;
  * #805), still to be confirmed by the lawyer and the accountant. The
  * 10 years for orders follows EU One Stop Shop VAT record keeping, which
  * applies only if the company registers for it: LAWYER/ACCOUNTANT to confirm.
+ * Keeping the record of accepted terms for the life of the licence plus
+ * 2 years extends D8's licence-key line to it: OWNER to confirm.
  */
 const page: LegalPageContent = {
   locale: 'en',
@@ -39,6 +41,8 @@ The controller of your personal data is **${company.legalName}**, ${companyAddre
 - **Account data**: your name, email address and sign-in details when you create an account, to give you access to your account, orders, licence keys and downloads.
 - **Waitlist entries**: the name and email you leave on the waitlist, to tell you when RenderWeld can be bought.
 - **Order data**: what you bought, when, the amount, your billing country and the status of the payment, to deliver your purchase, keep accounting records and handle refunds. Card details go straight to Stripe; we never see your full card number.
+- **Billing details for invoices** (optional): a company name, billing address and VAT ID, if you enter them at checkout, used only to issue your invoice.
+- **What you accepted**: which version of the terms of service and of the licence you accepted, and when, recorded at checkout and when you claim a free Personal key, so we can show which terms apply to your licence.
 - **Messages**: what you write to us by email or through a form, to answer you.
 - **Notification settings**: which emails and push messages you want, and your browser's push subscription if you turn push on.
 
@@ -51,9 +55,10 @@ The controller of your personal data is **${company.legalName}**, ${companyAddre
 
 ## 3. Why we use it, and on what basis
 
-- **To provide what you asked for** (contract): your account, your order, your licence keys, downloads, support and refunds.
+- **To provide what you asked for** (contract): your account, your order, your invoice, your licence keys, downloads, support and refunds.
 - **To run, secure and improve the site** (legitimate interest): logs, abuse prevention and aggregate usage statistics.
 - **To keep records the law requires** (legal obligation): invoices, tax and accounting records.
+- **To show what you agreed to** (contract and legitimate interest): the record of which terms and licence version you accepted, and when.
 - **To measure our marketing** (consent where required): analytics and advertising tags you accept in the cookie banner. You can change your answer at any time from the cookie settings link at the foot of every page.
 - **To email you about RenderWeld** (consent, or legitimate interest for customers): product news and the waitlist. Every such email has an unsubscribe link. Order and account emails are part of the service and are sent while you have an account.
 
@@ -77,9 +82,9 @@ ${company.legalName} is based in the United States, and our providers may proces
 
 ## 7. How long we keep it
 
-- **Account data**: while your account exists, then deleted within 30 days of you deleting it or asking us to.
+- **Account data**: while your account exists, then deleted within 30 days of you deleting it or asking us to. This includes the billing details saved with your account; an invoice already issued keeps them for as long as invoices are kept, below.
 - **Orders and invoices**: 10 years, for tax and accounting records.
-- **Licence keys and activation records**: for the life of the licence, plus 2 years.
+- **Licence keys, activation records and the record of what you accepted**: for the life of the licence, plus 2 years.
 - **Messages to support**: 2 years after our last reply.
 - **Waitlist entries**: until 6 months after RenderWeld goes on sale, or sooner if you ask us to remove you.
 - **Server logs**: 30 days.

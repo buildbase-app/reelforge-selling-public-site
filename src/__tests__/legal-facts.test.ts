@@ -87,6 +87,23 @@ describe('privacy page (studio issue #718)', () => {
     );
   });
 
+  it('lists optional billing details and what deleting an account does to them', () => {
+    expect(pages.privacy).toContain(
+      '- **Billing details for invoices** (optional): a company name, billing address and VAT ID'
+    );
+    expect(pages.privacy).toContain('used only to issue your invoice');
+    expect(pages.privacy).toContain(
+      'This includes the billing details saved with your account; an invoice already issued keeps them'
+    );
+    expect(pages.privacy).toContain('- **Orders and invoices**: 10 years');
+  });
+
+  it('says we record which terms and licence version were accepted, and when', () => {
+    expect(pages.privacy).toContain(
+      'which version of the terms of service and of the licence you accepted, and when, recorded at checkout and when you claim a free Personal key'
+    );
+  });
+
   it('points to the security page, not security.txt', () => {
     expect(pages.privacy).not.toContain('security.txt');
     expect(pages.privacy).toContain('[security page](/security)');
