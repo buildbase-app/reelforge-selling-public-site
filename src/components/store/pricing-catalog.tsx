@@ -17,6 +17,8 @@ import { copy, OfferGrid, type OfferActionProps } from './offer-grid';
 import { FREE_CLAIM_RETURN, wantsFreeClaim } from './free-claim';
 import { PurchaseConsent } from './purchase-consent';
 import { recordConsent } from './record-consent';
+import { CheckoutInvoiceDetails } from './invoice-details';
+import { attachPendingBilling } from './order-billing';
 import { orderPath } from '@/lib/security/private-routes';
 
 /**
@@ -28,17 +30,25 @@ import { orderPath } from '@/lib/security/private-routes';
  * (`getStoreItems`), so the prices are in the HTML. When the server could
  * not read them (`null` or absent: API down), the browser reads them
  * instead, as before.
+ *
+ * Under the cards, the optional company details for the invoice (studio
+ * issue #568), attached to the order when a paid checkout starts.
  */
 export function PricingCatalog({
   serverItems = null,
 }: {
   serverItems?: PublicItemView[] | null;
 }) {
-  if (serverItems)
-    return (
-      <OfferGrid items={serverItems} unreachable={false} Action={BuyAction} />
-    );
-  return <LiveCatalog />;
+  return (
+    <>
+      {serverItems ? (
+        <OfferGrid items={serverItems} unreachable={false} Action={BuyAction} />
+      ) : (
+        <LiveCatalog />
+      )}
+      <CheckoutInvoiceDetails className="mx-auto mt-6 max-w-xl" />
+    </>
+  );
 }
 
 function LiveCatalog() {
@@ -103,6 +113,7 @@ function BuyAction({ item, variant, price, free, label }: OfferActionProps) {
           // A free claim completes here (`onComplete`); a paid one is sent
           // on to Stripe once its consent is recorded.
           if (free) return;
+          attachPendingBilling(start.order._id);
           const next = start.url ?? `${origin}${orderPath(start.order._id)}`;
           void recordConsent(start.order._id, 'checkout').then(() =>
             window.location.assign(next)

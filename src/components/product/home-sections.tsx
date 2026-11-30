@@ -202,11 +202,13 @@ export function Hero({
         {showDemo ? (
           <figure className="relative min-w-0">
             {/* The far layer: the mark's two frames, welded, behind the
-                window. Decoration only. */}
-            <div className="rf-hero-frames rf-par-far" aria-hidden="true">
-              <span className="rf-hero-tall" />
-              <span className="rf-hero-wide" />
-              <Weld className="rf-hero-weld" />
+                window. Decoration only, clipped to the card. */}
+            <div className="rf-hero-clip" aria-hidden="true">
+              <div className="rf-hero-frames rf-par-far">
+                <span className="rf-hero-tall" />
+                <span className="rf-hero-wide" />
+                <Weld className="rf-hero-weld" />
+              </div>
             </div>
             <div className="rf-par-near relative">
               <div className="rf-window rf-demo">
@@ -238,11 +240,13 @@ export function Hero({
             </div>
           </figure>
         ) : (
-          <div className="relative min-w-0" aria-hidden="true">
-            <div className="rf-hero-frames rf-par-far">
-              <span className="rf-hero-tall" />
-              <span className="rf-hero-wide" />
-              <Weld className="rf-hero-weld" />
+          <div className="rf-hero-art relative min-w-0" aria-hidden="true">
+            <div className="rf-hero-clip">
+              <div className="rf-hero-frames rf-par-far">
+                <span className="rf-hero-tall" />
+                <span className="rf-hero-wide" />
+                <Weld className="rf-hero-weld" />
+              </div>
             </div>
           </div>
         )}

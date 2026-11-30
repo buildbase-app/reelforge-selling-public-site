@@ -462,11 +462,6 @@ After sign-in you land on `https://dev.renderweld.com` instead: your
 ran without a build. Use `npm run dev:all -- --preview` or `npm run preview`,
 which build first.
 
-**`[ERROR] Launch price note: content block unusable, built-in note shown`**
-(and similar lines for other content blocks) without `BUILDBASE_API_TOKEN`:
-expected. The page uses its built-in fallback; the log line is loud by design
-so a broken block is noticed in production.
-
 **`The following page files do not match any complete route`**, then 404 for
 `/pricing`, `/order` and `/dashboard` under `next dev`: Next 16.4's dev server
 checks parallel-route slots without their `default.tsx`. `next.config.ts`

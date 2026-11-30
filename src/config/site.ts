@@ -15,6 +15,15 @@ const supportEmail: string | null =
   process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || null;
 
 /**
+ * The seller's tax number printed on invoices (NEXT_PUBLIC_SELLER_TAX_ID,
+ * inlined at build time), for example a VAT registration number. Unset until
+ * the owner sets it: invoices then show no seller tax number. Never hard-code
+ * a guess here.
+ */
+const sellerTaxId: string | null =
+  process.env.NEXT_PUBLIC_SELLER_TAX_ID?.trim() || null;
+
+/**
  * The company that develops, maintains and sells RenderWeld (founder decision
  * 2026-11-27). The legal pages, the contact page and the Organization JSON-LD
  * read it from here.
@@ -31,6 +40,8 @@ const company = {
     country: 'US',
     countryName: 'United States',
   },
+  /** Tax number for invoices, or null when NEXT_PUBLIC_SELLER_TAX_ID is unset. */
+  taxId: sellerTaxId,
 } as const;
 
 /** The postal address on one line, for pages and machine-readable files. */
@@ -64,6 +75,8 @@ export const siteConfig = {
     privacy: 'privacy@renderweld.com',
     /** Questions about the terms and the licences. */
     legal: 'terms@renderweld.com',
+    /** Private vulnerability reports (security.txt, /security, /contact). */
+    security: 'security@renderweld.com',
     /** Everything else: partnerships, press, general questions. */
     general: 'contact@renderweld.com',
     /** Public contact page; works whether or not an email is configured. */
@@ -79,9 +92,21 @@ export const siteConfig = {
 export const SUPPORT_EMAIL_TODO =
   'TODO: set NEXT_PUBLIC_SUPPORT_EMAIL (no support address configured)';
 
-/** A contact URI for machine-readable documents: mailto: or the contact page. */
-export function contactUri(): string {
-  return siteConfig.contact.support
-    ? `mailto:${siteConfig.contact.support}`
-    : siteConfig.contact.page;
+/**
+ * When security.txt stops being valid (RFC 9116 asks for less than a year
+ * ahead). Move it forward before it passes.
+ */
+export const SECURITY_TXT_EXPIRES = '2027-09-01T00:00:00.000Z';
+
+/**
+ * The security.txt fields (RFC 9116): report to security@, in English, under
+ * the policy on /security.
+ */
+export function securityTxtFields(baseUrl: string) {
+  return {
+    contact: `mailto:${siteConfig.contact.security}`,
+    expires: SECURITY_TXT_EXPIRES,
+    preferredLanguages: 'en',
+    policy: `${baseUrl.replace(/\/$/, '')}/security`,
+  };
 }

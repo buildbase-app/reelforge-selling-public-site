@@ -120,3 +120,20 @@ model OrderConsent {
 
   @@index([acceptedAt])
 }
+
+/// The optional company details a buyer adds to one order's invoice (studio
+/// issue #568): company name, address and VAT ID. BuildBase's order takes no
+/// such fields, so the store keeps them, one row per buyer and order. The
+/// order itself (and that it is this buyer's) stays BuildBase's.
+model OrderBilling {
+  userId  String
+  orderId String
+  company String?
+  address String?
+  vatId   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@id([userId, orderId])
+}
