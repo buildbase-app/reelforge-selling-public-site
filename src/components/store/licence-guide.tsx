@@ -2,15 +2,14 @@ import { Link } from '@/i18n/link';
 import { cn } from '@/lib/utils';
 
 /**
- * "Which licence do I need?": the table from LICENSING.md in the product
- * repository, in plain words, with links to the source and the licensing
- * documents. RenderWeld is source-available (PolyForm Noncommercial 1.0.0
+ * "Which licence do I need?": the licensing table in plain words, with a link
+ * to the licences page. Buyers run the published Docker image. RenderWeld is source-available (PolyForm Noncommercial 1.0.0
  * for noncommercial use, a paid Commercial licence for anything else).
  * English only for now (src/i18n/config.ts); kept together for translation.
  */
 const ROWS: { want: string; need: string }[] = [
   {
-    want: 'Read the code, learn from it, or run it for yourself as a hobby, for study, research or evaluation',
+    want: 'Run it for yourself as a hobby, for study, research or evaluation',
     need: 'Nothing to pay. A free Personal licence key (PolyForm Noncommercial 1.0.0), claimed with a free RenderWeld account.',
   },
   {
@@ -44,9 +43,8 @@ export function LicenceGuide({ className }: { className?: string }) {
         Which licence do I need?
       </h2>
       <p className="text-muted-foreground mt-2 text-sm">
-        RenderWeld is source-available: anyone can read the code. What you may
-        do with it depends on how you use it. Each install is activated with
-        your RenderWeld licence key.
+        What you may do with RenderWeld depends on how you use it. Each install
+        is activated with your RenderWeld licence key.
       </p>
       <div className="mt-6 overflow-x-auto">
         <table className="w-full text-left text-sm">
@@ -79,12 +77,6 @@ export function LicenceGuide({ className }: { className?: string }) {
         .
       </p>
       <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
-        <Link
-          href="/licence"
-          className="text-primary inline-flex items-center gap-1 underline-offset-2 hover:underline"
-        >
-          The licences
-        </Link>
         <Link
           href="/licence"
           className="text-primary underline-offset-2 hover:underline"
