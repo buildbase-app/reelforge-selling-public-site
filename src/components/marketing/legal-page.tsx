@@ -8,8 +8,13 @@ import type {
 } from '@/content/pages/page-loader';
 import type { Locale } from '@/i18n/config';
 import { renderRichText } from '@/lib/content/rich-text';
+import { formatLongDay } from '@/lib/format';
 
-/** A legal page: header, draft note when pending review, Markdown body. */
+/**
+ * A legal page: header, draft note when pending review, Markdown body. The
+ * header reads "Effective 30 November 2026 · Last updated 30 November 2026",
+ * or only the last-updated part while the page has no effective date.
+ */
 export async function LegalPage<T extends LegalPageContent>({
   locale,
   path,
@@ -32,7 +37,10 @@ export async function LegalPage<T extends LegalPageContent>({
     <div className="mx-auto w-full max-w-3xl px-4 py-16 md:px-6 md:py-24">
       <BreadcrumbJsonLd items={[{ name: content.heroTitle, url: path }]} />
       {content.pendingReview && (
-        <DraftNotice date={content.lastUpdated} label={t('pages.draft')} />
+        <DraftNotice
+          date={formatLongDay(content.lastUpdated, locale)}
+          label={t('pages.draft')}
+        />
       )}
       <header className="mb-12">
         <p className="text-muted-foreground text-sm font-medium">
@@ -45,7 +53,13 @@ export async function LegalPage<T extends LegalPageContent>({
           {content.heroDescription}
         </p>
         <p className="text-muted-foreground mt-2 text-sm">
-          {t('pages.lastUpdated')} {content.lastUpdated}
+          {content.effectiveDate && (
+            <>
+              {t('pages.effective')}{' '}
+              {formatLongDay(content.effectiveDate, locale)} ·{' '}
+            </>
+          )}
+          {t('pages.lastUpdated')} {formatLongDay(content.lastUpdated, locale)}
         </p>
       </header>
 

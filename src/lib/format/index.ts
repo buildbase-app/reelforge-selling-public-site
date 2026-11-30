@@ -17,6 +17,7 @@ export {
   formatDate,
   formatDateTime,
   formatTime,
+  formatLongDay,
   formatRelativeTime,
   isToday,
   isPast,

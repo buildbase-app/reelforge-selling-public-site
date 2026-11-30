@@ -128,19 +128,20 @@ the server and sanitised with `rehype-sanitize` (`src/lib/platform/markdown.ts`)
 
 ## Environment
 
-| Variable                             | Where it comes from                                                                          |
-| ------------------------------------ | -------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_BUILDBASE_SERVER_URL`   | `https://api.console.buildbase.app`                                                          |
-| `NEXT_PUBLIC_BUILDBASE_ORG_ID`       | The RenderWeld organization's id in the BuildBase console                                    |
-| `NEXT_PUBLIC_BUILDBASE_CLIENT_ID`    | Console, Auth: an OAuth client whose redirect URLs include the site URL                      |
-| `BUILDBASE_CLIENT_SECRET`            | The same client's secret. Server only                                                        |
-| `NEXT_PUBLIC_BUILDBASE_REDIRECT_URL` | Where the hosted sign-in returns to; one of the client's redirect URLs                       |
-| `SYSTEM_SECRET`                      | At least 32 characters (`openssl rand -base64 32`). Signs tokens this app mints              |
-| `BUILDBASE_WEBHOOK_SECRET`           | Console, Settings, Webhooks: endpoint `<site>/api/webhooks/buildbase`. Optional until set up |
-| `BUILDBASE_API_TOKEN`                | Console, Settings, API keys. Optional: FAQs, content blocks and server-rendered prices       |
-| `BUILDBASE_PROVISION_SECRET`         | Own secret for `/api/buildbase/provision` (workflow header `x-provision-secret`). Optional   |
-| `NEXT_PUBLIC_SUPPORT_EMAIL`          | Public support address. Optional; unset, pages point to `/contact` and `/help` instead       |
-| `SITE_URL`, `NEXT_PUBLIC_SITE_URL`   | The public URL                                                                               |
+| Variable                             | Where it comes from                                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `NEXT_PUBLIC_BUILDBASE_SERVER_URL`   | `https://api.console.buildbase.app`                                                              |
+| `NEXT_PUBLIC_BUILDBASE_ORG_ID`       | The RenderWeld organization's id in the BuildBase console                                        |
+| `NEXT_PUBLIC_BUILDBASE_CLIENT_ID`    | Console, Auth: an OAuth client whose redirect URLs include the site URL                          |
+| `BUILDBASE_CLIENT_SECRET`            | The same client's secret. Server only                                                            |
+| `NEXT_PUBLIC_BUILDBASE_REDIRECT_URL` | Where the hosted sign-in returns to; one of the client's redirect URLs                           |
+| `SYSTEM_SECRET`                      | At least 32 characters (`openssl rand -base64 32`). Signs tokens this app mints                  |
+| `BUILDBASE_WEBHOOK_SECRET`           | Console, Settings, Webhooks: endpoint `<site>/api/webhooks/buildbase`. Optional until set up     |
+| `BUILDBASE_API_TOKEN`                | Console, Settings, API keys. Optional: FAQs, content blocks and server-rendered prices           |
+| `BUILDBASE_PROVISION_SECRET`         | Own secret for `/api/buildbase/provision` (workflow header `x-provision-secret`). Optional       |
+| `NEXT_PUBLIC_SUPPORT_EMAIL`          | Public support address. Optional; unset, pages point to `/contact` and `/help` instead           |
+| `NEXT_PUBLIC_SELLER_TAX_ID`          | The seller's tax number on invoices (e.g. VAT registration). Optional; unset, invoices show none |
+| `SITE_URL`, `NEXT_PUBLIC_SITE_URL`   | The public URL                                                                                   |
 
 `src/env.ts` validates these at boot.
 

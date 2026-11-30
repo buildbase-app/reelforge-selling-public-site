@@ -4,7 +4,8 @@
 
 **Do not open a public issue, discussion or pull request for a security problem.**
 
-Report it privately through GitHub: **Security → Report a vulnerability**
+Report it privately by email to **security@renderweld.com**, or through
+GitHub: **Security → Report a vulnerability**
 (<https://github.com/buildbase-app/reelforge-selling-public-site/security/advisories/new>). Include:
 
 - what is affected and the impact;
@@ -23,7 +24,7 @@ patched unless stated in the release notes.
 
 ## Scope
 
-The RenderWeld store website in this repository: sign-in and session handling, the order and licence pages, webhooks, server routes and the Cloudflare Worker configuration. Payment processing (Stripe) and accounts (BuildBase) are run by those providers; report issues in them to the provider as well.
+The RenderWeld store website in this repository (renderweld.com): sign-in and session handling, checkout, orders, licence keys and the licence pages, webhooks, server routes and the Cloudflare Worker configuration. Payment processing (Stripe) and accounts (BuildBase) are run by those providers; report issues in them to the provider as well.
 
 Out of scope: findings that need a compromised machine or stolen credentials,
 missing security headers on pages without sensitive actions, rate limits on

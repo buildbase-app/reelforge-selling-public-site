@@ -49,6 +49,29 @@ describe('hero frames (studio issue #734)', () => {
   });
 });
 
+describe('hero frames clip (studio issue #734)', () => {
+  it('draws the frames inside a clip the size of the card', () => {
+    const css = src('src/components/product/product.css');
+    const clip = css.match(/\.rf-hero-clip\s*\{([^}]*)\}/);
+    expect(clip).not.toBeNull();
+    expect(clip![1]).toMatch(/position:\s*absolute;/);
+    expect(clip![1]).toMatch(/inset:\s*0;/);
+    expect(clip![1]).toMatch(/overflow:\s*hidden;/);
+    expect(css).toMatch(/\.rf-hero-art\s*\{[^}]*aspect-ratio:/);
+  });
+
+  it('wraps every frames layer in the clip, with and without the demo', () => {
+    const hero = src('src/components/product/home-sections.tsx');
+    const frames = hero.match(/className="rf-hero-frames rf-par-far"/g) ?? [];
+    const wrapped =
+      hero.match(
+        /<div className="rf-hero-clip"[^>]*>\s*<div className="rf-hero-frames rf-par-far">/g
+      ) ?? [];
+    expect(frames.length).toBe(2);
+    expect(wrapped.length).toBe(frames.length);
+  });
+});
+
 describe('long links and code (studio issue #727)', () => {
   it('wrap inside FAQ answers and notices', () => {
     const md = src('src/components/content/markdown-html.tsx');
