@@ -111,3 +111,10 @@ export const REMOTION_CHECKED_ON = '30 November 2026';
  * remotion.dev/license and move the date when you change this.
  */
 export const REMOTION_LICENCE = `Remotion is not covered by either RenderWeld licence. The official RenderWeld image does not include it: the Remotion engine is optional, and you need your own Remotion licence where Remotion's terms require one. When we last checked, on ${REMOTION_CHECKED_ON}, Remotion's licence page said it is free for individuals and companies of up to 3 people, and that larger companies need a Remotion company licence. Remotion's terms can change, so read them at [remotion.dev/license](https://www.remotion.dev/license). ${REMOTION_NOT_AFFILIATED}`;
+
+/**
+ * Moving to a higher tier (decision D6), as the studio Commercial License
+ * (section 7) says it. Used on /licence and /refund (studio issue #711).
+ */
+export const TIER_UPGRADE =
+  'To cover more deployments, buy the higher tier within 12 months of buying the lower tier and email us your order number. We refund the lower tier in full, and its licence key stops working.';

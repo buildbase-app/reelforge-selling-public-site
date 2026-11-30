@@ -5,6 +5,7 @@ import {
   LEGAL_FACTS as F,
   NONCOMMERCIAL_ORGANIZATIONS,
   REMOTION_LICENCE,
+  TIER_UPGRADE,
 } from '@/content/legal-facts';
 import type { LegalPageContent } from '../page-loader';
 
@@ -54,7 +55,14 @@ Between **${company.legalName}** and the person or organisation that buys a Comm
 9. **No warranty.** Provided as is, without warranty of any kind. ${F.liabilityCap}
 10. **Governing law.** ${F.courts}
 
-Commercial licences are sold on the [pricing page](/pricing), one-time, in tiers that differ by how many deployments the key allows. Every tier runs the same code. To cover more deployments, buy the higher tier within 12 months and email us your order number. We refund the lower tier in full, and its key stops working.`,
+Commercial licences are sold on the [pricing page](/pricing), one-time, in tiers that differ by how many deployments the key allows. Every tier runs the same code.`,
+  // OWNER: say what moving up a tier costs after the 12 months, if anything
+  // other than the full price of the higher tier.
+  `## Upgrading
+
+- **From Personal to Commercial.** Buy a Commercial licence on the [pricing page](/pricing) and activate its key on your deployment, as you would any new key. The Personal key is free, so there is nothing to refund. Your projects and renders stay where they are.
+- **To a higher Commercial tier.** ${TIER_UPGRADE}
+- **To a new major version.** A new major version is a new purchase, discounted for existing buyers.`,
   `## Fixing a breach
 
 The two licences give different times to put a breach right:

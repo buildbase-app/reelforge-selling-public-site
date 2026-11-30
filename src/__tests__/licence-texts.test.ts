@@ -239,3 +239,21 @@ describe('Remotion terms (studio issue #710)', async () => {
     expect(summary.body).not.toMatch(/Remotion is free for individuals/);
   });
 });
+
+describe('upgrades (studio issue #711)', async () => {
+  const { TIER_UPGRADE } = await import('@/content/legal-facts');
+  const refund = (await import('@/content/pages/refund/en')).default.body;
+
+  it('states the upgrade rule on /licence, from Personal and between tiers', () => {
+    expect(summary.body).toContain('\n## Upgrading\n');
+    expect(summary.body).toContain('- **From Personal to Commercial.**');
+    expect(summary.body).toContain(
+      `- **To a higher Commercial tier.** ${TIER_UPGRADE}`
+    );
+  });
+
+  it('words the tier rule as the full Commercial License does, on /refund too', () => {
+    expect(commercial.body).toContain(`7. **Upgrades.** ${TIER_UPGRADE}`);
+    expect(refund).toContain(TIER_UPGRADE);
+  });
+});

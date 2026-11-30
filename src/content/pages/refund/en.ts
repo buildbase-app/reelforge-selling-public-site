@@ -1,5 +1,5 @@
 import { siteConfig } from '@/config/site';
-import { LEGAL_FACTS as F } from '@/content/legal-facts';
+import { LEGAL_FACTS as F, TIER_UPGRADE } from '@/content/legal-facts';
 import type { LegalPageContent } from '../page-loader';
 
 const { company } = siteConfig;
@@ -30,7 +30,7 @@ A charge you did not make, or a duplicate or wrong charge, is refunded in full a
 
 ## Upgrading to a higher tier
 
-To cover more deployments, buy the higher tier within 12 months and email us your order number. We refund the lower tier in full, and its key stops working.
+${TIER_UPGRADE} See the [licences](/licence#upgrading).
 
 ## How to ask
 
