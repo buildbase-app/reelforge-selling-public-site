@@ -1,4 +1,4 @@
-import { contactUri, siteConfig } from '@/config/site';
+import { siteConfig } from '@/config/site';
 import { REMOTION_NOT_AFFILIATED } from '@/lib/remotion';
 
 /**
@@ -215,7 +215,7 @@ ${[
 ## Contact
 
 ${contactLines()}
-Security: ${contactUri()}
+Security: mailto:${siteConfig.contact.security}
 `;
 }
 

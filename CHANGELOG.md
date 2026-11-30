@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed: security reports go to security@renderweld.com
+
+- `/security.txt` and `/.well-known/security.txt` give
+  `mailto:security@renderweld.com` as the contact, with
+  `Preferred-Languages: en` and the `/security` page as the policy. llms-full.txt, the contact page
+  and SECURITY.md name the same address; SECURITY.md's scope now names
+  checkout and licence keys.
+
 ### Changed: install from the Docker image only
 
 - The home page and the dashboard's setup guide install RenderWeld from the

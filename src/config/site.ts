@@ -64,6 +64,8 @@ export const siteConfig = {
     privacy: 'privacy@renderweld.com',
     /** Questions about the terms and the licences. */
     legal: 'terms@renderweld.com',
+    /** Private vulnerability reports (security.txt, /security, /contact). */
+    security: 'security@renderweld.com',
     /** Everything else: partnerships, press, general questions. */
     general: 'contact@renderweld.com',
     /** Public contact page; works whether or not an email is configured. */
@@ -79,9 +81,21 @@ export const siteConfig = {
 export const SUPPORT_EMAIL_TODO =
   'TODO: set NEXT_PUBLIC_SUPPORT_EMAIL (no support address configured)';
 
-/** A contact URI for machine-readable documents: mailto: or the contact page. */
-export function contactUri(): string {
-  return siteConfig.contact.support
-    ? `mailto:${siteConfig.contact.support}`
-    : siteConfig.contact.page;
+/**
+ * When security.txt stops being valid (RFC 9116 asks for less than a year
+ * ahead). Move it forward before it passes.
+ */
+export const SECURITY_TXT_EXPIRES = '2027-09-01T00:00:00.000Z';
+
+/**
+ * The security.txt fields (RFC 9116): report to security@, in English, under
+ * the policy on /security.
+ */
+export function securityTxtFields(baseUrl: string) {
+  return {
+    contact: `mailto:${siteConfig.contact.security}`,
+    expires: SECURITY_TXT_EXPIRES,
+    preferredLanguages: 'en',
+    policy: `${baseUrl.replace(/\/$/, '')}/security`,
+  };
 }
