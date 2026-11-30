@@ -114,6 +114,28 @@ export function textWidth(text: string, size: number, bold = false): number {
   return (units * size * (bold ? 1.05 : 1)) / 1000;
 }
 
+/** Breaks a word wider than `width` into pieces that fit. */
+function splitLongWord(
+  word: string,
+  width: number,
+  size: number,
+  bold: boolean
+): string[] {
+  if (textWidth(word, size, bold) <= width) return [word];
+  const pieces: string[] = [];
+  let piece = '';
+  for (const char of Array.from(word)) {
+    if (piece && textWidth(piece + char, size, bold) > width) {
+      pieces.push(piece);
+      piece = char;
+    } else {
+      piece += char;
+    }
+  }
+  if (piece) pieces.push(piece);
+  return pieces;
+}
+
 /** Splits `text` into lines no wider than `width` points. */
 export function wrap(
   text: string,
@@ -124,7 +146,10 @@ export function wrap(
   const out: string[] = [];
   for (const paragraph of text.split('\n')) {
     let line = '';
-    for (const word of paragraph.split(/\s+/).filter(Boolean)) {
+    for (const word of paragraph
+      .split(/\s+/)
+      .filter(Boolean)
+      .flatMap((w) => splitLongWord(w, width, size, bold))) {
       const next = line ? `${line} ${word}` : word;
       if (line && textWidth(next, size, bold) > width) {
         out.push(line);

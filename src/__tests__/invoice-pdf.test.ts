@@ -146,3 +146,16 @@ describe('the invoice', () => {
     expect(pdfMoney(14900, 'inr')).toBe('149.00 INR');
   });
 });
+
+describe('wrap', () => {
+  it('breaks a word that is wider than the line', async () => {
+    const { wrap, textWidth } = await import('@/lib/pdf/simple-pdf');
+    const long = 'A'.repeat(200);
+    const lines = wrap(`Company ${long}`, 300, 10);
+    expect(lines.length).toBeGreaterThan(2);
+    for (const line of lines) {
+      expect(textWidth(line, 10)).toBeLessThanOrEqual(300);
+    }
+    expect(lines.join('').replace(/\s/g, '')).toBe(`Company${long}`);
+  });
+});
