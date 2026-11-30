@@ -5,7 +5,8 @@ import { prisma } from '@/lib/db';
 /**
  * What a buyer agreed to for one order (studio issues #565, #588, #768),
  * kept in the site's own database against the BuildBase order id, since a
- * BuildBase order has no field for it.
+ * BuildBase order has no field for it. docs/DISPUTE_EVIDENCE.md says how
+ * the owner reads it when a dispute arrives (#588).
  */
 
 const VERSION = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
