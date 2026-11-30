@@ -1,0 +1,63 @@
+// @vitest-environment node
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+/**
+ * Licence and policy wording that follows the confirmed Milestone 1
+ * decisions (studio issue #530): a deployment is the licence unit (D1),
+ * updates cover the major version bought (D2), deleting an account keeps a
+ * paid key working (D7), retention periods are stated (D8) and the Ship or
+ * Die script has an end date (D9).
+ */
+const read = (...parts: string[]) =>
+  readFileSync(join(__dirname, '..', ...parts), 'utf8');
+
+const LICENCE = read('content', 'pages', 'licence', 'en.ts');
+const PRIVACY = read('content', 'pages', 'privacy', 'en.ts');
+const SECURITY = read('content', 'pages', 'security', 'en.ts');
+const COOKIES = read('content', 'pages', 'cookies', 'en.ts');
+const TERMS = read('content', 'pages', 'terms', 'en.ts');
+const GUIDE = read('components', 'store', 'licence-guide.tsx');
+const FAQS = read('lib', 'platform', 'faqs.ts');
+
+describe('licence wording', () => {
+  it('counts deployments, not servers or instances (D1)', () => {
+    expect(LICENCE).toContain(
+      'A deployment is one RenderWeld database and every server, machine or container that uses it.'
+    );
+    for (const text of [LICENCE, PRIVACY, SECURITY, GUIDE]) {
+      expect(text).not.toMatch(/how many servers|per server|instances\b/);
+    }
+  });
+
+  it('gives updates for the major version bought (D2)', () => {
+    expect(LICENCE).toContain(
+      'Every release of the **major version you bought**'
+    );
+    expect(LICENCE).not.toMatch(/12 months\*\* from purchase/);
+    expect(FAQS).not.toMatch(/12 months|how many servers|one server/);
+  });
+});
+
+describe('terms and privacy wording', () => {
+  it('says a paid key keeps working after account deletion (D7)', () => {
+    expect(TERMS).toContain(
+      "Deleting your account doesn't end a licence you paid for."
+    );
+  });
+
+  it('states how long each kind of data is kept (D8)', () => {
+    expect(PRIVACY).toContain('- **Orders and invoices**: 10 years');
+    expect(PRIVACY).toContain('for the life of the licence, plus 2 years');
+    expect(PRIVACY).toContain('- **Messages to us**: 2 years.');
+    expect(PRIVACY).toContain('- **Logs and security records**: 30 days.');
+    expect(PRIVACY).toContain('deleted within 30 days');
+  });
+
+  it('gives the Ship or Die script an end date (D9)', () => {
+    for (const text of [PRIVACY, COOKIES]) {
+      expect(text).toContain('until 31 December 2026 at the latest');
+    }
+  });
+});

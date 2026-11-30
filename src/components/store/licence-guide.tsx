@@ -17,7 +17,7 @@ const ROWS: { want: string; need: string }[] = [
   },
   {
     want: 'Make videos for anything that earns money: a monetised channel, client work, ads, a business, an agency, a product',
-    need: 'A paid Commercial licence: one-time, per server, in the tier that fits.',
+    need: 'A paid Commercial licence: one-time, per deployment, in the tier that fits.',
   },
   {
     want: 'Use it at a charity, school, public research body or government, noncommercially',

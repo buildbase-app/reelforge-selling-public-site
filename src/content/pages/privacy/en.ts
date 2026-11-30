@@ -10,7 +10,7 @@ const page: LegalPageContent = {
   heroTitle: 'Privacy policy',
   heroDescription:
     'What personal data RenderWeld collects, why, who processes it, how long it is kept, and your rights. Draft, pending review.',
-  lastUpdated: '2026-11-27',
+  lastUpdated: '2026-11-30',
   pendingReview: true,
   body: `This policy covers this website (the store, your account, the docs and the blog) and the licence-key check in the RenderWeld software. RenderWeld itself runs on your own computer or server: your videos, prompts, projects and API keys stay there and are never sent to us.
 
@@ -36,7 +36,7 @@ The controller of your personal data is **${company.legalName}**, ${companyAddre
 
 **What is collected when you use the site or the software**
 
-- **Licence-key checks**: when a RenderWeld instance activates, it sends your licence key and a random instance id, so we can tell how many instances a key runs on. Nothing about your videos, prompts or files is sent.
+- **Licence-key checks**: when a RenderWeld deployment activates, it sends your licence key and a random deployment id, so we can tell how many deployments a key runs on. Nothing about your videos, prompts or files is sent.
 - **Licence and download records**: the keys issued to you, where they are activated and how often files were downloaded, to deliver and protect your purchase.
 - **Technical data**: IP address, browser, device and request logs created when you visit, to run and secure the site and stop abuse.
 - **Usage analytics**: pages viewed and how you arrived (for example a campaign tag on the link), through BuildBase analytics. Where the law requires consent first (the EEA, the UK and Switzerland), a visit is counted without cookies or an identifier until you accept analytics in the cookie banner.
@@ -57,7 +57,7 @@ The controller of your personal data is **${company.legalName}**, ${companyAddre
 
 Analytics or advertising vendors that you accept in the cookie banner process data as independent controllers under their own policies; the banner lists each one before you choose. The [cookie policy](/cookies) lists the cookies.
 
-While RenderWeld takes part in the Ship or Die hackathon, public pages (not order or account pages) load a verification script from ship-or-die.com so the organisers can check the site's traffic. It sends page-view information to Ship or Die under their own privacy information.
+While RenderWeld takes part in the Ship or Die hackathon, and until 31 December 2026 at the latest, public pages (not order or account pages) load a verification script from ship-or-die.com so the organisers can check the site's traffic. It sends page-view information to Ship or Die under their own privacy information.
 
 ## 5. When we share it
 
@@ -71,10 +71,10 @@ ${company.legalName} is based in the United States, and our providers may proces
 
 - **Account data**: while your account exists, then deleted within 30 days of you deleting it or asking us to.
 - **Waitlist entries**: until RenderWeld goes on sale and we have told you, or until you ask us to remove you.
-- **Orders and invoices**: as long as tax and accounting law requires.
-- **Licence keys and activation records**: for the life of the licence, then as long as needed to settle a dispute about it.
-- **Messages to us**: as long as needed to answer and follow up.
-- **Logs and security records**: only as long as needed to run and secure the site.
+- **Orders and invoices**: 10 years, for tax and accounting law.
+- **Licence keys and activation records**: for the life of the licence, plus 2 years.
+- **Messages to us**: 2 years.
+- **Logs and security records**: 30 days.
 
 ## 8. Your rights
 

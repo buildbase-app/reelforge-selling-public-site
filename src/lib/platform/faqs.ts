@@ -103,7 +103,7 @@ const Q = {
     id: 'refund',
     question: 'Can I get a refund?',
     answer:
-      'For a Commercial licence, yes, if RenderWeld does not run on a supported system and our support cannot fix it. Personal keys are free, so there is nothing to refund. See the [refund policy](/refund) (draft, pending review).',
+      'For a Commercial licence, yes: within 14 days of buying, for any reason, with no questions asked. A duplicate or wrong charge is always refunded. Personal keys are free, so there is nothing to refund. See the [refund policy](/refund) (draft, pending review).',
   },
   contact: {
     id: 'contact',
@@ -156,7 +156,7 @@ const Q = {
     id: 'included',
     question: 'What does a licence include?',
     answer:
-      'A licence key that activates the released RenderWeld Docker image. The Personal key is free and for noncommercial use on one server; Commercial tiers differ by how many servers their key allows, and what each adds is listed on its card, straight from the store. Every tier runs the same code.',
+      'A licence key that activates the released RenderWeld Docker image. The Personal key is free and for noncommercial use on one deployment; Commercial tiers differ by how many deployments their key allows, and what each adds is listed on its card, straight from the store. Every tier runs the same code.',
   },
   otherCosts: {
     id: 'other-costs',
@@ -180,7 +180,7 @@ const Q = {
     id: 'updates',
     question: 'How long do I get updates?',
     answer:
-      'Every release published in the 12 months after you buy. Those releases keep working after that.',
+      'Every release of the major version you bought (every 1.x release for RenderWeld 1). A new major version is a new purchase, discounted for existing buyers. The releases you have keep working.',
   },
   seller: {
     id: 'seller',
