@@ -1,22 +1,15 @@
 import { siteConfig } from '@/config/site';
-import { LEGAL_FACTS as F } from '@/content/legal-facts';
+import { ACCOUNT_DELETION, LEGAL_FACTS as F } from '@/content/legal-facts';
 import type { LegalPageContent } from '../page-loader';
 
 const { company, contact } = siteConfig;
 
-/** The licence page, English. The body is Markdown, rendered on the server. */
-const page: LegalPageContent = {
-  locale: 'en',
-  heroEyebrow: 'Legal',
-  heroTitle: 'RenderWeld licences',
-  heroDescription:
-    'RenderWeld is source-available under two licences, a free Personal licence for noncommercial use and a paid Commercial licence. A summary; the full texts are linked. Draft, pending review.',
-  seoTitle: 'Licences',
-  seoDescription:
-    'RenderWeld is source-available. Free for noncommercial use under the PolyForm Noncommercial License 1.0.0; any commercial use needs the RenderWeld Commercial License. Summary, draft pending review.',
-  lastUpdated: '2026-11-30',
-  pendingReview: true,
-  body: `RenderWeld is **source-available**: anyone can read its code on [GitHub](https://github.com/buildbase-app/reelforge-studio). It is developed, maintained and licensed by **${company.legalName}**. What you may do with it depends on how you use it. This page summarises the two licences. The full texts are on this site, and they are what apply: the [Personal licence](/licence/personal) and the [Commercial licence](/licence/commercial). Nothing here is legal advice.
+/**
+ * The licence page body, one entry per section (joined below), so a note
+ * for the owner or the lawyer can sit next to the section it is about.
+ */
+const SECTIONS = [
+  `RenderWeld is **source-available**: anyone can read its code on [GitHub](https://github.com/buildbase-app/reelforge-studio). It is developed, maintained and licensed by **${company.legalName}**. What you may do with it depends on how you use it. This page summarises the two licences. The full texts are on this site, and they are what apply: the [Personal licence](/licence/personal) and the [Commercial licence](/licence/commercial). Nothing here is legal advice.
 
 | You want to…                                                                                            | You need                                                                                 |
 | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -26,9 +19,8 @@ const page: LegalPageContent = {
 | Resell, rebrand, redistribute, or offer RenderWeld (or a modified copy) as a product or hosted service   | Not permitted under either licence                                                       |
 | Use the name "RenderWeld" or its logo for a fork or product                                              | Not permitted: forks must be renamed                                                     |
 
-Every released RenderWeld Docker image activates with a RenderWeld licence key: a free Personal key or a paid Commercial key. ${F.dailyCheck}
-
-## Personal licence: PolyForm Noncommercial 1.0.0
+Every released RenderWeld Docker image activates with a RenderWeld licence key: a free Personal key or a paid Commercial key. ${F.dailyCheck}`,
+  `## Personal licence: PolyForm Noncommercial 1.0.0
 
 The Personal licence is the **PolyForm Noncommercial License 1.0.0**, unmodified. Read the [full text](/licence/personal) on this site, or the [canonical text](${siteConfig.polyformNoncommercial}) at polyformproject.org.
 
@@ -37,9 +29,8 @@ In short:
 - You may use, change and share RenderWeld for any **noncommercial** purpose: personal use, hobby projects, study, research and evaluation, and use by charities, schools, public research bodies and government institutions.
 - Anyone you share it with must get the licence terms and the \`Required Notice:\` lines listed with the [full text](/licence/personal).
 - It includes a patent licence, gives you 32 days to fix a violation after notice, and comes with no warranty.
-- ${F.personalKey}
-
-## Commercial licence
+- ${F.personalKey}`,
+  `## Commercial licence
 
 > **Draft – pending review.** The RenderWeld Commercial License is a plain-language draft that a lawyer must review before launch. Read the [full text](/licence/commercial).
 
@@ -56,28 +47,55 @@ Between **${company.legalName}** and the person or organisation that buys a Comm
 9. **No warranty.** Provided as is, without warranty of any kind. ${F.liabilityCap}
 10. **Governing law.** ${F.courts}
 
-Commercial licences are sold on the [pricing page](/pricing), one-time, in tiers that differ by how many deployments the key allows. Every tier runs the same code. To cover more deployments, buy the higher tier within 12 months and email us your order number. We refund the lower tier in full, and its key stops working.
+Commercial licences are sold on the [pricing page](/pricing), one-time, in tiers that differ by how many deployments the key allows. Every tier runs the same code. To cover more deployments, buy the higher tier within 12 months and email us your order number. We refund the lower tier in full, and its key stops working.`,
+  `## How long it lasts
 
-## What counts as commercial use
+- **Commercial licence.** You pay once, and there is no end date: your key does not expire, and it keeps working on every release of the major version you bought. The licence ends only if the purchase is refunded, or if you breach it and don't fix the breach in time (see the fix periods above).
+- **Personal licence.** It has no end date either. It ends only if you break its terms and don't come into full compliance in time (see the fix periods above).
+- **Your account.** ${ACCOUNT_DELETION}`,
+  `## Moving to another server
 
-Any use by or for a business, or any use meant to earn money, directly or indirectly: videos for a monetised social account, client or agency work, marketing for a business, use inside a company, or as part of a paid product or service. When in doubt, it is commercial, or [ask us](/contact).
+${F.moving}`,
+  `## Offline
 
-## Trademark
+${F.offline} Setting the system clock back does not extend the 14 days.`,
+  // LAWYER: say whether a Commercial licence passes to the buyer of a
+  // business that holds it (a sale, merger or reorganisation).
+  `## Transfer
 
-"RenderWeld" and the RenderWeld logo are trademarks of ${company.legalName} and are not licensed under either licence. You may say, truthfully, that your work uses or is based on RenderWeld. You may not use the name or logo for a fork, product, service or domain, and **forks must be renamed** and remove the logo. See the [trademark policy](https://github.com/buildbase-app/reelforge-studio/blob/main/TRADEMARK.md).
+- **Commercial licence.** It is non-transferable. ${F.sharing}
+- **Personal licence.** PolyForm does not let you sublicense or transfer your licence. You may share copies for noncommercial use. Each person who gets a copy must accept the licence themselves.`,
+  `## What counts as commercial use
 
-## Third-party software
+Any use by or for a business, or any use meant to earn money, directly or indirectly: videos for a monetised social account, client or agency work, marketing for a business, use inside a company, or as part of a paid product or service. When in doubt, it is commercial, or [ask us](/contact).`,
+  `## Trademark
+
+"RenderWeld" and the RenderWeld logo are trademarks of ${company.legalName} and are not licensed under either licence. You may say, truthfully, that your work uses or is based on RenderWeld. You may not use the name or logo for a fork, product, service or domain, and **forks must be renamed** and remove the logo. See the [trademark policy](https://github.com/buildbase-app/reelforge-studio/blob/main/TRADEMARK.md).`,
+  `## Third-party software
 
 RenderWeld's third-party components keep their own licences (listed in the repository's \`LICENSES/\` folder), and complying with them is your responsibility.
 
 - **Remotion is not covered by either RenderWeld licence.** RenderWeld includes Remotion-based templates. Remotion is free for individuals and companies of up to 3 people; larger companies need their own Remotion licence ([remotion.dev/license](https://www.remotion.dev/license)). We do not sell or include a Remotion licence.
 - **Other engines and tools.** RenderWeld also includes Motion Canvas, HTML and HyperFrames engines, each under its own licence.
-- **AI providers.** Any AI service you connect is optional, uses your own account and key, and is governed by that provider's terms.
+- **AI providers.** Any AI service you connect is optional, uses your own account and key, and is governed by that provider's terms.`,
+  `## Contact
 
-## Contact
+${F.seller} Commercial, partner or licensing questions: [${contact.legal}](mailto:${contact.legal}), or see the [contact page](/contact). ${F.support} The full licensing overview is [LICENSING.md](https://github.com/buildbase-app/reelforge-studio/blob/main/LICENSING.md).`,
+];
 
-${F.seller} Commercial, partner or licensing questions: [${contact.legal}](mailto:${contact.legal}), or see the [contact page](/contact). ${F.support} The full licensing overview is [LICENSING.md](https://github.com/buildbase-app/reelforge-studio/blob/main/LICENSING.md).
-`,
+/** The licence page, English. The body is Markdown, rendered on the server. */
+const page: LegalPageContent = {
+  locale: 'en',
+  heroEyebrow: 'Legal',
+  heroTitle: 'RenderWeld licences',
+  heroDescription:
+    'RenderWeld is source-available under two licences, a free Personal licence for noncommercial use and a paid Commercial licence. A summary; the full texts are linked. Draft, pending review.',
+  seoTitle: 'Licences',
+  seoDescription:
+    'RenderWeld is source-available. Free for noncommercial use under the PolyForm Noncommercial License 1.0.0; any commercial use needs the RenderWeld Commercial License. Summary, draft pending review.',
+  lastUpdated: '2026-11-30',
+  pendingReview: true,
+  body: `${SECTIONS.join('\n\n')}\n`,
 };
 
 export default page;

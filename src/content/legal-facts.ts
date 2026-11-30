@@ -81,3 +81,10 @@ export const LEGAL_FACTS = {
 } as const;
 
 export type LegalFact = keyof typeof LEGAL_FACTS;
+
+/**
+ * What deleting an account does to a paid key (decision D7), as the studio
+ * Commercial License (section 8) says it. Used on /licence and /terms.
+ */
+export const ACCOUNT_DELETION =
+  'Deleting your RenderWeld account does not end a licence you paid for. Your keys keep working where they are activated, but you can no longer see them or free an activation. Save your key and order number before you delete your account.';

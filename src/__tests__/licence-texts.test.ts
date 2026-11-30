@@ -104,3 +104,34 @@ describe('full licence texts (studio issue #704)', () => {
     expect(summary.body).not.toContain('full texts in the repository');
   });
 });
+
+describe('licence summary sections (studio issue #705)', async () => {
+  const { ACCOUNT_DELETION, LEGAL_FACTS } =
+    await import('@/content/legal-facts');
+
+  it.each([
+    'How long it lasts',
+    'Moving to another server',
+    'Offline',
+    'Transfer',
+  ])('has a "%s" section', (title) => {
+    expect(summary.body).toContain(`\n## ${title}\n`);
+  });
+
+  it('says the key does not expire and what deleting an account does', () => {
+    expect(summary.body).toContain('your key does not expire');
+    expect(summary.body).toContain(ACCOUNT_DELETION);
+  });
+
+  it('uses the shared moving and offline wording', () => {
+    expect(summary.body).toContain(LEGAL_FACTS.moving);
+    expect(summary.body).toContain(LEGAL_FACTS.offline);
+  });
+
+  it('says neither licence can be transferred', () => {
+    expect(summary.body).toContain('It is non-transferable.');
+    expect(summary.body).toContain(
+      'PolyForm does not let you sublicense or transfer your licence.'
+    );
+  });
+});
