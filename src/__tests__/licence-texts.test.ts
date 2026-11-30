@@ -208,3 +208,34 @@ describe('what counts as commercial use (studio issue #709)', async () => {
     expect(summary.body).not.toMatch(/\btrial\b/i);
   });
 });
+
+describe('Remotion terms (studio issue #710)', async () => {
+  const { REMOTION_LICENCE, REMOTION_CHECKED_ON } =
+    await import('@/content/legal-facts');
+  const terms = (await import('@/content/pages/terms/en')).default.body;
+
+  it('states Remotion terms with the date we checked and a link', () => {
+    expect(REMOTION_LICENCE).toContain(
+      `When we last checked, on ${REMOTION_CHECKED_ON}`
+    );
+    expect(REMOTION_LICENCE).toContain(
+      '[remotion.dev/license](https://www.remotion.dev/license)'
+    );
+    expect(summary.body).toContain(REMOTION_LICENCE);
+  });
+
+  it('agrees with the studio texts: Remotion is not in the official image', () => {
+    expect(REMOTION_LICENCE).toContain(
+      'The official RenderWeld image does not include it'
+    );
+    expect(commercial.body).toContain(
+      'the official RenderWeld image does not include it'
+    );
+    expect(summary.body).not.toContain('RenderWeld includes Remotion');
+    expect(terms).not.toMatch(/including Remotion, which has/);
+  });
+
+  it('no longer states Remotion terms as plain fact', () => {
+    expect(summary.body).not.toMatch(/Remotion is free for individuals/);
+  });
+});

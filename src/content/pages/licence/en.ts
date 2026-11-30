@@ -4,6 +4,7 @@ import {
   COMMERCIAL_USE,
   LEGAL_FACTS as F,
   NONCOMMERCIAL_ORGANIZATIONS,
+  REMOTION_LICENCE,
 } from '@/content/legal-facts';
 import type { LegalPageContent } from '../page-loader';
 
@@ -48,7 +49,7 @@ Between **${company.legalName}** and the person or organisation that buys a Comm
 4. **Your content.** The videos and projects you make are yours.
 5. **Modifications.** You may modify RenderWeld for your own use; modifications stay under the same limits.
 6. **Updates.** ${F.updates}
-7. **Third-party software** keeps its own licences, including Remotion's (see below).
+7. **Third-party software** keeps its own licences. Remotion is not covered (see [Third-party software](#third-party-software)).
 8. **Termination.** If you breach the licence and do not fix it within **30 days** of our written notice, it ends and you must stop using RenderWeld commercially (see [Fixing a breach](#fixing-a-breach)). Refunds follow the [refund policy](/refund).
 9. **No warranty.** Provided as is, without warranty of any kind. ${F.liabilityCap}
 10. **Governing law.** ${F.courts}
@@ -101,7 +102,7 @@ ${COMMERCIAL_USE} The examples below show where the line falls. If your case isn
 
 RenderWeld's third-party components keep their own licences (listed in the repository's \`LICENSES/\` folder), and complying with them is your responsibility.
 
-- **Remotion is not covered by either RenderWeld licence.** RenderWeld includes Remotion-based templates. Remotion is free for individuals and companies of up to 3 people; larger companies need their own Remotion licence ([remotion.dev/license](https://www.remotion.dev/license)). We do not sell or include a Remotion licence.
+- **Remotion.** ${REMOTION_LICENCE}
 - **Other engines and tools.** RenderWeld also includes Motion Canvas, HTML and HyperFrames engines, each under its own licence.
 - **AI providers.** Any AI service you connect is optional, uses your own account and key, and is governed by that provider's terms.`,
   `## Contact

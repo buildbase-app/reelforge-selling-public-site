@@ -1,4 +1,5 @@
 import { companyAddressLine, siteConfig } from '@/config/site';
+import { REMOTION_NOT_AFFILIATED } from '@/lib/remotion';
 
 /**
  * The facts that several pages state, worded once (studio issue #702), so
@@ -100,3 +101,13 @@ export const NONCOMMERCIAL_ORGANIZATIONS =
 /** What commercial use means, in the words the studio texts use. */
 export const COMMERCIAL_USE =
   'Commercial use is any use by or for a business, or any use meant to earn money, directly or indirectly.';
+
+/** The day we last read Remotion's licence page (studio issue #710). */
+export const REMOTION_CHECKED_ON = '30 November 2026';
+
+/**
+ * Remotion's licence, as the studio texts put it, with Remotion's own terms
+ * hedged by the date we last read them (studio issue #710). Re-read
+ * remotion.dev/license and move the date when you change this.
+ */
+export const REMOTION_LICENCE = `Remotion is not covered by either RenderWeld licence. The official RenderWeld image does not include it: the Remotion engine is optional, and you need your own Remotion licence where Remotion's terms require one. When we last checked, on ${REMOTION_CHECKED_ON}, Remotion's licence page said it is free for individuals and companies of up to 3 people, and that larger companies need a Remotion company licence. Remotion's terms can change, so read them at [remotion.dev/license](https://www.remotion.dev/license). ${REMOTION_NOT_AFFILIATED}`;

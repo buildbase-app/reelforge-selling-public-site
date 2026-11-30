@@ -4,6 +4,7 @@ import {
   COMMERCIAL_USE,
   DEPLOYMENT_DEFINITION,
   LEGAL_FACTS as F,
+  REMOTION_LICENCE,
 } from '@/content/legal-facts';
 import {
   FAQ_COLLECTIONS,
@@ -98,8 +99,7 @@ const Q = {
   remotion: {
     id: 'remotion',
     question: 'Do I need a Remotion licence?',
-    answer:
-      'RenderWeld includes Remotion-based templates. Remotion is free for individuals and companies of up to 3 people; larger companies need their own Remotion licence ([remotion.dev/license](https://www.remotion.dev/license)). RenderWeld also includes Motion Canvas, HTML and HyperFrames engines.',
+    answer: `${REMOTION_LICENCE} RenderWeld's Motion Canvas, HTML and HyperFrames engines need no Remotion licence.`,
   },
   refund: {
     id: 'refund',

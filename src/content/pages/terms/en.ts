@@ -63,7 +63,7 @@ RenderWeld's code, documentation and this website are owned by ${company.legalNa
 
 ## 7. Third-party services and software
 
-${F.buildbase} BuildBase handles accounts, orders, licence keys and content, Stripe handles payments, and Cloudflare hosts the site. RenderWeld includes third-party components under their own licences, including Remotion, which has its own licence terms for larger companies; the [licences page](/licence) explains this. We are not responsible for services we do not run.
+${F.buildbase} BuildBase handles accounts, orders, licence keys and content, Stripe handles payments, and Cloudflare hosts the site. RenderWeld includes third-party components under their own licences. Remotion is not included in the official image and is not covered by either RenderWeld licence; the [licences page](/licence#third-party-software) explains this. We are not responsible for services we do not run.
 
 ## 8. Availability and changes
 
