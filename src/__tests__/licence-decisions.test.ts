@@ -77,8 +77,14 @@ describe('terms and privacy wording', () => {
   it('states how long each kind of data is kept (D8)', () => {
     expect(PRIVACY).toContain('- **Orders and invoices**: 10 years');
     expect(PRIVACY).toContain('for the life of the licence, plus 2 years');
-    expect(PRIVACY).toContain('- **Messages to us**: 2 years.');
-    expect(PRIVACY).toContain('- **Logs and security records**: 30 days.');
+    expect(PRIVACY).toContain(
+      '- **Messages to support**: 2 years after our last reply.'
+    );
+    expect(PRIVACY).toContain('- **Server logs**: 30 days.');
+    expect(PRIVACY).toContain('- **Security records**: 90 days.');
+    expect(PRIVACY).toContain(
+      '- **Waitlist entries**: until 6 months after RenderWeld goes on sale'
+    );
     expect(PRIVACY).toContain('deleted within 30 days');
   });
 

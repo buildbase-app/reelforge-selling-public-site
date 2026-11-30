@@ -25,6 +25,7 @@ const pages = {
   refund: (await import('@/content/pages/refund/en')).default.body,
   terms: (await import('@/content/pages/terms/en')).default.body,
   security: (await import('@/content/pages/security/en')).default.body,
+  privacy: (await import('@/content/pages/privacy/en')).default.body,
 };
 
 function faq(id: string): string {
@@ -44,8 +45,8 @@ type Fact = keyof typeof LEGAL_FACTS;
 const WHERE: Record<Fact, string[]> = {
   unit: [pages.licence],
   personalKey: [pages.licence, faq('personal-free')],
-  seller: [pages.licence, pages.terms, faq('seller')],
-  dailyCheck: [pages.licence, pages.security, faq('online')],
+  seller: [pages.licence, pages.terms, pages.privacy, faq('seller')],
+  dailyCheck: [pages.licence, pages.security, pages.privacy, faq('online')],
   offline: [faq('online')],
   moving: [faq('move-server')],
   sharing: [pages.licence, pages.terms],
@@ -54,7 +55,7 @@ const WHERE: Record<Fact, string[]> = {
   courts: [pages.licence, pages.terms],
   updates: [pages.licence, faq('updates')],
   keyDelivery: [pages.terms, faq('delivery')],
-  buildbase: [pages.terms],
+  buildbase: [pages.terms, pages.privacy],
   support: [pages.licence, pages.refund, pages.terms],
 };
 
@@ -70,5 +71,24 @@ describe('shared legal facts (studio issue #702)', () => {
   it('never shows an empty support address', () => {
     for (const text of Object.values(pages))
       expect(text).not.toMatch(/\]\(mailto:(null|undefined)?\)|\[null\]/);
+  });
+});
+
+describe('privacy page (studio issue #718)', () => {
+  it('describes the daily check, the server address and the IP address', () => {
+    expect(pages.privacy).toContain('once a day');
+    expect(pages.privacy).toContain('api.console.buildbase.app');
+    expect(pages.privacy).toContain('IP address the check comes from');
+  });
+
+  it('tells guest buyers how to write in', () => {
+    expect(pages.privacy).toContain(
+      'If you bought without an account, write from the email address on your order and give your order number.'
+    );
+  });
+
+  it('points to the security page, not security.txt', () => {
+    expect(pages.privacy).not.toContain('security.txt');
+    expect(pages.privacy).toContain('[security page](/security)');
   });
 });
