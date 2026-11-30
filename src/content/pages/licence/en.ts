@@ -33,7 +33,7 @@ In short:
 - You may use, change and share RenderWeld for any **noncommercial** purpose: personal use, hobby projects, study, research and evaluation.
 - Some organisations are covered however they are funded. PolyForm's "Noncommercial Organizations" section says: "${NONCOMMERCIAL_ORGANIZATIONS}"
 - Anyone you share it with must get the licence terms and the \`Required Notice:\` lines listed with the [full text](/licence/personal).
-- It includes a patent licence, gives you 32 days to fix a violation after notice, and comes with no warranty.
+- It includes a patent licence and comes with no warranty. If you break its terms, you have **32 days, the first time**, to put it right (see [Fixing a breach](#fixing-a-breach)).
 - ${F.personalKey}`,
   `## Commercial licence
 
@@ -48,15 +48,21 @@ Between **${company.legalName}** and the person or organisation that buys a Comm
 5. **Modifications.** You may modify RenderWeld for your own use; modifications stay under the same limits.
 6. **Updates.** ${F.updates}
 7. **Third-party software** keeps its own licences, including Remotion's (see below).
-8. **Termination.** If you breach the licence and do not fix it within 30 days of written notice, it ends and you must stop using RenderWeld. Refunds follow the [refund policy](/refund).
+8. **Termination.** If you breach the licence and do not fix it within **30 days** of our written notice, it ends and you must stop using RenderWeld commercially (see [Fixing a breach](#fixing-a-breach)). Refunds follow the [refund policy](/refund).
 9. **No warranty.** Provided as is, without warranty of any kind. ${F.liabilityCap}
 10. **Governing law.** ${F.courts}
 
 Commercial licences are sold on the [pricing page](/pricing), one-time, in tiers that differ by how many deployments the key allows. Every tier runs the same code. To cover more deployments, buy the higher tier within 12 months and email us your order number. We refund the lower tier in full, and its key stops working.`,
+  `## Fixing a breach
+
+The two licences give different times to put a breach right:
+
+- **Commercial: 30 days.** If you breach the Commercial licence, it ends unless you fix the breach within 30 days of our written notice. This applies every time.
+- **Personal: 32 days, the first time.** The first time you are told in writing that you broke the Personal licence, it continues if you come into full compliance, and take practical steps to correct past violations, within 32 days. After that first time, a violation ends it at once.`,
   `## How long it lasts
 
-- **Commercial licence.** You pay once, and there is no end date: your key does not expire, and it keeps working on every release of the major version you bought. The licence ends only if the purchase is refunded, or if you breach it and don't fix the breach in time (see the fix periods above).
-- **Personal licence.** It has no end date either. It ends only if you break its terms and don't come into full compliance in time (see the fix periods above).
+- **Commercial licence.** You pay once, and there is no end date: your key does not expire, and it keeps working on every release of the major version you bought. The licence ends only if the purchase is refunded, or if you breach it and don't fix the breach in time (see Fixing a breach above).
+- **Personal licence.** It has no end date either. It ends only if you break its terms and don't come into full compliance in time (see Fixing a breach above).
 - **Your account.** ${ACCOUNT_DELETION}`,
   `## Moving to another server
 

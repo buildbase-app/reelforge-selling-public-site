@@ -149,3 +149,24 @@ describe('noncommercial organisations (studio issue #707)', async () => {
     expect(summary.body).not.toMatch(/government use, noncommercially/);
   });
 });
+
+describe('fix periods (studio issue #708)', () => {
+  it('labels both fix periods side by side', () => {
+    expect(summary.body).toContain('\n## Fixing a breach\n');
+    expect(summary.body).toContain('- **Commercial: 30 days.**');
+    expect(summary.body).toContain('- **Personal: 32 days, the first time.**');
+  });
+
+  it('never gives 32 days without "the first time"', () => {
+    for (const m of summary.body.matchAll(/\w*\s?32 days[^.]*/g))
+      expect(m[0]).toMatch(/32 days, the first time|within 32 days/);
+    expect(summary.body).not.toContain('gives you 32 days to fix');
+  });
+
+  it('matches the full texts', () => {
+    expect(commercial.body).toContain('within 30 days of our written notice');
+    expect(personal.body).toContain(
+      'The first time you are notified in writing'
+    );
+  });
+});
