@@ -37,7 +37,6 @@ export type FaqCollectionKey = keyof typeof FAQ_COLLECTIONS;
  */
 export const CONTENT_BLOCKS = {
   announcementBar: 'announcement-bar',
-  launchPriceNote: 'launch-price-note',
   remotionNotice: 'remotion-notice',
 } as const;
 

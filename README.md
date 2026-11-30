@@ -117,15 +117,14 @@ FAQs and content blocks are read from BuildBase with local fallbacks, so the
 site is complete with an empty organization. Bodies are Markdown, rendered on
 the server and sanitised with `rehype-sanitize` (`src/lib/platform/markdown.ts`).
 
-| Console object           | Slug                                | Shown on                          | Fallback                   |
-| ------------------------ | ----------------------------------- | --------------------------------- | -------------------------- |
-| FAQ collection           | `store-faq`, `agents-faq`           | `/help` (+ FAQPage JSON-LD)       | `src/lib/platform/faqs.ts` |
-| FAQ collection           | `home-faq`                          | `/` (+ FAQPage JSON-LD)           | same                       |
-| FAQ collection           | `pricing-faq`                       | `/pricing` (+ FAQPage JSON-LD)    | same                       |
-| Content block            | `remotion-notice`                   | `/`, `/pricing`                   | the current notice text    |
-| Content block            | `announcement-bar`                  | `/`, above the hero               | none (hidden)              |
-| Content block            | `launch-price-note`                 | `/`, `/pricing`, under the prices | none (hidden)              |
-| Content block, docs, ... | `refund-policy`, docs, testimonials | `/help`                           | none                       |
+| Console object           | Slug                                | Shown on                       | Fallback                   |
+| ------------------------ | ----------------------------------- | ------------------------------ | -------------------------- |
+| FAQ collection           | `store-faq`, `agents-faq`           | `/help` (+ FAQPage JSON-LD)    | `src/lib/platform/faqs.ts` |
+| FAQ collection           | `home-faq`                          | `/` (+ FAQPage JSON-LD)        | same                       |
+| FAQ collection           | `pricing-faq`                       | `/pricing` (+ FAQPage JSON-LD) | same                       |
+| Content block            | `remotion-notice`                   | `/`, `/pricing`                | the current notice text    |
+| Content block            | `announcement-bar`                  | `/`, above the hero            | none (hidden)              |
+| Content block, docs, ... | `refund-policy`, docs, testimonials | `/help`                        | none                       |
 
 ## Environment
 
