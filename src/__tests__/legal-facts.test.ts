@@ -92,3 +92,34 @@ describe('privacy page (studio issue #718)', () => {
     expect(pages.privacy).toContain('[security page](/security)');
   });
 });
+
+describe('cookie page (studio issue #720)', async () => {
+  const cookies = (await import('@/content/pages/cookies/en')).default.body;
+
+  it.each([
+    ['bb-session-id', '7 days'],
+    ['bb_consent', '395 days'],
+    ['bb_cid', '395 days'],
+    ['bb_cr', '30 minutes'],
+    ['NEXT_LOCALE', '1 year'],
+    ['sidebar_state', '7 days'],
+    ['bb_vid', '395 days'],
+    ['bb_sid', '30 minutes'],
+    ['bb_su', '2 minutes'],
+    ['bb_co', '6 hours'],
+    ['bb_attr', '90 days'],
+  ])('lists %s with its lifetime', (name, lifetime) => {
+    const row = cookies.split('\n').find((l) => l.startsWith(`| \`${name}\``));
+    expect(row).toBeDefined();
+    expect(row).toContain(`| ${lifetime}`);
+  });
+
+  it('no row leaves the lifetime to someone else', () => {
+    expect(cookies).not.toMatch(/\| Set by BuildBase \|/);
+  });
+
+  it('gives the hackathon script an end date on both pages', () => {
+    for (const text of [cookies, pages.privacy])
+      expect(text).toContain('until 31 December 2026 at the latest');
+  });
+});
