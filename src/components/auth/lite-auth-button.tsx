@@ -76,9 +76,12 @@ export function SignInButton({
   failedLabel = "Sign-in didn't start. Try again, or",
   contactLabel = 'contact support',
   variant = 'default',
+  disabled = false,
 }: {
   children: React.ReactNode;
   returnTo?: string;
+  /** Not pressable yet, e.g. until the noncommercial box is ticked (#768). */
+  disabled?: boolean;
   loadingLabel?: string;
   /** The message after a failed start; `contactLabel` links to /contact. */
   failedLabel?: string;
@@ -146,6 +149,7 @@ export function SignInButton({
         data-variant={variant}
         data-size="default"
         className={buttonClass(variant)}
+        disabled={disabled}
         onPointerEnter={preloadAuth}
         onFocus={preloadAuth}
         onClick={start}

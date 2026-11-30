@@ -63,6 +63,10 @@ describe('signInNext', () => {
     expect(signInNext('/pricing?claim=personal')).toBe(
       '/pricing?claim=personal'
     );
+    // The free claim's noncommercial tick survives sign-in (#768).
+    expect(signInNext('/pricing?claim=personal&noncommercial=yes')).toBe(
+      '/pricing?claim=personal&noncommercial=yes'
+    );
   });
 
   it('refuses other sites and falls back to the dashboard', () => {
