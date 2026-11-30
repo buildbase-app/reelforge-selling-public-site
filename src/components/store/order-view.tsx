@@ -78,8 +78,11 @@ function SignedInOrder({
       </Message>
     );
   }
-  const id = requestedId ?? remembered;
-  return id ? <SignedInOrderById id={id} /> : <NewestOrder />;
+  if (requestedId) return <SignedInOrderById id={requestedId} />;
+  if (remembered) {
+    return <SignedInOrderById id={remembered} ifMissing={<NewestOrder />} />;
+  }
+  return <NewestOrder />;
 }
 
 /** No order named: the signed-in person's newest one. */
@@ -111,7 +114,14 @@ function NewestOrder() {
   );
 }
 
-function SignedInOrderById({ id }: { id: string }) {
+function SignedInOrderById({
+  id,
+  ifMissing,
+}: {
+  id: string;
+  /** Shown instead of "Order not found" when this account can't read `id`. */
+  ifMissing?: React.ReactNode;
+}) {
   const { order, loading, error } = useMyOrder(id, { waitForPayment: true });
   const { holdings, refetch } = useHoldings({ orderId: id });
   const billing = useOrderBilling(id);
@@ -120,6 +130,7 @@ function SignedInOrderById({ id }: { id: string }) {
   useEffect(() => {
     if (paid) void refetch();
   }, [paid, refetch]);
+  if (ifMissing && !order && !loading) return ifMissing;
   return (
     <OrderLayout
       order={order}
