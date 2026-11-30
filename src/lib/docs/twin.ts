@@ -67,7 +67,7 @@ export function docsIndexTwin(nav: DocsNav, base: string): string {
   const out = [
     '# RenderWeld docs',
     '',
-    '> Install RenderWeld, connect your AI agent over MCP or REST, and make reels. Published from the studio repository to BuildBase Docs.',
+    '> Install RenderWeld, connect your AI agent over MCP or REST, and make reels. Published from the RenderWeld repository to BuildBase Docs.',
     '',
     `URL: ${abs(base, '/docs')}`,
     '',
