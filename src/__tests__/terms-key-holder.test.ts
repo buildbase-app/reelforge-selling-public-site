@@ -23,3 +23,15 @@ describe('terms: who licence keys are issued to', () => {
     expect(TERMS).not.toMatch(/issued to the account that/i);
   });
 });
+
+describe('terms: account deletion and guest buyers (studio issue #715)', () => {
+  it('says what deleting an account does to paid keys', () => {
+    expect(TERMS).toContain('${ACCOUNT_DELETION}');
+  });
+
+  it('covers buyers who have no account', () => {
+    expect(TERMS).toContain(
+      'If you bought without an account, there is no account to delete. Your licence and key stay valid'
+    );
+  });
+});

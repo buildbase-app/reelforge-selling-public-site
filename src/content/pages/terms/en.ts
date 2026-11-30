@@ -1,5 +1,9 @@
 import { companyAddressLine, siteConfig } from '@/config/site';
-import { LEGAL_FACTS as F, supportLink } from '@/content/legal-facts';
+import {
+  ACCOUNT_DELETION,
+  LEGAL_FACTS as F,
+  supportLink,
+} from '@/content/legal-facts';
 import type { LegalPageContent } from '../page-loader';
 
 const { company, contact } = siteConfig;
@@ -22,7 +26,8 @@ What you may do with the RenderWeld software itself is set by its [licences](/li
 - Give accurate details and keep them up to date.
 - Keep your sign-in secure. You are responsible for what happens under your account; tell us at once at ${supportLink} if you think someone else has used it.
 - One person per account. You must be at least 16, and old enough to enter a contract where you live.
-- You can delete your account at any time by emailing [${contact.privacy}](mailto:${contact.privacy}). Deleting your account doesn't end a licence you paid for. Your keys keep working where they're activated, but you can no longer see them or free an activation. Save your key and order number first.
+- You can delete your account at any time by emailing [${contact.privacy}](mailto:${contact.privacy}). ${ACCOUNT_DELETION}
+- If you bought without an account, there is no account to delete. Your licence and key stay valid; your key is in your receipt email and on your order page, and you reach us with your order number.
 
 ## 2. Licence keys and the software
 

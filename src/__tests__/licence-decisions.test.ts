@@ -10,7 +10,7 @@ vi.mock('@/env', () => ({
   buildbaseEnvironment: undefined,
 }));
 
-const { DEPLOYMENT_DEFINITION, LEGAL_FACTS } =
+const { ACCOUNT_DELETION, DEPLOYMENT_DEFINITION, LEGAL_FACTS } =
   await import('@/content/legal-facts');
 const { default: licencePage } = await import('@/content/pages/licence/en');
 
@@ -69,8 +69,9 @@ describe('licence wording', () => {
 
 describe('terms and privacy wording', () => {
   it('says a paid key keeps working after account deletion (D7)', () => {
-    expect(TERMS).toContain(
-      "Deleting your account doesn't end a licence you paid for."
+    expect(TERMS).toContain('${ACCOUNT_DELETION}');
+    expect(ACCOUNT_DELETION).toMatch(
+      /^Deleting your RenderWeld account does not end a licence you paid for\./
     );
   });
 
