@@ -131,5 +131,7 @@ describe('licence certificate', () => {
     expect(deploymentLimit(5)).toBe('5 deployments');
     expect(deploymentLimit(null)).toBe('No limit');
     expect(majorVersionCovered('2')).toBe('RenderWeld 2 (every 2.x release)');
+    // The default is the licensed major version, not the Docker tag (latest).
+    expect(majorVersionCovered()).toBe('RenderWeld 1 (every 1.x release)');
   });
 });

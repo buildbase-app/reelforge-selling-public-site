@@ -25,6 +25,13 @@ describe('install steps use the Docker image only', () => {
     expect(all).not.toMatch(BUILD_FROM_SOURCE);
   });
 
+  it('pulls the latest tag, which every release moves', () => {
+    expect(RENDERWELD_IMAGE.tag).toBe('latest');
+    expect(INSTALL_COMMANDS.join('\n')).toContain(
+      'docker run --rm renderweld/renderweld:latest renderweld init | tar -x'
+    );
+  });
+
   it('the home page steps build nothing from source', () => {
     const src = readFileSync(
       join(process.cwd(), 'src/components/product/home-sections.tsx'),

@@ -76,7 +76,7 @@ export const PAGES: PageEntry[] = [
  */
 export const PRODUCT_FACTS = [
   '- RenderWeld is a source-available video renderer that the buyer self-hosts on their own machine or cloud server; the licence limits how it may be used.',
-  `- Install: the Docker image ${siteConfig.image.name} (${siteConfig.image.tag} is the current major version); it hands out its own install files with \`renderweld init\`. The licence texts ship inside the image.`,
+  `- Install: the Docker image ${siteConfig.image.name} (the \`${siteConfig.image.tag}\` tag is always the newest release); it hands out its own install files with \`renderweld init\`. The licence texts ship inside the image.`,
   '- Personal use is free under the PolyForm Noncommercial License 1.0.0, with a free Personal licence key claimed with a RenderWeld account on this site. Any commercial use needs a paid RenderWeld Commercial License (one-time; tiers and prices read from the store).',
   '- Every released Docker image activates with a RenderWeld licence key. No resale, redistribution, rebranding or competing hosted service under either licence; forks must be renamed.',
   "- The buyer's own AI agent drives it over a REST API and an MCP server running on the buyer's machine (any MCP client; tested with Claude Code). The agent plans every scene and its timing.",
