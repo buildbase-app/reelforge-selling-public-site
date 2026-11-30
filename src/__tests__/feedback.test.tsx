@@ -40,6 +40,12 @@ afterEach(() => {
 });
 
 describe('toasts', () => {
+  it('the live regions are on the page before any toast', () => {
+    render(<Toasts />);
+    expect(screen.getByRole('status')).toHaveAttribute('aria-live', 'polite');
+    expect(screen.getByRole('alert')).toHaveAttribute('aria-live', 'assertive');
+  });
+
   it('a success closes by itself; an error stays until closed', () => {
     toast.success('Copied');
     const err = toast.error('Could not save');
@@ -64,12 +70,15 @@ describe('toasts', () => {
     expect(getToasts().map((t) => t.message)).toEqual(['b', 'c', 'd']);
   });
 
-  it('reads successes politely and errors at once, in separate regions', () => {
+  it('reads successes politely and errors at once, in separate regions', async () => {
+    vi.useRealTimers();
     render(<Toasts />);
     act(() => {
       toast.success('Invoice details saved');
       toast.error("Couldn't copy");
     });
+    // The cards load with the first toast; the regions are there before.
+    await screen.findByText("Couldn't copy");
     const polite = screen.getByRole('status');
     const alert = screen.getByRole('alert');
     expect(polite).toHaveAttribute('aria-live', 'polite');
@@ -78,7 +87,8 @@ describe('toasts', () => {
     expect(alert.textContent).toContain("Couldn't copy");
   });
 
-  it('an error can offer a retry, and can be closed', () => {
+  it('an error can offer a retry, and can be closed', async () => {
+    vi.useRealTimers();
     const retry = vi.fn();
     render(<Toasts />);
     act(() => {
@@ -86,13 +96,15 @@ describe('toasts', () => {
         action: { label: 'Try again', onClick: retry },
       });
     });
-    act(() => screen.getByRole('button', { name: 'Try again' }).click());
+    const again = await screen.findByRole('button', { name: 'Try again' });
+    act(() => again.click());
     expect(retry).toHaveBeenCalled();
     expect(getToasts()).toEqual([]);
     act(() => {
       toast.error("Couldn't copy");
     });
-    act(() => screen.getByRole('button', { name: 'Close' }).click());
+    const close = await screen.findByRole('button', { name: 'Close' });
+    act(() => close.click());
     expect(getToasts()).toEqual([]);
   });
 });

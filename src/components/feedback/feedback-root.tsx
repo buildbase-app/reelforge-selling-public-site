@@ -1,18 +1,15 @@
 'use client';
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import {
-  beginSignInReturn,
   isSignInReturn,
-  isSignInReturnPending,
-  onSignInReturnChange,
   SIGNED_OUT,
   SIGNED_OUT_PARAM,
-  SIGNING_IN,
-} from '@/components/auth/sign-in-return';
-import { Spinner } from './spinner';
+} from '@/components/auth/sign-in-return-url';
 import { Toasts } from './toasts';
 import { toast } from './toast-store';
+
+const SignInReturnBanner = lazy(() => import('./sign-in-return-banner'));
 
 /**
  * The page-wide feedback, mounted once in the locale layout so every page
@@ -20,10 +17,19 @@ import { toast } from './toast-store';
  * "Signing you in…" banner from the moment the page sees a sign-in code,
  * before the sign-in code has even loaded. Also says "You're signed out."
  * once after signing out (`?signed_out=1`, then taken off the address).
+ * The banner and its state load only on a sign-in return, so the public
+ * pages stay within their JavaScript budget.
  */
 export function FeedbackRoot() {
+  const [signInReturn, setSignInReturn] = useState(false);
   useEffect(() => {
-    if (isSignInReturn(window.location.search)) beginSignInReturn();
+    if (isSignInReturn(window.location.search)) {
+      void import('@/components/auth/sign-in-return').then((m) =>
+        m.beginSignInReturn()
+      );
+      // The banner shows from its own state, read once it has loaded.
+      setSignInReturn(true);
+    }
     const url = new URL(window.location.href);
     if (url.searchParams.has(SIGNED_OUT_PARAM)) {
       url.searchParams.delete(SIGNED_OUT_PARAM);
@@ -33,27 +39,12 @@ export function FeedbackRoot() {
   }, []);
   return (
     <>
-      <SignInReturnBanner />
+      {signInReturn ? (
+        <Suspense fallback={null}>
+          <SignInReturnBanner />
+        </Suspense>
+      ) : null}
       <Toasts />
     </>
-  );
-}
-
-export function SignInReturnBanner() {
-  const pending = useSyncExternalStore(
-    onSignInReturnChange,
-    isSignInReturnPending,
-    () => false
-  );
-  if (!pending) return null;
-  return (
-    <div
-      role="status"
-      data-signing-in=""
-      className="bg-background fixed inset-x-0 top-0 z-50 flex items-center justify-center gap-2 border-b px-4 py-3 text-sm shadow-sm"
-    >
-      <Spinner />
-      {SIGNING_IN}
-    </div>
   );
 }

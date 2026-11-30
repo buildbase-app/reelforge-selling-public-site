@@ -1,7 +1,11 @@
 'use client';
 
 import { toast } from '@/components/feedback/toast-store';
-import { isAuthCallback } from '@/lib/auth-callback';
+import {
+  isSignInReturn,
+  SIGNED_OUT,
+  SIGNED_OUT_PARAM,
+} from './sign-in-return-url';
 import {
   isSignInUnfinished,
   markSignInUnfinished,
@@ -19,11 +23,9 @@ import {
  */
 export const SIGNING_IN = 'Signing you in…';
 export const SIGNED_IN = "You're signed in.";
-export const SIGNED_OUT = "You're signed out.";
 export const SIGN_IN_RETURN_TIMEOUT_MS = 20_000;
 
-/** The query the home page shows "You're signed out." for, once. */
-export const SIGNED_OUT_PARAM = 'signed_out';
+export { isSignInReturn, SIGNED_OUT, SIGNED_OUT_PARAM };
 
 let pending = false;
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -39,15 +41,6 @@ function set(next: boolean) {
     unsubscribe = undefined;
   }
   for (const listener of listeners) listener();
-}
-
-/** A sign-in return: the address carries the hosted page's code. */
-export function isSignInReturn(search: string): boolean {
-  try {
-    return isAuthCallback(search) && new URLSearchParams(search).has('code');
-  } catch {
-    return false;
-  }
 }
 
 /** Shows the banner; called once, when the page sees the code. */
