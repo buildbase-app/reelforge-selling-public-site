@@ -63,7 +63,7 @@ import { recallOrder } from '@/components/store/last-order';
 function item(overrides: Partial<PublicItemView> = {}): PublicItemView {
   return {
     _id: 'item_1',
-    title: 'ReelForge',
+    title: 'RenderWeld',
     slug: 'reelforge',
     summary: 'Licence key and install docs.',
     variants: [
@@ -102,7 +102,7 @@ afterEach(() => {
 function commercialItem(): PublicItemView {
   return item({
     _id: 'commercial',
-    title: 'ReelForge Commercial',
+    title: 'RenderWeld Commercial',
     slug: 'reelforge-commercial',
     summary: 'Commercial licence for anything that earns money.',
     variants: [
@@ -167,7 +167,7 @@ describe('PricingCatalog', () => {
   it('shows the item price and a Buy button returning to /dashboard/orders', () => {
     state.items = [item()];
     render(<PricingCatalog />);
-    expect(screen.getByText('ReelForge: Solo')).toBeInTheDocument();
+    expect(screen.getByText('RenderWeld: Solo')).toBeInTheDocument();
     expect(screen.getByText(/123\.45/)).toBeInTheDocument();
     expect(screen.getByText('Licence key')).toBeInTheDocument();
     expect(buyProps[0]).toMatchObject({
@@ -226,9 +226,9 @@ describe('PricingCatalog: Personal first, then Commercial', () => {
     render(<PricingCatalog />);
     expect(cardTitles()).toEqual([
       'Zeta: Noncommercial',
-      'ReelForge Commercial: Solo',
-      'ReelForge Commercial: Studio',
-      'ReelForge Commercial: Agency',
+      'RenderWeld Commercial: Solo',
+      'RenderWeld Commercial: Studio',
+      'RenderWeld Commercial: Agency',
     ]);
     const editions = [...document.querySelectorAll('[data-edition]')].map((c) =>
       c.getAttribute('data-edition')
@@ -324,9 +324,9 @@ describe('PricingCatalog: Personal first, then Commercial', () => {
     expect(cardTitles()).toEqual([
       'Zeta: Noncommercial',
       'Promo: Noncommercial',
-      'ReelForge Commercial: Solo',
-      'ReelForge Commercial: Studio',
-      'ReelForge Commercial: Agency',
+      'RenderWeld Commercial: Solo',
+      'RenderWeld Commercial: Studio',
+      'RenderWeld Commercial: Agency',
     ]);
     expect(document.querySelectorAll('[data-edition="personal"]')).toHaveLength(
       1
@@ -387,7 +387,7 @@ describe('PricingCatalog with server-read items', () => {
   it('renders the server items without reading the store in the browser', () => {
     state.loading = true; // the browser read would only show a spinner
     render(<PricingCatalog serverItems={[item()]} />);
-    expect(screen.getByText('ReelForge: Solo')).toBeInTheDocument();
+    expect(screen.getByText('RenderWeld: Solo')).toBeInTheDocument();
     expect(screen.getByText(/123\.45/)).toBeInTheDocument();
     expect(browserReads).toBe(0);
   });
@@ -403,7 +403,7 @@ describe('PricingCatalog with server-read items', () => {
   it('falls back to the browser read when the server could not read', () => {
     state.items = [item()];
     render(<PricingCatalog serverItems={null} />);
-    expect(screen.getByText('ReelForge: Solo')).toBeInTheDocument();
+    expect(screen.getByText('RenderWeld: Solo')).toBeInTheDocument();
     expect(browserReads).toBeGreaterThan(0);
   });
 });

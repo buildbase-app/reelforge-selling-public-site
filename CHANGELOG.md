@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed: copy from the content review, second batch
+
+- The error page says "Try again, or contact us if it keeps happening."
+  instead of sending people to a support address they can't find.
+- A missing blog post's page has its own title and is kept out of search.
+- The tests and the blog migration script use the RenderWeld name.
+
 ### Fixed: dark mode and accessibility from the content review
 
 - Toasts follow the light or dark theme, and the error page that replaces

@@ -36,7 +36,7 @@ vi.mock('@/lib/platform/faqs', () => ({
     items: [
       {
         id: 'which-agents',
-        question: 'Which AI agents can drive ReelForge?',
+        question: 'Which AI agents can drive RenderWeld?',
         html: '<p>Any MCP client.</p>',
         text: 'Any MCP client.',
       },
@@ -305,7 +305,7 @@ describe('/agents', () => {
           screen.getByText(tool.name, { selector: 'code' })
         ).toBeInTheDocument();
     expect(container.textContent).toContain(
-      'Which AI agents can drive ReelForge?'
+      'Which AI agents can drive RenderWeld?'
     );
     expect(container.textContent).not.toMatch(/open[\s_-]*source/i);
     footnotesResolve(container);

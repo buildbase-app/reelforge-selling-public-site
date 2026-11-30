@@ -16,15 +16,15 @@ import {
  */
 
 const POST = `---
-title: Introducing ReelForge (early access)
-description: What ReelForge is, how it is licensed, and what is and is not ready yet.
+title: Introducing RenderWeld (early access)
+description: What RenderWeld is, how it is licensed, and what is and is not ready yet.
 date: 2026-11-21
 author: team
 category: Announcement
 tags: [announcement, early-access]
 ---
 
-ReelForge is a studio.
+RenderWeld is a studio.
 
 ## How it is licensed
 
@@ -34,7 +34,7 @@ ReelForge is a studio.
 const ENTRY = `---
 date: 2026-11-21
 title: Store early access
-description: The ReelForge store is open for early access.
+description: The RenderWeld store is open for early access.
 tag: Latest
 version: 0.1.0
 highlights:
@@ -46,7 +46,7 @@ highlights:
     body: Leave a name and email.
 ---
 
-This is the first release of the ReelForge store.
+This is the first release of the RenderWeld store.
 `;
 
 describe('parseFrontMatter', () => {
@@ -65,7 +65,7 @@ describe('parseFrontMatter', () => {
       ],
     });
     expect(body.trim()).toBe(
-      'This is the first release of the ReelForge store.'
+      'This is the first release of the RenderWeld store.'
     );
     expect(parseFrontMatter(POST).data.tags).toEqual([
       'announcement',
@@ -113,9 +113,9 @@ describe('toBuildBasePost', () => {
     expect(post).toMatchObject({
       folder: 'blog',
       slug: 'introducing-reelforge',
-      title: 'Introducing ReelForge (early access)',
+      title: 'Introducing RenderWeld (early access)',
       description:
-        'What ReelForge is, how it is licensed, and what is and is not ready yet.',
+        'What RenderWeld is, how it is licensed, and what is and is not ready yet.',
       published: true,
       author: 'team',
       tags: [
@@ -123,13 +123,13 @@ describe('toBuildBasePost', () => {
         { slug: 'early-access', title: 'Early access' },
       ],
       seo: {
-        title: 'Introducing ReelForge (early access)',
+        title: 'Introducing RenderWeld (early access)',
         keywords: ['Announcement', 'Early access'],
       },
       issues: [],
     });
     expect(post.content).toBe(
-      'ReelForge is a studio.\n\n## How it is licensed\n\n- **Source-available.**\n'
+      'RenderWeld is a studio.\n\n## How it is licensed\n\n- **Source-available.**\n'
     );
   });
 
@@ -142,7 +142,7 @@ describe('toBuildBasePost', () => {
     expect(post.folder).toBe('changelog');
     expect(post.tags).toEqual([]);
     expect(post.content).toBe(
-      '## Highlights\n\n- **New: Public store.** Home, pricing, help, blog and changelog pages.\n- **Fixed: Waitlist.** Leave a name and email.\n\nThis is the first release of the ReelForge store.\n'
+      '## Highlights\n\n- **New: Public store.** Home, pricing, help, blog and changelog pages.\n- **Fixed: Waitlist.** Leave a name and email.\n\nThis is the first release of the RenderWeld store.\n'
     );
     expect(post.issues).toEqual([]);
     expect(post.notes.join('\n')).toContain('tag "Latest" dropped');
@@ -162,11 +162,11 @@ describe('toBuildBasePost', () => {
       kind: 'blog',
       slug: 'x',
       source:
-        '---\ntitle: X\ndescription: Y\ndraft: true\n---\nReelForge is open source.',
+        '---\ntitle: X\ndescription: Y\ndraft: true\n---\nRenderWeld is open source.',
     });
     expect(post.published).toBe(false);
     expect(post.issues).toEqual([
-      'x: says "open source"; ReelForge is source-available',
+      'x: says "open source"; RenderWeld is source-available',
     ]);
   });
 
@@ -180,11 +180,11 @@ describe('toBuildBaseAuthor', () => {
     const author = toBuildBaseAuthor({
       username: 'team',
       source:
-        '---\nname: ReelForge team\nrole: Builders\nbio: We build.\navatar: /team.png\ntwitter: reelforge\n---\nBody.',
+        '---\nname: RenderWeld team\nrole: Builders\nbio: We build.\navatar: /team.png\ntwitter: reelforge\n---\nBody.',
     });
     expect(author).toEqual({
       username: 'team',
-      name: 'ReelForge team',
+      name: 'RenderWeld team',
       links: { twitter: 'reelforge' },
       notes: [
         'role "Builders" dropped (no author field)',

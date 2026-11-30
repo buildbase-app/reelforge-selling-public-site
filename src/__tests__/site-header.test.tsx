@@ -42,14 +42,14 @@ import { SessionHintProvider } from '@/components/auth/session-hint';
 
 const labels = {
   pricing: 'See pricing',
-  buy: 'Buy ReelForge',
+  buy: 'Buy RenderWeld',
   free: 'Get the free Personal licence',
   faq: 'Read the FAQ',
 };
 
 async function renderHeader(action?: React.ReactNode) {
   const header = await HomeHeader({
-    title: 'ReelForge',
+    title: 'RenderWeld',
     action,
     auth: (
       <LiteAuthButton
@@ -71,7 +71,7 @@ describe('primaryCta', () => {
     });
     expect(primaryCta(labels, 'paid')).toEqual({
       href: '/pricing',
-      label: 'Buy ReelForge',
+      label: 'Buy RenderWeld',
       target: 'pricing',
     });
   });
@@ -102,7 +102,7 @@ describe('saleState', () => {
 describe('HeaderCta', () => {
   it.each([
     [false, 'See pricing', '/pricing'],
-    [true, 'Buy ReelForge', '/pricing'],
+    [true, 'Buy RenderWeld', '/pricing'],
     // The store read failed: the same fallback as the hero's buttons.
     [undefined, 'See pricing', '/pricing'],
   ])('onSale=%s shows %s', (onSale, label, href) => {

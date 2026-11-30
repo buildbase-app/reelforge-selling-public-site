@@ -270,7 +270,7 @@ for (const t of tagsWanted.values()) {
         public: true,
         seo: {
           title: t.title,
-          description: `ReelForge posts tagged ${t.title}.`,
+          description: `RenderWeld posts tagged ${t.title}.`,
           keywords: [t.title],
         },
       })

@@ -159,8 +159,7 @@ const messages: Messages = {
   errors: {
     generic: {
       title: 'Something went wrong',
-      description:
-        'An unexpected error occurred. Please try again or contact support if the problem persists.',
+      description: 'Try again, or contact us if it keeps happening.',
       tryAgain: 'Try again',
       goHome: 'Go to homepage',
     },
