@@ -44,6 +44,16 @@ test('the untouched template fails (no issue, unticked boxes, no AI choice)', ()
   assert.match(e, /Required checklist items/);
   assert.match(e, /tick exactly one/);
 });
+test('the public-repo rule is a required box (studio issue #535)', () => {
+  const rule =
+    '- [x] No internal plans, costs, prospects, outreach or launch drafts in this repo; it is public. They belong in the private internal repo (required)';
+  assert.ok(filled.includes(rule));
+  const body = filled.replace(rule, rule.replace('- [x]', '- [ ]'));
+  assert.match(
+    checkPullRequest({ ...good, body }).errors.join('\n'),
+    /Required checklist items are not ticked:\n {2}- No internal plans/
+  );
+});
 test('bad branch name fails', () =>
   assert.match(
     checkPullRequest({ ...good, branch: 'my-cool-change' }).errors.join(),

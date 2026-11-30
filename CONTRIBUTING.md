@@ -43,6 +43,8 @@ any name. Merged branches are deleted automatically.
 - Never commit secrets, keys, tokens, `.env` files, licence keys or personal
   data. Secret scanning with push protection blocks most of them; if one gets
   through, tell a maintainer at once so it can be rotated.
+- No internal plans, costs, prospects, outreach or launch drafts in this repo;
+  it is public. They belong in the private internal repo.
 - AI agents of the maintainers add their attribution trailers
   (`Co-Authored-By: …`). Outside contributors may, but don't have to.
 
