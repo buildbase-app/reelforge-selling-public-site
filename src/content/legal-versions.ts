@@ -5,6 +5,9 @@
  * change a document's date here when its text changes. Kept apart from the
  * pages' Markdown so the store's browser code can import it cheaply.
  */
+// OWNER: when this legal draft is published, set each changed document's
+// version to the day it goes live, so the accepted-terms records tell the
+// checkout's text before and after it apart.
 export const LEGAL_VERSIONS = {
   terms: '2026-11-30',
   licence: '2026-11-30',

@@ -61,6 +61,11 @@ export async function LegalPage<T extends LegalPageContent>({
           )}
           {t('pages.lastUpdated')} {formatLongDay(content.lastUpdated, locale)}
         </p>
+        <NotYetInEffect
+          date={content.effectiveDate}
+          draft={content.pendingReview}
+          notYet={t('pages.notYetInEffect')}
+        />
       </header>
 
       <ArticleHtml html={html} />
@@ -76,6 +81,27 @@ export function DraftNotice({ date, label }: { date: string; label: string }) {
       className="mb-8 inline-flex items-center gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-800 dark:text-amber-300"
     >
       {label} · {date}
+    </p>
+  );
+}
+
+/**
+ * A draft with no effective date says it is not yet in effect (studio issue
+ * #716); the date itself, once set, is in the header line above.
+ */
+export function NotYetInEffect({
+  date,
+  draft,
+  notYet,
+}: {
+  date?: string;
+  draft?: boolean;
+  notYet: string;
+}) {
+  if (date || !draft) return null;
+  return (
+    <p className="text-muted-foreground mt-1 text-sm" data-effective-date>
+      {notYet}
     </p>
   );
 }

@@ -1,3 +1,4 @@
+import { COMMERCIAL_USE, DEPLOYMENT_DEFINITION } from '@/content/legal-facts';
 import { Link } from '@/i18n/link';
 import { cn } from '@/lib/utils';
 
@@ -17,7 +18,7 @@ const ROWS: { want: string; need: string }[] = [
     need: 'A paid Commercial licence: one-time, per deployment, in the tier that fits.',
   },
   {
-    want: 'Use it at a charity, school, public research body or government, noncommercially',
+    want: 'Use it at a charity, school or university, public research body, public safety or health body, environmental protection body or government institution, however it is funded',
     need: 'Free under PolyForm Noncommercial (its "Noncommercial Organizations" section).',
   },
   {
@@ -44,8 +45,8 @@ export function LicenceGuide({ className }: { className?: string }) {
       </h2>
       <p className="text-muted-foreground mt-2 text-sm">
         What you may do with RenderWeld depends on how you use it. Each
-        deployment is activated with your RenderWeld licence key. A deployment
-        is one RenderWeld database and every server that uses it.
+        deployment is activated with your RenderWeld licence key.{' '}
+        {DEPLOYMENT_DEFINITION}
       </p>
       <div className="mt-6 overflow-x-auto">
         <table className="w-full text-left text-sm">
@@ -70,8 +71,14 @@ export function LicenceGuide({ className }: { className?: string }) {
         </table>
       </div>
       <p className="text-muted-foreground mt-4 text-xs">
-        Commercial use is any use by or for a business, or any use meant to earn
-        money, directly or indirectly. When in doubt, it is commercial, or{' '}
+        {COMMERCIAL_USE} Not sure?{' '}
+        <Link
+          href="/licence#what-counts-as-commercial-use"
+          className="underline underline-offset-2"
+        >
+          See the examples
+        </Link>{' '}
+        or{' '}
         <Link href="/contact" className="underline underline-offset-2">
           ask us
         </Link>

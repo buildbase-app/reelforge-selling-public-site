@@ -1,17 +1,19 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('@/env', () => ({
+  env: {},
+  siteUrl: 'https://renderweld.com',
+  isNoindexSite: false,
+  buildbaseEnvironment: undefined,
+}));
 
 /**
  * The refund page says how to ask, when we reply, how the money returns
  * and that the key stops working, and how long that takes (studio issues
  * #587 and #584).
  */
-const REFUND = readFileSync(
-  join(__dirname, '..', 'content', 'pages', 'refund', 'en.ts'),
-  'utf8'
-);
+const REFUND = (await import('@/content/pages/refund/en')).default.body;
 
 describe('refund page', () => {
   it('says how to ask and when we reply', () => {

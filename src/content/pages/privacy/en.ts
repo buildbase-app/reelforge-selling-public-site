@@ -1,9 +1,19 @@
 import { companyAddressLine, siteConfig } from '@/config/site';
+import { LEGAL_FACTS as F } from '@/content/legal-facts';
 import type { LegalPageContent } from '../page-loader';
 
 const { company, contact } = siteConfig;
 
-/** The privacy page, English. The body is Markdown, rendered on the server. */
+/**
+ * The privacy page, English. The body is Markdown, rendered on the server.
+ *
+ * Retention periods (section 7) are the owner's decision D8 (studio issue
+ * #805), still to be confirmed by the lawyer and the accountant. The
+ * 10 years for orders follows EU One Stop Shop VAT record keeping, which
+ * applies only if the company registers for it: LAWYER/ACCOUNTANT to confirm.
+ * Keeping the record of accepted terms for the life of the licence plus
+ * 2 years extends D8's licence-key line to it: OWNER to confirm.
+ */
 const page: LegalPageContent = {
   locale: 'en',
   heroEyebrow: 'Legal',
@@ -31,27 +41,30 @@ The controller of your personal data is **${company.legalName}**, ${companyAddre
 - **Account data**: your name, email address and sign-in details when you create an account, to give you access to your account, orders, licence keys and downloads.
 - **Waitlist entries**: the name and email you leave on the waitlist, to tell you when RenderWeld can be bought.
 - **Order data**: what you bought, when, the amount, your billing country and the status of the payment, to deliver your purchase, keep accounting records and handle refunds. Card details go straight to Stripe; we never see your full card number.
+- **Billing details for invoices** (optional): a company name, billing address and VAT ID, if you enter them at checkout, used only to issue your invoice.
+- **What you accepted**: which version of the terms of service and of the licence you accepted, and when, recorded at checkout and when you claim a free Personal key, so we can show which terms apply to your licence.
 - **Messages**: what you write to us by email or through a form, to answer you.
 - **Notification settings**: which emails and push messages you want, and your browser's push subscription if you turn push on.
 
 **What is collected when you use the site or the software**
 
-- **Licence-key checks**: when a RenderWeld deployment activates, it sends your licence key and a random deployment id, so we can tell how many deployments a key runs on. Nothing about your videos, prompts or files is sent.
+- **Licence-key checks**: ${F.dailyCheck} We use them to keep a key valid and to tell how many deployments it runs on. Nothing about your videos, prompts or files is sent.
 - **Licence and download records**: the keys issued to you, where they are activated and how often files were downloaded, to deliver and protect your purchase.
 - **Technical data**: IP address, browser, device and request logs created when you visit, to run and secure the site and stop abuse.
 - **Usage analytics**: pages viewed and how you arrived (for example a campaign tag on the link), through BuildBase analytics. Where the law requires consent first (the EEA, the UK and Switzerland), a visit is counted without cookies or an identifier until you accept analytics in the cookie banner.
 
 ## 3. Why we use it, and on what basis
 
-- **To provide what you asked for** (contract): your account, your order, your licence keys, downloads, support and refunds.
+- **To provide what you asked for** (contract): your account, your order, your invoice, your licence keys, downloads, support and refunds.
 - **To run, secure and improve the site** (legitimate interest): logs, abuse prevention and aggregate usage statistics.
 - **To keep records the law requires** (legal obligation): invoices, tax and accounting records.
+- **To show what you agreed to** (contract and legitimate interest): the record of which terms and licence version you accepted, and when.
 - **To measure our marketing** (consent where required): analytics and advertising tags you accept in the cookie banner. You can change your answer at any time from the cookie settings link at the foot of every page.
 - **To email you about RenderWeld** (consent, or legitimate interest for customers): product news and the waitlist. Every such email has an unsubscribe link. Order and account emails are part of the service and are sent while you have an account.
 
 ## 4. Who processes it for us
 
-- **BuildBase**: sign-in, accounts, the waitlist, orders, licence keys, file delivery, email and push notifications, site content, consent records and analytics. BuildBase is also built and run by ${company.legalName}.
+- **BuildBase**: ${F.buildbase} It handles sign-in, accounts, the waitlist, orders, licence keys, file delivery, email and push notifications, site content, consent records and analytics. BuildBase is also built and run by ${company.legalName}.
 - **Stripe**: payments, tax calculation, fraud prevention and refunds. Stripe also acts as an independent controller for payment data under its own privacy policy.
 - **Cloudflare**: hosting, the site's database, content delivery, protection against attacks, and Cloudflare Web Analytics, which counts page views and performance without cookies.
 
@@ -69,16 +82,17 @@ ${company.legalName} is based in the United States, and our providers may proces
 
 ## 7. How long we keep it
 
-- **Account data**: while your account exists, then deleted within 30 days of you deleting it or asking us to.
-- **Waitlist entries**: until RenderWeld goes on sale and we have told you, or until you ask us to remove you.
-- **Orders and invoices**: 10 years, for tax and accounting law.
-- **Licence keys and activation records**: for the life of the licence, plus 2 years.
-- **Messages to us**: 2 years.
-- **Logs and security records**: 30 days.
+- **Account data**: while your account exists, then deleted within 30 days of you deleting it or asking us to. This includes the billing details saved with your account; an invoice already issued keeps them for as long as invoices are kept, below.
+- **Orders and invoices**: 10 years, for tax and accounting records.
+- **Licence keys, activation records and the record of what you accepted**: for the life of the licence, plus 2 years.
+- **Messages to support**: 2 years after our last reply.
+- **Waitlist entries**: until 6 months after RenderWeld goes on sale, or sooner if you ask us to remove you.
+- **Server logs**: 30 days.
+- **Security records**: 90 days.
 
 ## 8. Your rights
 
-Depending on where you live, you can ask to see a copy of your data, correct it, delete it, receive it in a portable format, object to or restrict how we use it, and withdraw consent at any time (withdrawing does not affect what happened before). Email [${contact.privacy}](mailto:${contact.privacy}) from the address on your account. We answer within one month, and may ask you to confirm who you are first.
+Depending on where you live, you can ask to see a copy of your data, correct it, delete it, receive it in a portable format, object to or restrict how we use it, and withdraw consent at any time (withdrawing does not affect what happened before). Email [${contact.privacy}](mailto:${contact.privacy}) from the address on your account. If you bought without an account, write from the email address on your order and give your order number. We answer within one month, and may ask you to confirm who you are first.
 
 If you are in the EEA, the UK or Switzerland, you can also complain to your data protection authority.
 
@@ -86,7 +100,7 @@ If you are in the EEA, the UK or Switzerland, you can also complain to your data
 
 ## 9. Security
 
-Traffic is encrypted in transit (HTTPS), sessions use httpOnly cookies, access to personal data is limited to the people who need it, and card data is handled only by Stripe. No system is perfectly secure; if we learn of a breach that affects your data, we will tell you and the authorities where the law requires. To report a vulnerability, see [security.txt](/security.txt).
+Traffic is encrypted in transit (HTTPS), sessions use httpOnly cookies, access to personal data is limited to the people who need it, and card data is handled only by Stripe. No system is perfectly secure; if we learn of a breach that affects your data, we will tell you and the authorities where the law requires. To report a vulnerability, see the [security page](/security).
 
 ## 10. Children
 
@@ -98,7 +112,7 @@ When we change this policy we update the date at the top. If a change is signifi
 
 ## 12. Contact
 
-${company.legalName}, ${companyAddressLine}. Email [${contact.privacy}](mailto:${contact.privacy}) for privacy questions, or see the [contact page](/contact) for everything else.
+${F.seller} Email [${contact.privacy}](mailto:${contact.privacy}) for privacy questions, or see the [contact page](/contact) for everything else.
 `,
 };
 
