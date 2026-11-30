@@ -212,6 +212,12 @@ describe('sitemap', () => {
       expect(e.url).not.toMatch(/\/(api|dashboard|order)(\/|$)|feed\.xml/);
     }
   });
+  it('leaves out the blog while it has no posts (studio issue #638)', async () => {
+    const { default: sitemap } = await import('@/app/sitemap');
+    const urls = (await sitemap()).map((e) => e.url);
+    expect(urls).toContain('https://renderweld.com/changelog');
+    expect(urls.some((u) => /\/blog(\/|$)/.test(u))).toBe(false);
+  });
 });
 
 describe('robots.txt', () => {
