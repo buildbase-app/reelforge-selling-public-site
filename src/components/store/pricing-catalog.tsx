@@ -16,6 +16,8 @@ import { pricingCancelUrl } from './checkout-cancelled';
 import { copy, OfferGrid, type OfferActionProps } from './offer-grid';
 import { FREE_CLAIM_RETURN, wantsFreeClaim } from './free-claim';
 import { NoncommercialConsent } from './noncommercial-consent';
+import { CheckoutInvoiceDetails } from './invoice-details';
+import { attachPendingBilling } from './order-billing';
 import { orderPath } from '@/lib/security/private-routes';
 
 /**
@@ -27,17 +29,25 @@ import { orderPath } from '@/lib/security/private-routes';
  * (`getStoreItems`), so the prices are in the HTML. When the server could
  * not read them (`null` or absent: API down), the browser reads them
  * instead, as before.
+ *
+ * Under the cards, the optional company details for the invoice (studio
+ * issue #568), attached to the order when a paid checkout starts.
  */
 export function PricingCatalog({
   serverItems = null,
 }: {
   serverItems?: PublicItemView[] | null;
 }) {
-  if (serverItems)
-    return (
-      <OfferGrid items={serverItems} unreachable={false} Action={BuyAction} />
-    );
-  return <LiveCatalog />;
+  return (
+    <>
+      {serverItems ? (
+        <OfferGrid items={serverItems} unreachable={false} Action={BuyAction} />
+      ) : (
+        <LiveCatalog />
+      )}
+      <CheckoutInvoiceDetails className="mx-auto mt-6 max-w-xl" />
+    </>
+  );
 }
 
 function LiveCatalog() {
@@ -95,6 +105,7 @@ function BuyAction({ item, variant, price, free, label }: OfferActionProps) {
         label={label}
         onStarted={(start: CheckoutStart) => {
           rememberOrder(start.order._id, ref);
+          if (!free) attachPendingBilling(start.order._id);
         }}
         onComplete={(order) => {
           rememberOrder(order._id, ref);

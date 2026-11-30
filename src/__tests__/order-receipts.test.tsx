@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { BuyerOrderView } from '@buildbase/sdk';
@@ -216,6 +216,61 @@ describe('the order page after paying for a key (studio issue #581)', () => {
     ).toHaveAttribute('href', '/docs/start/quick-start');
   });
 
+  it('offers a licence certificate PDF for the key (studio issue #787)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify({ details: null })))
+    );
+    const created: Blob[] = [];
+    vi.stubGlobal(
+      'URL',
+      Object.assign(URL, {
+        createObjectURL: (blob: Blob) => {
+          created.push(blob);
+          return 'blob:certificate';
+        },
+      })
+    );
+    const click = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => {});
+    orders.one = order();
+    orders.holdings = [
+      {
+        _id: 'h1',
+        kind: 'license_key',
+        state: 'available',
+        itemId: 'x',
+        itemTitle: 'RenderWeld Commercial',
+        source: { type: 'order', orderId: 'order_studio', lineKey: 'l1' },
+        createdAt: '2026-11-23T06:40:00.000Z',
+        content: {
+          keys: [
+            {
+              key: 'ABCDE-FGHJK-LMNPQ-RSTUV-WXYZ2',
+              activations: [],
+              activationLimit: 3,
+            },
+          ],
+        },
+      },
+    ];
+    render(<OrderView id="order_studio" />);
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: /Download licence certificate \(PDF\)/,
+      })
+    );
+    expect(created[0].type).toBe('application/pdf');
+    const text = new TextDecoder('latin1').decode(
+      await created[0].arrayBuffer()
+    );
+    expect(text).toContain('(ending in XYZ2)');
+    expect(text).not.toContain('ABCDE-FGHJK');
+    click.mockRestore();
+    vi.unstubAllGlobals();
+  });
+
   it('shows no next steps when the order delivered no key', () => {
     orders.one = order();
     orders.holdings = [];
@@ -325,6 +380,72 @@ describe('the order page as the receipt', () => {
     } as Partial<BuyerOrderView>);
     render(<OrderView id="open" />);
     expect(screen.queryByText(/This page is your receipt/)).toBeNull();
+  });
+
+  it("shows the buyer's company details on a paid order (studio issue #568)", async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(
+        async () =>
+          new Response(
+            JSON.stringify({
+              details: { company: 'Studio Ltd', address: '', vatId: 'DE123' },
+            })
+          )
+      )
+    );
+    orders.one = order();
+    render(<OrderView id="order_studio" />);
+    expect(await screen.findByTestId('invoice-details')).toHaveTextContent(
+      'CompanyStudio LtdVAT IDDE123'
+    );
+    vi.unstubAllGlobals();
+  });
+
+  it('shows an invoice number and downloads the invoice as a PDF (studio issue #576)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify({ details: null })))
+    );
+    const created: Blob[] = [];
+    const createObjectURL = vi.fn((blob: Blob) => {
+      created.push(blob);
+      return 'blob:invoice';
+    });
+    vi.stubGlobal('URL', Object.assign(URL, { createObjectURL }));
+    const click = vi
+      .spyOn(HTMLAnchorElement.prototype, 'click')
+      .mockImplementation(() => {});
+    orders.one = order();
+    render(<OrderView id="order_studio" />);
+    expect(screen.getByTestId('invoice-number')).toHaveTextContent(
+      'RW-2026-ORDER_STUDIO'
+    );
+    fireEvent.click(
+      await screen.findByRole('button', { name: /Download invoice \(PDF\)/ })
+    );
+    expect(created[0].type).toBe('application/pdf');
+    expect(click).toHaveBeenCalled();
+    click.mockRestore();
+    vi.unstubAllGlobals();
+  });
+
+  it('offers no company details on a free order', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify({ details: null })))
+    );
+    orders.one = order({ subtotal: 0, total: 0 });
+    render(<OrderView id="order_studio" />);
+    await screen.findByText(/This page is your receipt/);
+    expect(
+      screen.queryByRole('button', { name: 'Add invoice details' })
+    ).toBeNull();
+    expect(screen.queryByTestId('invoice-number')).toBeNull();
+    expect(
+      screen.queryByRole('button', { name: /Download invoice/ })
+    ).toBeNull();
+    vi.unstubAllGlobals();
   });
 
   it('shows what was refunded', () => {

@@ -30,16 +30,18 @@ export async function GET(request: NextRequest) {
 
   try {
     // Fetch all user data
-    const [user, workspaceMemberships, auditLogs] = await Promise.all([
-      prisma.user.findUnique({ where: { id: userId } }),
-      prisma.userWorkspace.findMany({
-        where: { userId },
-      }),
-      prisma.auditLog.findMany({
-        where: { userId },
-        orderBy: { createdAt: 'desc' },
-      }),
-    ]);
+    const [user, workspaceMemberships, auditLogs, orderBilling] =
+      await Promise.all([
+        prisma.user.findUnique({ where: { id: userId } }),
+        prisma.userWorkspace.findMany({
+          where: { userId },
+        }),
+        prisma.auditLog.findMany({
+          where: { userId },
+          orderBy: { createdAt: 'desc' },
+        }),
+        prisma.orderBilling.findMany({ where: { userId } }),
+      ]);
 
     if (!user) {
       return NextResponse.json(
@@ -79,6 +81,14 @@ export async function GET(request: NextRequest) {
           joinedAt: m.createdAt,
         };
       }),
+      // Company details added to an order's invoice (studio issue #568).
+      invoiceDetails: orderBilling.map((b) => ({
+        orderId: b.orderId,
+        company: b.company,
+        address: b.address,
+        vatId: b.vatId,
+        updatedAt: b.updatedAt,
+      })),
       auditLogs: auditLogs.map((log) => ({
         id: log.id,
         action: log.action,
