@@ -110,6 +110,18 @@ describe('Setup page', () => {
       screen.getByText(`RENDERWELD_LICENCE_KEY=${KEY_PLACEHOLDER}`)
     ).toBeInTheDocument();
   });
+
+  it('counts deployments, not servers, when moving a key (studio issue #660)', () => {
+    const { container } = render(<SetupGuide />);
+    const text = container.textContent ?? '';
+    expect(text).toContain(
+      'Replacing this deployment with a new one (a fresh database)?'
+    );
+    expect(text).toContain(
+      'Moving the same database to another server keeps its activation.'
+    );
+    expect(text).not.toContain('Moving to another server?');
+  });
 });
 
 describe('Pages BuildBase already provides', () => {

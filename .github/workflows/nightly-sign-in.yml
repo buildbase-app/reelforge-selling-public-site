@@ -1,0 +1,44 @@
+name: Nightly sign-in
+
+# Every night, the full free Personal claim against the test site
+# (https://dev.renderweld.com, BuildBase development environment, test mode):
+# sign up a fresh +test account, claim the free licence and check its key
+# (npm run e2e:personal, studio issue #605). It never touches production.
+# On failure the job fails and, when the optional ALERT_WEBHOOK_URL
+# repository secret is set, posts an alert there.
+
+on:
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: nightly-sign-in
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  e2e-personal:
+    name: Free Personal claim (test site)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SITE: https://dev.renderweld.com
+      ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Claim the free Personal licence end to end
+        run: npm run e2e:personal:nightly

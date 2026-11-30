@@ -8,6 +8,11 @@ name: Deploy to Cloudflare
 # account that owns buildbase.app, Workers Routes, DNS and Zone on the zone.
 # Runtime secrets (BuildBase client and webhook secrets, SYSTEM_SECRET) live
 # on the Worker itself and are never needed here.
+#
+# After each deploy a smoke job presses Sign In on that site and fails unless
+# the browser reaches the hosted sign-in page within 10 seconds (studio issue
+# #605). It signs nobody in. On failure it also posts to the optional
+# ALERT_WEBHOOK_URL repository secret.
 
 on:
   workflow_dispatch:
@@ -35,9 +40,9 @@ jobs:
       SKIP_ENV_VALIDATION: 'true'
       SYSTEM_SECRET: ci-build-only-not-a-secret-0123456789abcdef
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
@@ -79,9 +84,9 @@ jobs:
       SKIP_ENV_VALIDATION: 'true'
       SYSTEM_SECRET: ci-build-only-not-a-secret-0123456789abcdef
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
@@ -110,3 +115,51 @@ jobs:
             sleep 15
           done
           echo "::warning::Test site health check did not return 200 yet (a new custom domain's certificate can take a few minutes)."
+
+  # Sign-in smoke test on the test site, after deploy-test.
+  smoke-sign-in-test:
+    needs: deploy-test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SITE: https://dev.renderweld.com
+      ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Sign In reaches the hosted sign-in page
+        run: npm run smoke:sign-in
+
+  # Sign-in smoke test on production, after deploy.
+  smoke-sign-in:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SITE: https://renderweld.com
+      ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Sign In reaches the hosted sign-in page
+        run: npm run smoke:sign-in

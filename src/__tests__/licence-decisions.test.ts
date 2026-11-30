@@ -31,6 +31,18 @@ describe('licence wording', () => {
     }
   });
 
+  it('defines a deployment in the licence guide and the FAQ (studio issue #660)', () => {
+    const definition =
+      'A deployment is one RenderWeld database and every server that uses it.';
+    // JSX may wrap the sentence over lines; compare with whitespace collapsed.
+    expect(GUIDE.replace(/\s+/g, ' ')).toContain(definition);
+    expect(GUIDE.replace(/\s+/g, ' ')).toContain(
+      'Each deployment is activated'
+    );
+    expect(GUIDE).not.toMatch(/Each install/);
+    expect(FAQS).toContain(definition);
+  });
+
   it('gives updates for the major version bought (D2)', () => {
     expect(LICENCE).toContain(
       'Every release of the **major version you bought**'

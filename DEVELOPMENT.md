@@ -343,10 +343,19 @@ You do not deploy from your machine. Merging a pull request into `main` runs
 2. `deploy` (only after `deploy-test` succeeded): migrations on
    `reelforge-store`, `npm run deploy`, health check. That is
    https://renderweld.com.
+3. `smoke-sign-in-test` and `smoke-sign-in`, after each deploy:
+   `npm run smoke:sign-in` presses Sign In on that site and fails unless the
+   hosted sign-in page opens within 10 seconds.
+
+`.github/workflows/nightly-sign-in.yml` runs `npm run e2e:personal:nightly`
+(the free Personal claim, end to end) against https://dev.renderweld.com every
+night.
 
 Builds use `SKIP_ENV_VALIDATION=true` and a throwaway `SYSTEM_SECRET`; the real
-secrets are read by the Worker at runtime. The only repository secret is
-`CLOUDFLARE_API_TOKEN`. The Cloudflare account is RenderWeld
+secrets are read by the Worker at runtime. The only required repository secret
+is `CLOUDFLARE_API_TOKEN`; the optional `ALERT_WEBHOOK_URL` (an incoming
+webhook taking `{ text }`) receives an alert when a smoke test or the nightly
+run fails. The Cloudflare account is RenderWeld
 (`<cloudflare-account-id>`, `account_id` in `wrangler.jsonc`), which
 owns the `renderweld.com` zone.
 

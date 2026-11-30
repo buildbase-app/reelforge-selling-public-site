@@ -116,7 +116,7 @@ const reels = {
         durationSeconds: 2,
         props: {
           headline: 'RenderWeld',
-          subline: 'Self-hosted. Driven over MCP.',
+          subline: 'Self-hosted. Driven by your AI agent.',
         },
       },
     ],

@@ -2,9 +2,11 @@
 // Free Personal licence on the TEST site, end to end, with no person involved:
 // sign up a fresh +test account on the BuildBase development environment
 // (test mode: no mail is sent and the code is always 424242) from the
-// Personal card's "Get it free" button, dismiss the optional sign-in prompts,
-// claim the free Personal licence (no payment page), then check the order
-// page and Dashboard > Licences show the key labelled Personal, with the
+// Personal card's "Get it free" button (after ticking its noncommercial box,
+// studio issue #768), dismiss the optional sign-in prompts, and check the
+// site claims the free Personal licence on its own when sign-in comes back
+// (no payment page, no second click), then check the order page and
+// Dashboard > Licences show the key labelled Personal, with the
 // "noncommercial use only" reminder. Same pattern as e2e-buyer-journey.cjs.
 //
 //   node scripts/e2e-personal-claim.cjs            # against https://dev.renderweld.com
@@ -39,6 +41,7 @@ const SHOTS = process.env.SHOTS || '/tmp';
 const out = (s) => console.log(maskText(s));
 const clean = (t) => maskText(t.replace(/\s+/g, ' '));
 const REMINDER = /noncommercial use only/i;
+const CONSENT = "I'll use this key for noncommercial purposes only.";
 function expect(ok, what) {
   if (!ok) throw new Error(what);
 }
@@ -72,7 +75,15 @@ function expect(ok, what) {
   expect(/\bFree\b/.test(cardText), 'the Personal card shows no "Free" price');
   out('0. pricing: Personal first | ' + cardText.slice(0, 120));
 
-  await firstCard.getByRole('button', { name: 'Get it free' }).click();
+  // "Get it free" works only once the noncommercial box is ticked.
+  const consent = firstCard.getByRole('checkbox', { name: CONSENT });
+  const getFree = firstCard.getByRole('button', { name: 'Get it free' });
+  expect(!(await consent.isChecked()), 'the noncommercial box starts ticked');
+  expect(await getFree.isDisabled(), '"Get it free" works without the tick');
+  await consent.check();
+  expect(await getFree.isEnabled(), '"Get it free" stays off after the tick');
+  out('0b. noncommercial box ticked, "Get it free" enabled');
+  await getFree.click();
   await page.waitForURL(/auth\.buildbase\.app/, { timeout: 30000 });
   out('1. signed out: "Get it free" sent us to sign in first');
   await page.waitForTimeout(3000);
@@ -123,20 +134,17 @@ function expect(ok, what) {
     out('3b. prompt "' + heading + '" → dismissed');
   }
   await page.waitForURL(/dev\.renderweld\.com/, { timeout: 45000 });
-  await page.waitForTimeout(6000);
-  if (!/\/pricing/.test(page.url())) {
-    await page.goto(SITE + '/pricing', { waitUntil: 'load' });
-    await page.waitForTimeout(6000);
-  }
-  out('4. signed in on the site');
+  out('4. signed in on the site → ' + new URL(page.url()).pathname);
 
-  // Signed in: the SDK's BuyButton with `free`, a claim with no payment page.
-  await page
-    .locator('[data-edition="personal"]')
-    .first()
-    .getByRole('button', { name: 'Get it free' })
-    .click();
-  await page.waitForURL(/\/order\?id=/, { timeout: 60000 });
+  // Back on /pricing with the tick on the return address, the site claims
+  // the free licence at once and opens its order (studio issues #599, #768).
+  await page.waitForURL(/\/dashboard\/orders/, { timeout: 60000 }).catch(() => {
+    throw new Error(
+      'the free claim did not run on return from sign-in (' +
+        new URL(page.url()).pathname +
+        ')'
+    );
+  });
   expect(
     !/checkout\.stripe\.com/.test(page.url()),
     'a payment page opened for a free claim'

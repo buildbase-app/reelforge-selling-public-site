@@ -237,13 +237,14 @@ h1.rf-display {
 /*
  * The hero's far layer: the mark's two frames (portrait and landscape,
  * sharing a wall, welded at the dot), drawn in the stage's hairline colour
- * behind the demo window. Offset up and right of it, so the page has depth
- * before anything moves.
+ * behind the demo window. It stays inside the hero card (studio issue
+ * #734): no negative inset, and its top leaves room for the far layer's
+ * 24px parallax lift (rf-par-far), so it never sticks out past the card.
  */
 .rf-hero-frames {
   position: absolute;
-  top: -48px;
-  right: -40px;
+  top: 24px;
+  right: 0;
   width: 62%;
   aspect-ratio: 30 / 20;
   pointer-events: none;
@@ -272,12 +273,6 @@ h1.rf-display {
   width: 14px;
   height: 14px;
   transform: translate(-50%, 50%);
-}
-@media (max-width: 1023px) {
-  .rf-hero-frames {
-    top: -24px;
-    right: -16px;
-  }
 }
 .rf-demo-bar {
   display: flex;

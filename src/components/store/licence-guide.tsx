@@ -43,8 +43,9 @@ export function LicenceGuide({ className }: { className?: string }) {
         Which licence do I need?
       </h2>
       <p className="text-muted-foreground mt-2 text-sm">
-        What you may do with RenderWeld depends on how you use it. Each install
-        is activated with your RenderWeld licence key.
+        What you may do with RenderWeld depends on how you use it. Each
+        deployment is activated with your RenderWeld licence key. A deployment
+        is one RenderWeld database and every server that uses it.
       </p>
       <div className="mt-6 overflow-x-auto">
         <table className="w-full text-left text-sm">

@@ -127,7 +127,9 @@ export function pageCsp({
       .join(' ')
       .trim(),
     "frame-src 'self'",
-    "worker-src 'self'",
+    // Sentry Session Replay compresses in a worker it starts from a blob:
+    // URL; without blob: the browser refuses it on every page (#739).
+    "worker-src 'self' blob:",
     "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",

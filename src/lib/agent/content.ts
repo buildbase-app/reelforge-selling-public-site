@@ -1,4 +1,5 @@
 import { contactUri, siteConfig } from '@/config/site';
+import { REMOTION_NOT_AFFILIATED } from '@/lib/remotion';
 
 /**
  * Agent-facing prose: llms.txt, llms-full.txt and the installable SKILL.md.
@@ -88,7 +89,7 @@ export const PRODUCT_FACTS = [
   '- Media providers today: ElevenLabs text-to-speech and faster-whisper speech-to-text. AI image and video providers are not shipped.',
   '- Verified: an end-to-end run in Docker, and headless Claude Code making a reel with all four engines over MCP only.',
   '- Not verified yet, so not offered as features: rendering on serverless functions (Remotion Lambda), live ElevenLabs voice-over (tested against a mock), hundreds of workers rendering at once on cloud machines (not measured), Codex and Cursor as clients.',
-  '- No per-video fees to RenderWeld. Remotion is not covered by either RenderWeld licence and requires its own licence for companies over 3 people (https://www.remotion.dev/license).',
+  `- No per-video fees to RenderWeld. Remotion is not covered by either RenderWeld licence and requires its own licence for companies over 3 people (https://www.remotion.dev/license). ${REMOTION_NOT_AFFILIATED}`,
 ].join('\n');
 
 const base = () => siteConfig.url.replace(/\/$/, '');
@@ -172,7 +173,7 @@ The RenderWeld store. RenderWeld itself runs on the buyer's own computer or clou
 
 ${licensingLinks(b)}
 
-Remotion note: RenderWeld includes Remotion-based templates. Remotion is free for individuals and companies of up to 3 people; larger companies need their own Remotion licence (https://www.remotion.dev/license).
+Remotion note: RenderWeld includes Remotion-based templates. Remotion is free for individuals and companies of up to 3 people; larger companies need their own Remotion licence (https://www.remotion.dev/license). ${REMOTION_NOT_AFFILIATED}
 
 ## How an agent connects
 

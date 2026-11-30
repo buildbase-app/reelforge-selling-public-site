@@ -28,6 +28,7 @@ Closes #
 - [ ] Tests, typecheck and lint pass locally (required)
 - [ ] I added or updated tests for the change, or explained above why none are needed (required)
 - [ ] No secrets, keys, tokens or personal data are in the code, commits or screenshots (required)
+- [ ] No internal plans, costs, prospects, outreach or launch drafts in this repo; it is public. They belong in the private internal repo (required)
 - [ ] I agree to the contributor licence agreement in CONTRIBUTING.md (required)
 - [ ] I did not delete, skip or weaken tests to make checks pass (required)
 - [ ] Bug fix: includes a test that fails without the fix
