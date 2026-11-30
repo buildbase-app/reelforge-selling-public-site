@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed: legal page dates
+
+- Legal pages show their dates in a long format ("Last updated 30 November
+  2026"), and an effective date before it once a page has one. No page has
+  an effective date yet: they are filled in at the lawyer's sign-off.
+
 ### Changed: security reports go to security@renderweld.com
 
 - `/security.txt` and `/.well-known/security.txt` give
