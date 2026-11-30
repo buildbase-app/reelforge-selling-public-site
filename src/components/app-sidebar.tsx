@@ -1,6 +1,7 @@
 'use client';
 
 import '@/lib/zod-jitless';
+import { useEffect } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/routing';
@@ -25,6 +26,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarSeparator,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import {
   DropdownMenu,
@@ -87,7 +89,19 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
   const pathname = usePathname();
   const { user, signOut, openWorkspaceSettings } = useSaaSAuth();
   const { workspaces } = useSaaSWorkspaces();
+  const { setOpenMobile } = useSidebar();
   const t = useTranslations('common');
+
+  // On a phone the sidebar is a sheet over the page. Close it once a page is
+  // picked, and before the account window opens, so neither is left under it.
+  useEffect(() => {
+    setOpenMobile(false);
+  }, [pathname, setOpenMobile]);
+
+  const openAccount = () => {
+    setOpenMobile(false);
+    openWorkspaceSettings('profile');
+  };
 
   const getInitials = (name?: string) => {
     if (!name) return 'U';
@@ -174,7 +188,7 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
                 <SidebarMenuButton
                   tooltip={t('nav.account')}
                   className="h-9"
-                  onClick={() => openWorkspaceSettings('profile')}
+                  onClick={openAccount}
                 >
                   <UserCircle />
                   <span>{t('nav.account')}</span>
@@ -216,9 +230,7 @@ export function AppSidebar({ side = 'left' }: { side?: 'left' | 'right' }) {
                 align="start"
                 sideOffset={4}
               >
-                <DropdownMenuItem
-                  onClick={() => openWorkspaceSettings('profile')}
-                >
+                <DropdownMenuItem onClick={openAccount}>
                   <User className="mr-2 h-4 w-4" />
                   {t('nav.profile')}
                 </DropdownMenuItem>
