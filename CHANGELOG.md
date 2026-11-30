@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed: unused walkthrough videos
+
+- Three walkthrough recordings the site never shows (about 9 MB) are no
+  longer shipped with it.
+
 ### Fixed: leftovers from earlier Milestone 1 fixes
 
 - The gallery's version fact reads "RenderWeld version", and the docs
