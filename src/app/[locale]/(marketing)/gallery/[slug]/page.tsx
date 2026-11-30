@@ -207,8 +207,8 @@ export default async function ReelPage({ params }: ReelPageProps) {
                   </Fact>
                 )}
                 {reel.studioVersion && (
-                  <Fact label="Version">
-                    RenderWeld {reel.studioVersion}
+                  <Fact label="RenderWeld version">
+                    {reel.studioVersion}
                     {reel.engineVersions && (
                       <span className="text-muted-foreground block text-xs">
                         {reel.engineVersions}

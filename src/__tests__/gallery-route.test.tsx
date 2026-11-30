@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -148,6 +149,13 @@ describe('/gallery/<slug>', () => {
     );
     expect(text).toContain('Connect your agent to your RenderWeld server');
     expect(text).not.toMatch(/\bstudio\b|No AI agent planned|Web copy/i);
+    // studio issue #625: the version fact is labelled "RenderWeld version".
+    expect(
+      readFileSync(
+        'src/app/[locale]/(marketing)/gallery/[slug]/page.tsx',
+        'utf8'
+      )
+    ).toContain('<Fact label="RenderWeld version">');
     expect(
       screen.getByRole('button', { name: 'Copy the prompt for: City data' })
     ).toBeInTheDocument();
