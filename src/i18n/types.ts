@@ -221,11 +221,6 @@ export interface ChangelogMessages {
 export interface HelpMessages {
   title: string;
   description: string;
-  notConfigured: {
-    title: string;
-    token: string;
-    empty: string;
-  };
   docs: {
     title: string;
     empty: string;

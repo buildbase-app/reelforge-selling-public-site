@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed: copy and naming from the content review
+
+- Security page: report a vulnerability through GitHub security advisories
+  or security@renderweld.com; no old repository name.
+- Home: the hero's example prompt is the replay's own prompt, and the Docker
+  test is quoted without a second, different reel length.
+- Help: a new description and no repeated "guides are on the way" line.
+- Contact: "If you have an order number, please include it."
+- Gallery: the HTML engine is named `renderweld-html`.
+- Connect your agent: tool summaries are whole sentences with no ticket
+  numbers; `scripts/agents/refresh-mcp-tools.mjs` no longer cuts mid-word.
+- llms.txt, llms-full.txt, the store skill and its MCP server describe the
+  account as orders and profile; the workspace summary prompt is removed.
+- Docs: a new landing lede, a "For AI assistants" label on `docs.md` and
+  `llms-full.txt`, and no hard-coded GitHub link.
+- Footer: the Dashboard link shows only to signed-in visitors.
+
 ### Removed: starter copy in the account area
 
 - The trial, subscription, seat, credit, workspace-settings, feature-flag,

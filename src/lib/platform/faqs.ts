@@ -18,8 +18,9 @@ import { renderMarkdown } from '@/lib/platform/markdown';
  *
  * Keep every default true today (the private design brief, §7): no
  * prices, no dates, no untested clients or features. Verified as of
- * 2026-11-21: Docker end-to-end run; headless Claude Code made an 18-second
- * reel with all four engines over MCP only. Not verified: rendering on the
+ * 2026-11-21: Docker end-to-end run; headless Claude Code made a reel with
+ * all four engines over MCP only. Quote no length or render time for that
+ * run (studio issue #632): the hero replay is a different session. Not verified: rendering on the
  * buyer's AWS (Lambda), captions, live ElevenLabs voice-over, Codex, Cursor.
  */
 
@@ -113,7 +114,7 @@ const Q = {
     id: 'agent',
     question: 'How does my AI agent use it?',
     answer:
-      'RenderWeld serves a REST API and an MCP server on your machine. Your agent creates a project, adds scenes, checks the project and renders it, then fetches the file. In our own test, headless Claude Code made an 18-second reel that used all four engines, over MCP only.',
+      'RenderWeld serves a REST API and an MCP server on your machine. Your agent creates a project, adds scenes, checks the project and renders it, then fetches the file. In our own test, headless Claude Code made a reel that used all four engines, over MCP only.',
   },
   whereRuns: {
     id: 'where',

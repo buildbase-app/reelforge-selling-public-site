@@ -234,14 +234,7 @@ const messages: Messages = {
   help: {
     title: 'Help',
     description:
-      'Answers to common questions about RenderWeld and this store. Installation guides will be published here when RenderWeld is released.',
-    notConfigured: {
-      title: 'Guides are on the way',
-      token:
-        'Installation and setup guides will appear here when RenderWeld is released.',
-      empty:
-        'Installation and setup guides will appear here when RenderWeld is released.',
-    },
+      "Answers to common questions about RenderWeld, licences and orders. Setup steps are in the docs. Can't find what you need? Contact us.",
     docs: {
       title: 'Documentation',
       empty: 'No published docs yet.',
