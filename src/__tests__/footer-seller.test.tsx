@@ -70,4 +70,12 @@ describe('footer seller line', () => {
     for (const href of ['/gallery', '/blog', '/changelog'])
       expect(document.querySelector(`a[href="${href}"]`)).toBeNull();
   });
+
+  it('shows the Dashboard link only to signed-in visitors (studio issue #700)', async () => {
+    const { unmount } = render(await SiteFooter({ title: 'RenderWeld' }));
+    expect(document.querySelector('a[href="/dashboard"]')).toBeNull();
+    unmount();
+    render(await SiteFooter({ title: 'RenderWeld', signedIn: true }));
+    expect(document.querySelector('a[href="/dashboard"]')).not.toBeNull();
+  });
 });

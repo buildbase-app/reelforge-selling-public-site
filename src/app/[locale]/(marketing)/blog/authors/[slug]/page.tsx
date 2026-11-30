@@ -68,7 +68,7 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
   }));
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16 md:py-24">
+    <div className="mx-auto max-w-3xl px-4 py-16 md:px-6 md:py-24">
       <JsonLdScript
         data={authorPersonJsonLd(author)}
         scriptKey={`person-${slug}`}

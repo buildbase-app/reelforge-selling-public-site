@@ -22,9 +22,9 @@ interface HomeHeaderProps {
    */
   auth: React.ReactNode;
   /**
-   * The page's one primary action, at the right end of the header. Only the
-   * home page has one (`HeaderCta`, from the `@headerAction` slot); it marks
-   * its link `data-header-cta`.
+   * The page's one primary action, at the right end of the header
+   * (`HeaderCta`, from the `@headerAction` slot, on every public page); it
+   * marks its link `data-header-cta`.
    */
   action?: React.ReactNode;
 }
@@ -32,7 +32,7 @@ interface HomeHeaderProps {
 /**
  * The one header on every public page (studio issues #79 and #215): sticky,
  * on the solid page background, `--header-h` tall (globals.css), which is
- * also the in-page anchors' `scroll-margin-top`. A server component: only
+ * also the page's `scroll-padding-top`. A server component: only
  * its buttons and the menu's close-on-click are client code.
  */
 export async function HomeHeader({ title, auth, action }: HomeHeaderProps) {
@@ -45,6 +45,17 @@ export async function HomeHeader({ title, auth, action }: HomeHeaderProps) {
     '/help': t('footer.links.help'),
   };
 
+  const themeToggle = (
+    <ThemeToggle
+      labels={{
+        toggle: t('theme.toggle'),
+        light: t('theme.light'),
+        dark: t('theme.dark'),
+        system: t('theme.system'),
+      }}
+    />
+  );
+
   return (
     <header className="group/header bg-background sticky top-0 z-50 flex h-(--header-h) items-center justify-between gap-4 border-b px-4 md:px-6">
       <div className="flex items-center gap-8">
@@ -55,7 +66,10 @@ export async function HomeHeader({ title, auth, action }: HomeHeaderProps) {
         >
           <BrandLogo />
         </Link>
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav
+          aria-label={t('nav.main')}
+          className="hidden items-center gap-1 lg:flex"
+        >
           {NAV_HREFS.map((href) => (
             <Link
               key={href}
@@ -69,26 +83,20 @@ export async function HomeHeader({ title, auth, action }: HomeHeaderProps) {
       </div>
       <div className="flex items-center gap-1 sm:gap-2">
         <LanguageSwitcher label={t('language.select')} />
-        {/* On a phone the home header needs the room for its action; the
-            footer has the same toggle. */}
-        <div className="flex max-sm:group-has-[[data-header-cta]]/header:hidden">
-          <ThemeToggle
-            labels={{
-              toggle: t('theme.toggle'),
-              light: t('theme.light'),
-              dark: t('theme.dark'),
-              system: t('theme.system'),
-            }}
-          />
-        </div>
-        {/* Tighter on a phone, so the home page's action fits at 360 px. */}
+        {/* On a phone the toggle lives in the menu on every page, so the
+            header is the same from page to page (studio issue #731). */}
+        <div className="flex max-sm:hidden">{themeToggle}</div>
+        {/* Tighter on a phone, so the header's action fits at 360 px. */}
         <div className="flex max-sm:[&>[data-slot=button]]:px-2.5">{auth}</div>
         {action}
         <SiteMenu
           label={t('nav.menu')}
           icon={<Menu className="size-5" aria-hidden />}
         >
-          <nav className="mx-auto flex max-w-[1200px] flex-col px-4 py-2 md:px-6">
+          <nav
+            aria-label={t('nav.mainMenu')}
+            className="mx-auto flex max-w-[1200px] flex-col px-4 py-2 md:px-6"
+          >
             {NAV_HREFS.map((href) => (
               <Link
                 key={href}
@@ -98,6 +106,12 @@ export async function HomeHeader({ title, auth, action }: HomeHeaderProps) {
                 {NAV_LINK_KEYS[href]}
               </Link>
             ))}
+            <div className="flex h-11 items-center justify-between sm:hidden">
+              <span className="text-muted-foreground text-base font-medium">
+                {t('theme.toggle')}
+              </span>
+              {themeToggle}
+            </div>
           </nav>
         </SiteMenu>
       </div>

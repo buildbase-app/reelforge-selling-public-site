@@ -14,6 +14,72 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A missing blog post's page has its own title and is kept out of search.
 - The tests and the blog migration script use the RenderWeld name.
 
+### Fixed: dark mode and accessibility from the content review
+
+- Toasts follow the light or dark theme, and the error page that replaces
+  the whole site follows the system's dark mode.
+- Screen readers read headings without the anchor's "#", never reach the
+  contact form's spam trap, hear the form's errors and its thanks (focus
+  moves to the thanks), and hear which field each error belongs to.
+- Input borders reach 3:1 contrast in both themes; the orange buttons keep
+  4.5:1 on hover.
+- Focused controls and in-page links land clear of the sticky header.
+- The theme menu shows which theme is on. The header's navigation, the
+  phone menu and "On this page" are named, and opening the phone menu moves
+  focus to its first link.
+- The "Measured" table stays a table on phones, the "Not this" list stays
+  a list in Safari, and gallery clips that start on their own on a touch
+  screen have a pause button.
+- Success, warning and info colours are kept for icons, never text.
+
+### Fixed: layout and loading from the phone and desktop review
+
+- Long words, links and code in the hero chip, Markdown pages, the Remotion
+  notice and the announcement bar wrap instead of pushing the page sideways.
+- FAQ rows keep their rounded corners and lose the browser's own marker.
+- The contact form's text area and checkbox share the input styles and line
+  up with the label.
+- Pages use 16 px side margins on a phone and 24 px from tablets up.
+- The header is the same on every page: the buy button shows everywhere,
+  and on a phone the theme toggle moves into the menu. The menu scrolls when
+  it is taller than the screen.
+- The Sign in button works while the session is still loading: a click is
+  kept and sign-in starts once the check finishes.
+- On the home page the "not on sale" heading is an h3 under its section's
+  h2.
+- The hero reel downloads nothing until the page has loaded.
+
+### Fixed: copy and naming from the content review
+
+- Security page: report a vulnerability through GitHub security advisories
+  or security@renderweld.com; no old repository name.
+- Home: the hero's example prompt is the replay's own prompt, and the Docker
+  test is quoted without a second, different reel length.
+- Help: a new description and no repeated "guides are on the way" line.
+- Contact: "If you have an order number, please include it."
+- Gallery: the HTML engine is named `renderweld-html`.
+- Connect your agent: tool summaries are whole sentences with no ticket
+  numbers; `scripts/agents/refresh-mcp-tools.mjs` no longer cuts mid-word.
+- llms.txt, llms-full.txt, the store skill and its MCP server describe the
+  account as orders and profile; the workspace summary prompt is removed.
+- Docs: a new landing lede, a "For AI assistants" label on `docs.md` and
+  `llms-full.txt`, and no hard-coded GitHub link.
+- Footer: the Dashboard link shows only to signed-in visitors.
+
+### Removed: starter copy in the account area
+
+- The trial, subscription, seat, credit, workspace-settings, feature-flag,
+  test-notification and developer instruction messages are gone, and so
+  are the seven unused translation files (hi, es, fr, de, ja, zh, ar), so
+  no page ships them in its HTML any more.
+- The dashboard sidebar no longer offers workspace settings, user
+  management or billing, and shows the workspace switcher only to someone
+  in more than one workspace.
+- A wrong address shows "Page not found | RenderWeld", is kept out of
+  search, links to Docs, Pricing and Help, and no longer claims the home
+  page as its canonical. A wrong /dashboard address gets its own not-found
+  page inside the dashboard.
+
 ### Security: orders, receipts and keys open only after sign-in, under /dashboard
 
 - One order's page, its receipt and its licence key are now

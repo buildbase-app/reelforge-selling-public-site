@@ -59,11 +59,11 @@ export async function MarketingShell({
         <main
           id="main-content"
           tabIndex={-1}
-          className="flex flex-1 scroll-mt-(--header-h) flex-col outline-none"
+          className="flex flex-1 flex-col outline-none"
         >
           {children}
         </main>
-        <SiteFooter title={t('title')} />
+        <SiteFooter title={t('title')} signedIn={hasSession} />
       </div>
       {auth === undefined && (
         <>

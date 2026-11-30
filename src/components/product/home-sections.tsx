@@ -168,7 +168,7 @@ export function Hero({
     <section
       id="overview"
       aria-labelledby="hero-title"
-      className="dark rf-stage rf-hero w-full scroll-mt-(--header-h) overflow-hidden"
+      className="dark rf-stage rf-hero w-full overflow-hidden"
       data-parallax=""
     >
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-4 pt-16 pb-24 md:px-6 md:pt-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:pb-32">
@@ -185,10 +185,9 @@ export function Hero({
               never waits for the mono face. */}
           <p className="rf-fade-up-2 mt-4 text-[15px] leading-loose">
             <span className="rf-muted">Like this: </span>
-            <code className="rf-chip">
-              make a <span className="whitespace-nowrap">9-second</span> reel
-              that mixes all four engines
-            </code>
+            {/* The replay's own prompt, so the chip and the session it shows
+                quote the same length (studio issue #632). */}
+            <code className="rf-chip">{DEMO.prompt}</code>
           </p>
           <div className="rf-fade-up-2 mt-8 [&>div]:items-start [&>div]:justify-start">
             {ctas}
@@ -315,7 +314,9 @@ export function ReelMarquee() {
               rendered it.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
-              <ul aria-label="Not this" className="contents">
+              {/* display: contents drops the list in Safari, so the role
+                  is spelled out (studio issue #753). */}
+              <ul role="list" aria-label="Not this" className="contents">
                 {['Prompt packs', 'Per-video credits', 'A hosted editor'].map(
                   (item) => (
                     <li key={item} className="rf-not">
@@ -454,11 +455,7 @@ const FORMAT_FACTS: { term: string; detail: string }[] = [
  */
 export function Formats() {
   return (
-    <section
-      id="formats"
-      aria-labelledby="formats-title"
-      className="w-full scroll-mt-(--header-h)"
-    >
+    <section id="formats" aria-labelledby="formats-title" className="w-full">
       <div className="mx-auto max-w-[1200px] px-4 py-24 md:px-6 md:py-36">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-16">
           <div>
@@ -514,7 +511,7 @@ export function AgentTranscript({
     <section
       id="agent"
       aria-labelledby="agent-title"
-      className="dark rf-stage w-full scroll-mt-(--header-h)"
+      className="dark rf-stage w-full"
     >
       <div className="mx-auto max-w-[1200px] px-4 py-24 md:px-6 md:py-36">
         <div className="max-w-[760px]">
@@ -621,11 +618,7 @@ export function HowItWorks({ state = 'none' }: { state?: SaleState }) {
     i === 1 ? { ...step, body: LICENCE_STEP[state] } : step
   );
   return (
-    <section
-      id="how"
-      aria-labelledby="how-title"
-      className="rf-how w-full scroll-mt-(--header-h)"
-    >
+    <section id="how" aria-labelledby="how-title" className="rf-how w-full">
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-4 py-24 md:px-6 md:py-32 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-16">
         <div className="lg:sticky lg:top-[calc(var(--header-h)+3rem)] lg:self-start">
           <h2 id="how-title" className="rf-headline">
@@ -665,7 +658,7 @@ export function HowItWorks({ state = 'none' }: { state?: SaleState }) {
             <li
               key={step.title}
               id={`how-step-${i + 1}`}
-              className="scroll-mt-[calc(var(--header-h)+1rem)]"
+              className="scroll-mt-2"
             >
               <h3 className="text-2xl font-medium tracking-tight md:text-3xl">
                 <span className="sr-only">Step {i + 1}: </span>
@@ -705,7 +698,7 @@ export function ConnectAgent({ tabs }: { tabs: React.ReactNode }) {
     <section
       id="connect"
       aria-labelledby="connect-title"
-      className="dark rf-stage w-full scroll-mt-(--header-h)"
+      className="dark rf-stage w-full"
     >
       <div className="mx-auto max-w-[980px] px-4 py-24 md:px-6 md:py-32">
         <div className="text-center">
@@ -763,11 +756,7 @@ const ENGINES = [
 
 export function Engines() {
   return (
-    <section
-      id="engines"
-      aria-labelledby="engines-title"
-      className="w-full scroll-mt-(--header-h)"
-    >
+    <section id="engines" aria-labelledby="engines-title" className="w-full">
       <div className="mx-auto max-w-[1200px] px-4 py-24 md:px-6 md:py-36">
         <div className="max-w-[760px]">
           <h2 id="engines-title" className="rf-headline">
@@ -816,7 +805,7 @@ export function ReelGallery() {
     <section
       id="reels"
       aria-labelledby="reels-title"
-      className="bg-muted/40 w-full scroll-mt-(--header-h)"
+      className="bg-muted/40 w-full"
     >
       <div className="mx-auto max-w-[1200px] px-4 py-24 md:px-6 md:py-36">
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
@@ -917,11 +906,7 @@ const MEASURED: { area: string; result: string; detail: string }[] = [
 
 export function NumbersBand() {
   return (
-    <section
-      id="measured"
-      aria-labelledby="measured-title"
-      className="w-full scroll-mt-(--header-h)"
-    >
+    <section id="measured" aria-labelledby="measured-title" className="w-full">
       <div className="mx-auto max-w-[1200px] px-4 py-24 md:px-6 md:py-32">
         <div className="max-w-[760px]">
           <h2 id="measured-title" className="rf-headline">
@@ -933,23 +918,37 @@ export function NumbersBand() {
             <Fn n={8} />.
           </p>
         </div>
-        <table className="rf-measured mt-12 w-full">
+        {/* On phones the rows stack (display: block), which drops table
+            semantics, so the roles are spelled out (studio issue #753). */}
+        <table role="table" className="rf-measured mt-12 w-full">
           <caption className="sr-only">
             Measured load-test results and their conditions
           </caption>
-          <thead className="sr-only">
-            <tr>
-              <th scope="col">Area</th>
-              <th scope="col">Result</th>
-              <th scope="col">Conditions</th>
+          <thead role="rowgroup" className="sr-only">
+            <tr role="row">
+              <th role="columnheader" scope="col">
+                Area
+              </th>
+              <th role="columnheader" scope="col">
+                Result
+              </th>
+              <th role="columnheader" scope="col">
+                Conditions
+              </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {MEASURED.map((row) => (
-              <tr key={row.area}>
-                <th scope="row">{row.area}</th>
-                <td className="rf-measured-result">{row.result}</td>
-                <td className="text-muted-foreground">{row.detail}</td>
+              <tr key={row.area} role="row">
+                <th role="rowheader" scope="row">
+                  {row.area}
+                </th>
+                <td role="cell" className="rf-measured-result">
+                  {row.result}
+                </td>
+                <td role="cell" className="text-muted-foreground">
+                  {row.detail}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -982,7 +981,7 @@ export function Privacy() {
     <section
       id="private"
       aria-labelledby="private-title"
-      className="bg-muted/40 w-full scroll-mt-(--header-h)"
+      className="bg-muted/40 w-full"
     >
       <div className="mx-auto max-w-[1200px] px-4 py-24 md:px-6 md:py-36">
         <div className="max-w-[760px]">
@@ -1098,11 +1097,7 @@ const OPERATIONS: { title: string; detail: string; fn?: number }[] = [
 
 export function EnterpriseStrip() {
   return (
-    <section
-      id="operations"
-      aria-labelledby="ops-title"
-      className="w-full scroll-mt-(--header-h)"
-    >
+    <section id="operations" aria-labelledby="ops-title" className="w-full">
       <div className="mx-auto max-w-[1200px] px-4 py-24 md:px-6 md:py-32">
         <h2 id="ops-title" className="rf-headline max-w-[760px]">
           Ready for the server room
@@ -1210,9 +1205,9 @@ export function Footnotes() {
       ).
     </>,
     <>
-      In RenderWeld&apos;s Docker test (2026-11-21), headless Claude Code made
-      an 18-second, four-engine reel over MCP only, with no other docs. Codex:
-      its config is checked, but no Codex agent run is recorded yet.
+      In RenderWeld&apos;s Docker test (2026-11-21), headless Claude Code made a
+      four-engine reel over MCP only, with no other docs. Codex: its config is
+      checked, but no Codex agent run is recorded yet.
     </>,
     <>
       Docker on Linux, tested on x64 and arm64. macOS and Windows are not tested
@@ -1250,7 +1245,7 @@ export function Footnotes() {
                 key={i}
                 id={`fn-${i + 1}`}
                 value={i + 1}
-                className="scroll-mt-[calc(var(--header-h)+1rem)]"
+                className="scroll-mt-2"
               >
                 {note}
               </li>

@@ -12,7 +12,11 @@ import { buttonClass } from '@/components/ui/button-classes';
  * The button says whether the menu is open (`aria-expanded`, kept in step
  * with the popover's `toggle` event, however it opened or closed) and
  * which element it opens (`aria-controls`; studio #284). Escape closes it
- * and the browser returns focus to the button.
+ * and the browser returns focus to the button. It scrolls on its own when
+ * it is taller than the screen below the header, as on a landscape phone
+ * (studio issue #732). On open, focus moves to its first link; the panel
+ * itself has no name (a plain element can't carry one), its <nav> does
+ * (studio issue #751).
  * `icon` and `children` come from the server.
  */
 export function SiteMenu({
@@ -42,9 +46,15 @@ export function SiteMenu({
         id="site-menu"
         ref={panel}
         popover="auto"
-        aria-label={label}
-        className="bg-background text-foreground top-(--header-h) right-0 bottom-auto left-0 m-0 h-auto w-full max-w-none border-0 border-b p-0 shadow-sm lg:hidden"
-        onToggle={(event) => setOpen(event.newState === 'open')}
+        className="bg-background text-foreground top-(--header-h) right-0 bottom-auto left-0 m-0 h-auto max-h-[calc(100dvh-var(--header-h))] w-full max-w-none overflow-y-auto overscroll-contain border-0 border-b p-0 shadow-sm lg:hidden"
+        onToggle={(event) => {
+          const opened = event.newState === 'open';
+          setOpen(opened);
+          if (opened)
+            panel.current
+              ?.querySelector<HTMLElement>('a[href], button')
+              ?.focus();
+        }}
         onClick={(event) => {
           if ((event.target as Element).closest('a'))
             panel.current?.hidePopover();

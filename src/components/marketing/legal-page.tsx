@@ -29,7 +29,7 @@ export async function LegalPage<T extends LegalPageContent>({
   const { html } = await renderRichText(content.body);
 
   return (
-    <div className="mx-auto w-full max-w-3xl px-6 py-16 md:py-24">
+    <div className="mx-auto w-full max-w-3xl px-4 py-16 md:px-6 md:py-24">
       <BreadcrumbJsonLd items={[{ name: content.heroTitle, url: path }]} />
       {content.pendingReview && (
         <DraftNotice date={content.lastUpdated} label={t('pages.draft')} />

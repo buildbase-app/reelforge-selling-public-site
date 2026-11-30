@@ -58,7 +58,7 @@ export default async function HelpPage({ params }: HelpPageProps) {
   ]);
 
   return (
-    <div className="flex-1 px-6 py-12">
+    <div className="flex-1 px-4 py-12 md:px-6">
       <FAQJsonLd
         items={[...storeFaq.items, ...agentsFaq.items].map((item) => ({
           question: item.question,
@@ -71,7 +71,6 @@ export default async function HelpPage({ params }: HelpPageProps) {
           {t('description')}
         </p>
         <HelpCenter
-          configured={configured}
           storeFaq={storeFaq}
           agentsFaq={agentsFaq}
           policy={policy}

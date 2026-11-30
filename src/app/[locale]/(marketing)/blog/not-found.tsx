@@ -16,7 +16,7 @@ export default async function BlogNotFound() {
   const t = await getTranslations('errors');
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col items-center px-6 py-32 text-center">
+    <div className="mx-auto flex max-w-3xl flex-col items-center px-4 py-32 text-center md:px-6">
       <p className="text-muted-foreground font-mono text-sm tabular-nums">
         404
       </p>

@@ -77,7 +77,11 @@ export function ReelVideo({
   className,
 }: {
   sources: ReelSource[];
-  /** The hero reel: poster preloaded and fetched first, video metadata preloaded. */
+  /**
+   * The hero reel: poster preloaded and fetched first. The video itself
+   * waits for the page's load event (studio issue #736), so a phone's first
+   * view spends its bandwidth on the page, not on the reel.
+   */
   priority?: boolean;
   /** The poster's displayed width, for the sources' `srcset`. */
   sizes?: string;
@@ -90,6 +94,8 @@ export function ReelVideo({
   // null: follow visibility; true/false: the visitor chose.
   const [choice, setChoice] = useState<boolean | null>(null);
   const visible = useRef(false);
+  // No reel starts before the page has loaded (studio issue #736).
+  const pageLoaded = useRef(false);
   const current = sources[index % sources.length];
 
   // React puts a high-priority image preload at the top of <head> when this
@@ -116,12 +122,25 @@ export function ReelVideo({
     const want =
       choice ??
       !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (want && visible.current && !document.hidden) {
+    if (want && pageLoaded.current && visible.current && !document.hidden) {
       v.play().catch(() => setPlaying(false));
     } else {
       v.pause();
     }
   }, [choice]);
+
+  useEffect(() => {
+    const onLoad = () => {
+      pageLoaded.current = true;
+      sync();
+    };
+    if (document.readyState === 'complete') {
+      onLoad();
+      return;
+    }
+    window.addEventListener('load', onLoad, { once: true });
+    return () => window.removeEventListener('load', onLoad);
+  }, [sync]);
 
   // Pages with reels are the pages that move: start the scroll-motion
   // fallback where CSS scroll-driven animations are missing.
@@ -175,7 +194,7 @@ export function ReelVideo({
         muted
         playsInline
         loop={sources.length === 1}
-        preload={priority ? 'metadata' : 'none'}
+        preload="none"
         aria-label={current.label}
         width={720}
         height={1280}

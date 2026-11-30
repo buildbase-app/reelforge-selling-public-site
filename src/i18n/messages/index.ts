@@ -3,10 +3,9 @@ import type { Locale } from '../config';
 
 import en from './en';
 
-// Only served locales are loaded (see `locales` in ../config.ts). The other
-// message files (hi, es, fr, de, ja, zh, ar) stay in this folder, unused:
-// they hold the starter's demo copy and must be translated before a code is
-// added back. Then import it here and add it to the map.
+// Only served locales are loaded (see `locales` in ../config.ts). English is
+// the only one today: to add a language, translate en.ts into <code>.ts,
+// import it here and add it to the map.
 export const messages: Record<Locale, Messages> = {
   en,
 };

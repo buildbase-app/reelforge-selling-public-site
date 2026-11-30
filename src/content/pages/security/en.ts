@@ -13,12 +13,12 @@ const page: LegalPageContent = {
   seoTitle: 'Security',
   seoDescription:
     'How RenderWeld and its store handle security: self-hosted rendering, a minimal licence check, protected accounts and payments, and private vulnerability reporting.',
-  lastUpdated: '2026-11-27',
+  lastUpdated: '2026-11-29',
   body: `## Your work stays on your machine
 
 RenderWeld is self-hosted. Rendering happens on your own computer or server, and your videos, prompts, projects and the API keys of any AI provider you connect never reach us.
 
-The one thing an install sends us is its licence-key check: your licence key and a random instance id, so a key runs on no more instances than it allows. You choose where to install RenderWeld and who can reach it, so keep it behind your own firewall or sign-in. The studio's [hardening guide](${repo.url}/blob/main/docs/security/HARDENING.md) lists the safe defaults and the settings to review before you expose an install to a network.
+The one thing an install sends us is its licence-key check: your licence key and a random instance id, so a key runs on no more instances than it allows. You choose where to install RenderWeld and who can reach it, so keep it behind your own firewall or sign-in. RenderWeld's [hardening guide](${repo.url}/blob/main/docs/security/HARDENING.md) lists the safe defaults and the settings to review before you expose an install to a network.
 
 ## Your account and payments on this store
 
@@ -32,8 +32,7 @@ The one thing an install sends us is its licence-key check: your licence key and
 
 Please report security problems privately, never in a public issue or discussion.
 
-- **This website and store:** report it through [GitHub's private vulnerability reporting](https://github.com/buildbase-app/reelforge-selling-public-site/security/advisories/new).
-- **The RenderWeld software:** follow the studio's [security policy](${repo.url}/blob/main/SECURITY.md).
+Report it privately through [GitHub security advisories](${repo.url}/security/advisories/new) or email [security@renderweld.com](mailto:security@renderweld.com). RenderWeld's own security policy is in [SECURITY.md](${repo.url}/blob/main/SECURITY.md).
 
 Include what is affected, its impact, and how to reproduce it. We aim to acknowledge a report within three working days, agree a fix and disclosure timeline with you, and credit you if you wish. The same route is in this site's [security.txt](/security.txt).
 `,

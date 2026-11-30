@@ -187,3 +187,64 @@ describe('ContactForm', () => {
     fetchMock.mockRestore();
   });
 });
+
+describe('the bot trap (studio issue #746)', () => {
+  it('is inert, unlabelled and out of the accessibility tree', () => {
+    const { container } = render(
+      <ContactForm form={toPublicForm(ENDPOINT, undefined, FIELDS)!} />
+    );
+    const trap = container.querySelector('input[name="_hp"]')!;
+    const box = trap.parentElement!;
+    expect(box).toHaveAttribute('inert');
+    expect(box).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector(`label[for="${trap.id}"]`)).toBeNull();
+    expect(container.textContent).not.toContain('Leave this field empty');
+  });
+});
+
+describe('results are announced and tied to fields (studio issue #747)', () => {
+  it('matches each error to the field whose title starts it', async () => {
+    const { fieldErrors } = await import('@/components/contact/contact-form');
+    const map = fieldErrors(FIELDS, [
+      'Email must be a valid email',
+      'Order number must be a number',
+      'Something else went wrong',
+    ]);
+    expect(map.get('email')).toBe(0);
+    expect(map.get('order')).toBe(1);
+    expect(map.has('name')).toBe(false);
+  });
+
+  it('marks the field invalid, describes it with its error, keeps one live region', async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue(
+        new Response(
+          JSON.stringify({ errors: ['Email must be a valid email'] }),
+          { status: 400 }
+        )
+      );
+    render(<ContactForm form={toPublicForm(ENDPOINT, undefined, FIELDS)!} />);
+    expect(screen.getAllByRole('alert')).toHaveLength(1);
+    fireEvent.submit(
+      screen.getByRole('button', { name: 'Send message' }).closest('form')!
+    );
+    const email = screen.getByLabelText('Email');
+    await waitFor(() => expect(email).toHaveAttribute('aria-invalid', 'true'));
+    expect(email).toHaveAccessibleDescription('Email must be a valid email');
+    expect(screen.getByLabelText('Name')).not.toHaveAttribute('aria-invalid');
+    fetchMock.mockRestore();
+  });
+
+  it('moves focus to the thanks once sent', async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, 'fetch')
+      .mockResolvedValue(new Response('{}', { status: 200 }));
+    render(<ContactForm form={toPublicForm(ENDPOINT, undefined, FIELDS)!} />);
+    fireEvent.submit(
+      screen.getByRole('button', { name: 'Send message' }).closest('form')!
+    );
+    await waitFor(() => expect(screen.getByRole('status')).toHaveFocus());
+    fetchMock.mockRestore();
+  });
+});
