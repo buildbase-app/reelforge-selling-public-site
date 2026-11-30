@@ -31,12 +31,20 @@ export function Toasts() {
       data-toasts=""
       className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-center gap-2 p-4 sm:items-end"
     >
-      <div role="status" aria-live="polite" className="flex w-full flex-col items-center gap-2 sm:items-end">
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex w-full flex-col items-center gap-2 sm:items-end"
+      >
         {others.map((t) => (
           <ToastCard key={t.id} toast={t} />
         ))}
       </div>
-      <div role="alert" aria-live="assertive" className="flex w-full flex-col items-center gap-2 sm:items-end">
+      <div
+        role="alert"
+        aria-live="assertive"
+        className="flex w-full flex-col items-center gap-2 sm:items-end"
+      >
         {errors.map((t) => (
           <ToastCard key={t.id} toast={t} />
         ))}
@@ -46,19 +54,20 @@ export function Toasts() {
 }
 
 function ToastIcon({ tone }: { tone: Toast['tone'] }) {
-  if (tone === 'loading') return <Spinner className="text-muted-foreground size-4" />;
-  if (tone === 'error')
-    return <AlertCircle className="text-destructive size-4 shrink-0" />;
-  if (tone === 'success')
-    return <Check className="text-success size-4 shrink-0" />;
-  return null;
+  return tone === 'loading' ? (
+    <Spinner className="text-muted-foreground size-4" />
+  ) : tone === 'error' ? (
+    <AlertCircle className="text-destructive size-4 shrink-0" />
+  ) : tone === 'success' ? (
+    <Check className="text-success size-4 shrink-0" />
+  ) : null;
 }
 
 function ToastCard({ toast }: { toast: Toast }) {
   return (
     <div
       data-toast={toast.tone}
-      className="bg-popover text-popover-foreground animate-in fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-md border px-4 py-3 text-sm shadow-md"
+      className="bg-popover text-popover-foreground animate-in fade-in-0 slide-in-from-bottom-2 pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-md border px-4 py-3 text-sm shadow-md motion-reduce:animate-none"
     >
       <span className="mt-0.5">
         <ToastIcon tone={toast.tone} />

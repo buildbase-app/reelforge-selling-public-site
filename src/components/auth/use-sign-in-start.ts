@@ -44,9 +44,13 @@ export function useSignInStart(signIn: () => unknown) {
       () => fail('timeout'),
       SIGN_IN_TIMEOUT_MS
     );
-    Promise.resolve()
-      .then(() => signIn())
-      .catch((error: unknown) => fail('error', error));
+    // Called at once, inside the click, so the browser still counts it as
+    // the visitor's own action.
+    try {
+      Promise.resolve(signIn()).catch((error: unknown) => fail('error', error));
+    } catch (error) {
+      fail('error', error);
+    }
   };
 
   return { pending, failed, start };

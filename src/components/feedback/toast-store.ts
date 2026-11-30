@@ -49,7 +49,11 @@ function emit(next: readonly Toast[]) {
 function schedule(id: number, ms: number) {
   clearTimeout(timers.get(id));
   timers.delete(id);
-  if (ms > 0) timers.set(id, setTimeout(() => dismissToast(id), ms));
+  if (ms > 0)
+    timers.set(
+      id,
+      setTimeout(() => dismissToast(id), ms)
+    );
 }
 
 function show(tone: ToastTone, message: string, options: ToastOptions = {}) {

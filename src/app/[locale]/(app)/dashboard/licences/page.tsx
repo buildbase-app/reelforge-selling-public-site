@@ -157,9 +157,7 @@ function LicenceSection({
           <summary className="text-muted-foreground cursor-pointer px-4 py-3 text-sm">
             Revoked and expired ({group.past.length})
           </summary>
-          <div className="space-y-3 border-t p-4">
-            {group.past.map(render)}
-          </div>
+          <div className="space-y-3 border-t p-4">{group.past.map(render)}</div>
         </details>
       )}
     </section>

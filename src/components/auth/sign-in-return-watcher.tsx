@@ -1,5 +1,6 @@
 'use client';
 
+import '@/lib/zod-jitless';
 import { useEffect, useSyncExternalStore } from 'react';
 import { useSaaSAuth } from '@buildbase/sdk/react';
 import { isAuthCallback } from '@/lib/auth-callback';

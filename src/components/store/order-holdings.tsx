@@ -91,8 +91,8 @@ export function GettingStarted() {
       <p className="font-medium">Getting started</p>
       <p className="text-muted-foreground mt-1 text-sm">
         Start the RenderWeld Docker image with{' '}
-        <code className="font-mono text-xs">RENDERWELD_LICENCE_KEY</code> set
-        to your key, make an API key, and connect your AI assistant.{' '}
+        <code className="font-mono text-xs">RENDERWELD_LICENCE_KEY</code> set to
+        your key, make an API key, and connect your AI assistant.{' '}
         <Link href="/dashboard/setup" className="text-foreground underline">
           Set up RenderWeld
         </Link>{' '}

@@ -62,8 +62,6 @@ export function useOrderBilling(orderId: string) {
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let live = true;
-    setLoading(true);
-    setLoadFailed(false);
     fetchOrderBilling(orderId)
       .then((d) => live && setDetails(d))
       .catch(() => {
@@ -76,7 +74,11 @@ export function useOrderBilling(orderId: string) {
       live = false;
     };
   }, [orderId, attempt]);
-  const retry = useCallback(() => setAttempt((n) => n + 1), []);
+  const retry = useCallback(() => {
+    setLoading(true);
+    setLoadFailed(false);
+    setAttempt((n) => n + 1);
+  }, []);
   const save = useCallback(
     async (next: BillingDetails) => {
       const saved = await saveOrderBilling(orderId, next);

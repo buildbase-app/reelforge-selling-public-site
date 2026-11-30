@@ -7,13 +7,20 @@ import { toast } from './toast-store';
  * all, otherwise looks the same as a button that did nothing. `what` names
  * the file ("Invoice", "Licence certificate").
  */
-export function savePdf(make: () => Uint8Array, filename: string, what: string) {
+export function savePdf(
+  make: () => Uint8Array,
+  filename: string,
+  what: string
+) {
   try {
     downloadPdf(make(), filename);
     toast.success(`${what} downloaded`);
   } catch {
     toast.error(`${what} didn't download. Try again, or print the page.`, {
-      action: { label: 'Try again', onClick: () => savePdf(make, filename, what) },
+      action: {
+        label: 'Try again',
+        onClick: () => savePdf(make, filename, what),
+      },
     });
   }
 }

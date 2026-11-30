@@ -88,6 +88,10 @@ describe('toasts', () => {
     });
     act(() => screen.getByRole('button', { name: 'Try again' }).click());
     expect(retry).toHaveBeenCalled();
+    expect(getToasts()).toEqual([]);
+    act(() => {
+      toast.error("Couldn't copy");
+    });
     act(() => screen.getByRole('button', { name: 'Close' }).click());
     expect(getToasts()).toEqual([]);
   });

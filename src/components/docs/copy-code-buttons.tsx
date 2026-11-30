@@ -33,7 +33,9 @@ export function CopyCodeButtons({ containerId }: { containerId: string }) {
           window.getSelection()?.addRange(range);
         }
         button.textContent = 'Selected';
-        toast.info("Couldn't copy, so the code is selected: press Ctrl+C or ⌘C.");
+        toast.info(
+          "Couldn't copy, so the code is selected: press Ctrl+C or ⌘C."
+        );
       }
       window.setTimeout(() => {
         button.textContent = 'Copy';
