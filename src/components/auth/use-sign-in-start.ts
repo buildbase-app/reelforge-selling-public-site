@@ -6,6 +6,7 @@ import {
   SIGN_IN_TIMEOUT_MS,
   type SignInFailure,
 } from './auth-island';
+import { clearSignInStall } from './sign-in-stall';
 
 /**
  * A button that sends the visitor to sign in (issue #133): busy from the
@@ -40,6 +41,7 @@ export function useSignInStart(signIn: () => unknown) {
     };
     setFailed(false);
     setPending(true);
+    clearSignInStall();
     timer.current = window.setTimeout(
       () => fail('timeout'),
       SIGN_IN_TIMEOUT_MS

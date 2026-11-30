@@ -12,6 +12,7 @@ import {
   SIGN_IN_TIMEOUT_MS,
   type SignInFailure,
 } from './auth-island';
+import { clearSignInStall } from './sign-in-stall';
 import { useHasSession } from './session-hint';
 
 /**
@@ -55,6 +56,7 @@ export function ProviderAuthButton() {
     };
     setFailed(false);
     setPending(true);
+    clearSignInStall();
     timer.current = window.setTimeout(
       () => fail('timeout'),
       SIGN_IN_TIMEOUT_MS

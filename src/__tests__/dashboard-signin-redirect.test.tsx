@@ -31,6 +31,10 @@ vi.mock('@/components/agents/web-mcp-tools', () => ({
 
 import { setSigningOut } from '@/components/auth/sign-in-return';
 import {
+  clearSignInUnfinished,
+  markSignInUnfinished,
+} from '@/components/auth/token-exchange';
+import {
   DashboardLayoutClient,
   signInPath,
 } from '@/components/dashboard-layout-client';
@@ -86,6 +90,28 @@ describe('dashboard, signed out', () => {
       expect(replace).not.toHaveBeenCalled();
     } finally {
       setSigningOut(false);
+    }
+  });
+
+  it('stays while a sign-in code is still in the address', () => {
+    window.history.pushState({}, '', '/dashboard?code=abc&state=xyz');
+    show();
+    expect(replace).not.toHaveBeenCalled();
+    window.history.pushState({}, '', '/dashboard');
+  });
+
+  it('after a failed sign-in, says so and offers to sign in again', () => {
+    window.history.pushState({}, '', '/dashboard');
+    markSignInUnfinished();
+    try {
+      const { getByRole } = show();
+      expect(replace).not.toHaveBeenCalled();
+      expect(getByRole('link', { name: 'Sign in again' })).toHaveAttribute(
+        'href',
+        '/signin?next=%2Fdashboard'
+      );
+    } finally {
+      clearSignInUnfinished();
     }
   });
 
