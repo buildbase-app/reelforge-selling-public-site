@@ -74,8 +74,8 @@ export const PAGES: PageEntry[] = [
  * rather than leave it implied.
  */
 export const PRODUCT_FACTS = [
-  '- RenderWeld is a source-available video renderer that the buyer self-hosts on their own machine or cloud server. The code is public to read; the licence limits how it may be used.',
-  `- Source: ${siteConfig.repo.url} (licensing: ${siteConfig.repo.licensing}).`,
+  '- RenderWeld is a source-available video renderer that the buyer self-hosts on their own machine or cloud server; the licence limits how it may be used.',
+  `- Install: the Docker image ${siteConfig.image.name} (${siteConfig.image.tag} is the current major version); it hands out its own install files with \`renderweld init\`. The licence texts ship inside the image.`,
   '- Personal use is free under the PolyForm Noncommercial License 1.0.0, with a free Personal licence key claimed with a RenderWeld account on this site. Any commercial use needs a paid RenderWeld Commercial License (one-time; tiers and prices read from the store).',
   '- Every released Docker image activates with a RenderWeld licence key. No resale, redistribution, rebranding or competing hosted service under either licence; forks must be renamed.',
   "- The buyer's own AI agent drives it over a REST API and an MCP server running on the buyer's machine (any MCP client; tested with Claude Code). The agent plans every scene and its timing.",
@@ -93,15 +93,13 @@ export const PRODUCT_FACTS = [
 
 const base = () => siteConfig.url.replace(/\/$/, '');
 
-/** Where the source and the licence texts are, for llms.txt and llms-full.txt. */
+/** Where the licence texts are, for llms.txt and llms-full.txt. */
 function licensingLinks(b: string): string {
   return [
-    `- [Source on GitHub](${siteConfig.repo.url}): source-available, default branch \`main\`.`,
-    `- [LICENSING.md](${siteConfig.repo.licensing}): which licence you need.`,
-    `- [Personal licence: PolyForm Noncommercial 1.0.0](${siteConfig.repo.license}) (canonical text: ${siteConfig.polyformNoncommercial}).`,
-    `- [RenderWeld Commercial License (draft)](${siteConfig.repo.commercialLicense}).`,
-    `- [Trademark policy](${siteConfig.repo.trademark}): forks must be renamed.`,
-    `- [Licences summary](${b}/licence) and [pricing](${b}/pricing) on this site.`,
+    `- [Licences summary](${b}/licence): which licence you need, the Personal and Commercial licences and the trademark policy.`,
+    `- [Personal licence: PolyForm Noncommercial 1.0.0](${siteConfig.polyformNoncommercial}) (canonical text).`,
+    `- The full licence texts (LICENSE.md, COMMERCIAL-LICENSE.md, TRADEMARK.md, NOTICE) ship inside the Docker image, in /app.`,
+    `- [Pricing](${b}/pricing) on this site.`,
   ].join('\n');
 }
 
@@ -117,7 +115,7 @@ export function buildLlmsTxt(): string {
 
 > ${siteConfig.description}
 
-This is the ${siteConfig.name} store: where people learn about RenderWeld, claim a free Personal licence key or buy a Commercial licence, and manage their keys. The source itself is on GitHub.
+This is the ${siteConfig.name} store: where people learn about RenderWeld, claim a free Personal licence key or buy a Commercial licence, and manage their keys.
 
 ## The product
 

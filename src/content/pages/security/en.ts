@@ -1,7 +1,4 @@
-import { siteConfig } from '@/config/site';
 import type { LegalPageContent } from '../page-loader';
-
-const { repo } = siteConfig;
 
 /** The security page, English. The body is Markdown, rendered on the server. */
 const page: LegalPageContent = {
@@ -18,7 +15,7 @@ const page: LegalPageContent = {
 
 RenderWeld is self-hosted. Rendering happens on your own computer or server, and your videos, prompts, projects and the API keys of any AI provider you connect never reach us.
 
-The one thing an install sends us is its licence-key check: your licence key and a random deployment id, so a key runs on no more deployments than it allows. You choose where to install RenderWeld and who can reach it, so keep it behind your own firewall or sign-in. RenderWeld's [hardening guide](${repo.url}/blob/main/docs/security/HARDENING.md) lists the safe defaults and the settings to review before you expose an install to a network.
+The one thing an install sends us is its licence-key check: your licence key and a random deployment id, so a key runs on no more deployments than it allows. You choose where to install RenderWeld and who can reach it, so keep it behind your own firewall or sign-in. RenderWeld's [Docker guide](/docs/install/docker) lists the safe defaults and how to put an install behind HTTPS.
 
 ## Your account and payments on this store
 
@@ -32,7 +29,7 @@ The one thing an install sends us is its licence-key check: your licence key and
 
 Please report security problems privately, never in a public issue or discussion.
 
-Report it privately through [GitHub security advisories](${repo.url}/security/advisories/new) or email [security@renderweld.com](mailto:security@renderweld.com). RenderWeld's own security policy is in [SECURITY.md](${repo.url}/blob/main/SECURITY.md).
+Report it privately by email to [security@renderweld.com](mailto:security@renderweld.com).
 
 Include what is affected, its impact, and how to reproduce it. We aim to acknowledge a report within three working days, agree a fix and disclosure timeline with you, and credit you if you wish. The same route is in this site's [security.txt](/security.txt).
 `,

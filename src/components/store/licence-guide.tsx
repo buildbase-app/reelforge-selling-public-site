@@ -1,5 +1,3 @@
-import { ExternalLink } from 'lucide-react';
-import { siteConfig } from '@/config/site';
 import { Link } from '@/i18n/link';
 import { cn } from '@/lib/utils';
 
@@ -81,24 +79,12 @@ export function LicenceGuide({ className }: { className?: string }) {
         .
       </p>
       <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
-        <a
-          href={siteConfig.repo.url}
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          href="/licence"
           className="text-primary inline-flex items-center gap-1 underline-offset-2 hover:underline"
         >
-          Read the source on GitHub
-          <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-        </a>
-        <a
-          href={siteConfig.repo.licensing}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-primary inline-flex items-center gap-1 underline-offset-2 hover:underline"
-        >
-          LICENSING.md
-          <ExternalLink className="h-3.5 w-3.5" aria-hidden />
-        </a>
+          The licences
+        </Link>
         <Link
           href="/licence"
           className="text-primary underline-offset-2 hover:underline"

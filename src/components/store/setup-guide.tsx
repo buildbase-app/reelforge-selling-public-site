@@ -8,9 +8,18 @@ import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/routing';
 import { CopyButton } from '@/components/product/copy-button';
 import { SupportContact } from '@/components/support-contact';
+import { RENDERWELD_IMAGE } from '@/config/image';
 
 /** The install guide's first page, in BuildBase Docs (as on the order page). */
 export const QUICK_START_HREF = '/docs/start/quick-start';
+
+/** Step 2: the install files come from the published image itself. */
+export const INSTALL_COMMANDS = [
+  'mkdir renderweld && cd renderweld',
+  `docker run --rm ${RENDERWELD_IMAGE.name}:${RENDERWELD_IMAGE.tag} renderweld init | tar -x`,
+  'cp .env.example .env',
+  'echo "RENDERWELD_SECRET_KEY=$(openssl rand -base64 32)" >> .env',
+] as const;
 
 /** Shown in the settings line until the person has a key. */
 export const KEY_PLACEHOLDER = 'your-licence-key';
@@ -90,13 +99,17 @@ export function SetupGuide() {
         <li>
           <h2 className="text-base font-medium">2. Get RenderWeld</h2>
           <p className="text-muted-foreground mt-1">
-            Download RenderWeld&apos;s files and make your <code>.env</code>{' '}
-            settings file as the{' '}
+            RenderWeld is one Docker image. In a new folder, take its setup
+            files from the image and make your <code>.env</code> settings file
+            with a secret key (keep a copy of it). The{' '}
             <Link href={QUICK_START_HREF} className="underline">
               Quick start
             </Link>{' '}
-            shows.
+            explains each step.
           </p>
+          {INSTALL_COMMANDS.map((c) => (
+            <Command key={c} text={c} />
+          ))}
         </li>
         <li>
           <h2 className="text-base font-medium">3. Add your licence key</h2>

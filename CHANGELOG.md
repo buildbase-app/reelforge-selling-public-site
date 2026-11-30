@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed: install from the Docker image only
+
+- The home page and the dashboard's setup guide install RenderWeld from the
+  published image (`renderweld/renderweld`): the image hands out its own
+  `docker-compose.yml`, `chrome.json` and `.env.example` with
+  `renderweld init`. No `git clone`, no `--build`.
+- The footer, FAQ, about and security pages, the licence guide, the home
+  page notes, llms.txt and the JSON-LD no longer link to the source
+  repository; doc links go to the docs on this site.
+
 ### Changed: licence and policy wording (draft, for lawyer review)
 
 - A Commercial licence counts deployments (one database and every server
