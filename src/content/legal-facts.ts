@@ -96,3 +96,7 @@ export const ACCOUNT_DELETION =
  */
 export const NONCOMMERCIAL_ORGANIZATIONS =
   'Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.';
+
+/** What commercial use means, in the words the studio texts use. */
+export const COMMERCIAL_USE =
+  'Commercial use is any use by or for a business, or any use meant to earn money, directly or indirectly.';

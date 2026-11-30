@@ -170,3 +170,41 @@ describe('fix periods (studio issue #708)', () => {
     );
   });
 });
+
+describe('what counts as commercial use (studio issue #709)', async () => {
+  const { renderRichText: render } = await import('@/lib/content/rich-text');
+
+  it('drops "when in doubt, it is commercial" everywhere', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { join } = await import('node:path');
+    const guide = readFileSync(
+      join(__dirname, '..', 'components', 'store', 'licence-guide.tsx'),
+      'utf8'
+    );
+    const faqs = readFileSync(
+      join(__dirname, '..', 'lib', 'platform', 'faqs.ts'),
+      'utf8'
+    );
+    for (const text of [summary.body, guide, faqs])
+      expect(text).not.toMatch(/when in doubt/i);
+  });
+
+  it('lists the common cases, each with the licence it needs', () => {
+    for (const row of [
+      '| A personal channel that earns no money and is not meant to | Personal (free) |',
+      '| A charity\'s own fundraising or awareness videos, made by the charity | Personal (free), under "Noncommercial Organizations" |',
+      '| Sample videos for your portfolio as a freelancer or agency | Commercial |',
+      '| A channel that earns money from ads, sponsors, affiliate links or paid memberships | Commercial |',
+    ])
+      expect(summary.body).toContain(row);
+  });
+
+  it('gives the examples an anchor the guide and FAQ link to', async () => {
+    const { html } = await render(summary.body);
+    expect(html).toContain('id="what-counts-as-commercial-use"');
+  });
+
+  it('has no business trial clause while that is undecided (#706)', () => {
+    expect(summary.body).not.toMatch(/\btrial\b/i);
+  });
+});

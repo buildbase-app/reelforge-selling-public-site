@@ -1,4 +1,4 @@
-import { DEPLOYMENT_DEFINITION } from '@/content/legal-facts';
+import { COMMERCIAL_USE, DEPLOYMENT_DEFINITION } from '@/content/legal-facts';
 import { Link } from '@/i18n/link';
 import { cn } from '@/lib/utils';
 
@@ -71,8 +71,14 @@ export function LicenceGuide({ className }: { className?: string }) {
         </table>
       </div>
       <p className="text-muted-foreground mt-4 text-xs">
-        Commercial use is any use by or for a business, or any use meant to earn
-        money, directly or indirectly. When in doubt, it is commercial, or{' '}
+        {COMMERCIAL_USE} Not sure?{' '}
+        <Link
+          href="/licence#what-counts-as-commercial-use"
+          className="underline underline-offset-2"
+        >
+          See the examples
+        </Link>{' '}
+        or{' '}
         <Link href="/contact" className="underline underline-offset-2">
           ask us
         </Link>

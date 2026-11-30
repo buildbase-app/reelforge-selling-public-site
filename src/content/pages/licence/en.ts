@@ -1,6 +1,7 @@
 import { siteConfig } from '@/config/site';
 import {
   ACCOUNT_DELETION,
+  COMMERCIAL_USE,
   LEGAL_FACTS as F,
   NONCOMMERCIAL_ORGANIZATIONS,
 } from '@/content/legal-facts';
@@ -76,9 +77,23 @@ ${F.offline} Setting the system clock back does not extend the 14 days.`,
 
 - **Commercial licence.** It is non-transferable. ${F.sharing}
 - **Personal licence.** PolyForm does not let you sublicense or transfer your licence. You may share copies for noncommercial use. Each person who gets a copy must accept the licence themselves.`,
+  // LAWYER: confirm each example below, one by one (studio issue #709).
   `## What counts as commercial use
 
-Any use by or for a business, or any use meant to earn money, directly or indirectly: videos for a monetised social account, client or agency work, marketing for a business, use inside a company, or as part of a paid product or service. When in doubt, it is commercial, or [ask us](/contact).`,
+${COMMERCIAL_USE} The examples below show where the line falls. If your case isn't listed, [ask us](/contact) before you rely on the free licence.
+
+| Example | Licence you need |
+| --- | --- |
+| A personal channel that earns no money and is not meant to | Personal (free) |
+| Videos for your own study, a class or a school project | Personal (free) |
+| A charity's own fundraising or awareness videos, made by the charity | Personal (free), under "Noncommercial Organizations" |
+| A channel that earns money from ads, sponsors, affiliate links or paid memberships | Commercial |
+| Sample videos for your portfolio as a freelancer or agency | Commercial |
+| Paid client work, including for a charity | Commercial |
+| Marketing videos for a business, including your own | Commercial |
+| Any use inside a company | Commercial |
+| Making videos as part of a paid product or service | Commercial |`,
+  // #706: the business trial rule goes here once the owner decides it.
   `## Trademark
 
 "RenderWeld" and the RenderWeld logo are trademarks of ${company.legalName} and are not licensed under either licence. You may say, truthfully, that your work uses or is based on RenderWeld. You may not use the name or logo for a fork, product, service or domain, and **forks must be renamed** and remove the logo. See the [trademark policy](https://github.com/buildbase-app/reelforge-studio/blob/main/TRADEMARK.md).`,
