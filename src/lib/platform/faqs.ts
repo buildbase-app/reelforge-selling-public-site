@@ -71,7 +71,7 @@ const Q = {
     id: 'buy',
     question: 'Can I buy it now?',
     answer:
-      'Yes. The [pricing page](/pricing) shows the free Personal licence and the Commercial licences, straight from the store. Claim the free key or buy a Commercial one there; your key shows on your order page and in your receipt email.',
+      'Personal use is free. Commercial licences go on sale at launch. The [pricing page](/pricing) shows what is on sale right now, straight from the store; where a button is there, you can claim or buy from it, and your key then shows on your order page and in your receipt email.',
   },
   delivery: {
     id: 'delivery',
