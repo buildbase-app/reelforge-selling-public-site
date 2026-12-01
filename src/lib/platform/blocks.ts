@@ -21,7 +21,7 @@ export const DEFAULT_BLOCKS: Record<BlockKey, string | null> = {
   // There was no announcement bar before; it appears once the block exists.
   announcementBar: null,
   remotionNotice:
-    'RenderWeld includes Remotion-based templates. Remotion has its own licence: when we last checked, on 28 November 2026, it was free for individuals and companies of up to 3 people. Check [remotion.dev/license](https://www.remotion.dev/license). Motion Canvas, HTML and HyperFrames scenes need no Remotion licence.',
+    'RenderWeld does not include Remotion. The Remotion engine is an optional add-on that you install with your own Remotion licence. When we last checked, on 1 December 2026, Remotion was free for individuals and companies of up to 3 people; larger companies need a Remotion company licence. Check [remotion.dev/license](https://www.remotion.dev/license). Motion Canvas, HTML and HyperFrames scenes need no Remotion licence.',
 };
 
 /** A block from BuildBase, or its fallback, or null when there is neither. */

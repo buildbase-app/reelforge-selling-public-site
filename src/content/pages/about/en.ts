@@ -15,7 +15,7 @@ const page: LegalPageContent = {
   seoDescription:
     'RenderWeld is a source-available video renderer that AI agents drive over REST and MCP, developed and maintained by Jagodana LLC.',
   lastUpdated: '2026-11-27',
-  body: `RenderWeld is a source-available video renderer that you host yourself. Your AI agent drives it over REST and MCP: the agent writes every scene and its timing, and RenderWeld renders them with Remotion, Motion Canvas, HTML and HyperFrames at the size and frame rate you ask for.
+  body: `RenderWeld is a source-available video renderer that you host yourself. Your AI agent drives it over REST and MCP: the agent writes every scene and its timing, and RenderWeld renders them with Motion Canvas, HTML and HyperFrames (and Remotion, an optional add-on that needs your own Remotion licence) at the size and frame rate you ask for.
 
 ## Who makes it
 

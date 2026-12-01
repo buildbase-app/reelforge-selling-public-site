@@ -65,13 +65,13 @@ const Q = {
     id: 'what',
     question: 'What is RenderWeld?',
     answer:
-      'RenderWeld is a source-available video renderer that your AI agent drives over MCP and REST. You self-host it (in Docker, on a computer or cloud server you control). The agent writes the manifest: every scene, its timing and its engine. RenderWeld renders it with four engines (Remotion, Motion Canvas, HTML and HyperFrames; Remotion needs your own Remotion licence where the Remotion terms require one, see [the licences](/licence)) at the size and frame rate you ask for, into MP4, ProRes MOV, WebM, GIF, a PNG sequence or audio only. It is free for personal use; commercial use needs a one-time Commercial licence.',
+      'RenderWeld is a source-available video renderer that your AI agent drives over MCP and REST. You self-host it (in Docker, on a computer or cloud server you control). The agent writes the manifest: every scene, its timing and its engine. RenderWeld renders it with four engines (Motion Canvas, HTML and HyperFrames, plus Remotion as an optional add-on that the official image does not include; Remotion needs your own Remotion licence where the Remotion terms require one, see [the licences](/licence)) at the size and frame rate you ask for, into MP4, ProRes MOV, WebM, GIF, a PNG sequence or audio only. It is free for personal use; commercial use needs a one-time Commercial licence.',
   },
   buy: {
     id: 'buy',
     question: 'Can I buy it now?',
     answer:
-      'Personal use is free. Commercial licences go on sale at launch. The [pricing page](/pricing) shows what is on sale right now, straight from the store; where a button is there, you can claim or buy from it, and your key then shows on your order page and in your receipt email.',
+      'Yes. Personal use is free, and Commercial licences are on sale now. The [pricing page](/pricing) shows what is on sale right now, straight from the store; where a button is there, you can claim or buy from it, and your key then shows on your order page and in your receipt email.',
   },
   delivery: {
     id: 'delivery',

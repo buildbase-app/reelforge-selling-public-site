@@ -83,7 +83,7 @@ const messages: Messages = {
       heading:
         'Agents write the manifest. <highlight>RenderWeld</highlight> renders the video.',
       description:
-        'A source-available video renderer you self-host. Free for personal use; one-time Commercial licence. Your AI agent drives it over REST and MCP (any MCP client; tested with Claude Code): it writes every scene and its timing, and RenderWeld renders them with Remotion, Motion Canvas, HTML and HyperFrames at the size and frame rate you ask for.',
+        'A source-available video renderer you self-host. Free for personal use; one-time Commercial licence. Your AI agent drives it over REST and MCP (any MCP client; tested with Claude Code): it writes every scene and its timing, and RenderWeld renders them with Motion Canvas, HTML and HyperFrames (and Remotion, an optional add-on with your own Remotion licence) at the size and frame rate you ask for.',
       pricing: 'See pricing',
       buy: 'Buy RenderWeld',
       free: 'Get the free Personal licence',
@@ -98,11 +98,11 @@ const messages: Messages = {
       },
       tasks: {
         label: 'Rendering engines',
-        sublabel: 'Remotion, Motion Canvas, HTML and HyperFrames',
+        sublabel: 'Motion Canvas, HTML, HyperFrames, and Remotion as an add-on',
       },
       groups: {
         label: 'Output',
-        sublabel: 'Any size: MP4, ProRes, WebM, GIF, PNG or audio',
+        sublabel: 'Up to 4K: MP4, ProRes, WebM, GIF, PNG or audio',
       },
       authCode: {
         label: 'Hosted render service',
@@ -117,7 +117,7 @@ const messages: Messages = {
     meta: {
       title: 'RenderWeld: self-hosted video rendering your AI agent drives',
       description:
-        "RenderWeld turns your AI agent's plan into finished video on your own server. Any size, any frame rate, MP4 to ProRes. Free for personal use.",
+        "RenderWeld turns your AI agent's plan into finished video on your own server. Up to 4K, 23.976 to 60 fps, MP4 to ProRes. Free for personal use.",
       tagline: 'Agents write the manifest. RenderWeld renders the video.',
     },
   },
