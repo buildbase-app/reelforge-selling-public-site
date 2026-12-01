@@ -44,7 +44,9 @@ describe('getDocsSite', () => {
         tree: async () => {
           throw new Error('fetch failed');
         },
-        list: async () => ({ docs: [], hasNextPage: false }),
+        list: async () => {
+          throw new Error('fetch failed');
+        },
       },
     };
     expect((await getDocsSite()).failed).toBe(true);
@@ -53,10 +55,10 @@ describe('getDocsSite', () => {
   it('logs a failed load at warn level with the reason (#881)', async () => {
     client = {
       docs: {
-        tree: async () => {
+        tree: async () => [],
+        list: async () => {
           throw new Error('fetch failed');
         },
-        list: async () => ({ docs: [], hasNextPage: false }),
       },
     };
     await getDocsSite();
@@ -64,6 +66,41 @@ describe('getDocsSite', () => {
       error: 'fetch failed',
     });
     expect(log.debug).not.toHaveBeenCalled();
+  });
+
+  it('builds the nav from page folders when the folder tree fails', async () => {
+    const folder = {
+      _id: 'f-start',
+      name: 'Quick start',
+      slug: 'start',
+      path: '',
+    };
+    client = {
+      docs: {
+        tree: async () => {
+          throw new Error('Internal server error');
+        },
+        list: async () => ({
+          docs: [
+            {
+              _id: 'd1',
+              title: 'Quick start',
+              slug: 'quick-start',
+              folder,
+              published: true,
+            },
+          ],
+          hasNextPage: false,
+        }),
+      },
+    };
+    const site = await getDocsSite();
+    expect(site.failed).toBeFalsy();
+    expect(site.nav.pages.map((p) => p.path)).toEqual(['start/quick-start']);
+    expect(log.warn).toHaveBeenCalledWith(
+      'Docs: folder tree unavailable, using page folders',
+      { error: 'Internal server error' }
+    );
   });
 
   it('logs a failed page read at warn level with the reason (#881)', async () => {

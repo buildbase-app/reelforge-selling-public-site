@@ -129,6 +129,44 @@ export function folderPaths(tree: DocsTreeNode[]): Map<string, string> {
   return out;
 }
 
+/**
+ * A folder tree rebuilt from the folders each page carries, for when
+ * BuildBase's folder-tree read fails but the page list works. Each page's
+ * `folder` holds its id, name, slug and parent `path`; a folder whose parent
+ * path matches no folder here goes at the top level.
+ */
+export function treeFromPages(docs: DocsPageInput[]): DocsTreeNode[] {
+  const nodes = new Map<string, DocsTreeNode & { children: DocsTreeNode[] }>();
+  for (const d of docs) {
+    const f = d.folder;
+    if (!f || typeof f !== 'object') continue;
+    const { _id, slug } = f as { _id?: string; slug?: string };
+    if (!_id || !slug || nodes.has(_id)) continue;
+    const { name, path } = f as { name?: string; path?: string };
+    nodes.set(_id, {
+      _id,
+      slug,
+      name: name ?? slug,
+      path: path ?? '',
+      children: [],
+    });
+  }
+  const bySlugPath = new Map<
+    string,
+    DocsTreeNode & { children: DocsTreeNode[] }
+  >();
+  for (const n of nodes.values()) {
+    bySlugPath.set(n.path ? `${n.path}/${n.slug}` : n.slug!, n);
+  }
+  const top: DocsTreeNode[] = [];
+  for (const n of nodes.values()) {
+    const parent = n.path ? bySlugPath.get(n.path) : undefined;
+    if (parent && parent !== n) parent.children.push(n);
+    else top.push(n);
+  }
+  return top;
+}
+
 /** Pages of one folder in reading order: suggestedDocs chains first, the rest by title. */
 export function orderPages<T extends { id: string; title: string }>(
   pages: T[],

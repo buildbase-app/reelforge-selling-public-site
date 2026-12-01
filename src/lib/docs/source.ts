@@ -7,6 +7,7 @@ import {
   type DocsNav,
   type DocsPageInput,
   type DocsTreeNode,
+  treeFromPages,
 } from './nav';
 
 /**
@@ -42,9 +43,22 @@ export const getDocsSite = cache(async (): Promise<DocsSite> => {
   const c = contentClient();
   if (!c) return UNREADABLE;
   try {
-    const [tree, docs] = await Promise.all([c.docs.tree(), listAll(c)]);
+    const [tree, docs] = await Promise.all([
+      c.docs.tree().catch((error: unknown) => {
+        // The page list carries each page's folder, so a failed tree read
+        // still leaves a usable site; only a failed list makes it unreadable.
+        logger.warn('Docs: folder tree unavailable, using page folders', {
+          error: error instanceof Error ? error.message : String(error),
+        });
+        return null;
+      }),
+      listAll(c),
+    ]);
     return {
-      nav: buildDocsNav(tree as unknown as DocsTreeNode[], docs),
+      nav: buildDocsNav(
+        tree ? (tree as unknown as DocsTreeNode[]) : treeFromPages(docs),
+        docs
+      ),
       docs,
     };
   } catch (error) {

@@ -365,3 +365,24 @@ describe('docs front matter (#889)', () => {
     expect(html).toContain('More');
   });
 });
+
+describe('treeFromPages', () => {
+  it('rebuilds nested folders from the folders pages carry', async () => {
+    const { treeFromPages } = await import('@/lib/docs/nav');
+    const guides = { _id: 'g', name: 'Guides', slug: 'guides', path: '' };
+    const adv = {
+      _id: 'a',
+      name: 'Advanced',
+      slug: 'advanced',
+      path: 'guides',
+    };
+    const tree = treeFromPages([
+      { _id: '1', title: 'One', slug: 'one', folder: guides },
+      { _id: '2', title: 'Two', slug: 'two', folder: adv },
+      { _id: '3', title: 'Root', slug: 'root', folder: null },
+    ]);
+    expect(folderPaths(tree).get('a')).toBe('guides/advanced');
+    expect(folderPaths(tree).get('g')).toBe('guides');
+    expect(tree).toHaveLength(1);
+  });
+});
