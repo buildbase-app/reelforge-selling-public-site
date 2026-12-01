@@ -19,7 +19,7 @@ export const PAGES: PageEntry[] = [
     title: 'Home',
     path: '/',
     summary:
-      'What RenderWeld is: a source-available video renderer that an AI agent drives over REST and MCP, rendering with Remotion, Motion Canvas, HTML and HyperFrames at any size and frame rate. Free for personal use; one-time Commercial licence.',
+      'What RenderWeld is: a source-available video renderer that an AI agent drives over REST and MCP, rendering with Motion Canvas, HTML and HyperFrames, plus Remotion as an optional add-on, at sizes up to 4K and frame rates from 23.976 to 60 fps. Free for personal use; one-time Commercial licence.',
   },
   {
     title: 'Pricing',
@@ -55,7 +55,7 @@ export const PAGES: PageEntry[] = [
     title: 'Licences',
     path: '/licence',
     summary:
-      'Summary of the two licences: Personal (PolyForm Noncommercial 1.0.0) and the RenderWeld Commercial License (draft), with the trademark policy. Full texts: /licence/personal and /licence/commercial.',
+      'Summary of the two licences: Personal (PolyForm Noncommercial 1.0.0) and the RenderWeld Commercial License, with the trademark policy. Full texts: /licence/personal and /licence/commercial.',
   },
   {
     title: 'Blog',
@@ -80,13 +80,13 @@ export const PRODUCT_FACTS = [
   '- Personal use is free under the PolyForm Noncommercial License 1.0.0, with a free Personal licence key claimed with a RenderWeld account on this site. Any commercial use needs a paid RenderWeld Commercial License (one-time; tiers and prices read from the store).',
   '- Every released Docker image activates with a RenderWeld licence key. No resale, redistribution, rebranding or competing hosted service under either licence; forks must be renamed.',
   "- The buyer's own AI agent drives it over a REST API and an MCP server running on the buyer's machine (any MCP client; tested with Claude Code). The agent plans every scene and its timing.",
-  "- Four rendering engines: Remotion, Motion Canvas, HTML and HyperFrames, mixed per scene in one project. Remotion needs the buyer's own Remotion licence where Remotion's terms require one.",
-  '- Output: any even width and height from 16 to 4096 px, frame rates 23.976 to 60 including exact NTSC rates; MP4, ProRes MOV (with alpha), WebM (VP9, AV1), GIF, PNG sequence, or audio only (M4A, WAV). One render call can produce several variants (sizes and formats) with one batch id. Layouts: split screen, picture-in-picture, lower thirds, grids.',
+  "- Four rendering engines: Motion Canvas, HTML and HyperFrames in the official image, and Remotion as an optional add-on, mixed per scene in one project. The official image does not include Remotion; the add-on needs the buyer's own Remotion licence where Remotion's terms require one.",
+  '- Output: any even width and height from 16 to 3840 px by default (a setting raises it to 4096), frame rates 23.976 to 60 including exact NTSC rates; MP4, ProRes MOV (with alpha), WebM (VP9, AV1), GIF, PNG sequence, or audio only (M4A, WAV). One render call can produce several variants (sizes and formats) with one batch id. Layouts: split screen, picture-in-picture, lower thirds, grids.',
   '- Captions: off, burned in, sidecar files (SRT, WebVTT, ASS) or both, per render.',
   '- Workspaces: one install can host several teams; each key sees only its own workspace (scopes read, write, render, approve, admin, owner).',
   '- Storage: local disk, S3-compatible, Google Cloud Storage, Azure Blob. Database: SQLite, PostgreSQL, MySQL/MariaDB. Queue dispatch: poll, PostgreSQL notify, Redis, SQS. Deployment guides for AWS, Google Cloud, Azure and other platforms.',
   '- Isolation: the only outside service an install needs is the RenderWeld licence check; installs never talk to each other; no telemetry.',
-  '- Media providers today: ElevenLabs text-to-speech and faster-whisper speech-to-text. AI image and video providers are not shipped.',
+  '- Media providers today: ElevenLabs text-to-speech (tested against a mocked API only) and faster-whisper speech-to-text. AI image and video providers are not shipped.',
   '- Verified: an end-to-end run in Docker, and headless Claude Code making a reel with all four engines over MCP only.',
   '- Not verified yet, so not offered as features: rendering on serverless functions (Remotion Lambda), live ElevenLabs voice-over (tested against a mock), hundreds of workers rendering at once on cloud machines (not measured), Codex and Cursor as clients.',
   `- No per-video fees to RenderWeld. Remotion is not covered by either RenderWeld licence and requires its own licence for companies over 3 people (https://www.remotion.dev/license). ${REMOTION_NOT_AFFILIATED}`,
@@ -173,7 +173,7 @@ The RenderWeld store. RenderWeld itself runs on the buyer's own computer or clou
 
 ${licensingLinks(b)}
 
-Remotion note: RenderWeld includes Remotion-based templates. Remotion is free for individuals and companies of up to 3 people; larger companies need their own Remotion licence (https://www.remotion.dev/license). ${REMOTION_NOT_AFFILIATED}
+Remotion note: RenderWeld does not include Remotion; the Remotion engine is an optional add-on you install with your own Remotion licence. Remotion is free for individuals and companies of up to 3 people; larger companies need their own Remotion licence (https://www.remotion.dev/license). ${REMOTION_NOT_AFFILIATED}
 
 ## How an agent connects
 

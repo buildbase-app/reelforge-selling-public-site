@@ -13,8 +13,8 @@ const { company, contact } = siteConfig;
 /**
  * The terms page, English. The body is Markdown, rendered on the server.
  *
- * OWNER: set `effectiveDate` (YYYY-MM-DD) when the reviewed terms are
- * published; until then the page says it is not yet in effect.
+ * In effect from 1 December 2026, the owner's decision (studio issue #703);
+ * the lawyer's review (#791) follows as a later version.
  *
  * LAWYER: section 4 points to /security for testing permission, but that
  * page only says how to report a vulnerability; it grants no testing
@@ -29,9 +29,9 @@ const page: LegalPageContent = {
   heroEyebrow: 'Legal',
   heroTitle: 'Terms of service',
   heroDescription:
-    'The terms for using this website, your account and the store. Draft, pending review.',
+    'The terms for using this website, your account and the store.',
+  effectiveDate: '2026-12-01',
   lastUpdated: LEGAL_VERSIONS.terms,
-  pendingReview: true,
   body: `These terms are an agreement between you and **${company.legalName}** ("we", "us"), ${companyAddressLine}, which develops, maintains and sells RenderWeld. They cover this website, your account on it, and buying from the store. By creating an account, claiming a licence key or buying, you agree to them. If you use RenderWeld for an organisation, you agree for that organisation and confirm you may do so.
 
 What you may do with the RenderWeld software itself is set by its [licences](/licence), not by these terms. Paid purchases are also covered by the [refund policy](/refund), and personal data by the [privacy policy](/privacy).

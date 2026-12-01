@@ -141,12 +141,12 @@ export function SetupGuide() {
             6. Connect your AI assistant
           </h2>
           <p className="text-muted-foreground mt-1">
-            Make a key for your assistant, then connect Claude Code, Cursor or
-            Codex as the{' '}
+            Make a key for your assistant, then connect Claude Code as the{' '}
             <Link href={QUICK_START_HREF} className="underline">
               Quick start
             </Link>{' '}
-            shows.
+            shows. Codex, Cursor and other MCP clients use the same key; we have
+            not tested them yet.
           </p>
           <Command text="docker compose exec renderweld renderweld keys create --name claude --scopes read,write,render" />
         </li>

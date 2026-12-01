@@ -18,12 +18,12 @@ const page: LegalPageContent = {
   heroEyebrow: 'Legal',
   heroTitle: 'Cookie policy',
   heroDescription:
-    'Which cookies this website uses, what each one is for, and how to change your choice. Draft, pending review.',
+    'Which cookies this website uses, what each one is for, and how to change your choice.',
   seoTitle: 'Cookie policy',
   seoDescription:
-    'The cookies the RenderWeld website uses, grouped by purpose, and how to change your cookie choice. Draft pending review.',
-  lastUpdated: '2026-12-02',
-  pendingReview: true,
+    'The cookies the RenderWeld website uses, grouped by purpose, and how to change your cookie choice.',
+  effectiveDate: '2026-12-01',
+  lastUpdated: '2026-12-01',
   body: `This policy explains the cookies and similar storage that this website uses. It is part of our [privacy policy](/privacy), which says who we are (${company.legalName}) and how we handle personal data. The RenderWeld software you run on your own machine sets no cookies on this site.
 
 ## Your choice

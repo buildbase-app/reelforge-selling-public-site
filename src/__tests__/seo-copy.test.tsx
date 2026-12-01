@@ -40,7 +40,7 @@ describe('SEO copy (Content C45 to C48)', () => {
   it('C46: the home description matches the plan and stays under 160 characters', () => {
     const description = messages.home.meta.description;
     expect(description).toBe(
-      "RenderWeld turns your AI agent's plan into finished video on your own server. Any size, any frame rate, MP4 to ProRes. Free for personal use."
+      "RenderWeld turns your AI agent's plan into finished video on your own server. Up to 4K, 23.976 to 60 fps, MP4 to ProRes. Free for personal use."
     );
     expect(description.length).toBeLessThan(160);
   });

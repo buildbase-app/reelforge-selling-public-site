@@ -82,12 +82,13 @@ describe('default FAQ answers (Content C19, C20, C23, C24)', () => {
     }
   });
 
-  it('#879: "Can I buy it now?" does not promise items are on sale', () => {
+  it('#879, #900: "Can I buy it now?" says licences are on sale now', () => {
     const e = find('buy');
     expect(e.question).toBe('Can I buy it now?');
-    expect(e.answer).not.toMatch(/^Yes/);
+    expect(e.answer).toMatch(/^Yes\./);
     expect(e.answer).toContain('Personal use is free');
-    expect(e.answer).toContain('go on sale at launch');
+    expect(e.answer).toContain('Commercial licences are on sale now');
+    expect(e.answer).not.toMatch(/at launch|on sale soon/);
     expect(e.answer).toContain('[pricing page](/pricing)');
     expect(e.answer).toContain('what is on sale right now');
   });
@@ -99,5 +100,15 @@ describe('default FAQ answers (Content C19, C20, C23, C24)', () => {
       'Remotion needs your own Remotion licence where the Remotion terms require one'
     );
     expect(e.answer).toContain('(/licence)');
+  });
+});
+
+describe('copy matches the product (studio issue #900)', () => {
+  it('never says RenderWeld includes Remotion', async () => {
+    const { DEFAULT_BLOCKS } = await import('@/lib/platform/blocks');
+    expect(DEFAULT_BLOCKS.remotionNotice).toContain(
+      'RenderWeld does not include Remotion'
+    );
+    expect(DEFAULT_BLOCKS.remotionNotice).not.toMatch(/includes Remotion/);
   });
 });

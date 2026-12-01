@@ -6,22 +6,16 @@ import {
   MessageCircleQuestion,
   Quote,
 } from 'lucide-react';
-import type {
-  DocFolder,
-  DocPost,
-  RichContent,
-  Testimonial,
-} from '@/lib/platform/content';
+import { Link } from '@/i18n/link';
+import type { DocFolder, DocPost, Testimonial } from '@/lib/platform/content';
 import type { FaqSectionData } from '@/lib/platform/faqs';
 import { renderMarkdown } from '@/lib/platform/markdown';
-import { MarkdownHtml } from '@/components/content/markdown-html';
 import { DocsBrowser } from './docs-browser';
 import { FaqSection } from './faq-section';
 
 interface HelpCenterProps {
   storeFaq: FaqSectionData;
   agentsFaq: FaqSectionData;
-  policy: RichContent | null;
   docs: { folders: DocFolder[]; posts: DocPost[] };
   testimonials: Testimonial[];
 }
@@ -33,12 +27,10 @@ interface HelpCenterProps {
 export async function HelpCenter({
   storeFaq,
   agentsFaq,
-  policy,
   docs,
   testimonials,
 }: HelpCenterProps) {
   const t = await getTranslations('help');
-  const policyHtml = policy ? renderMarkdown(policy.content).html : '';
 
   return (
     <div className="mt-10 space-y-14">
@@ -54,15 +46,16 @@ export async function HelpCenter({
         </section>
       )}
 
-      {policy && policyHtml && (
-        <section id="policy" className="scroll-mt-2">
-          <SectionHeading icon={FileText} title={policy.title} />
-          <MarkdownHtml
-            html={policyHtml}
-            className="mt-4 max-w-none text-[15px] leading-relaxed [&_h2]:mt-6 [&_h2]:text-lg [&_h2]:font-semibold [&_p]:my-3"
-          />
-        </section>
-      )}
+      <section id="policy" className="scroll-mt-2">
+        <SectionHeading icon={FileText} title="Refunds" />
+        <p className="mt-4 text-[15px] leading-relaxed">
+          Our refund policy is at{' '}
+          <Link href="/refund" className="underline underline-offset-4">
+            /refund
+          </Link>
+          .
+        </p>
+      </section>
 
       {docs.posts.length > 0 && (
         <section id="docs" className="scroll-mt-2">
