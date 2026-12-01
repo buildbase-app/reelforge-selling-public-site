@@ -15,8 +15,21 @@ export { CODE_THEMES } from '@/lib/content/rich-text';
 export type DocHeading = RichTextHeading;
 export type RenderedDoc = RenderedRichText;
 
+/**
+ * A leading YAML front-matter block (`---` ... `---`) is page metadata, not
+ * content: drop it so it is not shown as text (studio issue #889).
+ */
+export function stripFrontMatter(markdown: string): string {
+  return markdown.replace(
+    /^\uFEFF?---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/,
+    ''
+  );
+}
+
 export function renderDocMarkdown(
   markdown: string | null | undefined
 ): Promise<RenderedDoc> {
-  return renderRichText(markdown, { copyButtons: true });
+  return renderRichText(stripFrontMatter(markdown ?? ''), {
+    copyButtons: true,
+  });
 }

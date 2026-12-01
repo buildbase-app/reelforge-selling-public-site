@@ -338,3 +338,22 @@ describe('docs webhook paths', () => {
     expect(pathsForWebhookEvent('faq.updated')).not.toContain('/en/docs');
   });
 });
+
+describe('docs front matter (#889)', () => {
+  it('does not render a leading front-matter block', async () => {
+    const md =
+      '---\ntitle: Troubleshooting\ntags: [a, b]\n---\n\n## Fixes\n\nRestart it.\n';
+    const { html } = await renderDocMarkdown(md);
+    expect(html).not.toContain('title: Troubleshooting');
+    expect(html).not.toContain('tags:');
+    expect(html).toContain('Fixes');
+    expect(html).toContain('Restart it.');
+  });
+
+  it('keeps a horizontal rule that is not at the start', async () => {
+    const { html } = await renderDocMarkdown('Intro\n\n---\n\nMore\n');
+    expect(html).toContain('Intro');
+    expect(html).toContain('More');
+    expect(html).toContain('<hr');
+  });
+});
