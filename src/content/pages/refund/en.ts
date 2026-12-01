@@ -1,6 +1,8 @@
+import { companyAddressLine, siteConfig } from '@/config/site';
 import {
   LEGAL_FACTS as F,
   REFUND_RULE,
+  supportLink,
   TIER_UPGRADE,
   WRONG_CHARGE_RULE,
 } from '@/content/legal-facts';
@@ -10,12 +12,10 @@ import type { LegalPageContent } from '../page-loader';
 /**
  * The refund page, English. The body is Markdown, rendered on the server.
  *
- * OWNER: "We reply within a few working days" has no number yet; set one
- * (for example 3 working days) when support hours are known.
- *
- * LAWYER: the EU and UK withdrawal section must match the checkout's
- * right-to-cancel box (Pricing C2), whose wording is set in the BuildBase
- * checkout, not in this repository (studio issue #586).
+ * There is no "I lose my right to cancel" box at checkout (owner decision
+ * D1): the 14-day refund gives EU and UK consumers everything the right to
+ * withdraw does. The box is set in the BuildBase checkout, not in this
+ * repository (studio issue #586), and must stay off while this text stands.
  */
 const page: LegalPageContent = {
   locale: 'en',
@@ -52,7 +52,7 @@ ${TIER_UPGRADE} See the [licences](/licence#upgrading).
 
 ## How to ask
 
-${F.support} Your order number is on your order page and in your receipt email. You don't need to give a reason. We reply within a few working days and issue the refund within 14 days of your request at the latest.
+${F.support} Your order number is on your order page and in your receipt email. You don't need to give a reason. We reply within 3 working days and issue the refund within 14 days of your request at the latest.
 
 ## What you get back
 
@@ -66,9 +66,17 @@ When we issue the refund, that purchase's licence ends and its licence keys stop
 
 Please email us before you dispute a charge with your bank: we can usually fix it faster. While a dispute is open, the licence keys of that order are suspended. If the dispute ends in your favour, it counts as a refund: the licence ends and its keys stop working. If it ends in ours, the keys work again.
 
-## EU and UK consumers: the right to withdraw
+## EU and UK consumers: your right to withdraw
 
-If you are a consumer in the EU or the UK, the law gives you 14 days from the purchase to withdraw from it. For digital content such as a licence key, that legal right ends once we deliver the key, if at checkout you asked us to deliver it straight away and confirmed you knew you would lose the right. Our own refund above does not end that way: you can still get a full refund within 14 days of your purchase, even after you have received and used your key.
+If you are a consumer in the EU or the UK, the law gives you the right to withdraw from (cancel) a purchase within 14 days of the day you made it, without giving a reason. Our refund above gives you the same, and using it is the same step. To withdraw, send us a clear statement that you want to, before the 14 days end. ${F.support} You may use the form below, but you don't have to. We refund everything you paid, including any tax, within 14 days of receiving your statement, to the payment method you used, at no cost to you. When you withdraw, the licence ends and its keys stop working.
+
+**Model withdrawal form** (fill it in and send it only if you want to withdraw)
+
+To: ${siteConfig.company.legalName}, ${companyAddressLine}, ${supportLink}
+
+I give notice that I withdraw from my contract for the supply of the following digital content: RenderWeld Commercial licence, order number ____.
+
+Ordered on: ____. Name: ____. Address: ____. Date: ____.
 
 ## Your legal rights
 

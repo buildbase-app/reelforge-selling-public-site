@@ -59,11 +59,11 @@ export const LEGAL_FACTS = {
 
   /** 9. The liability cap on a paid licence. */
   liabilityCap:
-    'To the extent the law allows, our total liability is limited to the amount you paid for the licence.',
+    'To the extent the law allows, our total liability is limited to the greater of the amount you paid for the licence and 100 US dollars.',
 
   /** 10. Governing law and courts. */
   courts:
-    'The laws of the State of Wyoming, United States, apply, without regard to their conflict-of-law rules, and disputes are resolved in the state or federal courts located in Wyoming. If you are a consumer, you also keep the protection of the mandatory laws of the country where you live.',
+    'The laws of the State of Wyoming, United States, apply, without regard to their conflict-of-law rules, and disputes are resolved in the state or federal courts located in Wyoming. If you are a consumer, you also keep the protection of the mandatory laws of the country where you live, you may bring a claim in the courts where you live, and we will bring a claim against you only in the courts where you live.',
 
   /** 11. Updates and expiry (D2; studio issue #562). */
   updates:
