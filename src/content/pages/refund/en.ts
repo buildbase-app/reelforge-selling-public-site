@@ -38,13 +38,13 @@ The Personal licence key is free: nothing is paid, so there is nothing to refund
 
 ${REFUND_RULE}
 
-A change of mind is a reason too. The 14 days are the time to ask. Your request must reach us within 14 days of the purchase date on your receipt; we then refund it even if we reply after the 14 days have passed.
+A change of mind is a reason too. The 14 days are the time to ask: send your request within 14 days of the purchase date on your receipt, and we refund it even if we reply after the 14 days have passed.
 
 You don't need to show that anything is wrong, and we won't ask you to try a fix first. What RenderWeld needs to run is in the [install docs](/docs/install/docker), so you can check before you buy, but it is not a condition of a refund.
 
 ${WRONG_CHARGE_RULE}
 
-This is the only refund policy: no other condition applies, and nothing else is sold here that it does not cover.
+This is our only refund policy: no other condition applies to it, and nothing else is sold here that it does not cover. It does not limit the rights you have by law, for example if RenderWeld is faulty or not as described.
 
 ## Upgrading to a higher tier
 
@@ -52,7 +52,7 @@ ${TIER_UPGRADE} See the [licences](/licence#upgrading).
 
 ## How to ask
 
-${F.support} Your order number is on your order page and in your receipt email. You don't need to give a reason. We reply within a few working days and, once a refund is approved, issue it straight away.
+${F.support} Your order number is on your order page and in your receipt email. You don't need to give a reason. We reply within a few working days and issue the refund within 14 days of your request at the latest.
 
 ## What you get back
 

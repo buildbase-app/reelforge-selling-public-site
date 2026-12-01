@@ -46,7 +46,7 @@ import { LitePricingCatalog } from '@/components/store/pricing-catalog-lite';
 import { SessionHintProvider } from '@/components/auth/session-hint';
 
 const TERMS_FREE =
-  'I agree to the RenderWeld licence (version 2026-11-30) and the terms of service.';
+  'I agree to the Personal licence (PolyForm Noncommercial 1.0.0) and the terms of service.';
 
 beforeEach(() => {
   consent.state = null;
@@ -173,7 +173,7 @@ describe('LitePricingCatalog (home page, no provider)', () => {
     expect(getFree).toBeDisabled();
     fireEvent.click(
       screen.getByRole('checkbox', {
-        name: "I'll use this key for noncommercial purposes only.",
+        name: "I'll use this key only for purposes the Personal licence allows (noncommercial use).",
       })
     );
     expect(getFree).toBeDisabled();
@@ -192,7 +192,7 @@ describe('LitePricingCatalog (home page, no provider)', () => {
       </SessionHintProvider>
     );
     const box = screen.getByRole('checkbox', {
-      name: "I'll use this key for noncommercial purposes only.",
+      name: "I'll use this key only for purposes the Personal licence allows (noncommercial use).",
     });
     expect(box).not.toBeChecked();
     fireEvent.click(screen.getByRole('button', { name: 'Get it free' }));

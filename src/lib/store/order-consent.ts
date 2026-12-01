@@ -10,6 +10,14 @@ import { prisma } from '@/lib/db';
  */
 
 const VERSION = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+/**
+ * A licence's own version number (`1.0` for the Commercial License,
+ * `1.0.0` for PolyForm Noncommercial), or the licence summary's date that
+ * the checkout recorded before it named the licences themselves.
+ */
+const LICENCE_VERSION = z
+  .string()
+  .regex(/^(\d+\.\d+(\.\d+)?|\d{4}-\d{2}-\d{2})$/);
 
 export const orderConsentSchema = z
   .object({
@@ -21,7 +29,7 @@ export const orderConsentSchema = z
     kind: z.enum(['checkout', 'free_claim']),
     versions: z.object({
       terms: VERSION,
-      licence: VERSION,
+      licence: LICENCE_VERSION,
       refund: VERSION.optional(),
     }),
     noncommercial: z.boolean(),

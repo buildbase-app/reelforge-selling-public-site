@@ -27,10 +27,24 @@ describe('legal document versions', () => {
         'utf8'
       );
       expect(page).toContain(`lastUpdated: LEGAL_VERSIONS.${doc},`);
+      expect(LEGAL_VERSIONS[doc]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
-    for (const v of Object.values(LEGAL_VERSIONS)) {
-      expect(v).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-    }
+  });
+
+  it('name the two licences by the versions their full texts carry', () => {
+    const page = (doc: string) =>
+      readFileSync(
+        join(__dirname, '..', 'content', 'pages', doc, 'en.ts'),
+        'utf8'
+      );
+    expect(LEGAL_VERSIONS.commercial).toBe('1.0');
+    expect(page('licence-commercial')).toContain(
+      `RenderWeld Commercial License, version ${LEGAL_VERSIONS.commercial}`
+    );
+    expect(LEGAL_VERSIONS.personal).toBe('1.0.0');
+    expect(page('licence-personal')).toContain(
+      `PolyForm Noncommercial License ${LEGAL_VERSIONS.personal}`
+    );
   });
 });
 
@@ -57,37 +71,51 @@ describe('consentParts', () => {
   });
 
   it('every sentence names the licence version and links what it names', () => {
-    for (const template of [CONSENT_COPY.agreePaid, CONSENT_COPY.agreeFree]) {
-      const parts = consentParts(template);
-      expect(consentText(template)).toContain(LEGAL_VERSIONS.licence);
+    const links = (template: string) =>
+      consentParts(template)
+        .filter((p) => p.link)
+        .map((p) => (p.link ? p.href : null));
+    for (const template of [CONSENT_COPY.agreePaid, CONSENT_COPY.agreeFree])
       expect(consentText(template)).not.toMatch(/[<>{}]/);
-      expect(parts.map((p) => (p.link ? p.href : null))).toEqual(
-        expect.arrayContaining(['/licence', '/terms'])
-      );
-    }
-    expect(
-      consentParts(CONSENT_COPY.agreePaid).map((p) => (p.link ? p.href : null))
-    ).toContain('/refund');
+    expect(consentText(CONSENT_COPY.agreePaid)).toContain(
+      `RenderWeld Commercial License (version ${LEGAL_VERSIONS.commercial})`
+    );
+    expect(links(CONSENT_COPY.agreePaid)).toEqual([
+      '/licence/commercial',
+      '/terms',
+      '/refund',
+    ]);
+    expect(consentText(CONSENT_COPY.agreeFree)).toContain(
+      `PolyForm Noncommercial ${LEGAL_VERSIONS.personal}`
+    );
+    expect(links(CONSENT_COPY.agreeFree)).toEqual([
+      '/licence/personal',
+      '/terms',
+    ]);
   });
 });
 
 describe('consentRecord', () => {
-  it('sends every version on a paid order and no promise', () => {
+  it('sends every version on a paid order, the Commercial License as its licence, and no promise', () => {
     expect(consentRecord('o1', 'checkout')).toEqual({
       orderId: 'o1',
       kind: 'checkout',
-      versions: { ...LEGAL_VERSIONS },
+      versions: {
+        terms: LEGAL_VERSIONS.terms,
+        licence: LEGAL_VERSIONS.commercial,
+        refund: LEGAL_VERSIONS.refund,
+      },
       noncommercial: false,
     });
   });
 
-  it('sends the promise and no refund version on a free claim', () => {
+  it('sends the promise, the Personal licence version and no refund version on a free claim', () => {
     expect(consentRecord('o2', 'free_claim')).toEqual({
       orderId: 'o2',
       kind: 'free_claim',
       versions: {
         terms: LEGAL_VERSIONS.terms,
-        licence: LEGAL_VERSIONS.licence,
+        licence: LEGAL_VERSIONS.personal,
       },
       noncommercial: true,
     });

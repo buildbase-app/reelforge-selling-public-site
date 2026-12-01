@@ -46,7 +46,7 @@ describe('full licence texts (studio issue #704)', () => {
   });
 
   it('carries the Required Notice lines, naming the seller', () => {
-    expect(REQUIRED_NOTICES).toHaveLength(3);
+    expect(REQUIRED_NOTICES).toHaveLength(5);
     for (const line of REQUIRED_NOTICES) {
       expect(line).toMatch(/^Required Notice: /);
       expect(personal.body).toContain(line);

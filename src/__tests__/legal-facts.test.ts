@@ -56,7 +56,7 @@ const WHERE: Record<Fact, string[]> = {
   offline: [pages.licence, faq('online')],
   moving: [pages.licence, faq('move-server')],
   sharing: [pages.licence, pages.terms],
-  bypass: [pages.licence, pages.terms],
+  bypass: [pages.licence],
   liabilityCap: [pages.licence, pages.terms],
   courts: [pages.licence, pages.terms],
   updates: [pages.licence, faq('updates')],
@@ -74,6 +74,13 @@ describe('shared legal facts (studio issue #702)', () => {
     for (const text of WHERE[k]) expect(text).toContain(LEGAL_FACTS[k]);
   });
 
+  it('keeps the bypass ban out of the terms, which only point to the Commercial License', () => {
+    expect(pages.terms).not.toContain(LEGAL_FACTS.bypass);
+    expect(pages.terms).toContain(
+      'If you have a Commercial licence, do not disable, remove, bypass or circumvent the licence-key check (section 2 of the [Commercial License](/licence/commercial)).'
+    );
+  });
+
   it('never shows an empty support address', () => {
     for (const text of Object.values(pages))
       expect(text).not.toMatch(/\]\(mailto:(null|undefined)?\)|\[null\]/);
@@ -89,7 +96,7 @@ describe('privacy page (studio issue #718)', () => {
 
   it('tells guest buyers how to write in', () => {
     expect(pages.privacy).toContain(
-      'If you bought without an account, write from the email address on your order and give your order number.'
+      'If you no longer have an account, write from the email address on your order and give your order number.'
     );
   });
 

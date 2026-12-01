@@ -36,7 +36,7 @@ describe('one refund policy (studio issues #585 and #669)', () => {
     expect(refund).not.toMatch(
       /supported system|install documentation|reasonable time|Optional services|services we/i
     );
-    expect(refund).toContain('This is the only refund policy');
+    expect(refund).toContain('This is our only refund policy');
   });
 
   it('the FAQ says a refunded key stops working and links the policy', () => {
@@ -56,7 +56,7 @@ describe('refund page names the seller (studio issue #714)', () => {
 describe('the 14 days (studio issue #712)', () => {
   it('are the time to ask, not to finish anything', () => {
     expect(refund).toContain(
-      'The 14 days are the time to ask. Your request must reach us within 14 days of the purchase date on your receipt'
+      'The 14 days are the time to ask: send your request within 14 days of the purchase date on your receipt'
     );
   });
 

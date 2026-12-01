@@ -11,18 +11,22 @@ When an order is made, the pricing page records what the buyer ticked
 (studio issues #565, #768) in the site's own D1 database, table
 `OrderConsent`, one row per order:
 
-| Column           | What it holds                                                  |
-| ---------------- | -------------------------------------------------------------- |
-| `orderId`        | The BuildBase order id                                         |
-| `kind`           | `checkout` (a paid order) or `free_claim` (free Personal key)  |
-| `termsVersion`   | Version (`YYYY-MM-DD`) of the terms of service ticked          |
-| `licenceVersion` | Version of the licence ticked                                  |
-| `refundVersion`  | Version of the refund policy ticked; empty on a free claim     |
-| `noncommercial`  | `1` when the buyer ticked "noncommercial purposes only" (free) |
-| `acceptedAt`     | When the site recorded it (UTC), as the order started          |
+| Column           | What it holds                                                 |
+| ---------------- | ------------------------------------------------------------- |
+| `orderId`        | The BuildBase order id                                        |
+| `kind`           | `checkout` (a paid order) or `free_claim` (free Personal key) |
+| `termsVersion`   | Version (`YYYY-MM-DD`) of the terms of service ticked         |
+| `licenceVersion` | Version of the licence ticked (see below)                     |
+| `refundVersion`  | Version of the refund policy ticked; empty on a free claim    |
+| `noncommercial`  | `1` when the buyer ticked the noncommercial promise (free)    |
+| `acceptedAt`     | When the site recorded it (UTC), as the order started         |
 
-The versions are the "Last updated" dates of `/terms`, `/licence` and
-`/refund`, set in `src/content/legal-versions.ts`; the wording the buyer saw
+The terms and refund versions are the "Last updated" dates of `/terms` and
+`/refund`. The licence version is the licence the box named: `1.0` for the
+RenderWeld Commercial License on a paid order, `1.0.0` for the Personal
+licence (PolyForm Noncommercial) on a free claim; records made before the box
+named the licences themselves hold the `/licence` summary's date instead. All
+are set in `src/content/legal-versions.ts`; the wording the buyer saw
 is in `src/components/store/consent-copy.ts`. Git history of those files and
 of `src/content/pages/` shows the exact text of each version.
 

@@ -145,6 +145,23 @@ describe('POST /api/store/consent', () => {
 });
 
 describe('orderConsentSchema', () => {
+  it('takes a licence by its own version number, or the older summary date', () => {
+    for (const licence of ['1.0', '1.0.0', '2026-11-30'])
+      expect(
+        orderConsentSchema.safeParse({
+          ...PAID,
+          versions: { ...PAID.versions, licence },
+        }).success
+      ).toBe(true);
+    for (const licence of ['latest', '1', 'v1.0', ''])
+      expect(
+        orderConsentSchema.safeParse({
+          ...PAID,
+          versions: { ...PAID.versions, licence },
+        }).success
+      ).toBe(false);
+  });
+
   it('needs the refund version on a paid order', () => {
     expect(orderConsentSchema.safeParse(PAID).success).toBe(true);
     expect(
