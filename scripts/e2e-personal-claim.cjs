@@ -41,7 +41,10 @@ const SHOTS = process.env.SHOTS || '/tmp';
 const out = (s) => console.log(maskText(s));
 const clean = (t) => maskText(t.replace(/\s+/g, ' '));
 const REMINDER = /noncommercial use only/i;
-const CONSENT = "I'll use this key for noncommercial purposes only.";
+// The noncommercial box's label, as src/components/store/consent-copy.ts
+// words it.
+const CONSENT =
+  "I'll use this key only for purposes the Personal licence allows (noncommercial use).";
 function expect(ok, what) {
   if (!ok) throw new Error(what);
 }

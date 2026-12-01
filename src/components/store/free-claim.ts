@@ -10,7 +10,8 @@ import { CONSENT_COPY } from './consent-copy';
  *
  * "Get it free" works only once the visitor ticks both of the card's boxes
  * (`PurchaseConsent`): the licence and terms (studio issue #565) and "I'll
- * use this key for noncommercial purposes only." (#768). The ticks travel
+ * use this key only for purposes the Personal licence allows (noncommercial
+ * use)." (#768). The ticks travel
  * through sign-in as `terms=yes&noncommercial=yes` on the return address,
  * and the claim runs at once only when both are there.
  */
