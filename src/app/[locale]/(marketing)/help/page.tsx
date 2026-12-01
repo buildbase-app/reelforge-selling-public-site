@@ -4,7 +4,6 @@ import { HelpCenter } from '@/components/help/help-center';
 import { FAQJsonLd } from '@/components/seo/json-ld';
 import {
   getDocs,
-  getRichContent,
   getTestimonials,
   hasContentApi,
 } from '@/lib/platform/content';
@@ -38,8 +37,9 @@ export async function generateMetadata({
 }
 
 /**
- * The FAQ collections `store-faq` and `agents-faq`, the `refund-policy`
- * content block, docs and testimonials, all written in the console. A
+ * The FAQ collections `store-faq` and `agents-faq`, docs and testimonials,
+ * all written in the console. Refunds are one line linking /refund, the
+ * only refund policy, so no second copy can drift from it (studio #724). A
  * missing FAQ collection falls back to the local defaults in
  * src/lib/platform/faqs.ts. The FAQPage JSON-LD is built from the same
  * answers the page shows.
@@ -49,10 +49,9 @@ export default async function HelpPage({ params }: HelpPageProps) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'help' });
   const configured = hasContentApi();
-  const [storeFaq, agentsFaq, policy, docs, testimonials] = await Promise.all([
+  const [storeFaq, agentsFaq, docs, testimonials] = await Promise.all([
     getFaqSection('store'),
     getFaqSection('agents'),
-    configured ? getRichContent() : null,
     configured ? getDocs() : { folders: [], posts: [] },
     configured ? getTestimonials() : [],
   ]);
@@ -73,7 +72,6 @@ export default async function HelpPage({ params }: HelpPageProps) {
         <HelpCenter
           storeFaq={storeFaq}
           agentsFaq={agentsFaq}
-          policy={policy}
           docs={docs}
           testimonials={testimonials}
         />
