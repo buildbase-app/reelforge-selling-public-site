@@ -16,10 +16,19 @@ vi.mock('@/lib/platform/content', () => ({
   contentClient: () => client,
 }));
 
-import { getDocsSite } from '@/lib/docs/source';
+const log = vi.hoisted(() => ({
+  debug: vi.fn(),
+  warn: vi.fn(),
+  error: vi.fn(),
+  info: vi.fn(),
+}));
+vi.mock('@/lib/logger', () => ({ logger: log }));
+
+import { getDocPage, getDocsSite } from '@/lib/docs/source';
 
 beforeEach(() => {
   client = null;
+  vi.clearAllMocks();
 });
 
 describe('getDocsSite', () => {
@@ -39,6 +48,37 @@ describe('getDocsSite', () => {
       },
     };
     expect((await getDocsSite()).failed).toBe(true);
+  });
+
+  it('logs a failed load at warn level with the reason (#881)', async () => {
+    client = {
+      docs: {
+        tree: async () => {
+          throw new Error('fetch failed');
+        },
+        list: async () => ({ docs: [], hasNextPage: false }),
+      },
+    };
+    await getDocsSite();
+    expect(log.warn).toHaveBeenCalledWith('Docs: BuildBase Docs unavailable', {
+      error: 'fetch failed',
+    });
+    expect(log.debug).not.toHaveBeenCalled();
+  });
+
+  it('logs a failed page read at warn level with the reason (#881)', async () => {
+    client = {
+      docs: {
+        byPath: async () => {
+          throw new Error('timeout');
+        },
+      },
+    };
+    expect(await getDocPage('a/b')).toBeNull();
+    expect(log.warn).toHaveBeenCalledWith('Docs: page unavailable', {
+      path: 'a/b',
+      error: 'timeout',
+    });
   });
 
   it('reads an empty site as empty, not failed', async () => {
