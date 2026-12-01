@@ -5,7 +5,7 @@ import { Link } from '@/i18n/link';
 import { SignInButton } from '@/components/auth/lite-auth-button';
 import { useHasSession } from '@/components/auth/session-hint';
 import type { OfferActionProps } from './offer-grid';
-import { FREE_CLAIM_RETURN } from './free-claim';
+import { freeClaimReturn } from './free-claim';
 import { PurchaseConsent } from './purchase-consent';
 
 // The same words as `copy` in ./offer-grid, kept here so the browser does
@@ -23,7 +23,7 @@ const GET_FREE = 'Get it free';
  * box is on /pricing, where the order is made. There is no guest checkout:
  * orders and keys open only after sign-in.
  */
-export function LiteOfferAction({ free, label }: OfferActionProps) {
+export function LiteOfferAction({ item, free, label }: OfferActionProps) {
   const hasSession = useHasSession();
   if (hasSession) {
     return (
@@ -42,7 +42,7 @@ export function LiteOfferAction({ free, label }: OfferActionProps) {
     return (
       <PurchaseConsent free>
         {(agreed) => (
-          <SignInButton returnTo={FREE_CLAIM_RETURN} disabled={!agreed}>
+          <SignInButton returnTo={freeClaimReturn(item._id)} disabled={!agreed}>
             {GET_FREE}
           </SignInButton>
         )}

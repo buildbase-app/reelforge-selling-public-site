@@ -24,7 +24,7 @@ import {
   OfferGrid,
   type OfferActionProps,
 } from './offer-grid';
-import { FREE_CLAIM_RETURN, wantsFreeClaim } from './free-claim';
+import { freeClaimReturn, wantsFreeClaim } from './free-claim';
 import { PurchaseConsent } from './purchase-consent';
 import { recordConsent } from './record-consent';
 import { FreeKeyOnce } from './free-key-once';
@@ -115,7 +115,7 @@ function LiveCatalog() {
 function BuyAction({ item, variant, price, free, label }: OfferActionProps) {
   const { signIn, status } = useSaaSAuth();
   const origin = useOrigin();
-  const claimRequested = useFreeClaimRequested();
+  const claimRequested = useFreeClaimRequested(item._id);
   // One reference per offer on this page load: the return URL names it, and
   // the checkout's start records which order it became.
   const [ref] = useState(newCheckoutRef);
@@ -191,7 +191,9 @@ function BuyAction({ item, variant, price, free, label }: OfferActionProps) {
             disabled={!agreed}
             signIn={() =>
               signIn(
-                origin ? new URL(FREE_CLAIM_RETURN, origin).href : undefined
+                origin
+                  ? new URL(freeClaimReturn(item._id), origin).href
+                  : undefined
               )
             }
           >
@@ -331,10 +333,10 @@ function useOrigin(): string | null {
  * licence, terms and noncommercial ticks
  * (`?claim=personal&terms=yes&noncommercial=yes`).
  */
-function useFreeClaimRequested(): boolean {
+function useFreeClaimRequested(itemId: string): boolean {
   return useSyncExternalStore(
     noSubscribe,
-    () => wantsFreeClaim(window.location.search),
+    () => wantsFreeClaim(window.location.search, itemId),
     () => false
   );
 }

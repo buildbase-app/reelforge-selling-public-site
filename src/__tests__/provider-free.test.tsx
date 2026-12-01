@@ -181,7 +181,7 @@ describe('LitePricingCatalog (home page, no provider)', () => {
     expect(getFree).toBeEnabled();
     fireEvent.click(getFree);
     expect(requestSignIn).toHaveBeenLastCalledWith(
-      `${window.location.origin}/pricing?claim=personal&terms=yes&noncommercial=yes`
+      `${window.location.origin}/pricing?claim=personal&terms=yes&noncommercial=yes&item=personal`
     );
   });
 
