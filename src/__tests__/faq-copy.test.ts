@@ -91,4 +91,13 @@ describe('default FAQ answers (Content C19, C20, C23, C24)', () => {
     expect(e.answer).toContain('[pricing page](/pricing)');
     expect(e.answer).toContain('what is on sale right now');
   });
+
+  it('#880: the four-engine claim says Remotion needs its own licence', () => {
+    const e = find('what');
+    expect(e.answer).toContain('four engines');
+    expect(e.answer).toContain(
+      'Remotion needs your own Remotion licence where the Remotion terms require one'
+    );
+    expect(e.answer).toContain('(/licence)');
+  });
 });
