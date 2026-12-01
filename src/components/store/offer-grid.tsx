@@ -190,6 +190,23 @@ function OfferCard({
 }
 
 /**
+ * True when the grid shows at least one paid offer, so checkout exists. The
+ * free Personal key alone has nothing to invoice (studio issue #884).
+ */
+export function hasPaidOffer(items: PublicItemView[]): boolean {
+  return items.some((item) =>
+    item.variants.some((variant) => {
+      const price = currentPrice(variant);
+      return (
+        price !== null &&
+        price.mode !== 'free' &&
+        !(price.mode === 'fixed' && !price.amount)
+      );
+    })
+  );
+}
+
+/**
  * Shown while nothing is on sale. Its heading is an h2 on /pricing and an h3
  * in the home page's Pricing section, so two headings of one level never
  * follow each other (studio issue #735).
