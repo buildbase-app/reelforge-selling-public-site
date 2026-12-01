@@ -21,7 +21,7 @@ import { Button } from '@/components/ui/button';
 import { BusyLabel, Spinner } from '@/components/feedback/spinner';
 import { Link } from '@/i18n/routing';
 import { orderPath } from '@/lib/security/private-routes';
-import { ORDER_STATUS } from './order-status';
+import { orderStatus } from './order-status';
 
 const PAGE = 20;
 
@@ -108,7 +108,7 @@ export function OrderList() {
               </thead>
               <tbody className="divide-y">
                 {shown.map((order) => {
-                  const status = ORDER_STATUS[orderDisplayStatus(order)];
+                  const status = orderStatus(order);
                   const date = order.paidAt ?? order.createdAt;
                   const day = date ? new Date(date).toLocaleDateString() : '—';
                   return (
