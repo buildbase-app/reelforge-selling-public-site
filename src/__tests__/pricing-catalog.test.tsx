@@ -80,7 +80,10 @@ const TERMS_PAID =
   'I agree to the RenderWeld Commercial License (version 1.0), the terms of service and the refund policy.';
 const TERMS_FREE =
   'I agree to the Personal licence (PolyForm Noncommercial 1.0.0) and the terms of service.';
+/** The return address from before it named the item: old links still claim. */
 const CLAIM_RETURN = '/pricing?claim=personal&terms=yes&noncommercial=yes';
+/** The return address "Get it free" asks for now, naming its item. */
+const PERSONAL_CLAIM_RETURN = `${CLAIM_RETURN}&item=personal`;
 const fetchMock = vi.fn<typeof fetch>();
 
 /** The bodies the page sent to record what was ticked (studio issue #565). */
@@ -524,8 +527,24 @@ describe('PricingCatalog: the free licence in one trip (studio issue #599)', () 
     tickFree();
     fireEvent.click(screen.getByRole('button', { name: 'Get it free' }));
     expect(signIn).toHaveBeenCalledWith(
-      `${window.location.origin}${CLAIM_RETURN}`
+      `${window.location.origin}${PERSONAL_CLAIM_RETURN}`
     );
+  });
+
+  it('with two free items listed, back from sign-in claims only the one asked for', async () => {
+    window.history.replaceState(null, '', PERSONAL_CLAIM_RETURN);
+    claim.checkout.mockResolvedValue({
+      order: { _id: 'order_free' },
+      url: null,
+    });
+    state.items = [
+      personalItem({ _id: 'older-personal', slug: 'older', title: 'Older' }),
+      personalItem(),
+    ];
+    render(<PricingCatalog />);
+    await act(async () => {});
+    expect(claim.checkout).toHaveBeenCalledTimes(1);
+    expect(claim.checkout).toHaveBeenCalledWith('personal', expect.anything());
   });
 
   it('back signed in with both ticks on the address, claims at once and goes to its order page', async () => {
