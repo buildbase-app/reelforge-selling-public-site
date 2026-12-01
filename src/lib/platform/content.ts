@@ -117,7 +117,7 @@ async function safely<T>(
   try {
     return await fn(content);
   } catch (error) {
-    logger.debug(`Content: ${what} unavailable`, {
+    logger.warn(`Content: ${what} unavailable`, {
       error: error instanceof Error ? error.message : String(error),
     });
     return null;
