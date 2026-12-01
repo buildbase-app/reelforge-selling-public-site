@@ -26,7 +26,7 @@ const messages: Messages = {
     },
     footer: {
       rights: 'All rights reserved',
-      trademarkOf: '{product} is a trademark of {company}',
+      productOf: '{product} is a product of {company}',
       tagline:
         'Your AI agent plans the video. RenderWeld renders it on your own server. Free for personal use; pay once for commercial use.',
       sections: {

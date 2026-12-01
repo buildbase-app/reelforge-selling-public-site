@@ -28,7 +28,7 @@ export interface CommonMessages {
   };
   footer: {
     rights: string;
-    trademarkOf: string;
+    productOf: string;
     tagline: string;
     sections: {
       product: string;
