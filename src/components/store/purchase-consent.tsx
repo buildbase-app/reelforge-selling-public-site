@@ -9,7 +9,8 @@ import { CONSENT_COPY, consentParts } from './consent-copy';
  * #768): an unticked "I agree to the licence (version …), the terms of
  * service and the refund policy", each linked, above every paid Buy button;
  * on the free Personal card the same box without the refund policy, and a
- * second one, "I'll use this key for noncommercial purposes only.".
+ * second one, "I'll use this key only for purposes the Personal licence allows
+ * (noncommercial use).".
  * `children` gets whether every box is ticked and draws the button, which
  * stays disabled until they are. The words come from `CONSENT_COPY`.
  *
