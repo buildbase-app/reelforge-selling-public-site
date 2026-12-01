@@ -108,6 +108,56 @@ function footnotesResolve(container: HTMLElement) {
     expect(container.querySelector(ref!), ref!).not.toBeNull();
 }
 
+/** What each footnote is about: a marker must land on a note saying this. */
+const NOTE_TOPICS: Record<number, RegExp> = {
+  1: /No per-video fees/,
+  2: /Render times/,
+  3: /tool reference/,
+  4: /Storage: local disk/,
+  5: /Docker test/,
+  6: /Docker on Linux/,
+  7: /contact sheets/,
+  8: /PERFORMANCE\.md|performance measurements/,
+};
+
+describe('footnote markers point to the matching note (#894)', () => {
+  it('numbers the notes 1 to 8 in order, each about its own topic', () => {
+    const { container } = render(<Footnotes />);
+    for (const [n, topic] of Object.entries(NOTE_TOPICS)) {
+      const li = container.querySelector(`li#fn-${n}`);
+      // Note 2 is left out when no reel with render times is on the page.
+      if (!li) {
+        expect(Number(n)).toBe(2);
+        continue;
+      }
+      expect(li.getAttribute('value')).toBe(n);
+      expect(li.textContent, `note ${n}`).toMatch(topic);
+    }
+  });
+
+  it('each marker sits next to the claim its note supports', () => {
+    const cases: Array<[() => React.ReactElement, number, RegExp]> = [
+      [() => <Hero heading="h" ctas={<span />} />, 1, /No per-video fees/],
+      [() => <HowItWorks />, 6, /Run the server/],
+      [() => <ConnectAgent tabs={<div />} />, 3, /tools/],
+      [() => <Engines />, 1, /Remotion/],
+      [() => <Formats />, 7, /variants|checked for overflow/],
+      [() => <EnterpriseStrip />, 4, /Storage and database/],
+      [() => <NumbersBand />, 8, /Measured|Load tests/],
+    ];
+    for (const [element, n, nearby] of cases) {
+      const { container, unmount } = render(element());
+      const marker = container.querySelector(`a[href="#fn-${n}"]`);
+      expect(marker, `marker ${n}`).not.toBeNull();
+      expect(
+        marker!.closest('p, dt, h3, figcaption, li, div')?.textContent,
+        `marker ${n}`
+      ).toMatch(nearby);
+      unmount();
+    }
+  });
+});
+
 describe('homepage sections', () => {
   it('shows the promise, the real reels and the tool count', () => {
     const { container } = render(<Home />);
@@ -134,6 +184,24 @@ describe('homepage sections', () => {
       expect(
         screen.getByRole('heading', { level: 3, name: new RegExp(engine) })
       ).toBeInTheDocument();
+  });
+
+  it('#880: the four-engine heading says Remotion needs its own licence', () => {
+    const { container } = render(<Engines />);
+    expect(container.textContent).toContain('Four engines');
+    expect(container.textContent).toContain(
+      "Remotion needs your own Remotion licence where Remotion's terms require one"
+    );
+  });
+
+  it('#882: install steps use the owner scope and name only Docker Hub', () => {
+    const { container } = render(<HowItWorks state="none" />);
+    const text = container.textContent ?? '';
+    expect(text).toContain('--scopes owner');
+    expect(text).not.toContain('--scopes admin');
+    expect(text).toContain('renderweld/renderweld');
+    expect(text).toContain('Docker Hub');
+    expect(text).not.toMatch(/ghcr|git clone|build from source|github\.com/i);
   });
 
   it('plays reels muted, inline, with a pause control and a text alternative', () => {

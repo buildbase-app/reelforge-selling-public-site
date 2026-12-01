@@ -41,6 +41,22 @@ function limiter(bucket: RateLimitBucket): RateLimiter | null {
   }
 }
 
+/** Set once the missing-binding warning has been logged in this process. */
+let warnedMissingBinding = false;
+
+/**
+ * A missing binding still fails open, but says so once per process start,
+ * so a Worker deployed without its `ratelimits` shows it in the logs
+ * (studio issue #888).
+ */
+function warnMissingBindingOnce(bucket: RateLimitBucket): void {
+  if (warnedMissingBinding) return;
+  warnedMissingBinding = true;
+  logger.warn('Rate limit binding missing; requests are not limited', {
+    bucket,
+  });
+}
+
 /** Seconds a refused caller is told to wait (the binding's period). */
 export const RETRY_AFTER_SECONDS = 60;
 
@@ -56,7 +72,10 @@ export async function rateLimit(
   const ip = clientIp(request.headers);
   if (!ip) return null;
   const rl = limiter(bucket);
-  if (!rl) return null;
+  if (!rl) {
+    warnMissingBindingOnce(bucket);
+    return null;
+  }
   let success = true;
   try {
     ({ success } = await rl.limit({ key: `${scope}:${ip}` }));

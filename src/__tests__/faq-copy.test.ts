@@ -81,4 +81,23 @@ describe('default FAQ answers (Content C19, C20, C23, C24)', () => {
       expect(new Set(ids).size).toBe(ids.length);
     }
   });
+
+  it('#879: "Can I buy it now?" does not promise items are on sale', () => {
+    const e = find('buy');
+    expect(e.question).toBe('Can I buy it now?');
+    expect(e.answer).not.toMatch(/^Yes/);
+    expect(e.answer).toContain('Personal use is free');
+    expect(e.answer).toContain('go on sale at launch');
+    expect(e.answer).toContain('[pricing page](/pricing)');
+    expect(e.answer).toContain('what is on sale right now');
+  });
+
+  it('#880: the four-engine claim says Remotion needs its own licence', () => {
+    const e = find('what');
+    expect(e.answer).toContain('four engines');
+    expect(e.answer).toContain(
+      'Remotion needs your own Remotion licence where the Remotion terms require one'
+    );
+    expect(e.answer).toContain('(/licence)');
+  });
 });
