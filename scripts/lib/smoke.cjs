@@ -51,4 +51,28 @@ async function sendAlert(text, env = process.env, fetchImpl = fetch) {
   }
 }
 
-module.exports = { SIGN_IN_DEADLINE_MS, reachedHostedSignIn, sendAlert };
+/**
+ * One line saying what the browser was looking at when the smoke test
+ * failed: a CDN challenge page, an error page and a page with no Sign In
+ * button all fail the same way otherwise. Text is squeezed to one line and
+ * cut to 200 characters.
+ */
+function describePage({ url, status, mitigated, title, text } = {}) {
+  if (!url) return 'no page opened';
+  const body = String(text || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 200);
+  return (
+    `at ${url} | first response ${status ?? '?'}` +
+    (mitigated ? ` (cf-mitigated: ${mitigated})` : '') +
+    ` | title "${title ?? '?'}" | text "${body}"`
+  );
+}
+
+module.exports = {
+  SIGN_IN_DEADLINE_MS,
+  reachedHostedSignIn,
+  sendAlert,
+  describePage,
+};

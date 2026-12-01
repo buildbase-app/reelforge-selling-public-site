@@ -15,10 +15,25 @@ const {
   SIGN_IN_DEADLINE_MS,
   reachedHostedSignIn,
   sendAlert,
+  describePage,
 } = require('./lib/smoke.cjs');
 
 const SITE = (process.env.SITE || 'https://renderweld.com').replace(/\/$/, '');
 const HOSTED_HOST = process.env.HOSTED_HOST || '';
+
+// What the browser saw, so a failure can say which page it was on.
+const seen = { page: null, status: null, mitigated: null };
+async function pageInfo() {
+  const page = seen.page;
+  if (!page) return describePage();
+  return describePage({
+    url: page.url(),
+    status: seen.status,
+    mitigated: seen.mitigated,
+    title: await page.title().catch(() => '?'),
+    text: await page.innerText('body', { timeout: 2000 }).catch(() => ''),
+  });
+}
 
 (async () => {
   const browser = await chromium.launch({
@@ -35,7 +50,13 @@ const HOSTED_HOST = process.env.HOSTED_HOST || '';
       { name: 'bb_consent', value: '1', domain: new URL(SITE).host, path: '/' },
     ]);
     const page = await ctx.newPage();
-    await page.goto(SITE, { waitUntil: 'domcontentloaded', timeout: 30_000 });
+    seen.page = page;
+    const first = await page.goto(SITE, {
+      waitUntil: 'domcontentloaded',
+      timeout: 30_000,
+    });
+    seen.status = first ? first.status() : null;
+    seen.mitigated = first ? first.headers()['cf-mitigated'] || null : null;
     const button = page
       .getByRole('banner')
       .getByRole('button', { name: /^sign in$/i })
@@ -50,14 +71,20 @@ const HOSTED_HOST = process.env.HOSTED_HOST || '';
     console.log(
       `ok: Sign In reached ${new URL(page.url()).host} in ${Date.now() - pressed} ms`
     );
+  } catch (e) {
+    // Read the page before the browser closes, then let the handler report.
+    if (e && typeof e === 'object') e.page = await pageInfo();
+    throw e;
   } finally {
     await browser.close();
   }
 })().catch(async (e) => {
   const reason = (e && e.message ? e.message : String(e)).split('\n')[0];
+  const page = (e && e.page) || describePage();
   console.error(`FAILED: ${reason}`);
+  console.error(`PAGE: ${page}`);
   await sendAlert(
-    `Sign-in smoke test failed on ${SITE}: Sign In did not reach the hosted sign-in page within 10 seconds. ${reason}`
+    `Sign-in smoke test failed on ${SITE}: Sign In did not reach the hosted sign-in page within 10 seconds. ${reason} PAGE: ${page}`
   );
   process.exit(1);
 });
