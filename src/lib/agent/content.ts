@@ -80,7 +80,7 @@ export const PRODUCT_FACTS = [
   '- Personal use is free under the PolyForm Noncommercial License 1.0.0, with a free Personal licence key claimed with a RenderWeld account on this site. Any commercial use needs a paid RenderWeld Commercial License (one-time; tiers and prices read from the store).',
   '- Every released Docker image activates with a RenderWeld licence key. No resale, redistribution, rebranding or competing hosted service under either licence; forks must be renamed.',
   "- The buyer's own AI agent drives it over a REST API and an MCP server running on the buyer's machine (any MCP client; tested with Claude Code). The agent plans every scene and its timing.",
-  '- Four rendering engines: Remotion, Motion Canvas, HTML and HyperFrames, mixed per scene in one project.',
+  "- Four rendering engines: Remotion, Motion Canvas, HTML and HyperFrames, mixed per scene in one project. Remotion needs the buyer's own Remotion licence where Remotion's terms require one.",
   '- Output: any even width and height from 16 to 4096 px, frame rates 23.976 to 60 including exact NTSC rates; MP4, ProRes MOV (with alpha), WebM (VP9, AV1), GIF, PNG sequence, or audio only (M4A, WAV). One render call can produce several variants (sizes and formats) with one batch id. Layouts: split screen, picture-in-picture, lower thirds, grids.',
   '- Captions: off, burned in, sidecar files (SRT, WebVTT, ASS) or both, per render.',
   '- Workspaces: one install can host several teams; each key sees only its own workspace (scopes read, write, render, approve, admin, owner).',

@@ -897,3 +897,29 @@ describe('PricingCatalog: one free key per account', () => {
     ).toBe('kept');
   });
 });
+
+describe('PricingCatalog: invoice details (#884)', () => {
+  const FORM = 'Buying for a company? Add invoice details (optional)';
+
+  it('hides the invoice form when nothing paid is on sale', () => {
+    state.items = [personalItem()];
+    render(<PricingCatalog />);
+    expect(screen.queryByText(FORM)).not.toBeInTheDocument();
+  });
+
+  it('hides it when the store lists nothing, from the server too', () => {
+    render(<PricingCatalog serverItems={[]} />);
+    expect(screen.queryByText(FORM)).not.toBeInTheDocument();
+  });
+
+  it('shows it when a paid offer is listed', () => {
+    state.items = [item()];
+    render(<PricingCatalog />);
+    expect(screen.getByText(FORM)).toBeInTheDocument();
+  });
+
+  it('shows it for a paid offer the server read', () => {
+    render(<PricingCatalog serverItems={[item()]} />);
+    expect(screen.getByText(FORM)).toBeInTheDocument();
+  });
+});

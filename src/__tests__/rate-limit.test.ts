@@ -115,6 +115,26 @@ describe('rateLimit', () => {
   });
 });
 
+describe('rateLimit with no binding (#888)', () => {
+  it('warns once per process start and still lets every call through', async () => {
+    vi.resetModules();
+    const warn = vi.fn();
+    vi.doMock('@/lib/logger', () => ({
+      logger: { warn, info: vi.fn(), error: vi.fn(), debug: vi.fn() },
+    }));
+    const { rateLimit } = await import('@/lib/security/rate-limit');
+    const req = new Request(BASE, {
+      headers: { 'cf-connecting-ip': '203.0.113.7' },
+    });
+    expect(await rateLimit(req, 'RL_FORMS', 'x')).toBeNull();
+    expect(await rateLimit(req, 'RL_AUTH', 'y')).toBeNull();
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls[0][0]).toMatch(/binding missing/);
+    vi.doUnmock('@/lib/logger');
+    vi.resetModules();
+  });
+});
+
 describe('/api/public-forms submit', () => {
   it('passes the first calls on and answers 429 past the limit, without calling BuildBase', async () => {
     bindings = { RL_FORMS: counter('RL_FORMS', 2) };

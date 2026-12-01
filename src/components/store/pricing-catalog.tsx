@@ -18,8 +18,13 @@ import {
 import { useStoreItems } from './use-store-items';
 import { newCheckoutRef, orderReturnUrl, rememberOrder } from './last-order';
 import { pricingCancelUrl } from './checkout-cancelled';
-import { copy, OfferGrid, type OfferActionProps } from './offer-grid';
-import { freeClaimReturn, wantsFreeClaim } from './free-claim';
+import {
+  copy,
+  hasPaidOffer,
+  OfferGrid,
+  type OfferActionProps,
+} from './offer-grid';
+import { FREE_CLAIM_RETURN, freeClaimReturn, wantsFreeClaim } from './free-claim';
 import { PurchaseConsent } from './purchase-consent';
 import { recordConsent } from './record-consent';
 import { FreeKeyOnce } from './free-key-once';
@@ -37,8 +42,9 @@ import { orderPath } from '@/lib/security/private-routes';
  * not read them (`null` or absent: API down), the browser reads them
  * instead, as before.
  *
- * Under the cards, the optional company details for the invoice (studio
- * issue #568), attached to the order when a paid checkout starts.
+ * Under the cards, while a paid offer is listed, the optional company
+ * details for the invoice (studio issues #568, #884), attached to the order
+ * when a paid checkout starts.
  */
 export function PricingCatalog({
   serverItems = null,
@@ -48,13 +54,24 @@ export function PricingCatalog({
   return (
     <>
       {serverItems ? (
-        <OfferGrid items={serverItems} unreachable={false} Action={BuyAction} />
+        <>
+          <OfferGrid
+            items={serverItems}
+            unreachable={false}
+            Action={BuyAction}
+          />
+          {hasPaidOffer(serverItems) && <InvoiceDetailsBox />}
+        </>
       ) : (
         <LiveCatalog />
       )}
-      <CheckoutInvoiceDetails className="mx-auto mt-6 max-w-xl" />
     </>
   );
+}
+
+/** The optional invoice details, shown only while a paid checkout exists. */
+function InvoiceDetailsBox() {
+  return <CheckoutInvoiceDetails className="mx-auto mt-6 max-w-xl" />;
 }
 
 function LiveCatalog() {
@@ -68,7 +85,12 @@ function LiveCatalog() {
       </div>
     );
   }
-  return <OfferGrid items={items} unreachable={!!error} Action={BuyAction} />;
+  return (
+    <>
+      <OfferGrid items={items} unreachable={!!error} Action={BuyAction} />
+      {hasPaidOffer(items) && <InvoiceDetailsBox />}
+    </>
+  );
 }
 
 /**

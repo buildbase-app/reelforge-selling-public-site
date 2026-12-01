@@ -68,6 +68,11 @@ describe('editionOfHolding', () => {
     expect(editionOfHolding('archived-combined', [])).toBeNull();
   });
 
+  it('knows the RenderWeld 1 items in dev once they are no longer listed', () => {
+    expect(editionOfHolding('6b0e98a677f299dce3af5df8', [])).toBe('personal');
+    expect(editionOfHolding('6b0e946ad40a0f708309f1fd', [])).toBe('commercial');
+  });
+
   it('reads the edition field before the id and the prices', () => {
     // A production item: unknown id, a price to pay, edition field Personal.
     const prod = item('prod-personal', paid, {
