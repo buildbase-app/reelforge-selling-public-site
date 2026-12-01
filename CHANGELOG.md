@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed: fewer screens in the settings dialog
+
+- The settings dialog from the profile button no longer shows Connected
+  agents, Usage, Credits or Features. The store sells one-time licences and
+  uses none of them; a link to one of those screens opens the first screen
+  that is left.
+
 ### Added: loading, error and success feedback
 
 - Toasts say when something worked ("Copied to clipboard", "Invoice details

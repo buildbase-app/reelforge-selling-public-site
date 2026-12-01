@@ -16,6 +16,7 @@ import {
 import { SignInUnfinished } from '@/components/auth/sign-in-unfinished';
 import { SignInReturnWatcher } from '@/components/auth/sign-in-return-watcher';
 import { forgetOrders } from '@/components/store/last-order';
+import { SETTINGS_UI } from '@/lib/settings-ui';
 
 const config = {
   serverUrl: env.NEXT_PUBLIC_BUILDBASE_SERVER_URL,
@@ -75,6 +76,8 @@ export function SaaSProvider({
       // Analytics and ad tags come from the console (Settings → Tracking)
       // and load only after consent.
       tracking={tracking ? TRACKING : undefined}
+      // Settings screens the store does not use stay hidden.
+      ui={SETTINGS_UI}
       auth={{
         clientId: config.clientId,
         redirectUrl: config.redirectUrl,
