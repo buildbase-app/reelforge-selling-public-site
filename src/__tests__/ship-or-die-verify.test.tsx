@@ -3,8 +3,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   SHIP_OR_DIE_SITE,
   SHIP_OR_DIE_SRC,
+  SHIP_OR_DIE_ENDS_AT,
   ShipOrDieVerify,
   analyticsAccepted,
+  loadShipOrDieIfAccepted,
 } from '@/components/tracking/ship-or-die-verify';
 
 /**
@@ -70,5 +72,12 @@ describe('ShipOrDieVerify', () => {
     setConsent('v1.a1.m0');
     vi.advanceTimersByTime(1000);
     expect(scripts()).toHaveLength(1);
+  });
+
+  it('never loads the script after 31 December 2026', () => {
+    setConsent('v1.a1.m0');
+    expect(loadShipOrDieIfAccepted(document, SHIP_OR_DIE_ENDS_AT)).toBe(true);
+    expect(scripts()).toHaveLength(0);
+    expect(SHIP_OR_DIE_ENDS_AT).toBe(Date.parse('2027-01-01T00:00:00Z'));
   });
 });

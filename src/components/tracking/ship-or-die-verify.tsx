@@ -22,6 +22,13 @@ export const SHIP_OR_DIE_SITE = 'acd9464b4008fa9c064ce0868a60633db7128deb';
 
 const CONSENT_COOKIE = 'bb_consent';
 
+/**
+ * The pages promise the script runs "until 31 December 2026 at the latest"
+ * (decision D9), so it stops loading at the end of that day in UTC even if
+ * the removal (studio #892) has not been deployed yet.
+ */
+export const SHIP_OR_DIE_ENDS_AT = Date.UTC(2027, 0, 1);
+
 /** True when the `bb_consent` cookie in `cookie` accepts analytics. */
 export function analyticsAccepted(cookie: string): boolean {
   const entry = cookie
@@ -38,8 +45,15 @@ export function analyticsAccepted(cookie: string): boolean {
   return /^v1\.a1\.m[01]$/.test(value);
 }
 
-/** Adds the script once, if analytics are accepted. True when it is there. */
-export function loadShipOrDieIfAccepted(doc: Document): boolean {
+/**
+ * Adds the script once, if analytics are accepted and the end date has not
+ * passed. True when there is nothing left to wait for.
+ */
+export function loadShipOrDieIfAccepted(
+  doc: Document,
+  now: number = Date.now()
+): boolean {
+  if (now >= SHIP_OR_DIE_ENDS_AT) return true;
   if (!analyticsAccepted(doc.cookie)) return false;
   if (!doc.querySelector(`script[src="${SHIP_OR_DIE_SRC}"]`)) {
     const script = doc.createElement('script');
