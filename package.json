@@ -122,15 +122,10 @@
     },
     "glob": "^14.0.6",
     "effect": "^3.22.5",
-    "engine.io-client": {
-      "ws": "^8.23.0"
-    },
-    "miniflare": {
-      "ws": "^8.23.0"
-    },
     "@node-minify/terser": {
       "terser": "^5.51.3"
-    }
+    },
+    "ws@>=8.0.0 <8.23.0": "^8.23.0"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
