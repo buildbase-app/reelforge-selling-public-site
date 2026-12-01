@@ -48,7 +48,7 @@ export const getDocsSite = cache(async (): Promise<DocsSite> => {
       docs,
     };
   } catch (error) {
-    logger.debug('Docs: BuildBase Docs unavailable', {
+    logger.warn('Docs: BuildBase Docs unavailable', {
       error: error instanceof Error ? error.message : String(error),
     });
     return UNREADABLE;
@@ -81,7 +81,7 @@ export const getDocPage = cache(
       const page = (await c.docs.byPath(path)) as unknown as DocPage | null;
       return page && page.published !== false ? page : null;
     } catch (error) {
-      logger.debug('Docs: page unavailable', {
+      logger.warn('Docs: page unavailable', {
         path,
         error: error instanceof Error ? error.message : String(error),
       });
