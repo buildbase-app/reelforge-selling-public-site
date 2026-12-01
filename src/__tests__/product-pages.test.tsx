@@ -144,6 +144,16 @@ describe('homepage sections', () => {
     );
   });
 
+  it('#882: install steps use the owner scope and name only Docker Hub', () => {
+    const { container } = render(<HowItWorks state="none" />);
+    const text = container.textContent ?? '';
+    expect(text).toContain('--scopes owner');
+    expect(text).not.toContain('--scopes admin');
+    expect(text).toContain('renderweld/renderweld');
+    expect(text).toContain('Docker Hub');
+    expect(text).not.toMatch(/ghcr|git clone|build from source|github\.com/i);
+  });
+
   it('plays reels muted, inline, with a pause control and a text alternative', () => {
     // With the players on, whatever the gallery bar shows today.
     const { container } = render(
