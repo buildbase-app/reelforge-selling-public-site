@@ -309,6 +309,20 @@ describe('renderDocMarkdown', () => {
     expect(html).toContain('&#x3C;');
   });
 
+  it('marks a Mermaid block for the browser and keeps its code as the fallback', async () => {
+    const { html } = await renderDocMarkdown(
+      '```mermaid\nflowchart TD\n  A[Agent<br/>app] --> B{Checks}\n```\n\n```bash\necho hi\n```'
+    );
+    expect(html).toContain('<div class="docs-code" data-diagram="mermaid">');
+    expect(html).toContain(
+      '<pre data-language="mermaid"><code class="language-mermaid">flowchart TD'
+    );
+    // The source stays text (escaped), with its Copy button.
+    expect(html).toContain('A[Agent&#x3C;br/>app] --> B{Checks}');
+    expect(html.match(/data-copy-code/g)?.length).toBe(2);
+    expect(html.match(/data-diagram=/g)?.length).toBe(1);
+  });
+
   it('marks external links and keeps site links', async () => {
     const { html } = await renderDocMarkdown(
       '[a](https://example.com) [b](/docs/mcp/tools)'

@@ -33,6 +33,9 @@ import { externalLinks, schema } from '@/lib/platform/markdown';
  * - code highlighting with Shiki's core and its JavaScript regex engine, with
  *   only the grammars below (the full bundle would put every grammar and the
  *   Oniguruma WebAssembly into the Worker); unknown languages stay plain;
+ * - a ```mermaid block stays plain code marked `data-language="mermaid"`
+ *   (its frame `data-diagram="mermaid"` on docs pages), which
+ *   `<MermaidDiagrams>` draws in the browser; the code is the fallback;
  * - tables scroll inside a focusable region on narrow screens;
  * - task-list checkboxes are labelled "Done" or "Not done";
  * - external links open in a new tab with `rel="noopener noreferrer"`.
@@ -284,7 +287,13 @@ function media() {
   };
 }
 
-/** Replaces `<pre><code class="language-x">` with Shiki's highlighted `<pre>`. */
+/** Fence name of the diagrams drawn in the browser (`<MermaidDiagrams>`). */
+export const DIAGRAM_LANGUAGE = 'mermaid';
+
+/**
+ * Replaces `<pre><code class="language-x">` with Shiki's highlighted `<pre>`;
+ * marks a Mermaid block's `<pre>` instead, for `<MermaidDiagrams>`.
+ */
 function highlightCode() {
   return async (tree: Root) => {
     const h = await getHighlighter();
@@ -293,6 +302,10 @@ function highlightCode() {
       const code = node.children[0];
       if (node.tagName !== 'pre' || !isEl(code, 'code')) return;
       const lang = languageOf(code);
+      if (lang === DIAGRAM_LANGUAGE) {
+        node.properties = { ...node.properties, dataLanguage: lang };
+        return;
+      }
       if (!lang || !loaded.has(lang)) return;
       const text = hastToString(code).replace(/\n$/, '');
       const out = h.codeToHast(text, {
@@ -318,7 +331,12 @@ function copyButtons() {
   return (tree: Root) => {
     walk(tree, (node, parent, index) => {
       if (node.tagName !== 'pre' || isFrame(parent, 'docs-code')) return;
-      parent.children[index] = el('div', { className: ['docs-code'] }, [
+      const diagram = node.properties?.dataLanguage === DIAGRAM_LANGUAGE;
+      const frame = {
+        className: ['docs-code'],
+        ...(diagram && { dataDiagram: DIAGRAM_LANGUAGE }),
+      };
+      parent.children[index] = el('div', frame, [
         el(
           'button',
           {
