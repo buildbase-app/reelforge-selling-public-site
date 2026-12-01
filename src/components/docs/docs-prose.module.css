@@ -70,3 +70,55 @@
 .copy :global(.docs-code > pre) {
   margin: 0;
 }
+
+/* Mermaid diagrams, drawn in the browser by <MermaidDiagrams> in place of
+   their code block; the code moves into a "Diagram source" disclosure. */
+.copy :global(.docs-diagram) {
+  margin: 1.75rem 0;
+}
+
+.copy :global(.docs-diagram-canvas) {
+  /* A wide diagram scrolls inside itself; it never widens the page. */
+  contain: inline-size;
+  overflow-x: auto;
+  border: 1px solid var(--docs-line);
+  border-radius: 0.5rem;
+  background: var(--background);
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.copy :global(.docs-diagram-canvas:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.copy :global(.docs-diagram-canvas svg) {
+  display: inline-block;
+  height: auto;
+}
+
+.copy :global(.docs-diagram-source) {
+  margin-top: 0.5rem;
+}
+
+.copy :global(.docs-diagram-source > summary) {
+  width: fit-content;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.copy :global(.docs-diagram-source > summary:hover) {
+  color: var(--foreground);
+}
+
+.copy :global(.docs-diagram-source > summary:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.copy :global(.docs-diagram-source .docs-code) {
+  margin-top: 0.5rem;
+}

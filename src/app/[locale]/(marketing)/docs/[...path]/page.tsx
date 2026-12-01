@@ -11,6 +11,7 @@ import { renderDocMarkdown } from '@/lib/docs/markdown';
 import { DocsSidebar } from '@/components/docs/docs-sidebar';
 import { DocsJsonLd } from '@/components/docs/docs-json-ld';
 import { CopyCodeButtons } from '@/components/docs/copy-code-buttons';
+import { MermaidDiagrams } from '@/components/docs/mermaid-diagrams';
 import styles from '@/components/docs/docs-prose.module.css';
 import richText from '@/components/content/rich-text.module.css';
 
@@ -159,6 +160,10 @@ export default async function DocPage({ params }: DocPageProps) {
             dangerouslySetInnerHTML={{ __html: html }}
           />
           <CopyCodeButtons containerId="doc-article" />
+          {html.includes('data-diagram="mermaid"') && (
+            // Keyed by page: a client-side move to another page draws its diagrams.
+            <MermaidDiagrams key={path} containerId="doc-article" />
+          )}
           {(prev || next) && (
             <nav
               aria-label="Previous and next pages"
