@@ -96,4 +96,10 @@ describe('terms and privacy wording', () => {
       expect(text).toContain('until 31 December 2026 at the latest');
     }
   });
+
+  it('says the Ship or Die script waits for analytics consent (D12)', () => {
+    for (const text of [PRIVACY, COOKIES]) {
+      expect(text).toContain('only if you accept analytics cookies');
+    }
+  });
 });
