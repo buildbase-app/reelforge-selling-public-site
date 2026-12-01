@@ -356,4 +356,12 @@ describe('docs front matter (#889)', () => {
     expect(html).toContain('More');
     expect(html).toContain('<hr');
   });
+
+  it('keeps the content of a page that opens with a horizontal rule', async () => {
+    const { html } = await renderDocMarkdown(
+      '---\n\nIntro para\n\n---\n\nMore\n'
+    );
+    expect(html).toContain('Intro para');
+    expect(html).toContain('More');
+  });
 });
