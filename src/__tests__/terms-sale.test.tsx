@@ -33,10 +33,13 @@ describe('terms: currency, tax, invoice, effective date (studio issue #716)', ()
     expect(terms.body).toContain('we issue an invoice with them');
   });
 
+  it('the terms and the licence summary are in effect from 1 December 2026', () => {
+    expect(terms.pendingReview).toBeFalsy();
+    expect(terms.effectiveDate).toBe('2026-12-01');
+    expect(licence.effectiveDate).toBe('2026-12-01');
+  });
+
   it('a draft without a date says it is not yet in effect', () => {
-    expect(terms.pendingReview).toBe(true);
-    expect(terms.effectiveDate).toBeUndefined();
-    expect(licence.effectiveDate).toBeUndefined();
     const { container } = render(
       <NotYetInEffect draft notYet={messages.common.pages.notYetInEffect} />
     );

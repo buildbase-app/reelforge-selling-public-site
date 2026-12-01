@@ -19,9 +19,9 @@ const page: LegalPageContent = {
   heroEyebrow: 'Legal',
   heroTitle: 'Privacy policy',
   heroDescription:
-    'What personal data RenderWeld collects, why, who processes it, how long it is kept, and your rights. Draft, pending review.',
+    'What personal data RenderWeld collects, why, who processes it, how long it is kept, and your rights.',
+  effectiveDate: '2026-12-01',
   lastUpdated: '2026-12-01',
-  pendingReview: true,
   body: `This policy covers this website (the store, your account, the docs and the blog) and the licence-key check in the RenderWeld software. RenderWeld itself runs on your own computer or server: your videos, prompts, projects and API keys stay there and are never sent to us.
 
 ## In short

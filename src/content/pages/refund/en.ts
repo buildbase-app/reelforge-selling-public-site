@@ -22,12 +22,12 @@ const page: LegalPageContent = {
   heroEyebrow: 'Legal',
   heroTitle: 'Refund policy',
   heroDescription:
-    'When you can get your money back for a RenderWeld Commercial licence. Draft, pending review.',
+    'When you can get your money back for a RenderWeld Commercial licence.',
   seoTitle: 'Refund policy',
   seoDescription:
-    'The refund policy for RenderWeld, the self-hosted video renderer. Draft pending review.',
+    'The refund policy for RenderWeld, the self-hosted video renderer.',
+  effectiveDate: '2026-12-01',
   lastUpdated: LEGAL_VERSIONS.refund,
-  pendingReview: true,
   body: `This policy applies to paid purchases from this store, such as a RenderWeld Commercial licence. ${F.seller} It sits alongside the [terms of service](/terms).
 
 ## Free Personal licence keys

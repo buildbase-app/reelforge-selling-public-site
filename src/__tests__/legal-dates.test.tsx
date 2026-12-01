@@ -9,8 +9,8 @@ import type { LegalPageContent } from '@/content/pages/page-loader';
 
 /**
  * Legal pages show "Effective <date> · Last updated <date>" in a long
- * format (studio issue #723). The effective dates stay unset until the
- * owner fills them in at the lawyer's sign-off.
+ * format (studio issue #723). The legal pages took effect on 1 December
+ * 2026 (studio issue #703); other pages carry no effective date.
  */
 
 vi.mock('@/env', () => ({
@@ -80,14 +80,31 @@ describe('legal page dates (studio issue #723)', () => {
     expect(text).toContain('Draft – pending review · 30 November 2026');
   });
 
-  it('sets no effective date on any legal page yet', async () => {
+  it('puts every legal page in effect on 1 December 2026, with no draft note', async () => {
+    const legal = [
+      'licence',
+      'licence-personal',
+      'licence-commercial',
+      'terms',
+      'refund',
+      'privacy',
+      'cookies',
+    ];
     const dir = join(process.cwd(), 'src/content/pages');
     for (const page of readdirSync(dir, { withFileTypes: true })) {
       if (!page.isDirectory()) continue;
       const mod = (await import(`@/content/pages/${page.name}/en`)) as {
         default: LegalPageContent;
       };
-      expect(mod.default.effectiveDate, page.name).toBeUndefined();
+      expect(mod.default.pendingReview, page.name).toBeFalsy();
+      if (legal.includes(page.name)) {
+        expect(mod.default.effectiveDate, page.name).toBe('2026-12-01');
+        expect(mod.default.heroDescription, page.name).not.toMatch(
+          /draft|pending review/i
+        );
+      } else {
+        expect(mod.default.effectiveDate, page.name).toBeUndefined();
+      }
     }
   });
 });

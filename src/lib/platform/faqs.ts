@@ -107,7 +107,7 @@ const Q = {
   refund: {
     id: 'refund',
     question: 'Can I get a refund?',
-    answer: `For a Commercial licence, yes. ${REFUND_RULE} ${WRONG_CHARGE_RULE} A refunded key stops working. Personal keys are free, so there is nothing to refund. See the [refund policy](/refund) (draft, pending review).`,
+    answer: `For a Commercial licence, yes. ${REFUND_RULE} ${WRONG_CHARGE_RULE} A refunded key stops working. Personal keys are free, so there is nothing to refund. See the [refund policy](/refund).`,
   },
   contact: {
     id: 'contact',
