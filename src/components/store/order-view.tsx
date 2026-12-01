@@ -19,7 +19,6 @@ import {
 } from '@buildbase/sdk/react';
 import {
   formatMinorAmountIntl,
-  orderDisplayStatus,
   type BuyerOrderView,
   type HoldingView,
 } from '@buildbase/sdk';
@@ -29,7 +28,7 @@ import { SupportContact } from '@/components/support-contact';
 import { OrderHoldings } from './order-holdings';
 import { ReceiptAmounts, ReceiptSeller } from './receipt-amounts';
 import { recallOrder } from './last-order';
-import { ORDER_STATUS as STATUS } from './order-status';
+import { orderStatus } from './order-status';
 import { useOrderBilling } from './order-billing';
 import { OrderInvoiceDetails } from './invoice-details';
 import { LicenceCertificates } from './licence-certificate';
@@ -167,7 +166,7 @@ function OrderLayout({
     );
   }
 
-  const status = STATUS[orderDisplayStatus(order)];
+  const status = orderStatus(order);
   const Icon =
     status.tone === 'ok'
       ? CheckCircle2
@@ -284,9 +283,7 @@ function OrderLayout({
               </p>
             </>
           ) : (
-            <h2 className="mb-3 text-lg font-semibold">
-              Your downloads and keys
-            </h2>
+            <h2 className="mb-3 text-lg font-semibold">Your licence key</h2>
           )}
           <OrderHoldings holdings={holdings} />
           {hasKey(holdings) && <NextSteps />}

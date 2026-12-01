@@ -98,8 +98,9 @@ export default async function GalleryPage({
           </h1>
           <p className="text-muted-foreground mt-4 text-lg text-pretty">
             We wrote the plan for each reel and sent it to RenderWeld the same
-            way your agent would. Open one to see how it was made, copy its
-            plan, or give the matching prompt to your own agent.
+            way your agent would.
+            {all.length > 0 &&
+              ' Open one to see how it was made, copy its plan, or give the matching prompt to your own agent.'}
           </p>
           {all.length > 0 && (
             <p className="gl-receipt text-muted-foreground mt-4 text-sm">

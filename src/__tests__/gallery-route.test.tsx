@@ -163,18 +163,34 @@ describe('/gallery/<slug>', () => {
 });
 
 describe('/gallery', () => {
-  it('opens with the plain intro that names RenderWeld', async () => {
+  async function renderGallery() {
     vi.resetModules();
     const { default: GalleryPage } =
       await import('@/app/[locale]/(marketing)/gallery/page');
-    const { container } = render(
+    return render(
       await GalleryPage({
         params: Promise.resolve({ locale: 'en' }),
         searchParams: Promise.resolve({}),
       })
     );
+  }
+
+  it('opens with the plain intro that names RenderWeld', async () => {
+    content.hasContentApi.mockReturnValue(true);
+    content.getCollectionRecords.mockResolvedValue([record]);
+    const { container } = await renderGallery();
     expect(container.textContent).toContain(
       'We wrote the plan for each reel and sent it to RenderWeld the same way your agent would. Open one to see how it was made, copy its plan, or give the matching prompt to your own agent.'
     );
+  });
+
+  it('with no reels yet, does not ask the visitor to open one', async () => {
+    const { container } = await renderGallery();
+    const text = container.textContent ?? '';
+    expect(text).toContain(
+      'We wrote the plan for each reel and sent it to RenderWeld the same way your agent would.'
+    );
+    expect(text).not.toContain('Open one');
+    expect(text).toContain('New reels are on the way.');
   });
 });

@@ -3,7 +3,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { ORDER_STATUS } from '@/components/store/order-status';
+import {
+  FREE_CLAIM,
+  ORDER_STATUS,
+  orderStatus,
+} from '@/components/store/order-status';
 
 const read = (p: string) =>
   readFileSync(join(__dirname, '..', '..', p), 'utf8').replace(/\s+/g, ' ');
@@ -45,5 +49,28 @@ describe('order page copy (Content C42, C43, C44)', () => {
     expect(view).not.toContain(
       'Your order is in the account you bought it with.'
     );
+  });
+
+  it('a free claim reads as claimed, not as a payment', () => {
+    const claim = {
+      checkout: 'complete',
+      paymentStatus: 'paid',
+      total: 0,
+    } as const;
+    expect(orderStatus(claim)).toBe(FREE_CLAIM);
+    expect(FREE_CLAIM.label).toBe('Claimed');
+    expect(FREE_CLAIM.hint).not.toMatch(/paid|payment/i);
+    expect(orderStatus({ ...claim, total: 2900 })).toBe(ORDER_STATUS.paid);
+  });
+
+  it('no order status or heading promises downloads', () => {
+    expect(JSON.stringify(ORDER_STATUS)).not.toMatch(/download/i);
+    expect(FREE_CLAIM.hint).not.toMatch(/download/i);
+    const view = read('src/components/store/order-view.tsx');
+    expect(view).not.toContain('Your downloads and keys');
+    const licences = read(
+      'src/app/[locale]/(app)/dashboard/licences/page.tsx'
+    );
+    expect(licences).not.toMatch(/downloads and (licence )?keys/);
   });
 });

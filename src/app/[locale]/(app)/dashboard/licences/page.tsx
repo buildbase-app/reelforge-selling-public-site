@@ -42,7 +42,7 @@ export default function LicencesPage() {
             <KeyRound className="h-7 w-7" aria-hidden /> Licences
           </h1>
           <p className="text-muted-foreground">
-            Your RenderWeld downloads and licence keys.
+            Your RenderWeld licence keys.
           </p>
         </div>
         {holdings.length > 0 && (
@@ -70,7 +70,7 @@ export default function LicencesPage() {
         <div className="bg-muted/40 rounded-xl border p-6">
           <p className="font-medium">No licences yet</p>
           <p className="text-muted-foreground mt-1 text-sm">
-            When you buy RenderWeld, its downloads and keys appear here.
+            When you buy RenderWeld, its licence key appears here.
           </p>
           <Button className="mt-4" asChild>
             <Link href="/pricing">See pricing</Link>

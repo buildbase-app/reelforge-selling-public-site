@@ -1,17 +1,24 @@
-import type { OrderDisplayStatus } from '@buildbase/sdk';
+import {
+  orderDisplayStatus,
+  type BuyerOrderView,
+  type OrderDisplayStatus,
+} from '@buildbase/sdk';
 
 /**
  * Where an order stands, as a buyer reads it: on its order page and in the
  * dashboard's order list (`orderDisplayStatus(order)` picks the entry).
  */
 // English only for now (src/i18n/config.ts); kept together for translation.
-export const ORDER_STATUS: Record<
-  OrderDisplayStatus,
-  { label: string; hint: string; tone: 'ok' | 'wait' | 'bad' }
-> = {
+export type OrderStatusCopy = {
+  label: string;
+  hint: string;
+  tone: 'ok' | 'wait' | 'bad';
+};
+
+export const ORDER_STATUS: Record<OrderDisplayStatus, OrderStatusCopy> = {
   paid: {
     label: 'Paid',
-    hint: 'Thank you. Your downloads and licence keys are below.',
+    hint: 'Your payment has arrived and your licence key is ready.',
     tone: 'ok',
   },
   partly_paid: {
@@ -33,7 +40,7 @@ export const ORDER_STATUS: Record<
   },
   refunded: {
     label: 'Refunded',
-    hint: 'This order was refunded; its downloads and keys no longer work.',
+    hint: 'This order was refunded; its licence key no longer works.',
     tone: 'bad',
   },
   partially_refunded: {
@@ -47,3 +54,23 @@ export const ORDER_STATUS: Record<
     tone: 'bad',
   },
 };
+
+/**
+ * A free claim (the Personal licence) completes as `paid` with nothing
+ * paid: it reads as claimed, so the buyer is never told a payment arrived.
+ */
+export const FREE_CLAIM: OrderStatusCopy = {
+  label: 'Claimed',
+  hint: 'Your free licence key is ready.',
+  tone: 'ok',
+};
+
+type StatusInput = Parameters<typeof orderDisplayStatus>[0] &
+  Pick<BuyerOrderView, 'total'>;
+
+/** The copy for one order, on its page and in the order list. */
+export function orderStatus(order: StatusInput): OrderStatusCopy {
+  const status = orderDisplayStatus(order);
+  if (status === 'paid' && order.total === 0) return FREE_CLAIM;
+  return ORDER_STATUS[status];
+}
