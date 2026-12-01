@@ -590,23 +590,23 @@ export function AgentTranscript({
 const STEPS = [
   {
     title: 'Run the server',
-    body: 'One Docker image with FFmpeg and a headless browser inside, on your computer or a server you run. Keep a copy of the secret key, and of the admin key it prints once.',
+    body: 'One Docker image (renderweld/renderweld on Docker Hub) with FFmpeg and a headless browser inside, on your computer or a server you run. Keep a copy of the secret key, and of the owner key you create.',
     code: `mkdir renderweld && cd renderweld
 docker run --rm ${siteConfig.image.name}:${siteConfig.image.tag} renderweld init | tar -x
 cp .env.example .env
 echo "RENDERWELD_SECRET_KEY=$(openssl rand -base64 32)" >> .env
 docker compose up -d
 docker compose ps   # wait until the server shows (healthy)
-docker compose exec renderweld renderweld keys create --name admin --scopes admin`,
+docker compose exec renderweld renderweld keys create --name owner --scopes owner`,
     fn: 6,
   },
   {
     title: 'Add your licence key',
     // Replaced by LICENCE_STEP[state] when rendered (studio issue #553).
     body: LICENCE_STEP.paid,
-    code: `export ADMIN_KEY=rf_...   # the admin key from step 1
+    code: `export OWNER_KEY=rf_...   # the owner key from step 1
 curl -s -X POST http://127.0.0.1:4321/v1/licence \\
-  -H "Authorization: Bearer $ADMIN_KEY" -H 'content-type: application/json' \\
+  -H "Authorization: Bearer $OWNER_KEY" -H 'content-type: application/json' \\
   -d '{"key":"YOUR-LICENCE-KEY"}'`,
   },
   {
