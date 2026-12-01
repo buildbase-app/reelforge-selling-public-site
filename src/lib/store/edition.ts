@@ -18,8 +18,7 @@ import type { PublicItemView } from '@buildbase/sdk';
 export type Edition = 'personal' | 'commercial';
 
 /**
- * Item slugs per edition; the same in every BuildBase environment. The
- * renderweld-* slugs are the names the production items are due to take.
+ * Item slugs per edition; the same in every BuildBase environment.
  */
 const PERSONAL_SLUGS = new Set(['reelforge-personal', 'renderweld-personal']);
 const COMMERCIAL_SLUGS = new Set([
@@ -29,18 +28,19 @@ const COMMERCIAL_SLUGS = new Set([
 
 /**
  * Item ids per edition, a backup for when an item carries no `edition`
- * field. The development environment's items: the first ones,
- * kept for testing, and the RenderWeld 1 ones that replace them.
- * Production's get added here when they are created. Each production item
- * should also carry `metadata.edition`, which is read first.
+ * field: the development environment's first items, kept for testing, and
+ * the RenderWeld 1 items in development and production. The production
+ * items also carry `metadata.edition`, which is read first.
  */
 const PERSONAL_ITEM_IDS = new Set([
   '6b01b5a42e4626d1e671e34f', // first Personal (dev)
   '6b0e98a677f299dce3af5df8', // RenderWeld 1 Personal (dev)
+  '6b0ea79d77f299dce3af6a17', // RenderWeld 1 Personal (production)
 ]);
 const COMMERCIAL_ITEM_IDS = new Set([
   '6b01b5c5a2516bdd69b225e2', // first Commercial (dev)
   '6b0e946ad40a0f708309f1fd', // RenderWeld 1 Commercial (dev)
+  '6b0ea79d77f299dce3af6a0f', // RenderWeld 1 Commercial (production)
 ]);
 
 export function asEdition(value: unknown): Edition | null {
