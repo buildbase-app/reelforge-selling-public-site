@@ -13,6 +13,7 @@ vi.mock('@/env', () => ({
 
 import messages from '@/i18n/messages/en';
 import { copy } from '@/components/store/offer-grid';
+import { REMOTION_CHECKED_ON } from '@/content/legal-facts';
 import { DEFAULT_BLOCKS } from '@/lib/platform/blocks';
 import { DEFAULT_FAQS } from '@/lib/platform/faqs';
 import licence from '@/content/pages/licence/en';
@@ -64,7 +65,7 @@ describe('pricing copy', () => {
 
   it('hedges the Remotion note with the date it was checked', () => {
     expect(DEFAULT_BLOCKS.remotionNotice).toContain(
-      'When we last checked, on 1 December 2026'
+      `When we last checked, on ${REMOTION_CHECKED_ON}`
     );
     expect(DEFAULT_BLOCKS.remotionNotice).toContain(
       'Motion Canvas, HTML and HyperFrames scenes need no Remotion licence.'
