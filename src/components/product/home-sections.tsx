@@ -428,7 +428,7 @@ const FORMAT_FACTS: { term: string; detail: string }[] = [
   {
     term: 'Sizes',
     detail:
-      'Any even width and height from 16 to 4096 pixels, 4K included. Built-in templates lay themselves out again for each frame.',
+      'Any even width and height from 16 to 3840 pixels by default, so 4K in either orientation; a setting raises the limit to 4096. Built-in templates lay themselves out again for each frame.',
   },
   {
     term: 'Frame rates',
@@ -438,7 +438,7 @@ const FORMAT_FACTS: { term: string; detail: string }[] = [
   {
     term: 'Files',
     detail:
-      'MP4 (H.264), ProRes MOV with alpha, WebM (VP9 or AV1), GIF, a PNG sequence, or the soundtrack alone as M4A or WAV.',
+      'MP4 (H.264), ProRes MOV with alpha, WebM (VP9 or AV1), GIF (up to 480 px, 15 fps and 30 seconds), a PNG sequence, or the soundtrack alone as M4A or WAV. HEVC is not offered.',
   },
   {
     term: 'Layouts',
@@ -980,6 +980,7 @@ const STAYS = [
 const LEAVES = [
   'The licence check: your key and a random instance id, when it activates and then once a day.',
   'ElevenLabs, when you set its key and your agent asks for a voice. Speech-to-text with faster-whisper runs on your server.',
+  "Remotion's usage event after each Remotion render, only if you add the optional Remotion engine with your own Remotion key.",
   'Web addresses you ask it to fetch: https only, private networks refused.',
   'Your storage bucket, database, queue, webhooks or OpenTelemetry collector, if you set one up.',
 ];

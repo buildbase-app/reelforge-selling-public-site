@@ -22,7 +22,7 @@ const page: LegalPageContent = {
     'The full text of the RenderWeld Commercial License, version 1.0: per deployment, every release of the major version bought, no expiry. Draft pending review.',
   lastUpdated: '2026-11-30',
   pendingReview: true,
-  body: `> **Draft, pending legal review. Not yet offered.** A lawyer must review this text before launch. The [licence summary](/licence) follows it. Nothing here is legal advice.
+  body: `> **Draft, pending legal review.** A lawyer must review this text. The [licence summary](/licence) follows it. Nothing here is legal advice.
 
 **Version:** 1.0. **Effective date:** the date this version is first offered for sale, shown on the [licence summary](/licence).
 

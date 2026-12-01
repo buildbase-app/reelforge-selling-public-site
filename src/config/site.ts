@@ -51,7 +51,7 @@ export const siteConfig = {
   name: 'RenderWeld',
   shortName: 'RenderWeld',
   description:
-    'RenderWeld: a source-available video renderer that your AI agent drives over REST and MCP (any MCP client; tested with Claude Code). Self-host it on your own machine or a cloud server you run. The agent writes the manifest; RenderWeld renders it with Remotion, Motion Canvas, HTML and HyperFrames at any size and frame rate, to MP4, ProRes MOV, WebM, GIF, PNG sequences or audio. Free for personal use; one-time Commercial licence.',
+    'RenderWeld: a source-available video renderer that your AI agent drives over REST and MCP (any MCP client; tested with Claude Code). Self-host it on your own machine or a cloud server you run. The agent writes the manifest; RenderWeld renders it with Motion Canvas, HTML and HyperFrames (Remotion is an optional add-on) at sizes up to 4K and frame rates from 23.976 to 60 fps, to MP4, ProRes MOV, WebM, GIF, PNG sequences or audio. Free for personal use; one-time Commercial licence.',
   url: siteUrl,
   /** The published Docker image buyers install (src/config/image.ts). */
   image: RENDERWELD_IMAGE,

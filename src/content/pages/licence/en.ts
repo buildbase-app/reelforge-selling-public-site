@@ -42,7 +42,7 @@ In short:
 - ${F.personalKey}`,
   `## Commercial licence
 
-> **Draft – pending review.** The RenderWeld Commercial License is a plain-language draft that a lawyer must review before launch. Read the [full text](/licence/commercial).
+> **Draft – pending review.** The RenderWeld Commercial License is a plain-language draft that a lawyer must still review. Read the [full text](/licence/commercial).
 
 Between **${company.legalName}** and the person or organisation that buys a Commercial licence. In short:
 
