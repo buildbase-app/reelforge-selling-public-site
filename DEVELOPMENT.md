@@ -182,8 +182,11 @@ Then:
 4. Restart `npm run dev:all`.
 
 Sign-ups on the development environment are in test mode: no mail is sent
-and the verification code is `424242`. Pay with Stripe test card
-`4242 4242 4242 4242`, any future date, any CVC.
+and the verification code is `424242` (a fixed test-mode value of the
+BuildBase development environment, not a secret). Pay with Stripe's published
+test card `4242 4242 4242 4242`, any future date, any CVC. It is a public test
+value from Stripe's documentation, accepted only in test mode, never a real
+card.
 
 ### Development vs production BuildBase environments
 
