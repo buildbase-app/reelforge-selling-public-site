@@ -41,7 +41,7 @@ describe('footer seller line', () => {
     const year = new Date().getFullYear();
     expect(siteConfig.company.legalName).toBe('Jagodana LLC');
     expect(document.body.textContent).toContain(
-      `© ${year} Jagodana LLC. RenderWeld is a trademark of Jagodana LLC.`
+      `© ${year} Jagodana LLC. RenderWeld is a product of Jagodana LLC.`
     );
   });
 
