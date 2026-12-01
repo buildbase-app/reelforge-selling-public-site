@@ -2,7 +2,8 @@ name: Deploy to Cloudflare
 
 # Builds the store with OpenNext and deploys it first to the test Worker
 # (reelforge-store-dev, https://reelforge-dev.buildbase.app) and then, only if
-# that succeeded, to the production Worker (reelforge-store,
+# that succeeded and the owner approved the production environment, to the
+# production Worker (reelforge-store,
 # https://reelforge.buildbase.app). Needs the repository secret
 # CLOUDFLARE_API_TOKEN: Workers Scripts, D1 and Account Settings on the
 # account that owns buildbase.app, Workers Routes, DNS and Zone on the zone.
@@ -30,6 +31,12 @@ jobs:
   # Production. Runs only after the test copy deployed successfully.
   deploy:
     needs: deploy-test
+    # Waits for the owner's approval on the production environment, which
+    # has a required reviewer (studio issue #103). The test copy deploys
+    # without it.
+    environment:
+      name: production
+      url: https://renderweld.com
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
