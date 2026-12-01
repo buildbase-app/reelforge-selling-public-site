@@ -1,7 +1,8 @@
 import { LEGAL_VERSIONS } from '@/content/legal-versions';
 
 /**
- * DRAFT WORDING, HELD FOR LEGAL REVIEW (studio issues #565, #768).
+ * In effect from 1 December 2026 (studio issue #703); the lawyer's review
+ * (#791) may change it later (studio issues #565, #768).
  *
  * Every sentence a buyer ticks at checkout and at the free Personal claim
  * lives here and nowhere else, so the reviewed wording replaces these
