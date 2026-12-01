@@ -32,7 +32,7 @@ export const LEGAL_FACTS = {
 
   /** 2. The free Personal key. */
   personalKey:
-    'The Personal licence key is free. Create a free account, claim the Personal licence on the [pricing page](/pricing), and your key appears straight away. It covers one deployment, for noncommercial use.',
+    'The Personal licence key is free. Create a free account, claim the Personal licence on the [pricing page](/pricing), and your key appears straight away. The free key activates one deployment, for noncommercial use; the PolyForm licence itself does not limit how many noncommercial copies you run.',
 
   /** 3. Who sells RenderWeld, and where. */
   seller: `RenderWeld is sold by ${company.legalName}, ${companyAddressLine}.`,
@@ -55,7 +55,7 @@ export const LEGAL_FACTS = {
 
   /** 8. Getting around the licence check. */
   bypass:
-    'Do not move, change, disable, remove or circumvent the licence-key check, in the released images or in a modified or self-built copy.',
+    'Do not disable, remove, bypass or circumvent the licence-key check, or point RenderWeld at another licence server, in the released images or in a modified or self-built copy.',
 
   /** 9. The liability cap on a paid licence. */
   liabilityCap:

@@ -26,7 +26,7 @@ const page: LegalPageContent = {
 
 ## In short
 
-- **We do not sell your personal data**, and we do not share it for cross-site advertising.
+- **We do not sell your personal data.** Advertising tags, if we use any, run only if you accept marketing cookies.
 - **We collect what we need** to sell, deliver and support a licence, and to keep the site running and secure.
 - **Analytics and marketing cookies wait for your choice** in the cookie banner where the law asks for it.
 
@@ -70,7 +70,7 @@ The controller of your personal data is **${company.legalName}**, ${companyAddre
 
 Analytics or advertising vendors that you accept in the cookie banner process data as independent controllers under their own policies; the banner lists each one before you choose. The [cookie policy](/cookies) lists the cookies.
 
-While RenderWeld takes part in the Ship or Die hackathon, and until 31 December 2026 at the latest, public pages (not order or account pages) load a verification script from ship-or-die.com so the organisers can check the site's traffic. It sends page-view information to Ship or Die under their own privacy information.
+While RenderWeld takes part in the Ship or Die hackathon, and until 31 December 2026 at the latest, public pages (not order or account pages) load a verification script from ship-or-die.com so the organisers can check the site's traffic. It sends page-view information and your IP address to Ship or Die, who handle it under their own privacy information.
 
 ## 5. When we share it
 
@@ -78,13 +78,13 @@ We share personal data only with the processors above, when the law requires it 
 
 ## 6. International transfers
 
-${company.legalName} is based in the United States, and our providers may process data in other countries. Where we transfer data from the EEA, the UK or Switzerland, we rely on an adequacy decision (including the EU-U.S. Data Privacy Framework where a provider is certified) or on Standard Contractual Clauses.
+${company.legalName} is based in the United States, so your data is processed there, and our providers may process it in other countries too. When a provider receives personal data from the EEA, the UK or Switzerland, it is protected by an adequacy decision (such as the EU-U.S. Data Privacy Framework and its UK and Swiss extensions, where the provider is certified) or by Standard Contractual Clauses.
 
 ## 7. How long we keep it
 
 - **Account data**: while your account exists, then deleted within 30 days of you deleting it or asking us to. This includes the billing details saved with your account; an invoice already issued keeps them for as long as invoices are kept, below.
 - **Orders and invoices**: 10 years, for tax and accounting records.
-- **Licence keys, activation records and the record of what you accepted**: for the life of the licence, plus 2 years.
+- **Licence keys, activation records and the record of what you accepted**: for as long as the licence lasts (a paid licence has no end date), plus 2 years after it ends.
 - **Messages to support**: 2 years after our last reply.
 - **Waitlist entries**: until 6 months after RenderWeld goes on sale, or sooner if you ask us to remove you.
 - **Server logs**: 30 days.
@@ -92,11 +92,11 @@ ${company.legalName} is based in the United States, and our providers may proces
 
 ## 8. Your rights
 
-Depending on where you live, you can ask to see a copy of your data, correct it, delete it, receive it in a portable format, object to or restrict how we use it, and withdraw consent at any time (withdrawing does not affect what happened before). Email [${contact.privacy}](mailto:${contact.privacy}) from the address on your account. If you bought without an account, write from the email address on your order and give your order number. We answer within one month, and may ask you to confirm who you are first.
+Depending on where you live, you can ask to see a copy of your data, correct it, delete it, receive it in a portable format, object to or restrict how we use it, and withdraw consent at any time (withdrawing does not affect what happened before). Email [${contact.privacy}](mailto:${contact.privacy}) from the address on your account. If you no longer have an account, write from the email address on your order and give your order number. We answer within one month, and may ask you to confirm who you are first.
 
 If you are in the EEA, the UK or Switzerland, you can also complain to your data protection authority.
 
-**California residents**: you have the right to know what personal information we collect and why, to delete it, to correct it, and not to be treated differently for using these rights. We do not sell or share personal information as the CCPA defines those words.
+**California residents**: you have the right to know what personal information we collect and why, to delete it, to correct it, and not to be treated differently for using these rights. We do not sell personal information. If you accept marketing cookies, advertising tags may share data for cross-context behavioural advertising; you can refuse them in the cookie settings.
 
 ## 9. Security
 

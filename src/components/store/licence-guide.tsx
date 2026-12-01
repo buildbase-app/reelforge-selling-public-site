@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
  */
 const ROWS: { want: string; need: string }[] = [
   {
-    want: 'Run it for yourself as a hobby, for study, research or evaluation',
+    want: 'Run it for yourself as a hobby, or for study, research or testing with no commercial use planned',
     need: 'Nothing to pay. A free Personal licence key (PolyForm Noncommercial 1.0.0), claimed with a free RenderWeld account.',
   },
   {

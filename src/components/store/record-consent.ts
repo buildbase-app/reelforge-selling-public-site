@@ -5,7 +5,9 @@ import { LEGAL_VERSIONS } from '@/content/legal-versions';
 /**
  * Records with the order what the buyer ticked (studio issues #565, #768):
  * the version of each legal document, and on a free claim the
- * noncommercial promise. The server adds the time and keeps it against the
+ * noncommercial promise. The licence version is the licence the box names:
+ * the Commercial License on a paid order, the Personal licence (PolyForm
+ * Noncommercial) on a free claim. The server adds the time and keeps it against the
  * BuildBase order id (`OrderConsent`), as evidence for a dispute (#588).
  */
 export const CONSENT_ENDPOINT = '/api/store/consent';
@@ -27,13 +29,18 @@ export function consentRecord(
   orderId: string,
   kind: ConsentKind
 ): ConsentRecord {
-  const { terms, licence, refund } = LEGAL_VERSIONS;
+  const { terms, refund, commercial, personal } = LEGAL_VERSIONS;
   return kind === 'free_claim'
-    ? { orderId, kind, versions: { terms, licence }, noncommercial: true }
+    ? {
+        orderId,
+        kind,
+        versions: { terms, licence: personal },
+        noncommercial: true,
+      }
     : {
         orderId,
         kind,
-        versions: { terms, licence, refund },
+        versions: { terms, licence: commercial, refund },
         noncommercial: false,
       };
 }

@@ -31,7 +31,7 @@ describe('terms: account deletion and guest buyers (studio issue #715)', () => {
 
   it('covers buyers who have no account', () => {
     expect(TERMS).toContain(
-      'If you bought without an account, there is no account to delete. Your licence and key stay valid'
+      'If you no longer have an account (for example because you deleted it), your licence and key stay valid'
     );
   });
 });

@@ -22,7 +22,7 @@ const SECTIONS = [
 
 | You want to…                                                                                            | You need                                                                                 |
 | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| Read the code, learn from it, or run it for yourself as a hobby, for study, research or evaluation      | The free **Personal** licence (a Personal licence key, claimed with a free RenderWeld account) |
+| Read the code, learn from it, or run it for yourself as a hobby, or for study, research or testing with no commercial use planned      | The free **Personal** licence (a Personal licence key, claimed with a free RenderWeld account) |
 | Make videos for anything that earns money: a monetised channel, client work, ads, a business, an agency | A paid **Commercial** licence                                                            |
 | Use it at a charity, school or university, public research body, public safety or health body, environmental protection body or government institution, however it is funded | The free **Personal** licence (PolyForm's "Noncommercial Organizations" section) |
 | Resell, rebrand, redistribute, or offer RenderWeld (or a modified copy) as a product or hosted service   | Not permitted under either licence                                                       |
@@ -35,7 +35,7 @@ The Personal licence is the **PolyForm Noncommercial License 1.0.0**, unmodified
 
 In short:
 
-- You may use, change and share RenderWeld for any **noncommercial** purpose: personal use, hobby projects, study, research and evaluation.
+- You may use, change and share RenderWeld for any **noncommercial** purpose: personal use, hobby projects, study, research and testing with no commercial use planned.
 - Some organisations are covered however they are funded. PolyForm's "Noncommercial Organizations" section says: "${NONCOMMERCIAL_ORGANIZATIONS}"
 - Anyone you share it with must get the licence terms and the \`Required Notice:\` lines listed with the [full text](/licence/personal).
 - It includes a patent licence and comes with no warranty. If you break its terms, you have **32 days, the first time**, to put it right (see [Fixing a breach](#fixing-a-breach)).
@@ -46,15 +46,15 @@ In short:
 
 Between **${company.legalName}** and the person or organisation that buys a Commercial licence. In short:
 
-1. **Grant.** While your licence is valid, a non-exclusive, non-transferable licence to install, run and modify RenderWeld for your own commercial purposes, on up to the number of deployments your licence key allows. ${F.unit}
-2. **Licence key.** ${F.bypass} ${F.sharing}
+1. **Grant.** While your licence is valid, and on condition that you keep to its rules on licence keys and on what is not permitted, a non-exclusive, non-transferable licence to install, run and modify RenderWeld for your own commercial purposes, on up to the number of deployments your licence key allows. Your employees and contractors may use it on your behalf. ${F.unit}
+2. **Licence key.** ${F.bypass} A copy changed to get around the check is not licensed. ${F.sharing} Commercial use without a valid Commercial key for each deployment is unlicensed, even if the check is removed or turned off. If you run more deployments than you bought, you buy the missing licences at our list price within 30 days of our written notice.
 3. **Not permitted.** Selling, reselling, sublicensing, renting, lending or redistributing RenderWeld or a modified copy, in source or binary form; offering it, or a product that substantially provides its functionality, to others as a hosted, managed or embedded service; using it to build a competing product; removing copyright, licence or trademark notices.
 4. **Your content.** The videos and projects you make are yours.
 5. **Modifications.** You may modify RenderWeld for your own use; modifications stay under the same limits.
 6. **Updates.** ${F.updates}
 7. **Third-party software** keeps its own licences. Remotion is not covered (see [Third-party software](#third-party-software)).
 8. **Termination.** If you breach the licence and do not fix it within **30 days** of our written notice, it ends and you must stop using RenderWeld commercially (see [Fixing a breach](#fixing-a-breach)). Refunds follow the [refund policy](/refund).
-9. **No warranty.** Provided as is, without warranty of any kind. ${F.liabilityCap}
+9. **No warranty; liability.** Provided as is, without warranty of any kind. We are not liable for indirect or consequential loss. ${F.liabilityCap} This does not limit liability the law does not let us limit, or the rights you have by law as a consumer.
 10. **Governing law.** ${F.courts}
 11. **Confirmation.** Once a year, on 30 days' written notice, we may ask you to confirm in writing how many deployments you run.
 12. **Your account and upgrades.** See [How long it lasts](#how-long-it-lasts) and [Upgrading](#upgrading) below.

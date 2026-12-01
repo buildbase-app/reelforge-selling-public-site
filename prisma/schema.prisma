@@ -111,6 +111,9 @@ model OrderConsent {
   kind           String
   /// `YYYY-MM-DD`, from src/content/legal-versions.ts.
   termsVersion   String
+  /// The licence the box named: `1.0` (Commercial License) on a paid order,
+  /// `1.0.0` (PolyForm Noncommercial) on a free claim; older rows hold the
+  /// licence summary's `YYYY-MM-DD` date.
   licenceVersion String
   /// Null on a free claim: there is nothing to refund.
   refundVersion  String?

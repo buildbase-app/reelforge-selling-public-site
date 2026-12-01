@@ -74,11 +74,12 @@ import { priceLabel, priceParts } from '@/components/store/price';
 import { recallOrder } from '@/components/store/last-order';
 import { freeKeyOrderId } from '@/components/store/free-key-once';
 
-const CONSENT = "I'll use this key for noncommercial purposes only.";
+const CONSENT =
+  "I'll use this key only for purposes the Personal licence allows (noncommercial use).";
 const TERMS_PAID =
-  'I agree to the RenderWeld licence (version 2026-11-30), the terms of service and the refund policy.';
+  'I agree to the RenderWeld Commercial License (version 1.0), the terms of service and the refund policy.';
 const TERMS_FREE =
-  'I agree to the RenderWeld licence (version 2026-11-30) and the terms of service.';
+  'I agree to the Personal licence (PolyForm Noncommercial 1.0.0) and the terms of service.';
 const CLAIM_RETURN = '/pricing?claim=personal&terms=yes&noncommercial=yes';
 const fetchMock = vi.fn<typeof fetch>();
 
@@ -547,7 +548,7 @@ describe('PricingCatalog: the free licence in one trip (studio issue #599)', () 
       {
         orderId: 'order_free',
         kind: 'free_claim',
-        versions: { terms: '2026-11-30', licence: '2026-11-30' },
+        versions: { terms: '2026-11-30', licence: '1.0.0' },
         noncommercial: true,
       },
     ]);
@@ -658,7 +659,7 @@ describe('PricingCatalog: the noncommercial promise (studio issue #768)', () => 
       {
         orderId: 'order_click',
         kind: 'free_claim',
-        versions: { terms: '2026-11-30', licence: '2026-11-30' },
+        versions: { terms: '2026-11-30', licence: '1.0.0' },
         noncommercial: true,
       },
     ]);
@@ -715,7 +716,7 @@ describe('PricingCatalog: the licence and terms box (studio issue #565)', () => 
       '[data-edition="commercial"]'
     )!;
     const label = card.querySelector('label')!;
-    expect(label.textContent).toContain('(version 2026-11-30)');
+    expect(label.textContent).toContain('(version 1.0)');
     expect(
       [...label.querySelectorAll('a')].map((a) => [
         a.textContent,
@@ -723,7 +724,7 @@ describe('PricingCatalog: the licence and terms box (studio issue #565)', () => 
         a.getAttribute('target'),
       ])
     ).toEqual([
-      ['RenderWeld licence', '/licence', '_blank'],
+      ['RenderWeld Commercial License', '/licence/commercial', '_blank'],
       ['terms of service', '/terms', '_blank'],
       ['refund policy', '/refund', '_blank'],
     ]);
@@ -738,7 +739,7 @@ describe('PricingCatalog: the licence and terms box (studio issue #565)', () => 
       .querySelector('label')!;
     expect(
       [...label.querySelectorAll('a')].map((a) => a.getAttribute('href'))
-    ).toEqual(['/licence', '/terms']);
+    ).toEqual(['/licence/personal', '/terms']);
   });
 
   it('records the versions against a paid order before going on to Stripe', async () => {
@@ -765,7 +766,7 @@ describe('PricingCatalog: the licence and terms box (studio issue #565)', () => 
         kind: 'checkout',
         versions: {
           terms: '2026-11-30',
-          licence: '2026-11-30',
+          licence: '1.0',
           refund: '2026-11-30',
         },
         noncommercial: false,

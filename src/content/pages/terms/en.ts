@@ -42,13 +42,13 @@ What you may do with the RenderWeld software itself is set by its [licences](/li
 - Keep your sign-in secure. You are responsible for what happens under your account; tell us at once at ${supportLink} if you think someone else has used it.
 - One person per account. You must be at least 16, and old enough to enter a contract where you live.
 - You can delete your account at any time by emailing [${contact.privacy}](mailto:${contact.privacy}). ${ACCOUNT_DELETION}
-- If you bought without an account, there is no account to delete. Your licence and key stay valid; your key is in your receipt email and on your order page, and you reach us with your order number.
+- If you no longer have an account (for example because you deleted it), your licence and key stay valid; your key is in your receipt email, and you reach us with your order number.
 
 ## 2. Licence keys and the software
 
 - RenderWeld is **source-available**: anyone may read its code, and the [licences](/licence) say who may run it and how. The free Personal licence is for noncommercial use only; any commercial use needs a paid Commercial licence.
 - Licence keys are issued to the buyer named on the order, whether or not they have an account. ${F.sharing} Do not use a free Personal key for commercial work.
-- ${F.bypass}
+- Commercial use always needs a valid Commercial licence key for each deployment. If you have a Commercial licence, do not disable, remove, bypass or circumvent the licence-key check (section 2 of the [Commercial License](/licence/commercial)). A Personal key, a development build or a build with the check turned off never permits commercial use.
 - RenderWeld runs on your own machine or server. You are responsible for that machine, for backups, and for any third-party services you connect to it (AI providers, storage, voice services), which are governed by their own terms.
 
 ## 3. Buying
@@ -92,15 +92,15 @@ We work to keep the site and the licence-key service available but do not promis
 
 ## 9. Disclaimers
 
-Except as the law requires and as your licence says, the website, the services and RenderWeld are provided **as is** and **as available**, without warranties of any kind, express or implied, including fitness for a particular purpose and non-infringement.
+Except as the law requires and as your licence says, the website, the services and RenderWeld are provided **as is** and **as available**, without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose and non-infringement. If you are a consumer, this does not affect the rights you have by law, for example that what you buy matches its description and is of satisfactory quality.
 
 ## 10. Limitation of liability
 
-To the extent the law allows, ${company.legalName} is not liable for indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue, data or goodwill. For a paid RenderWeld licence: ${F.liabilityCap} For any other claim about the website or the services, our total liability is limited to the greater of what you paid us in the 12 months before the claim and 100 US dollars. These limits do not apply where the law does not allow them, for example for fraud, or for death or personal injury caused by negligence.
+To the extent the law allows, ${company.legalName} is not liable for indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue, data or goodwill. For a paid RenderWeld licence: ${F.liabilityCap} For any other claim about the website or the services, our total liability is limited to the greater of what you paid us in the 12 months before the claim and 100 US dollars. These limits do not apply to liability the law does not allow us to limit, such as for fraud, for intentional or grossly negligent conduct, or for death or personal injury caused by negligence. If you are a consumer, they also do not limit our liability under the law where you live for damage that faulty software causes to your device or other digital content.
 
 ## 11. Ending this agreement
 
-You can stop using the site and delete your account at any time; a licence you paid for keeps working, as section 1 says. We may suspend or end your account if you seriously or repeatedly break these terms, or if the law requires it. What you already paid for is handled under the [refund policy](/refund) and your [licence](/licence). Sections that by their nature should survive (such as 5, 6, 9, 10 and 12) continue after the agreement ends.
+You can stop using the site and delete your account at any time; a licence you paid for keeps working, as section 1 says. We may suspend or end your account if you seriously or repeatedly break these terms, or if the law requires it. What you already paid for is handled under the [refund policy](/refund) and your [licence](/licence). Sections that by their nature should survive (such as 5, 6, 9, 10, 12 and 14) continue after the agreement ends.
 
 ## 12. Governing law and disputes
 
@@ -108,9 +108,13 @@ ${F.courts} As a consumer you may also bring a claim in the courts where you liv
 
 ## 13. Changes to these terms
 
-When we change these terms we update the date at the top. If a change is significant, we tell account holders by email or on the site before it takes effect. If you keep using the site after that, the new terms apply; if you do not agree, you can delete your account.
+When we change these terms we update the date at the top. If a change is significant, we tell account holders by email or on the site before it takes effect. A change never alters the terms of a purchase you already made or of the licence you bought. If you keep using the site after a change takes effect, the new terms apply to your use from then on; if you do not agree, you can stop using the site and delete your account.
 
-## 14. Contact
+## 14. General
+
+If these terms and a licence say different things about the RenderWeld software, the licence applies; if they say different things about a refund, the refund policy applies. If a court finds part of these terms unenforceable, the rest still applies. If we don't enforce a term straight away, we can still enforce it later. We may transfer this agreement to a business that takes over RenderWeld; your rights under it stay the same. The UN Convention on Contracts for the International Sale of Goods does not apply.
+
+## 15. Contact
 
 Questions about these terms or the licences: [${contact.legal}](mailto:${contact.legal}). ${F.support} ${F.seller}
 `,

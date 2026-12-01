@@ -51,10 +51,11 @@ export default async function RootLayout({
         {/* Geist sets every page's text (see src/lib/fonts.tsx). */}
         <FontPreload href={GEIST_CORE_URL} />
         {/* Ship or Die hackathon traffic verification, on public pages,
-            before any cookie choice; disclosed under "Analytics and
-            verification scripts" in src/content/pages/privacy/en.ts. Never
-            on order or account pages, which show licence keys. The URL is
-            not versioned, so it cannot carry an integrity hash. */}
+            before any cookie choice; disclosed in section 4 of
+            src/content/pages/privacy/en.ts and under "Other scripts" in the
+            cookie page. Never on order or account pages, which show licence
+            keys. The URL is not versioned, so it cannot carry an integrity
+            hash. */}
         {!isPrivatePage && (
           <script
             defer

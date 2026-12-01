@@ -42,7 +42,7 @@ describe('default FAQ answers (Content C19, C20, C23, C24)', () => {
     expect(e.answer).toContain('Create a free account');
     expect(e.answer).toContain('your key appears straight away');
     expect(e.answer).toContain(
-      'It covers one deployment, for noncommercial use.'
+      'The free key activates one deployment, for noncommercial use; the PolyForm licence itself does not limit how many noncommercial copies you run.'
     );
     expect(e.answer).not.toMatch(/BuildBase/);
   });

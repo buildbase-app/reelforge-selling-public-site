@@ -77,7 +77,9 @@ describe('terms and privacy wording', () => {
 
   it('states how long each kind of data is kept (D8)', () => {
     expect(PRIVACY).toContain('- **Orders and invoices**: 10 years');
-    expect(PRIVACY).toContain('for the life of the licence, plus 2 years');
+    expect(PRIVACY).toContain(
+      'for as long as the licence lasts (a paid licence has no end date), plus 2 years after it ends'
+    );
     expect(PRIVACY).toContain(
       '- **Messages to support**: 2 years after our last reply.'
     );
