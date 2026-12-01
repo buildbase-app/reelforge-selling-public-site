@@ -771,7 +771,9 @@ export function Engines() {
           <p className="text-muted-foreground max-w-measure mt-5 text-lg text-pretty">
             Each scene names its engine. RenderWeld renders the clips and joins
             them with exact frame counts, so the timing your agent wrote is the
-            timing you get.
+            timing you get. Remotion needs your own Remotion licence where
+            Remotion&apos;s terms require one; the other three engines need
+            none.
           </p>
         </div>
         <ul className="mt-14 border-t">

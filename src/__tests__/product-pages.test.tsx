@@ -136,6 +136,14 @@ describe('homepage sections', () => {
       ).toBeInTheDocument();
   });
 
+  it('#880: the four-engine heading says Remotion needs its own licence', () => {
+    const { container } = render(<Engines />);
+    expect(container.textContent).toContain('Four engines');
+    expect(container.textContent).toContain(
+      "Remotion needs your own Remotion licence where Remotion's terms require one"
+    );
+  });
+
   it('plays reels muted, inline, with a pause control and a text alternative', () => {
     // With the players on, whatever the gallery bar shows today.
     const { container } = render(
