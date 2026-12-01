@@ -95,6 +95,17 @@ function figureFor(frame: HTMLElement): HTMLElement {
   return figure;
 }
 
+/**
+ * Mermaid scales a diagram down to the column. On a phone that shrinks a big
+ * one past reading, so it keeps at least 3/4 of its size and scrolls
+ * sideways in its frame instead.
+ */
+function keepReadable(svg: SVGSVGElement | null) {
+  const natural = svg ? parseFloat(svg.style.maxWidth) : NaN;
+  if (svg && natural > 0)
+    svg.style.minWidth = `${Math.round(natural * 0.75)}px`;
+}
+
 async function drawAll(root: HTMLElement, isCurrent: () => boolean) {
   const frames = Array.from(root.querySelectorAll<HTMLElement>(FRAME));
   if (frames.length === 0) return;
@@ -103,15 +114,28 @@ async function drawAll(root: HTMLElement, isCurrent: () => boolean) {
     const source = frame.querySelector('pre')?.textContent ?? '';
     if (!source.trim()) continue;
     const id = `docs-diagram-${++drawn}`;
+    // Mermaid sizes each label by measuring it; measure where the diagram
+    // will be shown (inside the article's text styles), or labels clip.
+    const probe = document.createElement('div');
+    probe.className = 'docs-diagram-canvas';
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText =
+      'position:absolute;inset-inline-start:-10000px;top:0;visibility:hidden';
+    (frame.parentElement ?? root).append(probe);
     try {
-      const { svg } = await mermaid.render(id, source);
+      const { svg } = await mermaid.render(id, source, probe);
       if (!isCurrent()) return;
       const figure = figureFor(frame);
       const canvas = figure.querySelector<HTMLElement>('.docs-diagram-canvas');
-      if (canvas) canvas.innerHTML = svg;
+      if (canvas) {
+        canvas.innerHTML = svg;
+        keepReadable(canvas.querySelector('svg'));
+      }
     } catch {
       // Not valid Mermaid (or this version cannot draw it): keep the code.
       document.getElementById(`d${id}`)?.remove();
+    } finally {
+      probe.remove();
     }
   }
 }

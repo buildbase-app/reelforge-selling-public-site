@@ -86,6 +86,14 @@
   background: var(--background);
   padding: 1.25rem 1rem;
   text-align: center;
+  /* Labels keep the text metrics Mermaid measured them with. */
+  line-height: 1.5;
+  overflow-wrap: normal;
+}
+
+.copy :global(.docs-diagram-canvas p) {
+  margin: 0;
+  max-width: none;
 }
 
 .copy :global(.docs-diagram-canvas:focus-visible) {
