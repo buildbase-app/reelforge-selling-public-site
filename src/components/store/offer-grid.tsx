@@ -24,6 +24,8 @@ export const copy = {
   storeUnreachable:
     "We couldn't load prices just now. Refresh the page in a minute.",
   includes: 'What is included',
+  /** Beside a paid price (owner decision D13). */
+  taxNote: 'plus VAT or sales tax where applicable',
   signInToBuy: 'Sign in to buy',
   buy: 'Buy',
   getFree: 'Get it free',
@@ -151,6 +153,9 @@ function OfferCard({
             </span>
           )}
         </div>
+        {!free && (
+          <p className="text-muted-foreground mt-1 text-xs">{copy.taxNote}</p>
+        )}
         {description && (
           <CardDescription className="mt-2 whitespace-pre-line">
             {description}

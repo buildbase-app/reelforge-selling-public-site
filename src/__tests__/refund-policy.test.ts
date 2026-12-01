@@ -97,18 +97,23 @@ describe('refund details (studio issue #713)', () => {
 });
 
 describe('EU and UK withdrawal (studio issue #586)', () => {
-  it('has a short section on the 14-day right and when it ends', () => {
-    expect(refund).toContain('## EU and UK consumers: the right to withdraw');
+  it('gives the 14-day right with no checkout box that ends it (D1)', () => {
+    expect(refund).toContain('## EU and UK consumers: your right to withdraw');
     expect(refund).toContain(
-      'the law gives you 14 days from the purchase to withdraw'
+      'Our refund above gives you the same, and using it is the same step.'
     );
-    expect(refund).toContain('that legal right ends once we deliver the key');
+    expect(refund).not.toContain('lose');
+    expect(refund).not.toContain('ends once we deliver the key');
   });
 
-  it('says our own 14-day refund still applies after delivery', () => {
-    expect(refund).toContain(
-      'you can still get a full refund within 14 days of your purchase, even after you have received and used your key'
-    );
+  it('includes the model withdrawal form with the seller and address', () => {
+    expect(refund).toContain('**Model withdrawal form**');
+    expect(refund).toContain('Jagodana LLC');
+    expect(refund).toContain('RenderWeld Commercial licence, order number');
+  });
+
+  it('gives a reply time of 3 working days (D20)', () => {
+    expect(refund).toContain('We reply within 3 working days');
   });
 });
 

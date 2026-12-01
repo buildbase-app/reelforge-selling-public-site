@@ -71,7 +71,7 @@ Commercial licences are sold on the [pricing page](/pricing), one-time, in tiers
 
 The two licences give different times to put a breach right:
 
-- **Commercial: 30 days.** If you breach the Commercial licence, it ends unless you fix the breach within 30 days of our written notice. This applies every time.
+- **Commercial: 30 days.** If you breach the Commercial licence, it ends unless you fix the breach within 30 days of our written notice. A deliberate breach of the licence-key rules, such as getting around the check or sharing a key, is different: we may end the licence and deactivate the key at once on written notice.
 - **Personal: 32 days, the first time.** The first time you are told in writing that you broke the Personal licence, it continues if you come into full compliance, and take practical steps to correct past violations, within 32 days. After that first time, a violation ends it at once.`,
   `## How long it lasts
 

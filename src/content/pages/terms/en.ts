@@ -104,11 +104,11 @@ You can stop using the site and delete your account at any time; a licence you p
 
 ## 12. Governing law and disputes
 
-${F.courts} As a consumer you may also bring a claim in the courts where you live.
+${F.courts}
 
 ## 13. Changes to these terms
 
-When we change these terms we update the date at the top. If a change is significant, we tell account holders by email or on the site before it takes effect. A change never alters the terms of a purchase you already made or of the licence you bought. If you keep using the site after a change takes effect, the new terms apply to your use from then on; if you do not agree, you can stop using the site and delete your account.
+When we change these terms we update the date at the top. If a change is significant, we tell account holders by email or on the site at least 30 days before it takes effect. A change never alters the terms of a purchase you already made or of the licence you bought. If you keep using the site after a change takes effect, the new terms apply to your use from then on; if you do not agree, you can stop using the site and delete your account.
 
 ## 14. General
 

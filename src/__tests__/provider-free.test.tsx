@@ -158,6 +158,10 @@ describe('LitePricingCatalog (home page, no provider)', () => {
     // The amount, then its term in a smaller element of its own.
     const amount = screen.getByText(/^\$49(\.00)?$/);
     expect(amount.parentElement!.textContent).toMatch(/^\$49(\.00)? one-time$/);
+    // Tax beside a paid price, not beside the free one (owner decision D13).
+    expect(
+      screen.getAllByText('plus VAT or sales tax where applicable')
+    ).toHaveLength(1);
     expect(screen.getAllByRole('button').map((b) => b.textContent)).toEqual([
       'Get it free',
       'Sign in to buy',
