@@ -2,7 +2,7 @@
 // Buyer journey on the TEST site, end to end, with no person involved:
 // sign up a fresh +test account on the BuildBase development environment
 // (test mode: no mail is sent and the code is always 424242), dismiss the
-// optional sign-in prompts, buy the Studio variant with Stripe test card 4242,
+// optional sign-in prompts, buy the Studio variant with Stripe's published test card 4242,
 // then check the order page and Dashboard > Licences show the licence key,
 // labelled Commercial. (scripts/e2e-personal-claim.cjs claims the free one.)
 //
@@ -146,6 +146,7 @@ const clean = (t) => maskText(t.replace(/\s+/g, ' '));
     await screenshotMasked(page, { path: SHOTS + '/b-4.png' });
     throw new Error('card frame not found');
   }
+  // Stripe's published test card number (test mode only, not a real card).
   await f.fill('#payment-numberInput', '4242424242424242');
   await f.fill('#payment-expiryInput', '12 / 34');
   await f.fill('#payment-cvcInput', '123');
