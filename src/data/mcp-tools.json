@@ -1,11 +1,11 @@
 {
   "source": {
     "server": "renderweld",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "method": "reference",
     "reference": "docs/public/mcp/tools.md",
-    "commit": "a4d76fff6e3539dfda652233a864ccb7cf669fef",
-    "fetchedOn": "2026-11-27"
+    "commit": "9f22e2ed844de2f35e92d74a3f976bb920e5d4c2",
+    "fetchedOn": "2026-12-01"
   },
   "count": 83,
   "groups": [
@@ -352,19 +352,19 @@
         {
           "name": "get_licence",
           "title": "Get the licence status",
-          "summary": "Returns the licence status of this server.",
+          "summary": "Returns the licence status of this deployment (this database and every server that uses it).",
           "readOnly": true
         },
         {
           "name": "activate_licence",
           "title": "Set and activate the licence key (owner)",
-          "summary": "Stores the licence key (encrypted; needs REELFORGE_SECRET_KEY on the server) and activates it for this server with the licence server, then returns the status (see get_licence).",
+          "summary": "Stores the licence key (encrypted; needs RENDERWELD_SECRET_KEY on the server) and activates it for this deployment (this database and every server that uses it; one activation however many instances run) with the licence server.",
           "readOnly": false
         },
         {
           "name": "deactivate_licence",
           "title": "Give the licence activation back (owner)",
-          "summary": "Frees this server's activation of the licence key at the licence server, so the key can be activated on another server.",
+          "summary": "Frees this deployment's activation of the licence key at the licence server (one activation covers the database and every server that uses it).",
           "readOnly": false
         },
         {
