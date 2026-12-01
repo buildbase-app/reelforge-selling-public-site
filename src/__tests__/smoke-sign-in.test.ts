@@ -9,8 +9,15 @@ import { describe, expect, it, vi } from 'vitest';
  */
 
 const require = createRequire(import.meta.url);
-const { SIGN_IN_DEADLINE_MS, reachedHostedSignIn, sendAlert } =
+const { SIGN_IN_DEADLINE_MS, reachedHostedSignIn, sendAlert, describePage } =
   require('../../scripts/lib/smoke.cjs') as {
+    describePage: (seen?: {
+      url?: string;
+      status?: number | null;
+      mitigated?: string | null;
+      title?: string;
+      text?: string;
+    }) => string;
     SIGN_IN_DEADLINE_MS: number;
     reachedHostedSignIn: (
       site: string,
@@ -158,5 +165,34 @@ describe('workflows', () => {
     // Actions pinned to a full commit, as in every workflow (#114).
     for (const [, ref] of nightly.matchAll(/uses: [^@\s]+@(\S+)/g))
       expect(ref).toMatch(/^[0-9a-f]{40}$/);
+  });
+});
+
+describe('describePage', () => {
+  it('says when no page opened', () => {
+    expect(describePage()).toBe('no page opened');
+  });
+
+  it('names the address, response, title and text on one line', () => {
+    expect(
+      describePage({
+        url: 'https://renderweld.com/',
+        status: 403,
+        mitigated: 'challenge',
+        title: 'Just a moment...',
+        text: 'Verify you are\n\n  human',
+      })
+    ).toBe(
+      'at https://renderweld.com/ | first response 403 (cf-mitigated: challenge) | title "Just a moment..." | text "Verify you are human"'
+    );
+  });
+
+  it('cuts the page text to 200 characters', () => {
+    const line = describePage({
+      url: 'https://renderweld.com/',
+      text: 'x'.repeat(500),
+    });
+    expect(line).toContain(`text "${'x'.repeat(200)}"`);
+    expect(line).toContain('first response ?');
   });
 });
