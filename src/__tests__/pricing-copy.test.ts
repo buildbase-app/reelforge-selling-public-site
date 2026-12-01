@@ -64,7 +64,7 @@ describe('pricing copy', () => {
 
   it('hedges the Remotion note with the date it was checked', () => {
     expect(DEFAULT_BLOCKS.remotionNotice).toContain(
-      'when we last checked, on 28 November 2026'
+      'When we last checked, on 1 December 2026'
     );
     expect(DEFAULT_BLOCKS.remotionNotice).toContain(
       'Motion Canvas, HTML and HyperFrames scenes need no Remotion licence.'
