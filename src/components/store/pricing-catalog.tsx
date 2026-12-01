@@ -24,7 +24,7 @@ import {
   OfferGrid,
   type OfferActionProps,
 } from './offer-grid';
-import { FREE_CLAIM_RETURN, freeClaimReturn, wantsFreeClaim } from './free-claim';
+import { freeClaimReturn, wantsFreeClaim } from './free-claim';
 import { PurchaseConsent } from './purchase-consent';
 import { recordConsent } from './record-consent';
 import { FreeKeyOnce } from './free-key-once';
