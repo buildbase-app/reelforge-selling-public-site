@@ -116,7 +116,7 @@ export async function SiteFooter({ title, signedIn = false }: SiteFooterProps) {
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t pt-8 sm:flex-row">
           <p className="text-muted-foreground text-xs">
             © {year} {siteConfig.company.legalName}.{' '}
-            {t('footer.trademarkOf', {
+            {t('footer.productOf', {
               product: title,
               company: siteConfig.company.legalName,
             })}
