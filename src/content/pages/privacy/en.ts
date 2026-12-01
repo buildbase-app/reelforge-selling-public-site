@@ -20,7 +20,7 @@ const page: LegalPageContent = {
   heroTitle: 'Privacy policy',
   heroDescription:
     'What personal data RenderWeld collects, why, who processes it, how long it is kept, and your rights. Draft, pending review.',
-  lastUpdated: '2026-11-30',
+  lastUpdated: '2026-12-01',
   pendingReview: true,
   body: `This policy covers this website (the store, your account, the docs and the blog) and the licence-key check in the RenderWeld software. RenderWeld itself runs on your own computer or server: your videos, prompts, projects and API keys stay there and are never sent to us.
 
@@ -60,7 +60,7 @@ The controller of your personal data is **${company.legalName}**, ${companyAddre
 - **To keep records the law requires** (legal obligation): invoices, tax and accounting records.
 - **To show what you agreed to** (contract and legitimate interest): the record of which terms and licence version you accepted, and when.
 - **To measure our marketing** (consent where required): analytics and advertising tags you accept in the cookie banner. You can change your answer at any time from the cookie settings link at the foot of every page.
-- **To email you about RenderWeld** (consent, or legitimate interest for customers): product news and the waitlist. Every such email has an unsubscribe link. Order and account emails are part of the service and are sent while you have an account.
+- **To email you about RenderWeld** (consent): product news and the waitlist, only if you asked for them. Every such email has an unsubscribe link. Order and account emails are part of the service and are sent while you have an account.
 
 ## 4. Who processes it for us
 
@@ -87,6 +87,9 @@ ${company.legalName} is based in the United States, so your data is processed th
 - **Licence keys, activation records and the record of what you accepted**: for as long as the licence lasts (a paid licence has no end date), plus 2 years after it ends.
 - **Messages to support**: 2 years after our last reply.
 - **Waitlist entries**: until 6 months after RenderWeld goes on sale, or sooner if you ask us to remove you.
+- **Analytics data**: 14 months.
+- **Your cookie and consent choices**: for as long as the choice applies, plus 2 years.
+- **Push subscriptions**: until you turn push off or delete your account.
 - **Server logs**: 30 days.
 - **Security records**: 90 days.
 

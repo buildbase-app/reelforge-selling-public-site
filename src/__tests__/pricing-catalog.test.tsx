@@ -567,7 +567,7 @@ describe('PricingCatalog: the free licence in one trip (studio issue #599)', () 
       {
         orderId: 'order_free',
         kind: 'free_claim',
-        versions: { terms: '2026-11-30', licence: '1.0.0' },
+        versions: { terms: '2026-12-01', licence: '1.0.0' },
         noncommercial: true,
       },
     ]);
@@ -678,7 +678,7 @@ describe('PricingCatalog: the noncommercial promise (studio issue #768)', () => 
       {
         orderId: 'order_click',
         kind: 'free_claim',
-        versions: { terms: '2026-11-30', licence: '1.0.0' },
+        versions: { terms: '2026-12-01', licence: '1.0.0' },
         noncommercial: true,
       },
     ]);
@@ -784,9 +784,9 @@ describe('PricingCatalog: the licence and terms box (studio issue #565)', () => 
         orderId: 'order_paid',
         kind: 'checkout',
         versions: {
-          terms: '2026-11-30',
+          terms: '2026-12-01',
           licence: '1.0',
-          refund: '2026-11-30',
+          refund: '2026-12-01',
         },
         noncommercial: false,
       },

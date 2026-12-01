@@ -12,9 +12,9 @@
 // version to the day it goes live, so the accepted-terms records tell the
 // checkout's text before and after it apart.
 export const LEGAL_VERSIONS = {
-  terms: '2026-11-30',
-  licence: '2026-11-30',
-  refund: '2026-11-30',
+  terms: '2026-12-01',
+  licence: '2026-12-01',
+  refund: '2026-12-01',
   commercial: '1.0',
   personal: '1.0.0',
 } as const;

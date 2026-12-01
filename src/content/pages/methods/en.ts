@@ -14,12 +14,12 @@ const page: LegalPageContent = {
   seoTitle: 'How we measured',
   seoDescription:
     'How RenderWeld measured the render times of its demo reels and counted its MCP tools: one run each, real hardware, not a benchmark.',
-  lastUpdated: '2026-11-28',
+  lastUpdated: '2026-12-01',
   body: `## Render times
 
-Each demo reel was rendered once by RenderWeld on the machine named in the footnote. RenderWeld writes a \`render-manifest.json\` next to every render, and the time we quote is the wall-clock time recorded there.
+Each demo reel was rendered once by RenderWeld on the machine named in the note beside each time on the product pages. RenderWeld writes a \`render-manifest.json\` next to every render, and the time we quote is the wall-clock time recorded there.
 
-These are single runs, not a benchmark. The same reel on the same machine takes longer when other work shares it, and shorter on faster hardware. The footnotes name the RenderWeld version and the hardware, so you can compare like with like.
+These are single runs, not a benchmark. The same reel on the same machine takes longer when other work shares it, and shorter on faster hardware. Those notes name the RenderWeld version and the hardware, so you can compare like with like.
 
 ## The demo reels
 
@@ -27,7 +27,7 @@ The requests that made the reels were sent by a script that follows RenderWeld's
 
 ## The tool count
 
-The number of tools is read from RenderWeld's MCP tool list, which the server builds from its tool registry. RenderWeld's own tests fail if a REST route has no matching tool, so the count covers everything the REST API can do. The footnote names the version and the date the list was read.
+The number of tools is read from RenderWeld's MCP tool list, which the server builds from its tool registry. RenderWeld's own tests fail if a REST route has no matching tool, so the count covers everything the REST API can do. The note beside the count names the version and the date the list was read.
 `,
 };
 
