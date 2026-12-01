@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import DOMPurify from 'dompurify';
 import mermaid from 'mermaid';
 
 /**
@@ -128,7 +129,14 @@ async function drawAll(root: HTMLElement, isCurrent: () => boolean) {
       const figure = figureFor(frame);
       const canvas = figure.querySelector<HTMLElement>('.docs-diagram-canvas');
       if (canvas) {
-        canvas.innerHTML = svg;
+        // Mermaid's strict mode already sanitises the SVG; sanitise it again
+        // here, with the same settings, before it goes into the page.
+        canvas.innerHTML = DOMPurify.sanitize(svg, {
+          ADD_TAGS: ['foreignobject'],
+          ADD_ATTR: ['dominant-baseline'],
+          // Labels are HTML inside <foreignObject>.
+          HTML_INTEGRATION_POINTS: { foreignobject: true },
+        });
         keepReadable(canvas.querySelector('svg'));
       }
     } catch {
