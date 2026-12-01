@@ -304,7 +304,7 @@ describe('homepage sections', () => {
     expect(showcaseReels()).toHaveLength(0);
     expect(container.querySelector('#fn-2')).toBeNull();
     expect(container.textContent).toContain(
-      "Counted from RenderWeld's tool reference on 27 November 2026."
+      "Counted from RenderWeld's tool reference on 1 December 2026."
     );
     for (const button of screen.queryAllByRole('button', {
       name: /^Copy the prompt for: /,
