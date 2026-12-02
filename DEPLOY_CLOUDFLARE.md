@@ -178,10 +178,32 @@ in step when one changes.
 
 Secrets for the test Worker are set with `--env dev`, for example
 `npx wrangler secret put BUILDBASE_CLIENT_SECRET --env dev` (also
-`SYSTEM_SECRET` and `BUILDBASE_WEBHOOK_SECRET`). In the ReelForge Test
-organization, the OAuth client must list `https://dev.renderweld.com`
+`SYSTEM_SECRET` and `BUILDBASE_WEBHOOK_SECRET`). In the development
+environment, the OAuth client must list `https://dev.renderweld.com`
 as a redirect URL, and its webhook endpoint is
 `https://dev.renderweld.com/api/webhooks/buildbase`.
+
+### The two sign-in clients must match
+
+Production and the test site each have their own BuildBase OAuth client
+(studio issue #606). They are set up the same way, with only the address
+different, so a sign-in that works on the test site works in production.
+Check both in the BuildBase console (Auth, the client's settings) after any
+change to either one:
+
+| Setting                        | Production (`renderweld.com`)                          | Test (`dev.renderweld.com`)                                          |
+| ------------------------------ | ------------------------------------------------------ | -------------------------------------------------------------------- |
+| Environment                    | production                                             | development (`<dev-environment-key>`)                                |
+| Client id in the build         | `NEXT_PUBLIC_BUILDBASE_CLIENT_ID` in `.env.production` | `NEXT_PUBLIC_BUILDBASE_CLIENT_ID` in `deploy:dev` and `env.dev.vars` |
+| Redirect URL                   | `https://renderweld.com` (no other)                    | `https://dev.renderweld.com` (no other)                              |
+| Allowed origin                 | `https://renderweld.com`                               | `https://dev.renderweld.com`                                         |
+| Sign-in methods                | the same methods on both                               | the same methods on both                                             |
+| Sign-in and verification email | sender and wording the same on both                    | sender and wording the same on both                                  |
+| Webhook endpoint               | `https://renderweld.com/api/webhooks/buildbase`        | `https://dev.renderweld.com/api/webhooks/buildbase`                  |
+
+No `localhost` or old `reelforge*.buildbase.app` address belongs on the
+production client. Local development uses the test client with
+`http://localhost:3000` added on that client only.
 
 ## Local development
 
