@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -41,5 +41,23 @@ describe('deploy workflow', () => {
         / {10}CLOUDFLARE_API_TOKEN: \$\{\{ secrets\.CLOUDFLARE_API_TOKEN \}\}/g
       )
     ).toHaveLength(6);
+  });
+});
+
+describe('dependency installs (studio issue #540)', () => {
+  const workflows = readdirSync(join(process.cwd(), '.github/workflows'))
+    .filter((f) => /\.ya?ml$/.test(f))
+    .map((f) => ({ f, text: read(`.github/workflows/${f}`) }));
+
+  it('installs with npm ci --ignore-scripts everywhere, so no package runs install scripts next to the deploy token', () => {
+    const installs = workflows.flatMap(({ f, text }) =>
+      [...text.matchAll(/\bnpm (?:ci|install|i)\b[^\n]*/g)].map((m) => ({
+        f,
+        line: m[0],
+      }))
+    );
+    expect(installs.length).toBeGreaterThan(0);
+    for (const { f, line } of installs)
+      expect(`${f}: ${line}`).toBe(`${f}: npm ci --ignore-scripts`);
   });
 });
