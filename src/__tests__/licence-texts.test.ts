@@ -86,7 +86,11 @@ describe('full licence texts (studio issue #704)', () => {
     expect(commercial.body).toContain(
       'Jagodana LLC**, 1021 E Lincolnway, 7463, Cheyenne, WY 82001, United States'
     );
-    expect(commercial.pendingReview).toBe(true);
+    expect(commercial.pendingReview).toBeFalsy();
+    expect(commercial.body).toContain('**Effective date:** 1 December 2026');
+    expect(commercial.body).not.toMatch(
+      /pending legal review|not yet offered|before launch/i
+    );
   });
 
   it('names neither the old product name nor a blank', () => {

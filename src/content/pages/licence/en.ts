@@ -42,8 +42,6 @@ In short:
 - ${F.personalKey}`,
   `## Commercial licence
 
-> **Draft – pending review.** The RenderWeld Commercial License is a plain-language draft that a lawyer must still review. Read the [full text](/licence/commercial).
-
 Between **${company.legalName}** and the person or organisation that buys a Commercial licence. In short:
 
 1. **Grant.** While your licence is valid, and on condition that you keep to its rules on licence keys and on what is not permitted, a non-exclusive, non-transferable licence to install, run and modify RenderWeld for your own commercial purposes, on up to the number of deployments your licence key allows. Your employees and contractors may use it on your behalf. ${F.unit}
@@ -126,19 +124,20 @@ ${F.seller} Commercial, partner or licensing questions: [${contact.legal}](mailt
  * The licence page, English. The body is Markdown, rendered on the server.
  *
  * The Commercial License says it takes effect on the date shown on this
- * page. OWNER: set `effectiveDate` (YYYY-MM-DD) when it is published.
+ * page: 1 December 2026, when the owner put the legal pages in effect
+ * (studio issue #703). The lawyer's review (#791) follows as version 1.1.
  */
 const page: LegalPageContent = {
   locale: 'en',
   heroEyebrow: 'Legal',
   heroTitle: 'RenderWeld licences',
   heroDescription:
-    'RenderWeld is source-available under two licences, a free Personal licence for noncommercial use and a paid Commercial licence. A summary; the full texts are linked. Draft, pending review.',
+    'RenderWeld is source-available under two licences, a free Personal licence for noncommercial use and a paid Commercial licence. A summary; the full texts are linked.',
   seoTitle: 'Licences',
   seoDescription:
-    'RenderWeld is source-available. Free for noncommercial use under the PolyForm Noncommercial License 1.0.0; any commercial use needs the RenderWeld Commercial License. Summary, draft pending review.',
+    'RenderWeld is source-available. Free for noncommercial use under the PolyForm Noncommercial License 1.0.0; any commercial use needs the RenderWeld Commercial License.',
+  effectiveDate: '2026-12-01',
   lastUpdated: LEGAL_VERSIONS.licence,
-  pendingReview: true,
   body: `${SECTIONS.join('\n\n')}\n`,
 };
 

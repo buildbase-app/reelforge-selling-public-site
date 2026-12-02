@@ -16,15 +16,15 @@ const page: LegalPageContent = {
   heroEyebrow: 'Legal',
   heroTitle: 'RenderWeld Commercial License, version 1.0',
   heroDescription:
-    'The full text of the paid licence for commercial use of RenderWeld. Draft, pending review.',
+    'The full text of the paid licence for commercial use of RenderWeld.',
   seoTitle: 'Commercial License',
   seoDescription:
-    'The full text of the RenderWeld Commercial License, version 1.0: per deployment, every release of the major version bought, no expiry. Draft pending review.',
-  lastUpdated: '2026-11-30',
-  pendingReview: true,
-  body: `> **Draft, pending legal review.** A lawyer must review this text. The [licence summary](/licence) follows it. Nothing here is legal advice.
+    'The full text of the RenderWeld Commercial License, version 1.0: per deployment, every release of the major version bought, no expiry.',
+  effectiveDate: '2026-12-01',
+  lastUpdated: '2026-12-01',
+  body: `The [licence summary](/licence) explains this licence in plain words; this text is what applies. Nothing here is legal advice.
 
-**Version:** 1.0. **Effective date:** the date this version is first offered for sale, shown on the [licence summary](/licence).
+**Version:** 1.0. **Effective date:** 1 December 2026, the date this version was first offered for sale.
 
 RenderWeld is source-available: anyone may read its code. This licence is between **${company.legalName}**, ${companyAddressLine} ("we", "us"), and the person or organisation that bought a RenderWeld Commercial License ("you"). Noncommercial use is covered separately, by the [PolyForm Noncommercial License 1.0.0](/licence/personal).
 

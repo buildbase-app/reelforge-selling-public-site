@@ -97,8 +97,8 @@ const page: LegalPageContent = {
   seoTitle: 'Personal licence',
   seoDescription:
     'The full text of the PolyForm Noncommercial License 1.0.0, under which RenderWeld is free for noncommercial use, with its Required Notice lines.',
+  effectiveDate: '2026-12-01',
   lastUpdated: '2026-11-30',
-  pendingReview: true,
   body: `RenderWeld's Personal licence is the **PolyForm Noncommercial License 1.0.0**, unmodified. The canonical text is at [polyformproject.org](${siteConfig.polyformNoncommercial}); it is copied below. The [licence summary](/licence) explains it in plain words; this text is what applies.
 
 ## Required notices
