@@ -62,7 +62,10 @@ const clean = (t) => maskText(t.replace(/\s+/g, ' '));
   await page.waitForTimeout(3000);
   await page.fill('input[name=name]', 'E2E Buyer');
   await page.fill('input[type=email]', EMAIL);
-  await page.fill('input[type=password]', PW);
+  // The test environment may offer sign-up without a password (email code
+  // or link only): fill the password box only when the form has one.
+  const password = page.locator('input[type=password]');
+  if (await password.count()) await password.first().fill(PW);
   await page
     .getByRole('button', { name: /Create account/ })
     .last()
