@@ -118,6 +118,37 @@ describe('pageCsp (production)', () => {
   });
 });
 
+describe('media hosts during the move (studio issue #620)', () => {
+  it('allows both the RenderWeld and the old media host', () => {
+    const csp = pageCsp({ nonce: 'n', scope: 'public' });
+    expect(directive(csp, 'media-src')).toBe(
+      "media-src 'self' blob: https://media.reelforge.buildbase.app https://media.renderweld.com"
+    );
+  });
+
+  it('keeps both hosts when GALLERY_MEDIA_URL points at the new one', () => {
+    const csp = pageCsp({
+      nonce: 'n',
+      scope: 'public',
+      galleryMediaUrl: 'https://media.renderweld.com',
+    });
+    expect(directive(csp, 'media-src')).toBe(
+      "media-src 'self' blob: https://media.renderweld.com https://media.reelforge.buildbase.app"
+    );
+  });
+
+  it('keeps a preview origin on its own', () => {
+    const csp = pageCsp({
+      nonce: 'n',
+      scope: 'private',
+      galleryMediaUrl: 'http://localhost:8080/reels',
+    });
+    expect(directive(csp, 'media-src')).toBe(
+      "media-src 'self' blob: http://localhost:8080"
+    );
+  });
+});
+
 describe('gallery media origin', () => {
   it('uses the R2 custom domain by default', () => {
     expect(mediaOrigin(undefined)).toBe(
