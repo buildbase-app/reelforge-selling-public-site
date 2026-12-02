@@ -26,6 +26,9 @@ export const copy = {
   includes: 'What is included',
   /** Beside a paid price (owner decision D13). */
   taxNote: 'plus VAT or sales tax where applicable',
+  /** Under the cards (studio issue #574); `{currency}` from the store. */
+  pricesNote:
+    'Prices are in {currency}. VAT or sales tax is added at checkout where it applies.',
   signInToBuy: 'Sign in to buy',
   buy: 'Buy',
   getFree: 'Get it free',
@@ -42,6 +45,41 @@ export const copy = {
     },
   } satisfies Record<Edition, { badge: string; tagline: string; note: string }>,
 };
+
+/**
+ * The line under the cards: the currency the paid prices are in, taken from
+ * the store (never assumed), and how tax is handled. Null when nothing is
+ * paid, so a free-only grid gets no tax line.
+ */
+export function pricesNote(prices: VariantPrice[], locale = 'en'): string | null {
+  const codes = [
+    ...new Set(
+      prices
+        .filter((p) => p.mode !== 'free')
+        .map((p) => p.currency.toUpperCase())
+    ),
+  ];
+  if (codes.length === 0) return null;
+  const names = codes.map((code) => {
+    try {
+      const part = new Intl.NumberFormat(locale, {
+        style: 'currency',
+        currency: code,
+        currencyDisplay: 'name',
+      })
+        .formatToParts(2)
+        .find((p) => p.type === 'currency');
+      return part?.value ?? code;
+    } catch {
+      return code;
+    }
+  });
+  const currency = new Intl.ListFormat(locale, {
+    style: 'long',
+    type: 'disjunction',
+  }).format(names);
+  return copy.pricesNote.replace('{currency}', currency);
+}
 
 /** What a card's button gets: the offer, and the label the card would show. */
 export interface OfferActionProps {
@@ -83,24 +121,31 @@ export function OfferGrid({
     return <NotOnSale unreachable={unreachable} headingLevel={headingLevel} />;
   }
 
+  const note = pricesNote(offers.map((o) => o.price!));
+
   return (
-    <div
-      className={
-        offers.length >= 4
-          ? 'grid gap-6 md:grid-cols-2 lg:grid-cols-4'
-          : 'grid gap-6 md:grid-cols-2 lg:grid-cols-3'
-      }
-    >
-      {offers.map(({ item, variant, price }) => (
-        <OfferCard
-          key={`${item._id}:${variant.id}`}
-          item={item}
-          variant={variant}
-          price={price!}
-          Action={Action}
-        />
-      ))}
-    </div>
+    <>
+      <div
+        className={
+          offers.length >= 4
+            ? 'grid gap-6 md:grid-cols-2 lg:grid-cols-4'
+            : 'grid gap-6 md:grid-cols-2 lg:grid-cols-3'
+        }
+      >
+        {offers.map(({ item, variant, price }) => (
+          <OfferCard
+            key={`${item._id}:${variant.id}`}
+            item={item}
+            variant={variant}
+            price={price!}
+            Action={Action}
+          />
+        ))}
+      </div>
+      {note && (
+        <p className="text-muted-foreground mt-4 text-center text-sm">{note}</p>
+      )}
+    </>
   );
 }
 
