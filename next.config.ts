@@ -42,6 +42,13 @@ const nextConfig: NextConfig = {
       // The waitlist is gone (RenderWeld is on sale); old links and
       // bookmarks land on the prices.
       { source: '/waitlist', destination: '/pricing', permanent: true },
+      // /trust: how to check that an image is the official, signed build
+      // (studio issue #117). The steps live in the Docker install guide.
+      {
+        source: '/trust',
+        destination: '/docs/install/docker#verify-the-image',
+        permanent: false,
+      },
       // Account pages that BuildBase's account window now covers (profile,
       // security, team, billing, notifications); old links land on Licences.
       // Not permanent, in case a page comes back.
