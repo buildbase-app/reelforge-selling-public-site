@@ -124,7 +124,7 @@ const Q = {
     id: 'where',
     question: 'Where does it run?',
     answer:
-      'On a computer or cloud server you control, in Docker. RenderWeld itself runs no render service for you. Rendering on serverless cloud services (for example AWS Lambda) is not supported yet.',
+      'On a computer or cloud server you control, in Docker. Tested on Linux (x64 and arm64); macOS and Windows are not tested yet. RenderWeld itself runs no render service for you. Rendering on serverless cloud services (for example AWS Lambda) is not supported yet.',
   },
   subscription: {
     id: 'subscription',
