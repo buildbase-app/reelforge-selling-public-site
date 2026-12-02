@@ -126,6 +126,14 @@ export const TIER_UPGRADE =
 export const REFUND_RULE =
   'You can get a full refund within **14 days** of your purchase, for any reason, with no questions asked.';
 
+/**
+ * When support answers and how fast (studio issue #885). Shown on /contact
+ * and /help; the refund page's "reply within 3 working days" matches it.
+ * OWNER: change the days or the time here, in one place.
+ */
+export const SUPPORT_HOURS =
+  'We answer support email Monday to Friday, and you get a first reply within 3 working days.';
+
 /** Charges made in error, refunded whenever they are found. */
 export const WRONG_CHARGE_RULE =
   'A charge you did not make, or a duplicate or wrong charge, is refunded in full at any time.';

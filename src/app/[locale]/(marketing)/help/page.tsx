@@ -10,6 +10,8 @@ import {
 import { getFaqSection } from '@/lib/platform/faqs';
 import type { Locale } from '@/i18n/config';
 import { buildMarketingMetadata } from '@/lib/seo/marketing-metadata';
+import { Link } from '@/i18n/link';
+import { SUPPORT_HOURS } from '@/content/legal-facts';
 
 interface HelpPageProps {
   params: Promise<{ locale: string }>;
@@ -68,6 +70,12 @@ export default async function HelpPage({ params }: HelpPageProps) {
         <h1 className="text-3xl font-medium tracking-tight">{t('title')}</h1>
         <p className="text-muted-foreground max-w-measure mt-2">
           {t('description')}
+        </p>
+        <p className="text-muted-foreground max-w-measure mt-2 text-sm">
+          {SUPPORT_HOURS}{' '}
+          <Link href="/contact" className="text-foreground underline">
+            Contact us
+          </Link>
         </p>
         <HelpCenter
           storeFaq={storeFaq}

@@ -12,6 +12,7 @@ import {
 import type { Locale } from '@/i18n/config';
 import { getPublicForm } from '@/lib/platform/forms';
 import { buildMarketingMetadata } from '@/lib/seo/marketing-metadata';
+import { SUPPORT_HOURS } from '@/content/legal-facts';
 
 interface ContactPageProps {
   params: Promise<{ locale: string }>;
@@ -132,6 +133,7 @@ export default async function ContactPage({ params }: ContactPageProps) {
           <p className="text-muted-foreground mt-4 text-sm">
             If you have an order number, please include it.
           </p>
+          <p className="text-muted-foreground mt-2 text-sm">{SUPPORT_HOURS}</p>
         </section>
 
         <section className="bg-card rounded-xl border p-6">
