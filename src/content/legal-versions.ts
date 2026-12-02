@@ -13,7 +13,7 @@
 // checkout's text before and after it apart.
 export const LEGAL_VERSIONS = {
   terms: '2026-12-01',
-  licence: '2026-12-01',
+  licence: '2026-12-02',
   refund: '2026-12-01',
   commercial: '1.0',
   personal: '1.0.0',

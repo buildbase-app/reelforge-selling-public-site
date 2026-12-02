@@ -1,6 +1,7 @@
 import { siteConfig } from '@/config/site';
 import {
   ACCOUNT_DELETION,
+  BUSINESS_TRIAL,
   COMMERCIAL_USE,
   LEGAL_FACTS as F,
   NONCOMMERCIAL_ORGANIZATIONS,
@@ -104,7 +105,9 @@ ${COMMERCIAL_USE} The examples below show where the line falls. If your case isn
 | Marketing videos for a business, including your own | Commercial |
 | Any use inside a company | Commercial |
 | Making videos as part of a paid product or service | Commercial |`,
-  // #706: the business trial rule goes here once the owner decides it.
+  `## Trying RenderWeld at a business
+
+${BUSINESS_TRIAL} See the [refund policy](/refund).`,
   `## Trademark
 
 "RenderWeld" and the RenderWeld logo are trademarks of ${company.legalName} and are not licensed under either licence. You may say, truthfully, that your work uses or is based on RenderWeld. You may not use the name or logo for a fork, product, service or domain, and **forks must be renamed** and remove the logo. See the [trademark policy](${repository.file('TRADEMARK.md')}).`,

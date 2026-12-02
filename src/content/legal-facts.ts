@@ -134,6 +134,14 @@ export const REFUND_RULE =
 export const SUPPORT_HOURS =
   'We answer support email Monday to Friday, and you get a first reply within 3 working days.';
 
+/**
+ * The business trial rule (studio issues #706 and #769). The Personal
+ * licence covers testing only with no commercial use planned, so a business
+ * gets no free trial key; it tries a paid key under the 14-day refund.
+ * OWNER: change the rule here, in one place.
+ */
+export const BUSINESS_TRIAL = `There is no free trial for businesses: the free Personal licence does not cover testing at or for a business. To try RenderWeld at work, buy the tier you need. ${REFUND_RULE}`;
+
 /** Charges made in error, refunded whenever they are found. */
 export const WRONG_CHARGE_RULE =
   'A charge you did not make, or a duplicate or wrong charge, is refunded in full at any time.';
