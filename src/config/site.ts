@@ -44,6 +44,18 @@ const company = {
   taxId: sellerTaxId,
 } as const;
 
+/**
+ * The public source repository (studio issue #615). Every GitHub link on the
+ * site reads it from here, so moving the repository is a one-line change.
+ */
+const REPO = 'https://github.com/buildbase-app/reelforge-studio';
+
+const repository = {
+  url: REPO,
+  /** A file on the main branch, for example `file('LICENSING.md')`. */
+  file: (path: string) => `${REPO}/blob/main/${path.replace(/^\/+/, '')}`,
+} as const;
+
 /** The postal address on one line, for pages and machine-readable files. */
 export const companyAddressLine = `${company.address.street}, ${company.address.locality}, ${company.address.region} ${company.address.postalCode}, ${company.address.countryName}`;
 
@@ -68,6 +80,7 @@ export const siteConfig = {
       'https://github.com/buildbase-app/sdk/blob/main/docs/MCP-AND-AGENT-READINESS.md',
   },
   company,
+  repository,
   contact: {
     /** Support email, or null when NEXT_PUBLIC_SUPPORT_EMAIL is not set. */
     support: supportEmail,

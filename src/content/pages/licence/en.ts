@@ -1,6 +1,7 @@
 import { siteConfig } from '@/config/site';
 import {
   ACCOUNT_DELETION,
+  BUSINESS_TRIAL,
   COMMERCIAL_USE,
   LEGAL_FACTS as F,
   NONCOMMERCIAL_ORGANIZATIONS,
@@ -11,14 +12,14 @@ import {
 import { LEGAL_VERSIONS } from '@/content/legal-versions';
 import type { LegalPageContent } from '../page-loader';
 
-const { company, contact } = siteConfig;
+const { company, contact, repository } = siteConfig;
 
 /**
  * The licence page body, one entry per section (joined below), so a note
  * for the owner or the lawyer can sit next to the section it is about.
  */
 const SECTIONS = [
-  `RenderWeld is **source-available**: anyone can read its code on [GitHub](https://github.com/buildbase-app/reelforge-studio). It is developed, maintained and licensed by **${company.legalName}**. What you may do with it depends on how you use it. This page summarises the two licences. The full texts are on this site, and they are what apply: the [Personal licence](/licence/personal) and the [Commercial licence](/licence/commercial). Nothing here is legal advice.
+  `RenderWeld is **source-available**: anyone can read its code on [GitHub](${repository.url}). It is developed, maintained and licensed by **${company.legalName}**. What you may do with it depends on how you use it. This page summarises the two licences. The full texts are on this site, and they are what apply: the [Personal licence](/licence/personal) and the [Commercial licence](/licence/commercial). Nothing here is legal advice.
 
 | You want to…                                                                                            | You need                                                                                 |
 | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -104,10 +105,12 @@ ${COMMERCIAL_USE} The examples below show where the line falls. If your case isn
 | Marketing videos for a business, including your own | Commercial |
 | Any use inside a company | Commercial |
 | Making videos as part of a paid product or service | Commercial |`,
-  // #706: the business trial rule goes here once the owner decides it.
+  `## Trying RenderWeld at a business
+
+${BUSINESS_TRIAL} See the [refund policy](/refund).`,
   `## Trademark
 
-"RenderWeld" and the RenderWeld logo are trademarks of ${company.legalName} and are not licensed under either licence. You may say, truthfully, that your work uses or is based on RenderWeld. You may not use the name or logo for a fork, product, service or domain, and **forks must be renamed** and remove the logo. See the [trademark policy](https://github.com/buildbase-app/reelforge-studio/blob/main/TRADEMARK.md).`,
+"RenderWeld" and the RenderWeld logo are trademarks of ${company.legalName} and are not licensed under either licence. You may say, truthfully, that your work uses or is based on RenderWeld. You may not use the name or logo for a fork, product, service or domain, and **forks must be renamed** and remove the logo. See the [trademark policy](${repository.file('TRADEMARK.md')}).`,
   `## Third-party software
 
 RenderWeld's third-party components keep their own licences (listed in the repository's \`LICENSES/\` folder), and complying with them is your responsibility.
@@ -117,7 +120,7 @@ RenderWeld's third-party components keep their own licences (listed in the repos
 - **AI providers.** Any AI service you connect is optional, uses your own account and key, and is governed by that provider's terms.`,
   `## Contact
 
-${F.seller} Commercial, partner or licensing questions: [${contact.legal}](mailto:${contact.legal}), or see the [contact page](/contact). ${F.support} The full licensing overview is [LICENSING.md](https://github.com/buildbase-app/reelforge-studio/blob/main/LICENSING.md).`,
+${F.seller} Commercial, partner or licensing questions: [${contact.legal}](mailto:${contact.legal}), or see the [contact page](/contact). ${F.support} The full licensing overview is [LICENSING.md](${repository.file('LICENSING.md')}).`,
 ];
 
 /**

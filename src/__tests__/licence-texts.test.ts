@@ -208,8 +208,8 @@ describe('what counts as commercial use (studio issue #709)', async () => {
     expect(html).toContain('id="what-counts-as-commercial-use"');
   });
 
-  it('has no business trial clause while that is undecided (#706)', () => {
-    expect(summary.body).not.toMatch(/\btrial\b/i);
+  it('states the business trial rule (#706): no free trial, the refund instead', () => {
+    expect(summary.body).toMatch(/no free trial for businesses/);
   });
 });
 

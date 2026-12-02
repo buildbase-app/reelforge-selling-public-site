@@ -1,6 +1,7 @@
 import 'server-only';
 import { siteConfig } from '@/config/site';
 import {
+  BUSINESS_TRIAL,
   COMMERCIAL_USE,
   DEPLOYMENT_DEFINITION,
   LEGAL_FACTS as F,
@@ -87,6 +88,11 @@ const Q = {
     id: 'commercial-use',
     question: 'What counts as commercial use?',
     answer: `${COMMERCIAL_USE} For example: a channel that earns money, client or agency work, portfolio pieces as a freelancer, marketing for a business, use inside a company, or as part of a paid product or service. A personal channel that earns no money, study, and a charity's own videos are not commercial. Charities, schools and universities, public research, public safety or health and environmental protection bodies, and government institutions can use the free Personal licence, however they are funded (PolyForm's "Noncommercial Organizations" section). More examples are on [the licences page](/licence#what-counts-as-commercial-use); if you're not sure, [ask us](/contact).`,
+  },
+  businessTrial: {
+    id: 'business-trial',
+    question: 'Can my business try it before buying?',
+    answer: `${BUSINESS_TRIAL} See the [refund policy](/refund).`,
   },
   personalFree: {
     id: 'personal-free',
@@ -196,6 +202,7 @@ export const DEFAULT_FAQS: Record<FaqCollectionKey, FaqEntry[]> = {
     Q.delivery,
     Q.sourceCode,
     Q.commercialUse,
+    Q.businessTrial,
     Q.ai,
     Q.remotion,
     Q.online,
@@ -217,6 +224,7 @@ export const DEFAULT_FAQS: Record<FaqCollectionKey, FaqEntry[]> = {
   pricing: [
     Q.personalFree,
     Q.commercialUse,
+    Q.businessTrial,
     Q.whatIncluded,
     Q.subscription,
     Q.otherCosts,
