@@ -51,7 +51,10 @@ export const copy = {
  * the store (never assumed), and how tax is handled. Null when nothing is
  * paid, so a free-only grid gets no tax line.
  */
-export function pricesNote(prices: VariantPrice[], locale = 'en'): string | null {
+export function pricesNote(
+  prices: VariantPrice[],
+  locale = 'en'
+): string | null {
   const codes = [
     ...new Set(
       prices
