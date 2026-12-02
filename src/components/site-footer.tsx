@@ -24,10 +24,11 @@ export async function SiteFooter({ title, signedIn = false }: SiteFooterProps) {
     {
       section: t('footer.sections.product'),
       links: [
-        // Gallery, Blog and Changelog come back once they have content
-        // (studio issue #649).
+        // Gallery and Blog come back once they have content (studio issue
+        // #649). The changelog has customer release notes (#647).
         { label: t('footer.links.pricing'), href: '/pricing' },
         { label: t('footer.links.agents'), href: '/agents' },
+        { label: t('footer.links.changelog'), href: '/changelog' },
         ...(signedIn
           ? [{ label: t('footer.links.dashboard'), href: '/dashboard' }]
           : []),
