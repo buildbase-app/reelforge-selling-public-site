@@ -66,8 +66,13 @@ describe('footer seller line', () => {
       'Refund policy',
     ])
       expect(screen.getByRole('link', { name: label })).toBeInTheDocument();
-    for (const href of ['/gallery', '/blog', '/changelog'])
+    for (const href of ['/gallery', '/blog'])
       expect(document.querySelector(`a[href="${href}"]`)).toBeNull();
+    // The changelog is back in the footer (studio issue #647).
+    expect(screen.getByRole('link', { name: 'Changelog' })).toHaveAttribute(
+      'href',
+      '/changelog'
+    );
     // Buyers install the Docker image: the footer never points at the source.
     expect(screen.queryByRole('link', { name: 'Source code' })).toBeNull();
     expect(document.querySelector('a[href*="github.com"]')).toBeNull();
