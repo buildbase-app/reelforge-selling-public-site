@@ -38,6 +38,14 @@ const PUBLIC_CONNECT_HOSTS = [
 const MEDIA_HOST = 'https://media.reelforge.buildbase.app';
 
 /**
+ * The RenderWeld media host (studio issue #620). Allowed next to the old host
+ * while the media moves, so pointing GALLERY_MEDIA_URL at it, or cached pages
+ * that still name the old host, never break a video. Drop the old host once
+ * the move is done.
+ */
+const NEXT_MEDIA_HOST = 'https://media.renderweld.com';
+
+/**
  * The gallery's media origin for `media-src`: GALLERY_MEDIA_URL's origin when it
  * is a valid http(s) URL (a Worker route, or a local static server for a
  * preview), otherwise the R2 custom domain. Only the origin is used, so a path
@@ -53,6 +61,18 @@ export function mediaOrigin(raw: string | undefined): string {
   } catch {
     return MEDIA_HOST;
   }
+}
+
+/**
+ * The media-src origins: the configured one, plus the other R2 host while the
+ * media moves (#620), so either value of GALLERY_MEDIA_URL keeps both working.
+ * Any other origin (a local preview) stays on its own.
+ */
+function mediaSources(raw: string | undefined): string[] {
+  const origin = mediaOrigin(raw);
+  return origin === MEDIA_HOST || origin === NEXT_MEDIA_HOST
+    ? [...new Set([origin, NEXT_MEDIA_HOST, MEDIA_HOST])]
+    : [origin];
 }
 
 export type PageScope = 'public' | 'private';
@@ -122,7 +142,7 @@ export function pageCsp({
     // Avatars and console images come from several https hosts.
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
-    `media-src 'self' blob: ${mediaOrigin(galleryMediaUrl)}`,
+    ["media-src 'self' blob:", ...mediaSources(galleryMediaUrl)].join(' '),
     ["connect-src 'self'", ...bb, ...(isPublic ? PUBLIC_CONNECT_HOSTS : [])]
       .join(' ')
       .trim(),
