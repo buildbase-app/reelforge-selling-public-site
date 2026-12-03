@@ -11,6 +11,7 @@ import {
 
 export * from './model';
 export * from './bar';
+export * from './featured';
 
 /** The BuildBase Collection the gallery reads (studio: `pnpm gallery publish`). */
 export const GALLERY_COLLECTION = 'gallery';

@@ -12,6 +12,7 @@ import {
   filterHref,
   getGallery,
   parseFilter,
+  pickFeatured,
 } from '@/lib/gallery';
 import { buildMarketingMetadata } from '@/lib/seo/marketing-metadata';
 import '@/components/gallery/gallery.css';
@@ -61,7 +62,7 @@ export default async function GalleryPage({
   const filter = parseFilter(await searchParams, all);
   const shown = applyFilter(all, filter);
   const filtered = Boolean(filter.category || filter.engine);
-  const featured = filtered ? [] : shown.filter((r) => r.featured).slice(0, 3);
+  const featured = filtered ? [] : pickFeatured(shown);
   const rest = shown.filter((r) => !featured.includes(r));
   const cats = categories(all);
   const engineCounts = Object.keys(ENGINE_LABELS)
@@ -173,7 +174,14 @@ export default async function GalleryPage({
             <div id="gallery-grid">
               {featured.length > 0 && (
                 <section aria-label="Featured reels" className="mt-12">
-                  <ul className="gl-featured">
+                  <ul
+                    className="gl-featured"
+                    style={
+                      {
+                        '--n': Math.max(featured.length, 3),
+                      } as React.CSSProperties
+                    }
+                  >
                     {featured.map((r, i) => (
                       <GalleryCard
                         key={r.slug}

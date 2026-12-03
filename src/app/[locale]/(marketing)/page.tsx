@@ -12,6 +12,7 @@ import { AnnouncementBar } from '@/components/content/announcement-bar';
 import { FaqSection } from '@/components/help/faq-section';
 import { FAQJsonLd, SoftwareApplicationJsonLd } from '@/components/seo/json-ld';
 import { AgentTabs } from '@/components/product/agent-tabs';
+import { FeaturedReels } from '@/components/gallery/featured-reels';
 import {
   AgentTranscript,
   ConnectAgent,
@@ -32,6 +33,7 @@ import { absoluteUrl } from '@/config/seo';
 import type { Locale } from '@/i18n/config';
 import { AGENT_CLIENTS } from '@/lib/agents/snippets';
 import { getFaqSection } from '@/lib/platform/faqs';
+import { getGallery, pickFeatured } from '@/lib/gallery';
 import { buildOffers } from '@/lib/store/offers';
 import { freeKeyFrom, getStoreItems, onSaleFrom } from '@/lib/store/items';
 import { buildMarketingMetadata } from '@/lib/seo/marketing-metadata';
@@ -70,12 +72,13 @@ export async function generateMetadata({
 export default async function HomePage({ params }: HomePageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, tPricing, store, faq, ctaLabels] = await Promise.all([
+  const [t, tPricing, store, faq, ctaLabels, gallery] = await Promise.all([
     getTranslations({ locale, namespace: 'home' }),
     getTranslations({ locale, namespace: 'pricing' }),
     getStoreItems(),
     getFaqSection('home'),
     getStoreCtaLabels(locale),
+    getGallery(),
   ]);
   // null = the server could not read the store; the browser reads it then
   // (LitePricingCatalog loads the provider-backed catalog for that).
@@ -110,6 +113,7 @@ export default async function HomePage({ params }: HomePageProps) {
           />
         }
       />
+      <FeaturedReels reels={pickFeatured(gallery)} />
       <ReelMarquee />
       <Formats />
       <AgentTranscript />

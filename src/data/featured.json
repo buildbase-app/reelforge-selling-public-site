@@ -1,0 +1,10 @@
+{
+  "_about": "The reels featured at the top of /gallery and on the home page, in this order (issue #189). Each is a slug from the BuildBase `gallery` collection; a slug shows only while its record is published and meets the gallery bar (studio issue #807). When none of them is in the gallery, the records marked featured are used instead.",
+  "slugs": [
+    "how-a-plane-flies",
+    "how-a-rocket-reaches-orbit",
+    "your-heart-never-stops",
+    "how-small-is-earth",
+    "how-a-mechanical-watch-works"
+  ]
+}
