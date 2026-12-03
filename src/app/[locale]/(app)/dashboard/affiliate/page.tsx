@@ -2,7 +2,6 @@
 
 import '@/lib/zod-jitless';
 import { HandCoins } from 'lucide-react';
-import { loadConnectAndInitialize } from '@stripe/connect-js/pure';
 import {
   AffiliateDashboard,
   AffiliateJoin,
@@ -18,7 +17,9 @@ import { AFFILIATE_PROGRAM_ID } from '@/lib/store/affiliate';
  * program's terms and joins with a code of their choice; someone who has
  * sees their link, earnings, commissions, payouts and payout setup. The
  * terms (rate, hold days, payout methods) are set in the BuildBase console,
- * never here. Links point at /pricing, where checkout sends the referral.
+ * never here. Payouts are by PayPal, a Wise file or by hand, never a Stripe
+ * transfer: a Stripe connected account per affiliate costs the store a
+ * monthly fee, so the page loads no Stripe Connect and the CSP allows none. Links point at /pricing, where checkout sends the referral.
  * English only, like the rest of the dashboard.
  */
 export default function AffiliatePage() {
@@ -72,12 +73,7 @@ function Program({ programId }: { programId: string }) {
     );
   }
   return joined ? (
-    <AffiliateDashboard
-      linkUrl={linkUrl}
-      loadConnectAndInitialize={loadConnectAndInitialize}
-      title={null}
-      description={null}
-    />
+    <AffiliateDashboard linkUrl={linkUrl} title={null} description={null} />
   ) : (
     <AffiliateJoin
       programId={programId}

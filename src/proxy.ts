@@ -7,7 +7,6 @@ import {
   createNonce,
   pageCsp,
   pageScope,
-  usesStripeConnect,
 } from './lib/security/csp';
 import { refuseCrossSiteRequest } from './lib/security/request-guard';
 import {
@@ -146,7 +145,6 @@ export function proxy(request: NextRequest): Response {
     dev: process.env.NODE_ENV !== 'production',
     buildbaseServerUrl: process.env.NEXT_PUBLIC_BUILDBASE_SERVER_URL,
     galleryMediaUrl: process.env.GALLERY_MEDIA_URL,
-    stripeConnect: usesStripeConnect(pathname),
   });
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set('x-nonce', nonce);

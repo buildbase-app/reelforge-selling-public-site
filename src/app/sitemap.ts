@@ -11,6 +11,8 @@ import { licencePersonal } from '@/content/pages/licence-personal';
 import { privacy } from '@/content/pages/privacy';
 import { refund } from '@/content/pages/refund';
 import { terms } from '@/content/pages/terms';
+import { AFFILIATE_PROGRAM_ID } from '@/lib/store/affiliate';
+import { AFFILIATE_TERMS_PATH } from '@/content/affiliate-facts';
 import { getDocsSite } from '@/lib/docs/source';
 
 /**
@@ -98,6 +100,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             lastModified: toIso(entries[0]?.updated ?? entries[0]?.date),
             changeFrequency: 'weekly' as const,
             priority: 0.6,
+          },
+        ]
+      : []),
+    // The affiliate program, once one is set (issue #185).
+    ...(AFFILIATE_PROGRAM_ID
+      ? [
+          {
+            url: url('/affiliate'),
+            changeFrequency: 'monthly' as const,
+            priority: 0.5,
+          },
+          {
+            url: url(AFFILIATE_TERMS_PATH),
+            changeFrequency: 'yearly' as const,
+            priority: 0.3,
           },
         ]
       : []),

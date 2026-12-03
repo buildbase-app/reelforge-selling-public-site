@@ -48,6 +48,7 @@ const messages: Messages = {
         agents: 'Connect your agent',
         blog: 'Blog',
         changelog: 'Changelog',
+        affiliate: 'Affiliate program',
         licence: 'Licence terms',
         refund: 'Refund policy',
         privacy: 'Privacy policy',

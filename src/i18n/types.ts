@@ -49,6 +49,7 @@ export interface CommonMessages {
       agents: string;
       blog: string;
       changelog: string;
+      affiliate: string;
       licence: string;
       refund: string;
       privacy: string;

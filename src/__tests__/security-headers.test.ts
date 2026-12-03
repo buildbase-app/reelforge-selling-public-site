@@ -8,7 +8,6 @@ import {
   mediaOrigin,
   pageCsp,
   pageScope,
-  usesStripeConnect,
 } from '@/lib/security/csp';
 import { refuseCrossSiteRequest } from '@/lib/security/request-guard';
 import { proxy } from '@/proxy';
@@ -116,41 +115,6 @@ describe('pageCsp (production)', () => {
     expect(directive(dev, 'script-src')).toContain("'unsafe-eval'");
     expect(directive(dev, 'script-src')).not.toContain('unsafe-inline');
     expect(dev).not.toContain('upgrade-insecure-requests');
-  });
-});
-
-describe('Stripe Connect on the affiliate page (issue #185)', () => {
-  const nonce = 'TESTNONCE0000000000000==';
-
-  it('applies to the affiliate page only, with or without a locale', () => {
-    expect(usesStripeConnect('/dashboard/affiliate')).toBe(true);
-    expect(usesStripeConnect('/en/dashboard/affiliate')).toBe(true);
-    expect(usesStripeConnect('/dashboard/licences')).toBe(false);
-    expect(usesStripeConnect('/pricing')).toBe(false);
-    expect(usesStripeConnect('/dashboard/affiliates-old')).toBe(false);
-  });
-
-  it("allows Stripe's hosts only when asked", () => {
-    const off = pageCsp({ nonce, scope: 'private', buildbaseServerUrl: BB });
-    expect(off).not.toContain('stripe.com');
-    expect(directive(off, 'frame-src')).toBe("frame-src 'self'");
-
-    const on = pageCsp({
-      nonce,
-      scope: 'private',
-      buildbaseServerUrl: BB,
-      stripeConnect: true,
-    });
-    expect(directive(on, 'frame-src')).toBe(
-      "frame-src 'self' https://connect-js.stripe.com https://js.stripe.com"
-    );
-    expect(directive(on, 'script-src')).toContain(
-      'https://connect-js.stripe.com'
-    );
-    expect(directive(on, 'script-src')).toContain("'strict-dynamic'");
-    expect(directive(on, 'connect-src').split(' ')).toContain(
-      'https://api.stripe.com'
-    );
   });
 });
 
