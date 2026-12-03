@@ -7,12 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added: Built with BuildBase badge in the footer
+
+- The footer shows the official "Built with BuildBase" badge, in the light or
+  dark version to match the site theme. It links to buildbase.app with
+  `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` and `ref`
+  parameters. The seller line is unchanged.
+
 ### Added: affiliate program
 
 - /affiliate explains the program: what one referral earns at today's
   prices, how the link works, payouts and an FAQ. /affiliate/terms holds the
-  program terms. Both, the footer link and the sitemap entries appear only
-  once `NEXT_PUBLIC_BUILDBASE_AFFILIATE_PROGRAM_ID` is set.
+  program terms. Both pages, the header and footer links and the sitemap
+  entries appear only once `NEXT_PUBLIC_BUILDBASE_AFFILIATE_PROGRAM_ID` is
+  set.
 - A visit from an affiliate link (`?ref=CODE`) is remembered for the
   program's window, and a licence bought on /pricing afterwards earns that
   affiliate a commission (BuildBase affiliate programs).
