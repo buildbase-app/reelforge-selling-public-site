@@ -54,4 +54,10 @@ describe('ReferralCapture', () => {
     );
     expect(shell).toContain('<ReferralCapture />');
   });
+
+  it('runs on the store pages too, where affiliate links land', async () => {
+    const fs = await import('node:fs');
+    const layout = fs.readFileSync('src/app/[locale]/(app)/layout.tsx', 'utf8');
+    expect(layout).toContain('<ReferralCapture />');
+  });
 });

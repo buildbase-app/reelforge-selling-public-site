@@ -1,6 +1,7 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { SaaSProvider } from '@/components/saas-provider';
+import { ReferralCapture } from '@/components/tracking/referral-capture';
 
 /**
  * The pages that run the BuildBase SDK and translate in the browser: the
@@ -12,6 +13,10 @@ import { SaaSProvider } from '@/components/saas-provider';
  * dependencies in the Worker: when each group mounted the providers in its
  * own layout, Turbopack emitted that 2.2 MB chunk once per group. The route
  * group adds no path segment.
+ *
+ * `ReferralCapture` runs here too, not only in the marketing shell: an
+ * affiliate's link points at /pricing, so a visitor can land on the store
+ * first with `?ref=CODE` (issue #185).
  */
 export default async function AppLayout({
   children,
@@ -21,7 +26,10 @@ export default async function AppLayout({
   const messages = await getMessages();
   return (
     <NextIntlClientProvider messages={messages}>
-      <SaaSProvider>{children}</SaaSProvider>
+      <SaaSProvider>
+        <ReferralCapture />
+        {children}
+      </SaaSProvider>
     </NextIntlClientProvider>
   );
 }
