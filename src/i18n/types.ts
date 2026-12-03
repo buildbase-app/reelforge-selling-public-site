@@ -14,6 +14,7 @@ export interface CommonMessages {
     workspace: string;
     licences: string;
     setup: string;
+    affiliate: string;
     account: string;
   };
   buttons: {
@@ -48,6 +49,7 @@ export interface CommonMessages {
       agents: string;
       blog: string;
       changelog: string;
+      affiliate: string;
       licence: string;
       refund: string;
       privacy: string;

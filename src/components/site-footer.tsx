@@ -5,6 +5,7 @@ import { LanguageSwitcher } from '@/components/language-switcher';
 import { siteConfig } from '@/config/site';
 import { BrandLogo } from '@/components/brand-logo';
 import { CookieSettingsButton } from '@/components/tracking/cookie-settings-button';
+import { AFFILIATE_PROGRAM_ID } from '@/lib/store/affiliate';
 
 /**
  * The official "Built with BuildBase" badge (https://www.buildbase.app/badges).
@@ -51,6 +52,10 @@ export async function SiteFooter({ title, signedIn = false }: SiteFooterProps) {
         { label: t('footer.links.pricing'), href: '/pricing' },
         { label: t('footer.links.agents'), href: '/agents' },
         { label: t('footer.links.changelog'), href: '/changelog' },
+        // Only once an affiliate program is set (issue #185).
+        ...(AFFILIATE_PROGRAM_ID
+          ? [{ label: t('footer.links.affiliate'), href: '/affiliate' }]
+          : []),
         ...(signedIn
           ? [{ label: t('footer.links.dashboard'), href: '/dashboard' }]
           : []),

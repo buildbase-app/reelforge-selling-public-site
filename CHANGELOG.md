@@ -14,6 +14,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` and `ref`
   parameters. The seller line is unchanged.
 
+### Added: affiliate program
+
+- /affiliate explains the program: what one referral earns at today's
+  prices, how the link works, payouts and an FAQ. /affiliate/terms holds the
+  program terms. Both pages, the header and footer links and the sitemap
+  entries appear only once `NEXT_PUBLIC_BUILDBASE_AFFILIATE_PROGRAM_ID` is
+  set.
+- A visit from an affiliate link (`?ref=CODE`) is remembered for the
+  program's window, and a licence bought on /pricing afterwards earns that
+  affiliate a commission (BuildBase affiliate programs).
+- /dashboard/affiliate lets a signed-in person join with their own code,
+  then shows their link, earnings, commissions, payouts and payout setup.
+  Payouts are by PayPal or a Wise file, never Stripe Connect.
+- The program's numbers live in `src/content/affiliate-facts.ts` and must
+  match the program in the BuildBase console.
+- `@buildbase/sdk` 1.10.0.
+
 ### Changed: fewer screens in the settings dialog
 
 - The settings dialog from the profile button no longer shows Connected

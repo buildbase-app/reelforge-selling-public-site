@@ -14,6 +14,7 @@ import {
   Building2,
   KeyRound,
   Wrench,
+  HandCoins,
 } from 'lucide-react';
 import {
   Sidebar,
@@ -50,8 +51,9 @@ import {
 } from './auth/sign-in-return';
 import { dismissToast, toast } from './feedback/toast-store';
 import { BrandLogo } from './brand-logo';
+import { AFFILIATE_PATH, AFFILIATE_PROGRAM_ID } from '@/lib/store/affiliate';
 
-type NavKey = 'licences' | 'setup';
+type NavKey = 'licences' | 'setup' | 'affiliate';
 
 type NavItem = {
   navKey: NavKey;
@@ -60,7 +62,7 @@ type NavItem = {
 };
 
 /**
- * The account area is two pages. Profile, security and notifications are
+ * The account area is two pages (three with the affiliate program). Profile, security and notifications are
  * BuildBase's account window, opened by Account below. A RenderWeld buyer
  * has one account and no team, seats or subscription, so the sidebar shows
  * no workspace settings, and the workspace switcher only to someone who
@@ -69,6 +71,10 @@ type NavItem = {
 const items: NavItem[] = [
   { navKey: 'licences', url: '/dashboard/licences', icon: KeyRound },
   { navKey: 'setup', url: '/dashboard/setup', icon: Wrench },
+  // Only once an affiliate program is set (issue #185).
+  ...(AFFILIATE_PROGRAM_ID
+    ? [{ navKey: 'affiliate' as const, url: AFFILIATE_PATH, icon: HandCoins }]
+    : []),
 ];
 
 function NavLink({ item, active }: { item: NavItem; active: boolean }) {

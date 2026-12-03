@@ -13,6 +13,7 @@ const messages: Messages = {
       workspace: 'Workspace',
       licences: 'Your licences',
       setup: 'Set up RenderWeld',
+      affiliate: 'Affiliate program',
       account: 'Account',
     },
     buttons: {
@@ -47,6 +48,7 @@ const messages: Messages = {
         agents: 'Connect your agent',
         blog: 'Blog',
         changelog: 'Changelog',
+        affiliate: 'Affiliate program',
         licence: 'Licence terms',
         refund: 'Refund policy',
         privacy: 'Privacy policy',

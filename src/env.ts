@@ -111,6 +111,11 @@ export const env = createEnv({
     // left off the page and the page points to /contact.
     NEXT_PUBLIC_BUILDBASE_FEATURE_REQUEST_FORM_ID: z.string().optional(),
     NEXT_PUBLIC_BUILDBASE_TEMPLATE_REQUEST_FORM_ID: z.string().optional(),
+
+    // The BuildBase affiliate program people join from /dashboard/affiliate
+    // (console: Selling → Affiliates). Optional: without it the page says
+    // the program is not open and nothing links to it.
+    NEXT_PUBLIC_BUILDBASE_AFFILIATE_PROGRAM_ID: z.string().optional(),
   },
 
   /**
@@ -154,6 +159,8 @@ export const env = createEnv({
       process.env.NEXT_PUBLIC_BUILDBASE_FEATURE_REQUEST_FORM_ID,
     NEXT_PUBLIC_BUILDBASE_TEMPLATE_REQUEST_FORM_ID:
       process.env.NEXT_PUBLIC_BUILDBASE_TEMPLATE_REQUEST_FORM_ID,
+    NEXT_PUBLIC_BUILDBASE_AFFILIATE_PROGRAM_ID:
+      process.env.NEXT_PUBLIC_BUILDBASE_AFFILIATE_PROGRAM_ID,
   },
 
   /**

@@ -5,14 +5,20 @@ import { LanguageSwitcher } from '@/components/language-switcher';
 import { SiteMenu } from '@/components/site-menu';
 import { Link } from '@/i18n/link';
 import { BrandLogo } from '@/components/brand-logo';
+import { AFFILIATE_PROGRAM_ID } from '@/lib/store/affiliate';
 
 /**
  * The menu (studio issue #649): only pages with content. Gallery, Blog and
  * Changelog come back once they have some.
  */
-const NAV_HREFS = ['/docs', '/pricing', '/agents', '/help'] as const;
+const BASE_NAV_HREFS = ['/docs', '/pricing', '/agents', '/help'] as const;
 
-type NavHref = (typeof NAV_HREFS)[number];
+type NavHref = (typeof BASE_NAV_HREFS)[number] | '/affiliate';
+
+/** The affiliate program joins the menu once one is set (issue #185). */
+const NAV_HREFS: readonly NavHref[] = AFFILIATE_PROGRAM_ID
+  ? [...BASE_NAV_HREFS, '/affiliate']
+  : BASE_NAV_HREFS;
 
 interface HomeHeaderProps {
   title: string;
@@ -43,6 +49,7 @@ export async function HomeHeader({ title, auth, action }: HomeHeaderProps) {
     '/pricing': t('footer.links.pricing'),
     '/agents': t('footer.links.agents'),
     '/help': t('footer.links.help'),
+    '/affiliate': t('footer.links.affiliate'),
   };
 
   const themeToggle = (

@@ -133,6 +133,7 @@
         "NEXT_PUBLIC_BUILDBASE_ORG_ID": "6b01478bb42d2c444e99fcd8",
         "NEXT_PUBLIC_BUILDBASE_CLIENT_ID": "gqLbQtwsNKyzl2dKtx7v2u2GVAhP6AzPpAe1GvL7",
         "NEXT_PUBLIC_BUILDBASE_ENVIRONMENT": "fsyqdskf",
+        "NEXT_PUBLIC_BUILDBASE_AFFILIATE_PROGRAM_ID": "6b111d782138707c2741008d",
         // Videos and posters from the RenderWeld R2 host (studio issue #620).
         // The test site switches first; production still uses the default.
         "GALLERY_MEDIA_URL": "https://media.renderweld.com",
