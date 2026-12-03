@@ -6,6 +6,28 @@ import { siteConfig } from '@/config/site';
 import { BrandLogo } from '@/components/brand-logo';
 import { CookieSettingsButton } from '@/components/tracking/cookie-settings-button';
 
+/**
+ * The official "Built with BuildBase" badge (https://www.buildbase.app/badges).
+ * The artwork is linked, never copied, so it stays current. The link carries
+ * every tracking parameter the badges page documents: `utm_source` and
+ * `utm_medium` as the snippet sets them, plus our campaign, placement and
+ * referral code, so BuildBase can attribute visits from this site.
+ */
+const BUILDBASE_BADGE = {
+  href: `https://www.buildbase.app/?${new URLSearchParams({
+    utm_source: 'badge',
+    utm_medium: 'built-with',
+    utm_campaign: 'renderweld',
+    utm_content: 'site-footer',
+    ref: 'renderweld',
+  })}`,
+  light: 'https://www.buildbase.app/badge/v1/built-with-light.svg',
+  dark: 'https://www.buildbase.app/badge/v1/built-with-dark.svg',
+  alt: 'Built with BuildBase',
+  width: 144,
+  height: 48,
+} as const;
+
 interface SiteFooterProps {
   title: string;
   /**
@@ -73,6 +95,36 @@ export async function SiteFooter({ title, signedIn = false }: SiteFooterProps) {
             <p className="text-muted-foreground text-sm leading-relaxed">
               {t('footer.tagline')}
             </p>
+            {/* Light and dark files rather than the "auto" one: auto follows
+                the system theme, and this site has its own theme toggle.
+                `rel` leaves out `noreferrer` so the referral is counted. */}
+            <a
+              href={BUILDBASE_BADGE.href}
+              target="_blank"
+              rel="noopener"
+              className="self-start rounded-[10px] transition-opacity hover:opacity-85"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={BUILDBASE_BADGE.light}
+                alt={BUILDBASE_BADGE.alt}
+                width={BUILDBASE_BADGE.width}
+                height={BUILDBASE_BADGE.height}
+                loading="lazy"
+                decoding="async"
+                className="dark:hidden"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={BUILDBASE_BADGE.dark}
+                alt={BUILDBASE_BADGE.alt}
+                width={BUILDBASE_BADGE.width}
+                height={BUILDBASE_BADGE.height}
+                loading="lazy"
+                decoding="async"
+                className="hidden dark:block"
+              />
+            </a>
           </div>
 
           {/* Link columns */}

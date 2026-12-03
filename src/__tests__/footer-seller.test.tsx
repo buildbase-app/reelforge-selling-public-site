@@ -45,10 +45,33 @@ describe('footer seller line', () => {
     );
   });
 
-  it('carries no platform badge', async () => {
+  it('shows the official BuildBase badge with tracking parameters (#187)', async () => {
     render(await SiteFooter({ title: 'RenderWeld' }));
-    expect(document.querySelector('img[alt*="BuildBase"]')).toBeNull();
-    expect(document.body.textContent).not.toContain('Built with');
+    const imgs = [
+      ...document.querySelectorAll<HTMLImageElement>(
+        'img[alt="Built with BuildBase"]'
+      ),
+    ];
+    expect(imgs.map((i) => i.getAttribute('src'))).toEqual([
+      'https://www.buildbase.app/badge/v1/built-with-light.svg',
+      'https://www.buildbase.app/badge/v1/built-with-dark.svg',
+    ]);
+    for (const img of imgs) {
+      expect(img).toHaveAttribute('width', '144');
+      expect(img).toHaveAttribute('height', '48');
+    }
+    const link = imgs[0].closest('a')!;
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener');
+    const url = new URL(link.getAttribute('href')!);
+    expect(url.origin).toBe('https://www.buildbase.app');
+    expect(Object.fromEntries(url.searchParams)).toEqual({
+      utm_source: 'badge',
+      utm_medium: 'built-with',
+      utm_campaign: 'renderweld',
+      utm_content: 'site-footer',
+      ref: 'renderweld',
+    });
   });
 
   it('uses the plain tagline and link labels (studio issues #649 to #654)', async () => {
