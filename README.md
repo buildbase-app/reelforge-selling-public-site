@@ -167,7 +167,7 @@ typed by hand:
   AVIF/WebP/JPEG posters at 720 px plus 360 and 540 px AVIF/WebP for
   `srcset`, content-hashed names) and
   `node scripts/reels/build-index.mjs <dir>`. Small files live in `public/`;
-  larger media belongs on R2 (`media.reelforge.buildbase.app`, allowed by the CSP).
+  larger media belongs on R2 (`media.renderweld.com`, allowed by the CSP).
 - `src/data/mcp-tools.json`: the studio's MCP tools, grouped by job, read from
   the studio's generated reference (`docs/public/mcp/tools.md`):
   `node scripts/agents/refresh-mcp-tools.mjs` (`--live` with `REELFORGE_KEY`

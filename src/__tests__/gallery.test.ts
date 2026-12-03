@@ -151,9 +151,7 @@ describe('gallery media and SEO helpers', () => {
     expect(mediaOrigin('https://media.example/base')).toBe(
       'https://media.example'
     );
-    expect(mediaOrigin(undefined)).toBe(
-      'https://media.reelforge.buildbase.app'
-    );
+    expect(mediaOrigin(undefined)).toBe('https://media.renderweld.com');
     expect(mediaOrigin('not a url')).toBeNull();
   });
 

@@ -34,16 +34,15 @@ const PUBLIC_CONNECT_HOSTS = [
   'https://cloudflareinsights.com',
 ] as const;
 
-/** Reels and posters (the R2 bucket's custom domain). */
-const MEDIA_HOST = 'https://media.reelforge.buildbase.app';
+/** Reels and posters (the R2 bucket's custom domain, studio issue #620). */
+const MEDIA_HOST = 'https://media.renderweld.com';
 
 /**
- * The RenderWeld media host (studio issue #620). Allowed next to the old host
- * while the media moves, so pointing GALLERY_MEDIA_URL at it, or cached pages
- * that still name the old host, never break a video. Drop the old host once
- * the move is done.
+ * The old media host. Still allowed while the media moves (studio issue
+ * #620), so cached pages that name it never break a video. Drop it once the
+ * move is done.
  */
-const NEXT_MEDIA_HOST = 'https://media.renderweld.com';
+const OLD_MEDIA_HOST = 'https://media.reelforge.buildbase.app';
 
 /**
  * The gallery's media origin for `media-src`: GALLERY_MEDIA_URL's origin when it
@@ -70,8 +69,8 @@ export function mediaOrigin(raw: string | undefined): string {
  */
 function mediaSources(raw: string | undefined): string[] {
   const origin = mediaOrigin(raw);
-  return origin === MEDIA_HOST || origin === NEXT_MEDIA_HOST
-    ? [...new Set([origin, NEXT_MEDIA_HOST, MEDIA_HOST])]
+  return origin === MEDIA_HOST || origin === OLD_MEDIA_HOST
+    ? [...new Set([origin, MEDIA_HOST, OLD_MEDIA_HOST])]
     : [origin];
 }
 

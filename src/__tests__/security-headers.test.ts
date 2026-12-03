@@ -103,7 +103,7 @@ describe('pageCsp (production)', () => {
       // Sentry Replay's compression worker starts from a blob: URL (#739).
       expect(directive(csp, 'worker-src')).toBe("worker-src 'self' blob:");
       expect(directive(csp, 'media-src')).toContain(
-        'https://media.reelforge.buildbase.app'
+        'https://media.renderweld.com'
       );
       expect(directive(csp, 'img-src')).not.toBe('');
       expect(directive(csp, 'upgrade-insecure-requests')).not.toBe('');
@@ -119,8 +119,19 @@ describe('pageCsp (production)', () => {
 });
 
 describe('media hosts during the move (studio issue #620)', () => {
-  it('allows both the RenderWeld and the old media host', () => {
+  it('defaults to the RenderWeld host and still allows the old one', () => {
     const csp = pageCsp({ nonce: 'n', scope: 'public' });
+    expect(directive(csp, 'media-src')).toBe(
+      "media-src 'self' blob: https://media.renderweld.com https://media.reelforge.buildbase.app"
+    );
+  });
+
+  it('keeps both hosts when GALLERY_MEDIA_URL still names the old one', () => {
+    const csp = pageCsp({
+      nonce: 'n',
+      scope: 'public',
+      galleryMediaUrl: 'https://media.reelforge.buildbase.app',
+    });
     expect(directive(csp, 'media-src')).toBe(
       "media-src 'self' blob: https://media.reelforge.buildbase.app https://media.renderweld.com"
     );
@@ -150,10 +161,8 @@ describe('media hosts during the move (studio issue #620)', () => {
 });
 
 describe('gallery media origin', () => {
-  it('uses the R2 custom domain by default', () => {
-    expect(mediaOrigin(undefined)).toBe(
-      'https://media.reelforge.buildbase.app'
-    );
+  it('uses the RenderWeld R2 custom domain by default', () => {
+    expect(mediaOrigin(undefined)).toBe('https://media.renderweld.com');
   });
 
   it("uses only GALLERY_MEDIA_URL's origin", () => {
@@ -163,11 +172,9 @@ describe('gallery media origin', () => {
   });
 
   it('falls back for invalid or non-http values', () => {
-    expect(mediaOrigin('not a url')).toBe(
-      'https://media.reelforge.buildbase.app'
-    );
+    expect(mediaOrigin('not a url')).toBe('https://media.renderweld.com');
     expect(mediaOrigin('javascript:alert(1)')).toBe(
-      'https://media.reelforge.buildbase.app'
+      'https://media.renderweld.com'
     );
     expect(mediaOrigin('https://a.example.com; script-src *')).not.toContain(
       ';'
