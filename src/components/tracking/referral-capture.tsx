@@ -7,6 +7,24 @@ import { TRACKING_APP } from '@/lib/tracking-config';
 export const REFERRAL_QUERY = 'ref';
 
 /**
+ * The id BuildBase knows this site's environment by, as `SaaSOSProvider`
+ * composes it (`environmentId` in the SDK): the org id in production,
+ * `<orgId>-<key>` in another environment such as the test site. The
+ * referral must be captured under the same id, or the click goes to the
+ * wrong environment and checkout, which reads `bb_referral:<that id>`,
+ * never finds it. Written out here so the public pages don't load the SDK's
+ * main bundle for one line.
+ */
+export function referralOrgId(
+  orgId: string,
+  environment: string | undefined
+): string {
+  return environment && environment !== 'production'
+    ? `${orgId}-${environment}`
+    : orgId;
+}
+
+/**
  * Keeps an affiliate's referral when a visitor lands on a public page from
  * their link (`?ref=CODE`, issue #185). `captureReferral` asks BuildBase for
  * a signed token and keeps it in this browser for the program's window;
@@ -25,7 +43,7 @@ export function ReferralCapture() {
       .then(({ captureReferral }) =>
         captureReferral({
           serverUrl: TRACKING_APP.serverUrl,
-          orgId: TRACKING_APP.orgId,
+          orgId: referralOrgId(TRACKING_APP.orgId, TRACKING_APP.environment),
         })
       )
       .catch(() => {});

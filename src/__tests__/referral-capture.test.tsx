@@ -9,7 +9,11 @@ import { render, waitFor } from '@testing-library/react';
 const captureReferral = vi.fn(async () => null);
 vi.mock('@buildbase/sdk/tracking', () => ({ captureReferral }));
 
-import { ReferralCapture } from '@/components/tracking/referral-capture';
+import {
+  ReferralCapture,
+  referralOrgId,
+} from '@/components/tracking/referral-capture';
+import { environmentId } from '@buildbase/sdk';
 
 describe('ReferralCapture', () => {
   beforeEach(() => captureReferral.mockClear());
@@ -31,6 +35,15 @@ describe('ReferralCapture', () => {
     render(<ReferralCapture />);
     await new Promise((r) => setTimeout(r, 20));
     expect(captureReferral).not.toHaveBeenCalled();
+  });
+
+  it('uses the same environment id as the provider and checkout', () => {
+    for (const env of [undefined, 'production', 'fsyqdskf']) {
+      expect(referralOrgId('6b01478bb42d2c444e99fcd8', env)).toBe(
+        environmentId('6b01478bb42d2c444e99fcd8', env)
+      );
+    }
+    expect(referralOrgId('org', 'fsyqdskf')).toBe('org-fsyqdskf');
   });
 
   it('is part of the public site frame', async () => {
