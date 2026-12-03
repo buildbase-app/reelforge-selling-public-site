@@ -12,7 +12,7 @@
 
 import { countOf, meetsGalleryBar, musicOf, type ReelCounts } from './bar';
 
-export const DEFAULT_MEDIA_URL = 'https://media.reelforge.buildbase.app';
+export const DEFAULT_MEDIA_URL = 'https://media.renderweld.com';
 
 export const ENGINE_LABELS: Record<string, string> = {
   remotion: 'Remotion',
