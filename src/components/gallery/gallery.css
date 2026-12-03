@@ -30,15 +30,23 @@
   }
 }
 
+/* Up to five hand-picked reels (--n of them): two to a row on phones and
+   tablets with an odd first one full width, one row from 1024px. */
 .gl-featured {
   display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 32px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 16px;
 }
-@media (min-width: 640px) {
+.gl-featured > :first-child:nth-last-child(odd) {
+  grid-column: span 2;
+}
+@media (min-width: 1024px) {
   .gl-featured {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
     gap: 20px;
+  }
+  .gl-featured > :first-child:nth-last-child(odd) {
+    grid-column: auto;
   }
 }
 
