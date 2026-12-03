@@ -14,6 +14,7 @@ export interface CommonMessages {
     workspace: string;
     licences: string;
     setup: string;
+    affiliate: string;
     account: string;
   };
   buttons: {

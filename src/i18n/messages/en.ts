@@ -13,6 +13,7 @@ const messages: Messages = {
       workspace: 'Workspace',
       licences: 'Your licences',
       setup: 'Set up RenderWeld',
+      affiliate: 'Affiliate program',
       account: 'Account',
     },
     buttons: {

@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added: affiliate program
+
+- A visit from an affiliate link (`?ref=CODE`) is remembered for the
+  program's window, and a licence bought on /pricing afterwards earns that
+  affiliate a commission (BuildBase affiliate programs).
+- /dashboard/affiliate shows the program's terms and lets a signed-in
+  person join with their own code; once joined it shows their link,
+  earnings, commissions, payouts and payout setup (Stripe, PayPal, Wise or
+  by hand, as the program offers). Set
+  `NEXT_PUBLIC_BUILDBASE_AFFILIATE_PROGRAM_ID` to open it.
+- Stripe Connect's hosts are allowed in the CSP of that page only.
+- `@buildbase/sdk` 1.10.0; `@stripe/connect-js` added.
+
 ### Changed: fewer screens in the settings dialog
 
 - The settings dialog from the profile button no longer shows Connected

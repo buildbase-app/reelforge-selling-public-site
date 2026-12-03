@@ -75,6 +75,28 @@ function mediaSources(raw: string | undefined): string[] {
     : [origin];
 }
 
+/**
+ * Stripe Connect's embedded screens (the affiliate's payout account, issue
+ * #185): Connect.js and Stripe.js load from these hosts, draw in frames
+ * from them and call Stripe's API.
+ */
+const STRIPE_CONNECT_SCRIPT_HOSTS = [
+  'https://connect-js.stripe.com',
+  'https://js.stripe.com',
+] as const;
+const STRIPE_CONNECT_API = 'https://api.stripe.com';
+
+/** Pages that mount Stripe Connect: only the affiliate page. */
+const STRIPE_CONNECT_PATHS = ['/dashboard/affiliate'] as const;
+
+/** Whether a page path (with or without a locale prefix) mounts Stripe Connect. */
+export function usesStripeConnect(pathname: string): boolean {
+  const path = pathname.replace(/^\/[a-z]{2}(?=\/|$)/, '') || '/';
+  return STRIPE_CONNECT_PATHS.some(
+    (p) => path === p || path.startsWith(`${p}/`)
+  );
+}
+
 export type PageScope = 'public' | 'private';
 
 /** Whether a page path (with or without a locale prefix) is private. */
@@ -117,6 +139,8 @@ export interface PageCspOptions {
   buildbaseServerUrl?: string;
   /** GALLERY_MEDIA_URL (see mediaOrigin). */
   galleryMediaUrl?: string;
+  /** The page mounts Stripe Connect (see usesStripeConnect). */
+  stripeConnect?: boolean;
 }
 
 /** The Content-Security-Policy for an HTML page. */
@@ -126,14 +150,17 @@ export function pageCsp({
   dev = false,
   buildbaseServerUrl,
   galleryMediaUrl,
+  stripeConnect = false,
 }: PageCspOptions): string {
   const isPublic = scope === 'public';
+  const stripeHosts = stripeConnect ? STRIPE_CONNECT_SCRIPT_HOSTS : [];
   const bb = buildbaseOrigins(buildbaseServerUrl);
   const directives: string[] = [
     "default-src 'self'",
     [
       `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'`,
       ...(isPublic ? PUBLIC_SCRIPT_HOSTS : []),
+      ...stripeHosts,
       ...(dev ? ["'unsafe-eval'"] : []),
     ].join(' '),
     // Inline style attributes (Radix, sonner, next-themes) need this; styles
@@ -143,10 +170,15 @@ export function pageCsp({
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
     ["media-src 'self' blob:", ...mediaSources(galleryMediaUrl)].join(' '),
-    ["connect-src 'self'", ...bb, ...(isPublic ? PUBLIC_CONNECT_HOSTS : [])]
+    [
+      "connect-src 'self'",
+      ...bb,
+      ...(isPublic ? PUBLIC_CONNECT_HOSTS : []),
+      ...(stripeConnect ? [STRIPE_CONNECT_API] : []),
+    ]
       .join(' ')
       .trim(),
-    "frame-src 'self'",
+    ["frame-src 'self'", ...stripeHosts].join(' '),
     // Sentry Session Replay compresses in a worker it starts from a blob:
     // URL; without blob: the browser refuses it on every page (#739).
     "worker-src 'self' blob:",

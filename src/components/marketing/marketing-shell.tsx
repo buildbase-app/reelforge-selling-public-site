@@ -6,6 +6,7 @@ import { LiteAuthButton } from '@/components/auth/lite-auth-button';
 import { AuthIslandHost } from '@/components/auth/auth-island';
 import { SessionHintProvider } from '@/components/auth/session-hint';
 import { SiteTracking } from '@/components/tracking/site-tracking';
+import { ReferralCapture } from '@/components/tracking/referral-capture';
 import { SESSION_COOKIE_NAME } from '@/lib/buildbase';
 
 /**
@@ -65,6 +66,7 @@ export async function MarketingShell({
         </main>
         <SiteFooter title={t('title')} signedIn={hasSession} />
       </div>
+      <ReferralCapture />
       {auth === undefined && (
         <>
           <AuthIslandHost />
