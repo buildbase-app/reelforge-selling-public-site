@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added: Built with BuildBase badge in the footer
+
+- The footer shows the official "Built with BuildBase" badge, in the light or
+  dark version to match the site theme. It links to buildbase.app with
+  `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` and `ref`
+  parameters. The seller line is unchanged.
+
 ### Changed: fewer screens in the settings dialog
 
 - The settings dialog from the profile button no longer shows Connected
