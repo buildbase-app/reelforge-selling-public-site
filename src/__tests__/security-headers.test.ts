@@ -118,33 +118,23 @@ describe('pageCsp (production)', () => {
   });
 });
 
-describe('media hosts during the move (studio issue #620)', () => {
-  it('defaults to the RenderWeld host and still allows the old one', () => {
+describe('gallery media host (studio issue #620)', () => {
+  it('allows only the RenderWeld media host by default', () => {
     const csp = pageCsp({ nonce: 'n', scope: 'public' });
     expect(directive(csp, 'media-src')).toBe(
-      "media-src 'self' blob: https://media.renderweld.com https://media.reelforge.buildbase.app"
+      "media-src 'self' blob: https://media.renderweld.com"
     );
+    expect(csp).not.toContain('media.reelforge.buildbase.app');
   });
 
-  it('keeps both hosts when GALLERY_MEDIA_URL still names the old one', () => {
+  it('allows only the configured host when GALLERY_MEDIA_URL is set', () => {
     const csp = pageCsp({
       nonce: 'n',
       scope: 'public',
-      galleryMediaUrl: 'https://media.reelforge.buildbase.app',
+      galleryMediaUrl: 'https://media.renderweld.com/gallery',
     });
     expect(directive(csp, 'media-src')).toBe(
-      "media-src 'self' blob: https://media.reelforge.buildbase.app https://media.renderweld.com"
-    );
-  });
-
-  it('keeps both hosts when GALLERY_MEDIA_URL points at the new one', () => {
-    const csp = pageCsp({
-      nonce: 'n',
-      scope: 'public',
-      galleryMediaUrl: 'https://media.renderweld.com',
-    });
-    expect(directive(csp, 'media-src')).toBe(
-      "media-src 'self' blob: https://media.renderweld.com https://media.reelforge.buildbase.app"
+      "media-src 'self' blob: https://media.renderweld.com"
     );
   });
 
