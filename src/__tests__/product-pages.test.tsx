@@ -413,7 +413,7 @@ describe('/agents', () => {
     // Note 1 (render times) shows only with a cookbook video.
     if (agentsVideoSlugs().size > 0)
       expect(text).toMatch(
-        /one run each on\s+21 November 2026 with\s+RenderWeld \S+ \(pre-release build\)/
+        /one run each on\s+4 December 2026 with\s+RenderWeld \S+ \(pre-release build\)/
       );
     expect(text).toContain('Every REST endpoint has a matching MCP tool');
     expect(text).not.toMatch(/\bthe studio\b|experimental until/i);

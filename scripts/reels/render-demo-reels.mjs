@@ -61,7 +61,8 @@ async function tool(name, args = {}) {
   return text ? JSON.parse(text) : result;
 }
 async function download(path, file) {
-  const res = await fetch(`${BASE}${path}`, {
+  // Newer studios return absolute URLs; older ones a path on the server.
+  const res = await fetch(new URL(path, `${BASE}/`), {
     headers: { authorization: `Bearer ${KEY}` },
   });
   if (!res.ok) throw new Error(`GET ${path}: ${res.status}`);
