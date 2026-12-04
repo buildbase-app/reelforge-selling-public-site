@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { getLocale } from 'next-intl/server';
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/seo/json-ld';
+import { ShipOrDieVerify } from '@/components/tracking/ship-or-die-verify';
 import { seoConfig } from '@/config/seo';
 import { FontPreload, GEIST_CORE_URL } from '@/lib/fonts';
 import { htmlLangAttributes } from '@/i18n/config';
@@ -39,7 +40,6 @@ export default async function RootLayout({
 }) {
   // Set by src/proxy.ts on every page request (see src/lib/security/csp.ts).
   const requestHeaders = await headers();
-  const nonce = requestHeaders.get('x-nonce') ?? undefined;
   const isPrivatePage = requestHeaders.get('x-page-scope') === 'private';
   // The locale the proxy resolved for this request (default when none).
   const { lang, dir } = htmlLangAttributes(
@@ -50,20 +50,11 @@ export default async function RootLayout({
       <head>
         {/* Geist sets every page's text (see src/lib/fonts.tsx). */}
         <FontPreload href={GEIST_CORE_URL} />
-        {/* Ship or Die hackathon traffic verification, on public pages,
-            before any cookie choice; disclosed in section 4 of
-            src/content/pages/privacy/en.ts and under "Other scripts" in the
-            cookie page. Never on order or account pages, which show licence
-            keys. The URL is not versioned, so it cannot carry an integrity
-            hash. */}
-        {!isPrivatePage && (
-          <script
-            defer
-            nonce={nonce}
-            src="https://www.ship-or-die.com/hackathon/verify.js"
-            data-site="acd9464b4008fa9c064ce0868a60633db7128deb"
-          />
-        )}
+        {/* Ship or Die hackathon traffic verification: public pages only,
+            never order or account pages, which show licence keys. It loads
+            only after the visitor accepts analytics cookies (see the
+            component). */}
+        {!isPrivatePage && <ShipOrDieVerify />}
         <meta
           name="theme-color"
           content="#f4f3ef"
