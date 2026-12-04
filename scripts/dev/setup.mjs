@@ -3,11 +3,13 @@
  * One-command developer setup: `npm run setup`. Safe to run again at any time.
  *
  *   1. Checks prerequisites and prints a fix for each problem (Node, npm,
- *      disk space, port 3000, Playwright browsers, a stray .env.local).
+ *      disk space, the site's port, Playwright browsers, a stray .env.local;
+ *      with --local-buildbase, that the local BuildBase answers).
  *   2. Installs dependencies with `npm ci` (skipped when package-lock.json has
  *      not changed since the last install).
  *   3. Writes `.env.development.local` for the BuildBase development
- *      environment with a generated SYSTEM_SECRET, and `.dev.vars` for
+ *      environment (or, with --local-buildbase, a BuildBase server on this
+ *      machine) with a generated SYSTEM_SECRET, and `.dev.vars` for
  *      Wrangler. Existing files are never overwritten without --force.
  *   4. Applies the D1 migrations to the local database (.wrangler/state).
  *
@@ -17,6 +19,15 @@
  *   --skip-install  do not run npm ci
  *   --skip-db       do not apply the local D1 migrations
  *   --check         only check prerequisites, change nothing
+ *   --local-buildbase
+ *                   point the site at a BuildBase server on this machine
+ *                   (API on :3000, sign-in pages on :4103) and serve the
+ *                   site on :3001. Reads LOCAL_BUILDBASE_ORG_ID,
+ *                   LOCAL_BUILDBASE_CLIENT_ID and, if the organization has
+ *                   one, LOCAL_BUILDBASE_ENVIRONMENT from the environment.
+ *                   Implies --force when the env file targets the online
+ *                   development environment.
+ *   --dev-buildbase back to the online development environment (the default)
  *
  * Secrets: BUILDBASE_CLIENT_SECRET, BUILDBASE_WEBHOOK_SECRET,
  * BUILDBASE_CONTENT_WEBHOOK_SECRET and BUILDBASE_API_TOKEN, when set in the
@@ -37,6 +48,8 @@ import {
   DEV_PORT,
   DEV_VARS_FILE,
   ENV_FILE,
+  LOCAL_BUILDBASE,
+  LOCAL_BUILDBASE_VARS,
   MIN_FREE_DISK_GB,
   collectSecrets,
   compareVersions,
@@ -44,6 +57,8 @@ import {
   parseEnv,
   renderDevEnv,
   requiredNode,
+  resolveLocalBuildbase,
+  resolveTarget,
   writeFileSafe,
 } from './lib.mjs';
 
@@ -57,6 +72,27 @@ const FORCE = args.has('--force');
 const CHECK_ONLY = args.has('--check');
 const SKIP_INSTALL = args.has('--skip-install') || CHECK_ONLY;
 const SKIP_DB = args.has('--skip-db') || CHECK_ONLY;
+const ENV_PATH = path.join(ROOT, ENV_FILE);
+const PREVIOUS_ENV = fs.existsSync(ENV_PATH)
+  ? parseEnv(fs.readFileSync(ENV_PATH, 'utf8'))
+  : {};
+let TARGET;
+try {
+  TARGET = resolveTarget({ args, previous: PREVIOUS_ENV });
+} catch (e) {
+  console.error(String(e.message || e));
+  process.exit(2);
+}
+const LOCAL = TARGET === 'local';
+const PREVIOUS_TARGET =
+  PREVIOUS_ENV.BUILDBASE_TARGET === 'local' ? 'local' : 'development';
+/** Switching servers rewrites the file: the old one is kept as .bak. */
+const SWITCHING = fs.existsSync(ENV_PATH) && PREVIOUS_TARGET !== TARGET;
+const FORCE_ENV = FORCE || SWITCHING;
+const SITE_PORT = LOCAL ? LOCAL_BUILDBASE.sitePort : DEV_PORT;
+const LOCAL_VALUES = LOCAL
+  ? resolveLocalBuildbase({ previous: PREVIOUS_ENV, processEnv: process.env })
+  : null;
 const IS_WIN = process.platform === 'win32';
 const color = process.stdout.isTTY && !process.env.NO_COLOR;
 const paint = (code, s) => (color ? `\x1b[${code}m${s}\x1b[0m` : s);
@@ -173,14 +209,16 @@ async function checkPrerequisites() {
     }
   }
 
-  if (await portFree(DEV_PORT)) ok(`port ${DEV_PORT} is free`);
+  if (await portFree(SITE_PORT)) ok(`port ${SITE_PORT} is free`);
   else
     warn(
-      `Port ${DEV_PORT} is in use: \`npm run dev:all\` needs it (the BuildBase redirect URL is http://localhost:${DEV_PORT}).`,
+      `Port ${SITE_PORT} is in use: \`npm run dev:all\` needs it (the BuildBase redirect URL is http://localhost:${SITE_PORT}).`,
       IS_WIN
-        ? `netstat -ano | findstr :${DEV_PORT}   then: taskkill /PID <pid> /F`
-        : `lsof -nP -iTCP:${DEV_PORT} -sTCP:LISTEN   then stop that process (kill <pid>)`
+        ? `netstat -ano | findstr :${SITE_PORT}   then: taskkill /PID <pid> /F`
+        : `lsof -nP -iTCP:${SITE_PORT} -sTCP:LISTEN   then stop that process (kill <pid>)`
     );
+
+  if (LOCAL) await checkLocalBuildbase();
 
   if (fs.existsSync(path.join(ROOT, '.env.local'))) {
     warn(
@@ -278,12 +316,66 @@ function install() {
   return true;
 }
 
+/**
+ * True when something listens on `url`'s host and port. A TCP connect, not
+ * an HTTP request: a `next dev` server compiling its first page accepts the
+ * connection long before it answers.
+ */
+function listening(url) {
+  const u = new URL(url);
+  return new Promise((resolve) => {
+    const socket = net.connect({
+      host: u.hostname,
+      port: Number(u.port || (u.protocol === 'https:' ? 443 : 80)),
+    });
+    const done = (result) => {
+      socket.destroy();
+      resolve(result);
+    };
+    socket.setTimeout(2000, () => done(false));
+    socket.once('connect', () => done(true));
+    socket.once('error', () => done(false));
+  });
+}
+
+/**
+ * --local-buildbase: the organization and client to use, and whether the
+ * local API and sign-in pages are up. Missing ids are problems (the env file
+ * cannot be written without them); a server that is down is only a warning,
+ * since it may be started after setup.
+ */
+async function checkLocalBuildbase() {
+  if (LOCAL_VALUES.problems.length) {
+    fail(
+      `--local-buildbase: ${LOCAL_VALUES.problems.join('; ')}.`,
+      `create an organization and an auth client in the local console (${LOCAL_BUILDBASE.consoleUrl}) with http://localhost:${SITE_PORT} as its redirect URL, then run: ` +
+        `${LOCAL_BUILDBASE_VARS.orgId}=<org id> ${LOCAL_BUILDBASE_VARS.clientId}=<client id> BUILDBASE_CLIENT_SECRET=<client secret> npm run setup -- --local-buildbase (DEVELOPMENT.md, "A local BuildBase")`
+    );
+  }
+  if (!LOCAL_VALUES.problems.length)
+    ok(
+      `local BuildBase organization ${LOCAL_VALUES.buildbase.orgId}, client ${LOCAL_VALUES.buildbase.clientId}`
+    );
+  if (await listening(LOCAL_BUILDBASE.serverUrl))
+    ok(`local BuildBase API is listening on ${LOCAL_BUILDBASE.serverUrl}`);
+  else
+    warn(
+      `Nothing listens on ${LOCAL_BUILDBASE.serverUrl}: the site's sign-in, checkout and dashboard need the local BuildBase API.`,
+      'start it in your BuildBase checkout before `npm run dev:all` (DEVELOPMENT.md, "A local BuildBase")'
+    );
+  if (await listening(LOCAL_BUILDBASE.signInUrl))
+    ok(`local sign-in pages are listening on ${LOCAL_BUILDBASE.signInUrl}`);
+  else
+    warn(
+      `Nothing listens on ${LOCAL_BUILDBASE.signInUrl}: "Sign in" sends the browser to the hosted sign-in pages there.`,
+      'start the hosted sign-in app in your BuildBase checkout (DEVELOPMENT.md, "A local BuildBase")'
+    );
+}
+
 function writeEnvFiles() {
   step('3. Local configuration');
-  const envPath = path.join(ROOT, ENV_FILE);
-  const previous = fs.existsSync(envPath)
-    ? parseEnv(fs.readFileSync(envPath, 'utf8'))
-    : {};
+  const envPath = ENV_PATH;
+  const previous = PREVIOUS_ENV;
 
   if (CHECK_ONLY) {
     if (fs.existsSync(envPath)) ok(`${ENV_FILE} exists`);
@@ -292,23 +384,30 @@ function writeEnvFiles() {
     const { systemSecret, secrets } = collectSecrets({
       previous,
       processEnv: process.env,
+      target: TARGET,
     });
     const result = writeFileSafe(
       envPath,
-      renderDevEnv({ systemSecret, secrets }),
-      { force: FORCE }
+      renderDevEnv({
+        systemSecret,
+        secrets,
+        ...(LOCAL ? { buildbase: LOCAL_VALUES.buildbase } : {}),
+      }),
+      { force: FORCE_ENV }
     );
     if (result.action === 'kept')
       ok(
-        `${ENV_FILE} already exists: kept as is (rewrite with \`npm run setup -- --force\`)`
+        `${ENV_FILE} already exists: kept as is (rewrite with \`npm run setup -- --force${LOCAL ? ' --local-buildbase' : ''}\`)`
       );
     else if (result.action === 'overwritten')
       ok(
-        `${ENV_FILE} rewritten (old copy: ${path.basename(result.backup)}; secrets carried over)`
+        SWITCHING
+          ? `${ENV_FILE} rewritten for the ${LOCAL ? 'local BuildBase' : 'BuildBase development environment'} (old copy: ${path.basename(result.backup)}; its BuildBase secrets were for the other server, so they were not carried over)`
+          : `${ENV_FILE} rewritten (old copy: ${path.basename(result.backup)}; secrets carried over)`
       );
     else
       ok(
-        `${ENV_FILE} written: BuildBase development environment, generated SYSTEM_SECRET`
+        `${ENV_FILE} written: ${LOCAL ? 'local BuildBase' : 'BuildBase development environment'}, generated SYSTEM_SECRET`
       );
   }
 
@@ -391,24 +490,26 @@ function summary(creds) {
     `  Console content, server prices (BUILDBASE_API_TOKEN)     ${yes(creds?.apiToken)}`
   );
   console.log(
-    `  Webhooks (BUILDBASE_WEBHOOK_SECRET + a tunnel)           ${yes(creds?.webhookSecret)}`
+    `  Webhooks (BUILDBASE_WEBHOOK_SECRET${LOCAL ? '' : ' + a tunnel'})${LOCAL ? '          ' : ''}           ${yes(creds?.webhookSecret)}`
   );
   if (!creds?.clientSecret) {
     console.log(
-      `\n  To sign in locally, put the development client's secret in ${ENV_FILE}`
+      `\n  To sign in locally, put the ${LOCAL ? 'local' : 'development'} client's secret in ${ENV_FILE}`
     );
     console.log(
       '  (BUILDBASE_CLIENT_SECRET), delete its SKIP_ENV_VALIDATION line, and make sure'
     );
     console.log(
-      `  http://localhost:${DEV_PORT} is a redirect URL and allowed origin on that client.`
+      `  http://localhost:${SITE_PORT} is a redirect URL and allowed origin on that client.`
     );
     console.log(
-      '  DEVELOPMENT.md, "BuildBase credentials", says where to get it.'
+      LOCAL
+        ? '  DEVELOPMENT.md, "A local BuildBase", says where to get it.'
+        : '  DEVELOPMENT.md, "BuildBase credentials", says where to get it.'
     );
   }
   console.log(
-    `\n  Next: ${paint(1, 'npm run dev:all')}   then open http://localhost:${DEV_PORT}`
+    `\n  Next: ${paint(1, 'npm run dev:all')}   then open http://localhost:${SITE_PORT}`
   );
 }
 
