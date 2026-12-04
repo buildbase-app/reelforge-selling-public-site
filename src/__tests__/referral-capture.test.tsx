@@ -46,13 +46,36 @@ describe('ReferralCapture', () => {
     expect(referralOrgId('org', 'fsyqdskf')).toBe('org-fsyqdskf');
   });
 
-  it('is part of the public site frame', async () => {
+  it('ignores a `ref` on the signed-in dashboard, where no affiliate link points', async () => {
+    for (const path of [
+      '/dashboard/orders?ref=91ad9b16deff4236',
+      '/de/dashboard/orders?ref=abc',
+      '/dashboard?ref=ALEX20',
+    ]) {
+      window.history.replaceState(null, '', path);
+      render(<ReferralCapture />);
+    }
+    await new Promise((r) => setTimeout(r, 20));
+    expect(captureReferral).not.toHaveBeenCalled();
+  });
+
+  it('still captures on a page whose name only starts like the dashboard', async () => {
+    window.history.replaceState(null, '', '/dashboards-guide?ref=ALEX20');
+    render(<ReferralCapture />);
+    await waitFor(() => expect(captureReferral).toHaveBeenCalledTimes(1));
+  });
+
+  it('is part of the public site frame, and only there', async () => {
     const fs = await import('node:fs');
     const shell = fs.readFileSync(
       'src/components/marketing/marketing-shell.tsx',
       'utf8'
     );
-    expect(shell).toContain('<ReferralCapture />');
+    // Once, inside the provider-free branch: the store pages pass `auth`
+    // and get it from the (app) layout, so /pricing captures once.
+    expect(shell.split('<ReferralCapture />')).toHaveLength(2);
+    const publicOnly = shell.slice(shell.indexOf('{auth === undefined && ('));
+    expect(publicOnly).toContain('<ReferralCapture />');
   });
 
   it('runs on the store pages too, where affiliate links land', async () => {
