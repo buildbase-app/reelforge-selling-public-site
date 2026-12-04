@@ -43,6 +43,120 @@ export const BUILDBASE_DEV = Object.freeze({
   clientId: 'gqLbQtwsNKyzl2dKtx7v2u2GVAhP6AzPpAe1GvL7',
 });
 
+/**
+ * Maintainers and AI agents only (BuildBase is not open source, so
+ * contributors use the online development environment): a BuildBase server
+ * running on this machine, for `npm run setup -- --local-buildbase`: its tenant API, the hosted sign-in pages and the
+ * console. The API holds port 3000, so the site moves to `sitePort` and that
+ * becomes its redirect URL.
+ */
+export const LOCAL_BUILDBASE = Object.freeze({
+  serverUrl: 'http://localhost:3000',
+  signInUrl: 'http://localhost:4103',
+  consoleUrl: 'http://localhost:4100',
+  sitePort: 3001,
+});
+
+/**
+ * Where setup reads the local organization and sign-in client from: the
+ * process environment first, then the env file a previous local setup wrote.
+ */
+export const LOCAL_BUILDBASE_VARS = Object.freeze({
+  orgId: 'LOCAL_BUILDBASE_ORG_ID',
+  clientId: 'LOCAL_BUILDBASE_CLIENT_ID',
+  environment: 'LOCAL_BUILDBASE_ENVIRONMENT',
+});
+
+/** The two BuildBase servers the env file can point at. */
+export const TARGETS = Object.freeze(['development', 'local']);
+
+/**
+ * Which BuildBase a run of setup targets: `--local-buildbase` or
+ * `--dev-buildbase` when given, otherwise whatever the existing env file
+ * targets, so `--force` never silently switches servers.
+ *
+ * @param {{ args: Set<string> | string[], previous?: EnvMap }} options
+ * @returns {'development' | 'local'}
+ */
+export function resolveTarget({ args, previous = {} }) {
+  const has = (f) => (args instanceof Set ? args.has(f) : args.includes(f));
+  if (has('--local-buildbase') && has('--dev-buildbase')) {
+    throw new Error('Pass --local-buildbase or --dev-buildbase, not both.');
+  }
+  if (has('--local-buildbase')) return 'local';
+  if (has('--dev-buildbase')) return 'development';
+  return previous.BUILDBASE_TARGET === 'local' ? 'local' : 'development';
+}
+
+/**
+ * The local organization and sign-in client: LOCAL_BUILDBASE_* from the
+ * process environment, else the values a previous local setup wrote. Lists
+ * what is still missing or malformed so setup can say how to get it.
+ *
+ * @param {{ previous?: EnvMap, processEnv?: EnvMap }} [sources]
+ */
+export function resolveLocalBuildbase({ previous = {}, processEnv = {} } = {}) {
+  const fromPrevious = previous.BUILDBASE_TARGET === 'local';
+  const pick = (envKey, fileKey) =>
+    (processEnv[envKey] || '').trim() ||
+    (fromPrevious ? (previous[fileKey] || '').trim() : '');
+  const orgId = pick(
+    LOCAL_BUILDBASE_VARS.orgId,
+    'NEXT_PUBLIC_BUILDBASE_ORG_ID'
+  );
+  const clientId = pick(
+    LOCAL_BUILDBASE_VARS.clientId,
+    'NEXT_PUBLIC_BUILDBASE_CLIENT_ID'
+  );
+  const environment = pick(
+    LOCAL_BUILDBASE_VARS.environment,
+    'NEXT_PUBLIC_BUILDBASE_ENVIRONMENT'
+  );
+  /** @type {string[]} */
+  const problems = [];
+  if (!orgId) problems.push(`${LOCAL_BUILDBASE_VARS.orgId} is not set`);
+  else if (!/^[a-f0-9]{24}$/i.test(orgId))
+    problems.push(
+      `${LOCAL_BUILDBASE_VARS.orgId} is not an organization id (24 hex characters)`
+    );
+  if (!clientId) problems.push(`${LOCAL_BUILDBASE_VARS.clientId} is not set`);
+  else if (isPlaceholder(clientId))
+    problems.push(`${LOCAL_BUILDBASE_VARS.clientId} is a placeholder`);
+  if (environment && !/^[a-z0-9]+$/i.test(environment))
+    problems.push(
+      `${LOCAL_BUILDBASE_VARS.environment} must be an environment key such as fsyqdskf, or empty`
+    );
+  return {
+    buildbase: {
+      target: /** @type {const} */ ('local'),
+      serverUrl: LOCAL_BUILDBASE.serverUrl,
+      orgId,
+      environment,
+      clientId,
+    },
+    problems,
+  };
+}
+
+/**
+ * The port `npm run dev:all` serves on: the one in the env file's
+ * NEXT_PUBLIC_SITE_URL when it is a localhost URL, else DEV_PORT.
+ *
+ * @param {EnvMap} env
+ */
+export function sitePort(env) {
+  try {
+    const u = new URL(env.NEXT_PUBLIC_SITE_URL || '');
+    if (u.hostname === 'localhost' && u.port) {
+      const n = Number(u.port);
+      if (Number.isInteger(n) && n > 0 && n < 65536) return n;
+    }
+  } catch {
+    // Not a URL: fall through to the default.
+  }
+  return DEV_PORT;
+}
+
 /** Secrets setup never generates: each developer brings their own. */
 export const BRING_YOUR_OWN = [
   'BUILDBASE_CLIENT_SECRET',
@@ -138,21 +252,42 @@ export function credentialsState(env) {
  * stays an empty placeholder. Without a client secret the file sets
  * SKIP_ENV_VALIDATION so the marketing pages still render.
  *
- * @param {{ systemSecret: string, secrets?: EnvMap, port?: number, date?: Date }} options
+ * `buildbase` picks the server: the development environment online (the
+ * default), or a local one from `resolveLocalBuildbase`, which also moves the
+ * site to LOCAL_BUILDBASE.sitePort unless `port` says otherwise.
+ *
+ * @param {{
+ *   systemSecret: string,
+ *   secrets?: EnvMap,
+ *   port?: number,
+ *   date?: Date,
+ *   buildbase?: { target: 'development' | 'local', serverUrl: string, orgId: string, environment?: string, clientId: string },
+ * }} options
  * @returns {string}
  */
 export function renderDevEnv({
   systemSecret,
   secrets = {},
-  port = DEV_PORT,
+  port,
   date = new Date(),
+  buildbase = { target: 'development', ...BUILDBASE_DEV },
 }) {
   if (!isStrongSecret(systemSecret)) {
     throw new Error('renderDevEnv: systemSecret must be a strong secret');
   }
-  const url = `http://localhost:${port}`;
+  const local = buildbase.target === 'local';
+  if (local && (!buildbase.orgId || !buildbase.clientId)) {
+    throw new Error(
+      'renderDevEnv: a local BuildBase needs an org id and a client id'
+    );
+  }
+  const sitePortNumber = port ?? (local ? LOCAL_BUILDBASE.sitePort : DEV_PORT);
+  const url = `http://localhost:${sitePortNumber}`;
   const s = (k) => (secrets[k] && !isPlaceholder(secrets[k]) ? secrets[k] : '');
   const hasClientSecret = !!s('BUILDBASE_CLIENT_SECRET');
+  const where = local
+    ? `the BuildBase console on this machine (${LOCAL_BUILDBASE.consoleUrl}), organization ${buildbase.orgId}`
+    : `the BuildBase console, organization ${BUILDBASE_DEV.orgId}, environment "${BUILDBASE_DEV.environment}"`;
   const lines = [
     `# Written by \`npm run setup\` on ${date.toISOString().slice(0, 10)}. Git-ignored: never commit it.`,
     '# Read by `next dev` only (Next.js never loads .env.development.local in',
@@ -164,11 +299,20 @@ export function renderDevEnv({
     `SITE_URL=${url}`,
     `NEXT_PUBLIC_SITE_URL=${url}`,
     '',
-    '# --- BuildBase: the DEVELOPMENT environment (test users, Stripe test keys) ---',
-    `NEXT_PUBLIC_BUILDBASE_SERVER_URL=${BUILDBASE_DEV.serverUrl}`,
-    `NEXT_PUBLIC_BUILDBASE_ORG_ID=${BUILDBASE_DEV.orgId}`,
-    `NEXT_PUBLIC_BUILDBASE_ENVIRONMENT=${BUILDBASE_DEV.environment}`,
-    `NEXT_PUBLIC_BUILDBASE_CLIENT_ID=${BUILDBASE_DEV.clientId}`,
+    ...(local
+      ? [
+          '# --- BuildBase: a server running on this machine (`--local-buildbase`) ---',
+          '# Switch back to the online development environment with',
+          '# `npm run setup -- --force --dev-buildbase`.',
+        ]
+      : [
+          '# --- BuildBase: the DEVELOPMENT environment (test users, Stripe test keys) ---',
+        ]),
+    `BUILDBASE_TARGET=${local ? 'local' : 'development'}`,
+    `NEXT_PUBLIC_BUILDBASE_SERVER_URL=${buildbase.serverUrl}`,
+    `NEXT_PUBLIC_BUILDBASE_ORG_ID=${buildbase.orgId}`,
+    `NEXT_PUBLIC_BUILDBASE_ENVIRONMENT=${buildbase.environment ?? ''}`,
+    `NEXT_PUBLIC_BUILDBASE_CLIENT_ID=${buildbase.clientId}`,
     '# Must be listed as a redirect URL (and allowed origin) on the client above.',
     `NEXT_PUBLIC_BUILDBASE_REDIRECT_URL=${url}`,
     '',
@@ -176,9 +320,11 @@ export function renderDevEnv({
     `SYSTEM_SECRET=${systemSecret}`,
     '',
     '# --- Your own secrets (never shared, never committed) ---',
-    "# The development client's secret: BuildBase console, organization",
-    '# 6b01478bb42d2c444e99fcd8, environment "fsyqdskf", Auth, the client',
-    `# ${BUILDBASE_DEV.clientId}. Ask a maintainer for console access.`,
+    `# The sign-in client's secret: ${where},`,
+    `# Auth, the client ${buildbase.clientId}.`,
+    ...(local
+      ? ['# BuildBase shows it once, when the client is created.']
+      : ['# Ask a maintainer for console access.']),
     '# Empty: sign-in, checkout and the dashboard are off; marketing pages work.',
     `BUILDBASE_CLIENT_SECRET=${s('BUILDBASE_CLIENT_SECRET')}`,
     '# Signing secret of a webhook endpoint you registered for a public tunnel',
@@ -204,17 +350,26 @@ export function renderDevEnv({
 
 /**
  * Builds the values for a (re)written env file: keeps a strong SYSTEM_SECRET
- * and every bring-your-own secret from the previous file, then lets the
- * process environment fill in what is still missing.
+ * and, when the file targeted the same BuildBase, every bring-your-own
+ * secret from the previous file, then lets the process environment fill in
+ * what is still missing. Secrets never cross between the online development
+ * environment and a local server: each has its own clients and keys.
  *
- * @param {{ previous?: EnvMap, processEnv?: EnvMap }} [sources]
+ * @param {{ previous?: EnvMap, processEnv?: EnvMap, target?: 'development' | 'local' }} [sources]
  * @returns {{ systemSecret: string, secrets: Record<string, string> }}
  */
-export function collectSecrets({ previous = {}, processEnv = {} } = {}) {
+export function collectSecrets({
+  previous = {},
+  processEnv = {},
+  target = 'development',
+} = {}) {
+  const previousTarget =
+    previous.BUILDBASE_TARGET === 'local' ? 'local' : 'development';
+  const keepPrevious = previousTarget === target;
   /** @type {Record<string, string>} */
   const secrets = {};
   for (const key of BRING_YOUR_OWN) {
-    const old = previous[key];
+    const old = keepPrevious ? previous[key] : undefined;
     const fromEnv = processEnv[key];
     if (old && !isPlaceholder(old)) secrets[key] = old;
     else if (fromEnv && !isPlaceholder(fromEnv)) secrets[key] = fromEnv;

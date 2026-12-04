@@ -28,6 +28,7 @@ into your env file, and a maintainer can give you the rest.
 - [What `npm run dev:all` does](#what-npm-run-devall-does)
 - [Operating systems](#operating-systems): macOS, Linux, Windows (WSL2), Node version managers
 - [BuildBase credentials](#buildbase-credentials): with and without, dev vs production
+- [A local BuildBase (maintainers and AI agents only)](#a-local-buildbase-maintainers-and-ai-agents-only)
 - [Local configuration files](#local-configuration-files)
 - [Database (D1)](#database-d1): local vs remote, resetting
 - [`next dev` vs `npm run preview`](#next-dev-vs-npm-run-preview)
@@ -63,12 +64,14 @@ into your env file, and a maintainer can give you the rest.
 
 Flags (after `--`, for example `npm run setup -- --force`):
 
-| Flag             | Effect                                                                                                            |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `--force`        | Rewrites `.env.development.local` and `.dev.vars`. Old copies are kept as `*.bak`; your secrets are carried over. |
-| `--skip-install` | No `npm ci`.                                                                                                      |
-| `--skip-db`      | No local migrations.                                                                                              |
-| `--check`        | Only checks prerequisites; changes nothing.                                                                       |
+| Flag                | Effect                                                                                                                                                                                     |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `--force`           | Rewrites `.env.development.local` and `.dev.vars`. Old copies are kept as `*.bak`; your secrets are carried over.                                                                          |
+| `--skip-install`    | No `npm ci`.                                                                                                                                                                               |
+| `--skip-db`         | No local migrations.                                                                                                                                                                       |
+| `--check`           | Only checks prerequisites; changes nothing.                                                                                                                                                |
+| `--local-buildbase` | Maintainers and AI agents only: points the site at a BuildBase server on this machine and serves it on port 3001 ([A local BuildBase](#a-local-buildbase-maintainers-and-ai-agents-only)). |
+| `--dev-buildbase`   | Back to the online development environment, the default.                                                                                                                                   |
 
 An existing file is never overwritten without `--force`. Secrets can be
 handed to a first run (or a `--force` run) through the environment, for
@@ -200,10 +203,77 @@ and Stripe keys:
 | Used by                             | localhost, dev.renderweld.com   | renderweld.com                 |
 | Payments                            | Stripe test mode                | real money                     |
 
-Local work always uses development. Pointing a local server at production
+Local work uses development. Maintainers can also use a [BuildBase on their machine](#a-local-buildbase-maintainers-and-ai-agents-only).
+Pointing a local server at production
 means real customers' data and real charges; don't. To reproduce a
 production-only problem, use the production build (`npm run preview`) with
 the development environment, or read the production Worker's logs.
+
+## A local BuildBase (maintainers and AI agents only)
+
+**Contributors: skip this section.** BuildBase is not open source, so you
+cannot run it yourself. Use the normal `npm run setup` with the online
+development environment and the credentials in
+[BuildBase credentials](#buildbase-credentials); that is all you need.
+
+This mode is for RenderWeld maintainers, and the AI agents working for them,
+who have the BuildBase source and run it on their own machine. It lets them
+test a change across the site and BuildBase end to end before it reaches any
+server. Nothing leaves your laptop: sign-in, orders, licence
+keys and webhooks all go through the local server, with its own throwaway
+organization, users and Stripe test keys.
+
+The local BuildBase holds three ports: its API on `3000`, the hosted sign-in
+pages on `4103` and the console on `4100`. Because the API takes port 3000,
+the site moves to **`3001`** in this mode, and `http://localhost:3001` is its
+redirect URL.
+
+1. Start BuildBase on your machine, including the hosted sign-in pages (its
+   own setup guide says how). Setup checks that something listens on 3000
+   and 4103 and warns if not.
+2. In the local console, create an organization (or use one you have) and,
+   under Auth, a sign-in client with `http://localhost:3001` as a redirect
+   URL. BuildBase shows the client's secret once, when it creates the client.
+3. Run setup with the three values in the environment. They are written into
+   the git-ignored env file and never printed:
+
+   ```bash
+   LOCAL_BUILDBASE_ORG_ID=<local-org-id> \
+   LOCAL_BUILDBASE_CLIENT_ID=<local-client-id> \
+   BUILDBASE_CLIENT_SECRET=<local-client-secret> \
+   npm run setup -- --local-buildbase
+   ```
+
+   Add `LOCAL_BUILDBASE_ENVIRONMENT=<key>` only when the client belongs to a
+   development or staging environment of the local organization; leave it
+   out for the organization's production environment.
+
+4. `npm run dev:all`, then open `http://localhost:3001`. The start-up banner
+   names the BuildBase it talks to.
+
+What carries over and what doesn't:
+
+- The env file records `BUILDBASE_TARGET=local`, so later `npm run setup --
+--force` runs keep the local server.
+- Switching servers rewrites `.env.development.local` (the old one is kept as
+  `.env.development.local.bak`). BuildBase secrets never cross between the
+  online development environment and a local server, because each has its
+  own clients and keys; `SYSTEM_SECRET` is the site's own and is kept.
+- Back to the online development environment:
+  `npm run setup -- --force --dev-buildbase`. Bring that environment's
+  client secret again the way [BuildBase credentials](#buildbase-credentials)
+  describes, or copy it from the `.bak` file.
+- Webhooks need no tunnel here: a BuildBase on your machine reaches
+  localhost, so register `http://localhost:3001/api/webhooks/buildbase` in the
+  local console and put its signing secret in `BUILDBASE_WEBHOOK_SECRET`.
+- `BUILDBASE_API_TOKEN` is an API key of the local organization, made in the
+  local console.
+- Checkout needs selling and a Stripe test key turned on in the local
+  BuildBase; without them its store routes refuse and the site shows the
+  checkout as unavailable.
+
+The studio's `scripts/dev/both.sh` expects the site on 3000, so run the two
+together against the online development environment, not a local BuildBase.
 
 ## Local configuration files
 

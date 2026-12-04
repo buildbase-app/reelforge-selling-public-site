@@ -3,6 +3,7 @@
  * Runs the whole site locally: `npm run dev:all`.
  *
  *   npm run dev:all                  # next dev on http://localhost:3000
+ *                                    # (:3001 after setup --local-buildbase)
  *   npm run dev:all -- --preview     # production build in the Workers runtime
  *                                    # (OpenNext + wrangler dev), same port
  *   npm run dev:all -- --preview --no-build
@@ -10,7 +11,8 @@
  *   npm run dev:all -- --skip-db     # do not apply local D1 migrations first
  *
  * Before starting it applies any new D1 migration to the local database and
- * checks that port 3000 is free. Values come from .env.development.local
+ * checks that the site's port is free: the one in NEXT_PUBLIC_SITE_URL in
+ * .env.development.local, else 3000. Values come from .env.development.local
  * (`npm run setup`); without that file it still starts, with the public
  * development-environment values and SKIP_ENV_VALIDATION, so the marketing
  * pages work. Ctrl-C (or SIGTERM from the studio's both.sh) stops everything.
@@ -28,6 +30,7 @@ import {
   generateSecret,
   parseEnv,
   resolveStudioDir,
+  sitePort,
 } from './lib.mjs';
 
 const ROOT = path.resolve(
@@ -40,7 +43,12 @@ const PREVIEW = argv.includes('--preview');
 const SKIP_DB = argv.includes('--skip-db');
 const NO_BUILD = argv.includes('--no-build');
 const IS_WIN = process.platform === 'win32';
-const PORT = DEV_PORT;
+const envPath = path.join(ROOT, ENV_FILE);
+const fileEnvAtStart = fs.existsSync(envPath)
+  ? parseEnv(fs.readFileSync(envPath, 'utf8'))
+  : {};
+const PORT = sitePort(fileEnvAtStart);
+const LOCAL_BUILDBASE = fileEnvAtStart.BUILDBASE_TARGET === 'local';
 const BASE = `http://localhost:${PORT}`;
 const color = process.stdout.isTTY && !process.env.NO_COLOR;
 const paint = (code, s) => (color ? `\x1b[${code}m${s}\x1b[0m` : s);
@@ -70,13 +78,13 @@ if (!(await portFree(PORT))) {
       (IS_WIN
         ? `netstat -ano | findstr :${PORT}   then: taskkill /PID <pid> /F`
         : `lsof -nP -iTCP:${PORT} -sTCP:LISTEN   then: kill <pid>`) +
-      `\nThe site must run on ${PORT}: it is the redirect URL registered on the BuildBase development client.`
+      `\nThe site must run on ${PORT}: it is the redirect URL registered on the BuildBase ${LOCAL_BUILDBASE ? 'local' : 'development'} client` +
+      (PORT === DEV_PORT ? '.' : ` (NEXT_PUBLIC_SITE_URL in ${ENV_FILE}).`)
   );
   process.exit(1);
 }
 
 // --- Local values ---------------------------------------------------------
-const envPath = path.join(ROOT, ENV_FILE);
 let fileEnv = {};
 const childEnv = {
   ...process.env,
@@ -84,7 +92,7 @@ const childEnv = {
   WRANGLER_SEND_METRICS: 'false',
 };
 if (fs.existsSync(envPath)) {
-  fileEnv = parseEnv(fs.readFileSync(envPath, 'utf8'));
+  fileEnv = fileEnvAtStart;
 } else {
   log(
     paint(
@@ -226,12 +234,20 @@ async function waitAndAnnounce() {
       `  Pricing       ${BASE}/pricing`,
       `  Agents / MCP  ${BASE}/agents   ${BASE}/api/mcp`,
       `  Health        ${BASE}/api/health?deep=true`,
+      `  BuildBase     ${fileEnv.NEXT_PUBLIC_BUILDBASE_SERVER_URL || BUILDBASE_DEV.serverUrl}${LOCAL_BUILDBASE ? '  (local; switch back: npm run setup -- --force --dev-buildbase)' : ''}`,
       '',
       `  ${yes(true)} marketing pages`,
       `  ${yes(creds.clientSecret)} sign-in, checkout, dashboard  (BUILDBASE_CLIENT_SECRET in ${ENV_FILE})`,
       `  ${yes(creds.apiToken)} console FAQs, blocks, blog, server-rendered prices  (BUILDBASE_API_TOKEN)`,
-      `  ${yes(creds.webhookSecret)} webhooks  (BUILDBASE_WEBHOOK_SECRET; BuildBase cannot reach localhost:`,
-      `      run \`cloudflared tunnel --url ${BASE}\` and register <tunnel>/api/webhooks/buildbase in the console)`,
+      ...(LOCAL_BUILDBASE
+        ? [
+            `  ${yes(creds.webhookSecret)} webhooks  (BUILDBASE_WEBHOOK_SECRET; register ${BASE}/api/webhooks/buildbase`,
+            '      in the local console: a BuildBase on this machine reaches localhost)',
+          ]
+        : [
+            `  ${yes(creds.webhookSecret)} webhooks  (BUILDBASE_WEBHOOK_SECRET; BuildBase cannot reach localhost:`,
+            `      run \`cloudflared tunnel --url ${BASE}\` and register <tunnel>/api/webhooks/buildbase in the console)`,
+          ]),
       '',
       PREVIEW
         ? '  This is the production build in workerd. For hot reload: npm run dev:all'

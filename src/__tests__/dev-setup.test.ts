@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
   BUILDBASE_DEV,
   DEV_PORT,
+  LOCAL_BUILDBASE,
   MIN_NODE,
   collectSecrets,
   compareVersions,
@@ -16,7 +17,10 @@ import {
   parseEnv,
   renderDevEnv,
   requiredNode,
+  resolveLocalBuildbase,
   resolveStudioDir,
+  resolveTarget,
+  sitePort,
   writeFileSafe,
 } from '../../scripts/dev/lib.mjs';
 
@@ -259,5 +263,149 @@ describe('resolveStudioDir', () => {
         repoRoot: '/w/site',
       })
     ).toEqual({ dir: path.resolve('/w/studio-wt'), explicit: true });
+  });
+});
+
+describe('a local BuildBase (--local-buildbase)', () => {
+  const systemSecret = generateSecret();
+  const orgId = '65f0c0ffee0000000000abcd';
+  const clientId = 'localClientId1234567890';
+
+  it('targets the online development environment unless asked, and stays put on --force', () => {
+    expect(resolveTarget({ args: [] })).toBe('development');
+    expect(resolveTarget({ args: ['--local-buildbase'] })).toBe('local');
+    expect(
+      resolveTarget({
+        args: ['--force'],
+        previous: { BUILDBASE_TARGET: 'local' },
+      })
+    ).toBe('local');
+    expect(
+      resolveTarget({
+        args: new Set(['--dev-buildbase']),
+        previous: { BUILDBASE_TARGET: 'local' },
+      })
+    ).toBe('development');
+    expect(() =>
+      resolveTarget({ args: ['--local-buildbase', '--dev-buildbase'] })
+    ).toThrow();
+  });
+
+  it('reads the org and client from the environment, then from a previous local file', () => {
+    const fromEnv = resolveLocalBuildbase({
+      processEnv: {
+        LOCAL_BUILDBASE_ORG_ID: orgId,
+        LOCAL_BUILDBASE_CLIENT_ID: clientId,
+      },
+    });
+    expect(fromEnv.problems).toEqual([]);
+    expect(fromEnv.buildbase).toEqual({
+      target: 'local',
+      serverUrl: LOCAL_BUILDBASE.serverUrl,
+      orgId,
+      environment: '',
+      clientId,
+    });
+
+    const fromFile = resolveLocalBuildbase({
+      previous: {
+        BUILDBASE_TARGET: 'local',
+        NEXT_PUBLIC_BUILDBASE_ORG_ID: orgId,
+        NEXT_PUBLIC_BUILDBASE_CLIENT_ID: clientId,
+      },
+    });
+    expect(fromFile.problems).toEqual([]);
+    expect(fromFile.buildbase.orgId).toBe(orgId);
+  });
+
+  it('never takes the development environment’s org or client for a local one', () => {
+    const r = resolveLocalBuildbase({
+      previous: parseEnv(renderDevEnv({ systemSecret })),
+    });
+    expect(r.problems).toEqual([
+      'LOCAL_BUILDBASE_ORG_ID is not set',
+      'LOCAL_BUILDBASE_CLIENT_ID is not set',
+    ]);
+  });
+
+  it('reports a malformed org id, a placeholder client and a bad environment key', () => {
+    const r = resolveLocalBuildbase({
+      processEnv: {
+        LOCAL_BUILDBASE_ORG_ID: 'not-an-id',
+        LOCAL_BUILDBASE_CLIENT_ID: 'your-client-id',
+        LOCAL_BUILDBASE_ENVIRONMENT: 'dev env',
+      },
+    });
+    expect(r.problems).toHaveLength(3);
+  });
+
+  it('points the site at the local API and moves it to its own port', () => {
+    const { buildbase } = resolveLocalBuildbase({
+      processEnv: {
+        LOCAL_BUILDBASE_ORG_ID: orgId,
+        LOCAL_BUILDBASE_CLIENT_ID: clientId,
+      },
+    });
+    const env = parseEnv(renderDevEnv({ systemSecret, buildbase }));
+    expect(LOCAL_BUILDBASE.sitePort).not.toBe(DEV_PORT);
+    const site = `http://localhost:${LOCAL_BUILDBASE.sitePort}`;
+    expect(env.BUILDBASE_TARGET).toBe('local');
+    expect(env.NEXT_PUBLIC_BUILDBASE_SERVER_URL).toBe(
+      LOCAL_BUILDBASE.serverUrl
+    );
+    expect(env.NEXT_PUBLIC_BUILDBASE_ORG_ID).toBe(orgId);
+    expect(env.NEXT_PUBLIC_BUILDBASE_CLIENT_ID).toBe(clientId);
+    expect(env.NEXT_PUBLIC_BUILDBASE_ENVIRONMENT).toBe('');
+    expect(env.NEXT_PUBLIC_SITE_URL).toBe(site);
+    expect(env.SITE_URL).toBe(site);
+    expect(env.NEXT_PUBLIC_BUILDBASE_REDIRECT_URL).toBe(site);
+    expect(sitePort(env)).toBe(LOCAL_BUILDBASE.sitePort);
+  });
+
+  it('refuses to write a local file without an org and a client', () => {
+    expect(() =>
+      renderDevEnv({
+        systemSecret,
+        buildbase: {
+          target: 'local',
+          serverUrl: LOCAL_BUILDBASE.serverUrl,
+          orgId: '',
+          clientId: '',
+        },
+      })
+    ).toThrow();
+  });
+
+  it('never carries secrets between the development environment and a local server', () => {
+    const devFile = parseEnv(
+      renderDevEnv({
+        systemSecret,
+        secrets: { BUILDBASE_CLIENT_SECRET: 'dev-client-secret-value' },
+      })
+    );
+    const toLocal = collectSecrets({
+      previous: devFile,
+      processEnv: { BUILDBASE_CLIENT_SECRET: 'local-client-secret-value' },
+      target: 'local',
+    });
+    expect(toLocal.secrets.BUILDBASE_CLIENT_SECRET).toBe(
+      'local-client-secret-value'
+    );
+    // SYSTEM_SECRET belongs to this site, not to a BuildBase, so it stays.
+    expect(toLocal.systemSecret).toBe(systemSecret);
+
+    const back = collectSecrets({ previous: devFile, target: 'local' });
+    expect(back.secrets.BUILDBASE_CLIENT_SECRET).toBeUndefined();
+  });
+
+  it('serves on the env file’s localhost port, else the default', () => {
+    expect(sitePort({})).toBe(DEV_PORT);
+    expect(sitePort({ NEXT_PUBLIC_SITE_URL: 'http://localhost:3001' })).toBe(
+      3001
+    );
+    expect(sitePort({ NEXT_PUBLIC_SITE_URL: 'https://renderweld.com' })).toBe(
+      DEV_PORT
+    );
+    expect(sitePort({ NEXT_PUBLIC_SITE_URL: 'not a url' })).toBe(DEV_PORT);
   });
 });
