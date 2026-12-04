@@ -9,7 +9,7 @@ import { ORDERS_PATH } from '@/lib/security/private-routes';
  * storage: the BuildBase sign-in round trip can come back in a new tab
  * (studio issue #599). A signed-in buyer's return
  * URL can't carry the order id (the order doesn't exist when the URL is
- * set), so it carries a checkout reference (`?ref=`) instead, and the
+ * set), so it carries a checkout reference (`?checkout=`) instead, and the
  * checkout's start records which order that reference became. Losing it is
  * harmless: the orders page then shows the newest order.
  *
@@ -18,6 +18,22 @@ import { ORDERS_PATH } from '@/lib/security/private-routes';
  * account can't read gives way to that account's newest order.
  */
 const KEY = 'renderweld:last-order';
+
+/**
+ * The return URL's parameter for the checkout reference. Not `ref`: that is
+ * the affiliate link's parameter (`REFERRAL_QUERY`), so a receipt address
+ * carrying `?ref=` was read as a referral code on every visit.
+ */
+export const CHECKOUT_QUERY = 'checkout';
+
+/**
+ * The checkout reference a return address names: `?checkout=`, or `?ref=`
+ * on a return URL set before the rename, so a checkout in flight still
+ * finds its order.
+ */
+export function checkoutRefOf(params: URLSearchParams): string | null {
+  return params.get(CHECKOUT_QUERY) ?? params.get('ref');
+}
 const REF_KEY = 'renderweld:checkout-ref:';
 
 /** A fresh reference for one checkout's return URL. */
@@ -34,7 +50,7 @@ export function newCheckoutRef(): string {
  * orders page, which needs sign-in.
  */
 export function orderReturnUrl(origin: string, ref: string): string {
-  return `${origin}${ORDERS_PATH}?ref=${encodeURIComponent(ref)}`;
+  return `${origin}${ORDERS_PATH}?${CHECKOUT_QUERY}=${encodeURIComponent(ref)}`;
 }
 
 export function rememberOrder(orderId: string, ref?: string | null) {

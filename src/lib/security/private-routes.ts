@@ -37,7 +37,8 @@ const OLD_ORDER = /^(?:\/[a-z]{2})?\/order\/?$/;
 /**
  * Where an old /order address now goes, or null when `pathname` is not one.
  * `?id=` and a guest link's `?order=` go to that order's dashboard page;
- * `?ref=` (a checkout's return) goes to the orders page, which finds the
+ * `?ref=` (an old checkout's return) goes to the orders page as
+ * `?checkout=`, which finds the
  * order it became. A guest link's `?token=` is dropped: order pages need
  * sign-in now, and the token must not travel on in an address.
  */
@@ -50,7 +51,7 @@ export function oldOrderRedirect(
   const id = safeId(params.get('id')) ?? safeId(params.get('order'));
   if (id) return orderPath(id);
   const ref = safeId(params.get('ref'));
-  return ref ? `${ORDERS_PATH}?ref=${ref}` : ORDERS_PATH;
+  return ref ? `${ORDERS_PATH}?checkout=${ref}` : ORDERS_PATH;
 }
 
 /**

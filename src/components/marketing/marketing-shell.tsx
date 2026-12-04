@@ -66,9 +66,11 @@ export async function MarketingShell({
         </main>
         <SiteFooter title={t('title')} signedIn={hasSession} />
       </div>
-      <ReferralCapture />
       {auth === undefined && (
         <>
+          {/* The store pages pass `auth` and sit in the (app) layout, which
+              captures the referral itself: once per page, not twice. */}
+          <ReferralCapture />
           <AuthIslandHost />
           <SiteTracking />
         </>

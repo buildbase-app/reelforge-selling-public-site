@@ -410,7 +410,7 @@ describe('private pages (sign-in first, under /dashboard)', () => {
     for (const path of [
       '/dashboard',
       '/dashboard/orders/order_1',
-      '/dashboard/orders?ref=abc',
+      '/dashboard/orders?checkout=abc',
       '/de/dashboard/licences',
     ]) {
       const res = proxy(req(path));
@@ -428,7 +428,7 @@ describe('private pages (sign-in first, under /dashboard)', () => {
       ).status
     ).not.toBe(307);
     // BuildBase's sign-in comes back with a code before the cookie is set.
-    const back = proxy(req('/dashboard/orders?ref=abc&code=c1&state=s1'));
+    const back = proxy(req('/dashboard/orders?checkout=abc&code=c1&state=s1'));
     expect(back.headers.get('location')).toBeNull();
   });
 
@@ -439,7 +439,9 @@ describe('private pages (sign-in first, under /dashboard)', () => {
         '/dashboard/orders/6b0b3cd7f87a00bdf4bea1dc',
       ],
       ['/order?order=o_1&token=secret', '/dashboard/orders/o_1'],
-      ['/order?ref=abc123', '/dashboard/orders?ref=abc123'],
+      // An old checkout return: `ref` is the affiliate parameter, so the
+      // reference moves on as `checkout`.
+      ['/order?ref=abc123', '/dashboard/orders?checkout=abc123'],
       ['/order', '/dashboard/orders'],
       ['/en/order?id=o_2', '/dashboard/orders/o_2'],
       // Not an id: no path injection, just the orders page.

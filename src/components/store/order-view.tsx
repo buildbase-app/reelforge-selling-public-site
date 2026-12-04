@@ -27,7 +27,7 @@ import { Link } from '@/i18n/routing';
 import { SupportContact } from '@/components/support-contact';
 import { OrderHoldings } from './order-holdings';
 import { ReceiptAmounts, ReceiptSeller } from './receipt-amounts';
-import { recallOrder } from './last-order';
+import { checkoutRefOf, recallOrder } from './last-order';
 import { orderStatus } from './order-status';
 import { useOrderBilling } from './order-billing';
 import { OrderInvoiceDetails } from './invoice-details';
@@ -48,7 +48,10 @@ import type { BillingDetails } from '@/lib/store/billing-details';
 export function OrderView({ id }: { id?: string | null }) {
   const params = useSearchParams();
   return (
-    <SignedInOrder requestedId={id ?? null} checkoutRef={params.get('ref')} />
+    <SignedInOrder
+      requestedId={id ?? null}
+      checkoutRef={checkoutRefOf(params)}
+    />
   );
 }
 

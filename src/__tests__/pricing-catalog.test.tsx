@@ -220,7 +220,9 @@ describe('PricingCatalog', () => {
       itemId: 'item_1',
       variantId: 'solo',
       priceId: 'eur',
-      successUrl: expect.stringMatching(/\/dashboard\/orders\?ref=[a-z0-9]+$/),
+      successUrl: expect.stringMatching(
+        /\/dashboard\/orders\?checkout=[a-z0-9]+$/
+      ),
       cancelUrl: `${window.location.origin}/pricing?checkout=cancelled`,
     });
   });
@@ -232,7 +234,7 @@ describe('PricingCatalog', () => {
       successUrl: string;
       onStarted: (start: { order: { _id: string } }) => void;
     };
-    const ref = new URL(props.successUrl).searchParams.get('ref');
+    const ref = new URL(props.successUrl).searchParams.get('checkout');
     props.onStarted({ order: { _id: 'order_started' } });
     localStorage.setItem('renderweld:last-order', 'another_order');
     expect(recallOrder(ref)).toBe('order_started');
@@ -303,7 +305,9 @@ describe('PricingCatalog: Personal first, then Commercial', () => {
       priceId: 'free',
       free: true,
       label: 'Get it free',
-      successUrl: expect.stringMatching(/\/dashboard\/orders\?ref=[a-z0-9]+$/),
+      successUrl: expect.stringMatching(
+        /\/dashboard\/orders\?checkout=[a-z0-9]+$/
+      ),
     });
   });
 

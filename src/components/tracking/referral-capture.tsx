@@ -7,6 +7,13 @@ import { TRACKING_APP } from '@/lib/tracking-config';
 export const REFERRAL_QUERY = 'ref';
 
 /**
+ * The signed-in dashboard, in any locale. An affiliate link never points
+ * there, so a `ref` in its address is something else (an old checkout
+ * return) and is not a referral.
+ */
+const DASHBOARD_PATH = /^(?:\/[a-z]{2})?\/dashboard(?:\/|$)/;
+
+/**
  * The id BuildBase knows this site's environment by, as `SaaSOSProvider`
  * composes it (`environmentId` in the SDK): the org id in production,
  * `<orgId>-<key>` in another environment such as the test site. The
@@ -36,7 +43,10 @@ export function referralOrgId(
  */
 export function ReferralCapture() {
   useEffect(() => {
-    if (!new URLSearchParams(window.location.search).has(REFERRAL_QUERY)) {
+    if (
+      DASHBOARD_PATH.test(window.location.pathname) ||
+      !new URLSearchParams(window.location.search).has(REFERRAL_QUERY)
+    ) {
       return;
     }
     void import('@buildbase/sdk/tracking')
