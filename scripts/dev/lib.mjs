@@ -44,8 +44,9 @@ export const BUILDBASE_DEV = Object.freeze({
 });
 
 /**
- * A BuildBase server running on this machine, for `npm run setup --
- * --local-buildbase`: its tenant API, the hosted sign-in pages and the
+ * Maintainers and AI agents only (BuildBase is not open source, so
+ * contributors use the online development environment): a BuildBase server
+ * running on this machine, for `npm run setup -- --local-buildbase`: its tenant API, the hosted sign-in pages and the
  * console. The API holds port 3000, so the site moves to `sitePort` and that
  * becomes its redirect URL.
  */

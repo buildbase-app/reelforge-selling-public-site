@@ -20,7 +20,8 @@
  *   --skip-db       do not apply the local D1 migrations
  *   --check         only check prerequisites, change nothing
  *   --local-buildbase
- *                   point the site at a BuildBase server on this machine
+ *                   maintainers and AI agents only (BuildBase is not open
+ *                   source): point the site at a BuildBase server on this machine
  *                   (API on :3000, sign-in pages on :4103) and serve the
  *                   site on :3001. Reads LOCAL_BUILDBASE_ORG_ID,
  *                   LOCAL_BUILDBASE_CLIENT_ID and, if the organization has
@@ -347,7 +348,7 @@ function listening(url) {
 async function checkLocalBuildbase() {
   if (LOCAL_VALUES.problems.length) {
     fail(
-      `--local-buildbase: ${LOCAL_VALUES.problems.join('; ')}.`,
+      `--local-buildbase (maintainers and AI agents with a BuildBase on this machine; contributors use \`npm run setup -- --force --dev-buildbase\`): ${LOCAL_VALUES.problems.join('; ')}.`,
       `create an organization and an auth client in the local console (${LOCAL_BUILDBASE.consoleUrl}) with http://localhost:${SITE_PORT} as its redirect URL, then run: ` +
         `${LOCAL_BUILDBASE_VARS.orgId}=<org id> ${LOCAL_BUILDBASE_VARS.clientId}=<client id> BUILDBASE_CLIENT_SECRET=<client secret> npm run setup -- --local-buildbase (DEVELOPMENT.md, "A local BuildBase")`
     );
