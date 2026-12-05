@@ -229,6 +229,67 @@ describe('#753: the smaller accessibility items', () => {
       /<\/Link>\s*<GalleryClipToggle/
     );
   });
+
+  it('gives a gallery card with audio a sound button, one card at a time', async () => {
+    const { fireEvent, screen } = await import('@testing-library/react');
+    const { GallerySoundToggle } =
+      await import('@/components/gallery/gallery-card-video');
+    const { container } = render(
+      <ul>
+        <li data-gallery-card="">
+          <GallerySoundToggle title="Launch reel" />
+        </li>
+        <li data-gallery-card="">
+          <GallerySoundToggle title="Recipe reel" />
+        </li>
+      </ul>
+    );
+    const [first, second] = container.querySelectorAll('li');
+    const a = screen.getByRole('button', { name: 'Sound: Launch reel' });
+    const b = screen.getByRole('button', { name: 'Sound: Recipe reel' });
+    expect(a).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(a);
+    expect(a).toHaveAttribute('aria-pressed', 'true');
+    expect(first).toHaveAttribute('data-sound-on');
+    // Sound on another card turns this one's off.
+    fireEvent.click(b);
+    expect(b).toHaveAttribute('aria-pressed', 'true');
+    expect(a).toHaveAttribute('aria-pressed', 'false');
+    expect(first).not.toHaveAttribute('data-sound-on');
+    expect(second).toHaveAttribute('data-sound-on');
+    fireEvent.click(b);
+    expect(b).toHaveAttribute('aria-pressed', 'false');
+    expect(second).not.toHaveAttribute('data-sound-on');
+    expect(src('src/components/gallery/gallery-card.tsx')).toMatch(
+      /\{sound && <GallerySoundToggle title=\{reel\.title\} \/>\}/
+    );
+  });
+
+  it('gives a reel with audio a sound button that unmutes it', async () => {
+    const { fireEvent, screen } = await import('@testing-library/react');
+    const { ReelVideo } = await import('@/components/product/reel-video');
+    const source = {
+      webm: '/r.webm',
+      mp4: '/r.mp4',
+      avif: '/r.avif',
+      jpg: '/r.jpg',
+      label: 'Reel',
+    };
+    const { container, unmount } = render(<ReelVideo sources={[source]} />);
+    expect(screen.queryByRole('button', { name: 'Sound' })).toBeNull();
+    unmount();
+    const view = render(<ReelVideo sound sources={[source]} />);
+    const video = view.container.querySelector('video')!;
+    const button = screen.getByRole('button', { name: 'Sound' });
+    expect(video.muted).toBe(true);
+    expect(button).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('aria-pressed', 'true');
+    expect(video.muted).toBe(false);
+    fireEvent.click(button);
+    expect(video.muted).toBe(true);
+    expect(container).toBeTruthy();
+  });
 });
 
 describe('#754: success, warning and info colour icons, never text', () => {

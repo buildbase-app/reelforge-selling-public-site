@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { preload } from 'react-dom';
-import { Pause, Play } from '@/components/icons/lite';
+import { Pause, Play, Volume2, VolumeX } from '@/components/icons/lite';
 
 /**
  * A silent, looping product reel. One IntersectionObserver (shared by every
@@ -10,7 +10,8 @@ import { Pause, Play } from '@/components/icons/lite';
  * pauses it otherwise; all reels pause while the tab is hidden. With
  * `prefers-reduced-motion: reduce` nothing plays on its own: the poster
  * shows with a play button. Every reel has a visible pause/play button
- * (WCAG 2.2.2).
+ * (WCAG 2.2.2). A reel with audio (`sound`) also has a sound button: it
+ * starts muted, and the visitor's press turns the sound on and plays it.
  *
  * The poster is a real <img> under the video (AVIF, then WebP, then JPEG;
  * right-sized through `srcset`/`sizes` when the source has them), so it can
@@ -75,6 +76,7 @@ export function ReelVideo({
   priority = false,
   sizes,
   className,
+  sound = false,
 }: {
   sources: ReelSource[];
   /**
@@ -86,6 +88,8 @@ export function ReelVideo({
   /** The poster's displayed width, for the sources' `srcset`. */
   sizes?: string;
   className?: string;
+  /** The reel has audio: show the sound button. */
+  sound?: boolean;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const [index, setIndex] = useState(0);
@@ -93,6 +97,7 @@ export function ReelVideo({
   const [shown, setShown] = useState(false);
   // null: follow visibility; true/false: the visitor chose.
   const [choice, setChoice] = useState<boolean | null>(null);
+  const [soundOn, setSoundOn] = useState(false);
   const visible = useRef(false);
   // No reel starts before the page has loaded (studio issue #736).
   const pageLoaded = useRef(false);
@@ -162,6 +167,11 @@ export function ReelVideo({
     // Re-attach when a playlist swaps the <video> element.
   }, [sync, current.mp4]);
 
+  // Sound stays as the visitor set it, also on a playlist's next <video>.
+  useEffect(() => {
+    if (video.current) video.current.muted = !soundOn;
+  }, [soundOn, current.mp4]);
+
   // A new source in a playlist: keep playing if we were.
   useEffect(() => {
     sync();
@@ -221,6 +231,32 @@ export function ReelVideo({
       >
         {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
       </button>
+      {sound && (
+        <button
+          type="button"
+          aria-pressed={soundOn}
+          aria-label="Sound"
+          className="rf-reel-toggle rf-reel-sound"
+          onClick={() => {
+            const v = video.current;
+            const next = !soundOn;
+            setSoundOn(next);
+            if (!v) return;
+            // Unmute and play inside the press, so the browser allows sound.
+            v.muted = !next;
+            if (next) {
+              setChoice(true);
+              if (pageLoaded.current) v.play()?.catch(() => setPlaying(false));
+            }
+          }}
+        >
+          {soundOn ? (
+            <Volume2 className="h-4 w-4" />
+          ) : (
+            <VolumeX className="h-4 w-4" />
+          )}
+        </button>
+      )}
     </div>
   );
 }

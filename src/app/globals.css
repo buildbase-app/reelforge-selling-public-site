@@ -462,6 +462,10 @@ html:has(.rf-consent) [data-toasts] {
   color: #f1f2f4;
   backdrop-filter: blur(8px);
 }
+/* The sound button (reels with audio), beside the pause/play button. */
+.rf-reel-sound {
+  right: 56px;
+}
 
 /* Reduced motion turns every animation and transition off, site-wide. */
 @media (prefers-reduced-motion: reduce) {
