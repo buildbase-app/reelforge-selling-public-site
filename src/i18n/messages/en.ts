@@ -81,16 +81,16 @@ const messages: Messages = {
   home: {
     title: 'RenderWeld',
     hero: {
-      badge: 'Source-available · self-hosted',
+      badge: 'Open code · self-hosted',
       heading:
         'Agents write the manifest. <highlight>RenderWeld</highlight> renders the video.',
       description:
-        'A source-available video renderer you self-host. Free for personal use; one-time Commercial licence. Your AI agent drives it over REST and MCP (any MCP client; tested with Claude Code): it writes every scene and its timing, and RenderWeld renders them with Motion Canvas, HTML and HyperFrames (and Remotion, an optional add-on with your own Remotion licence) at the size and frame rate you ask for.',
+        'A source-available video renderer you self-host: all of its code is open to read on GitHub. Free for personal use; one-time Commercial licence. Your AI agent drives it over REST and MCP (any MCP client; tested with Claude Code): it writes every scene and its timing, and RenderWeld renders them with Motion Canvas, HTML and HyperFrames (and Remotion, an optional add-on with your own Remotion licence) at the size and frame rate you ask for.',
       pricing: 'See pricing',
       buy: 'Buy RenderWeld',
       free: 'Get the free Personal licence',
       faq: 'Read the FAQ',
-      source: 'Read the source on GitHub',
+      source: 'Read the code on GitHub',
       builtWith: 'Inside',
     },
     stats: {
