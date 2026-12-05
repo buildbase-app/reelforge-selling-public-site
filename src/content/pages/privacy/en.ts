@@ -21,7 +21,7 @@ const page: LegalPageContent = {
   heroDescription:
     'What personal data RenderWeld collects, why, who processes it, how long it is kept, and your rights.',
   effectiveDate: '2026-12-01',
-  lastUpdated: '2026-12-01',
+  lastUpdated: '2026-12-05',
   body: `This policy covers this website (the store, your account, the docs and the blog) and the licence-key check in the RenderWeld software. RenderWeld itself runs on your own computer or server: your videos, prompts, projects and API keys stay there and are never sent to us.
 
 ## In short
@@ -69,8 +69,6 @@ The controller of your personal data is **${company.legalName}**, ${companyAddre
 - **Cloudflare**: hosting, the site's database, content delivery, protection against attacks, and Cloudflare Web Analytics, which counts page views and performance without cookies.
 
 Analytics or advertising vendors that you accept in the cookie banner process data as independent controllers under their own policies; the banner lists each one before you choose. The [cookie policy](/cookies) lists the cookies.
-
-While RenderWeld takes part in the Ship or Die hackathon, and until 31 December 2026 at the latest, public pages (not order or account pages) load a verification script from ship-or-die.com so the organisers can check the site's traffic. It sends page-view information and your IP address to Ship or Die, who handle it under their own privacy information.
 
 ## 5. When we share it
 

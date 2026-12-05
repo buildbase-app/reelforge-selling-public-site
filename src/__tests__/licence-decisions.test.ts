@@ -19,7 +19,7 @@ const { default: licencePage } = await import('@/content/pages/licence/en');
  * decisions (studio issue #530): a deployment is the licence unit (D1),
  * updates cover the major version bought (D2), deleting an account keeps a
  * paid key working (D7), retention periods are stated (D8) and the Ship or
- * Die script has an end date (D9).
+ * Die script is gone by its end date (D9, studio #892).
  */
 const read = (...parts: string[]) =>
   readFileSync(join(__dirname, '..', ...parts), 'utf8');
@@ -91,9 +91,9 @@ describe('terms and privacy wording', () => {
     expect(PRIVACY).toContain('deleted within 30 days');
   });
 
-  it('gives the Ship or Die script an end date (D9)', () => {
+  it('no longer lists the Ship or Die script, removed before its end date (D9)', () => {
     for (const text of [PRIVACY, COOKIES]) {
-      expect(text).toContain('until 31 December 2026 at the latest');
+      expect(text).not.toMatch(/ship.or.die|hackathon/i);
     }
   });
 });

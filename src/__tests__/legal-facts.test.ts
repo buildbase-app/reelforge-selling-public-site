@@ -148,8 +148,8 @@ describe('cookie page (studio issue #720)', async () => {
     expect(cookies).not.toMatch(/\| Set by BuildBase \|/);
   });
 
-  it('gives the hackathon script an end date on both pages', () => {
+  it('no longer lists the hackathon script on either page', () => {
     for (const text of [cookies, pages.privacy])
-      expect(text).toContain('until 31 December 2026 at the latest');
+      expect(text).not.toMatch(/ship.or.die|hackathon/i);
   });
 });

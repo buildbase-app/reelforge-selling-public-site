@@ -23,7 +23,7 @@ const page: LegalPageContent = {
   seoDescription:
     'The cookies the RenderWeld website uses, grouped by purpose, and how to change your cookie choice.',
   effectiveDate: '2026-12-01',
-  lastUpdated: '2026-11-30',
+  lastUpdated: '2026-12-05',
   body: `This policy explains the cookies and similar storage that this website uses. It is part of our [privacy policy](/privacy), which says who we are (${company.legalName}) and how we handle personal data. The RenderWeld software you run on your own machine sets no cookies on this site.
 
 ## Your choice
@@ -82,10 +82,6 @@ When you create an account or pay, BuildBase sets two short-lived first-party co
 | \`bb_co\` | Marks a checkout in progress, so the purchase is counted once when you return | 6 hours |
 
 The site also keeps a few entries in your browser's local and session storage for the same purposes (for example the checkout in progress, and which sign-in was already counted). None of them is used for advertising.
-
-## Other scripts
-
-While RenderWeld takes part in the Ship or Die hackathon, and until 31 December 2026 at the latest, public pages load a verification script from ship-or-die.com so the organisers can check the site's traffic; see the [privacy policy](/privacy).
 
 ## Changes and contact
 

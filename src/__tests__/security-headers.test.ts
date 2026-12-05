@@ -74,10 +74,13 @@ describe('pageCsp (production)', () => {
 
   it('keeps third-party scripts and their hosts off private pages', () => {
     expect(directive(pub, 'script-src')).toContain(
-      'https://www.ship-or-die.com'
+      'https://static.cloudflareinsights.com'
     );
-    expect(priv).not.toContain('ship-or-die');
     expect(priv).not.toContain('cloudflareinsights');
+  });
+
+  it('no longer allows the Ship or Die script anywhere (studio #892)', () => {
+    for (const csp of [pub, priv]) expect(csp).not.toContain('ship-or-die');
   });
 
   it('lists exact origins in connect-src', () => {

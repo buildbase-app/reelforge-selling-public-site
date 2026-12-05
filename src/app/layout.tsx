@@ -37,10 +37,10 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Set by src/proxy.ts on every page request (see src/lib/security/csp.ts).
-  const requestHeaders = await headers();
-  const nonce = requestHeaders.get('x-nonce') ?? undefined;
-  const isPrivatePage = requestHeaders.get('x-page-scope') === 'private';
+  // Reading the request keeps every page rendered per request, which the
+  // CSP nonce needs: Next.js reads it from the request's CSP header while it
+  // renders (see src/lib/security/csp.ts).
+  await headers();
   // The locale the proxy resolved for this request (default when none).
   const { lang, dir } = htmlLangAttributes(
     await getLocale().catch(() => undefined)
@@ -50,20 +50,6 @@ export default async function RootLayout({
       <head>
         {/* Geist sets every page's text (see src/lib/fonts.tsx). */}
         <FontPreload href={GEIST_CORE_URL} />
-        {/* Ship or Die hackathon traffic verification, on public pages,
-            before any cookie choice; disclosed in section 4 of
-            src/content/pages/privacy/en.ts and under "Other scripts" in the
-            cookie page. Never on order or account pages, which show licence
-            keys. The URL is not versioned, so it cannot carry an integrity
-            hash. */}
-        {!isPrivatePage && (
-          <script
-            defer
-            nonce={nonce}
-            src="https://www.ship-or-die.com/hackathon/verify.js"
-            data-site="acd9464b4008fa9c064ce0868a60633db7128deb"
-          />
-        )}
         <meta
           name="theme-color"
           content="#f4f3ef"
