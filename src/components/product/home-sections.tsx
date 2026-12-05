@@ -118,9 +118,12 @@ function Phone({
 }
 
 /**
- * The hero's demo: a replay of a recorded Claude Code session that makes a
- * four-engine reel over MCP (store #18, `public/walkthroughs/`; recorded on
- * 2026-11-21, waits shortened). It plays in the site's own reel player, so
+ * The hero's demo: a replay of a scripted agent session that makes a
+ * four-engine reel over MCP (store #18, `public/walkthroughs/`; run on
+ * 2026-12-05 against the RenderWeld release image by the studio's
+ * scripts/capture/scripted-session.mjs, waits shortened). A script plays the
+ * agent; the tool calls, results and reel are real, and the video and the
+ * caption below say so. It plays in the site's own reel player, so
  * it adds no JavaScript: the poster (AVIF or WebP, 480 or 640 px) is the
  * only thing fetched with the page and is preloaded at high priority; the
  * silent video starts once the window is on screen, pauses when it leaves,
@@ -128,7 +131,7 @@ function Phone({
  */
 const DEMO = {
   base: `/walkthroughs/${heroEntry.file}`,
-  seconds: 35,
+  seconds: 25,
   prompt: 'make a 9-second reel that mixes all four engines',
 };
 /** The demo window's width: the hero's right column, or the screen. */
@@ -144,7 +147,7 @@ const DEMO_SOURCE: ReelSource = {
   avifSrcSet: demoSet('avif'),
   webpSrcSet: demoSet('webp'),
   webmType: 'video/webm; codecs="vp9"',
-  label: `Silent ${DEMO.seconds}-second replay of a recorded session: Claude Code is asked to ${DEMO.prompt}, calls the RenderWeld MCP tools to create, check and render the project, and the finished reel plays on the right.`,
+  label: `Silent ${DEMO.seconds}-second replay of a scripted session against a real RenderWeld: a script playing the agent is asked to ${DEMO.prompt}, calls the RenderWeld MCP tools to create, check and render the project, and the finished reel plays on the right.`,
 };
 
 /**
@@ -214,7 +217,7 @@ export function Hero({
               <div className="rf-window rf-demo">
                 <div className="rf-demo-bar border-b border-white/10">
                   <span className="rf-receipt truncate">
-                    Claude Code over MCP · agent-session.mp4
+                    Scripted agent over MCP · agent-session.mp4
                   </span>
                   <span className="rf-receipt shrink-0">{duration}</span>
                 </div>
@@ -234,8 +237,9 @@ export function Hero({
                 </div>
               </div>
               <figcaption className="rf-receipt mt-4">
-                A replay of a recorded session on 2026-11-21: the real prompt,
-                tool calls, results and reel, with the waits shortened.
+                A replay of a scripted session on 2026-12-05: a script plays the
+                agent, and the tool calls, results and reel come from a real
+                RenderWeld, with the waits shortened.
               </figcaption>
             </div>
           </figure>
