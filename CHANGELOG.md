@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed: affiliate payout section
+
+- /dashboard/affiliate no longer shows "Payout account: Not set up" and a
+  Set up payouts button to an affiliate who is paid by PayPal or a Wise file.
+  The payout account section now shows only for a program that pays by Stripe
+  transfer (`@buildbase/sdk` 1.11.0).
+- `@buildbase/sdk` 1.10.0 -> 1.11.0.
+
 ### Added: Built with BuildBase badge in the footer
 
 - The footer shows the official "Built with BuildBase" badge, in the light or

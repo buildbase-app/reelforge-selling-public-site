@@ -39,7 +39,7 @@
     "e2e:personal:nightly": "node scripts/alert-on-failure.cjs e2e:personal"
   },
   "dependencies": {
-    "@buildbase/sdk": "^1.10.0",
+    "@buildbase/sdk": "^1.11.0",
     "@hookform/resolvers": "^5.2.2",
     "@opennextjs/cloudflare": "^1.20.18",
     "@prisma/adapter-d1": "^7.10.1",
