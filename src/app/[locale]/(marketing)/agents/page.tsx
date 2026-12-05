@@ -347,7 +347,7 @@ export default async function AgentsPage({ params }: AgentsPageProps) {
             {anyVideo && (
               <li id="fn-1" className="scroll-mt-32">
                 Times are from one run each on {longDate(ref.renderedAt)} with
-                RenderWeld {ref.versions.studio} (pre-release build) on a shared
+                RenderWeld {ref.versions.studio} (release image) on a shared
                 4-vCPU Linux server; they vary from run to run.{' '}
                 <Link href="/methods" className="underline underline-offset-2">
                   How we measured

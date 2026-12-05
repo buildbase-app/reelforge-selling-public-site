@@ -1211,11 +1211,11 @@ export function Footnotes() {
     <>
       Render times are the wall-clock time in each render&apos;s
       render-manifest.json, one run each on {reel.renderedAt.slice(0, 10)}:
-      RenderWeld {reel.versions.studio} (pre-release build),{' '}
-      {hardwareLabel(reel)}, FFmpeg {reel.versions.ffmpeg},{' '}
-      {reel.versions.browser}. They vary: a second run of the same three reels
-      on the same machine took 26.7 s, 15.9 s and 17.2 s, and the same reels
-      take longer when other work shares the machine. Not a benchmark.
+      RenderWeld {reel.versions.studio} (release image), {hardwareLabel(reel)},
+      FFmpeg {reel.versions.ffmpeg}, {reel.versions.browser}. They vary: a
+      second run of the same three reels on the same machine took 29.3 s, 17.9 s
+      and 21.0 s, and the same reels take longer when other work shares the
+      machine. Not a benchmark.
     </>,
     <>
       Counted from RenderWeld&apos;s tool reference on{' '}
