@@ -217,7 +217,7 @@ describe('homepage sections', () => {
       expect(video.muted).toBe(true);
       expect(video).toHaveAttribute('playsinline');
       expect(video.getAttribute('aria-label')).toMatch(
-        /On screen: |recorded session/
+        /On screen: |scripted session/
       );
     }
     expect(
@@ -237,7 +237,7 @@ describe('homepage sections', () => {
     );
   });
 
-  it('shows a real agent session in the hero, with the prompt as a chip', () => {
+  it('shows the scripted agent session in the hero, labelled as scripted, with the prompt as a chip', () => {
     const { container } = render(
       <Hero
         heading="Your agent directs."
@@ -247,7 +247,12 @@ describe('homepage sections', () => {
     );
     const video = container.querySelector('video')!;
     expect(video).not.toHaveAttribute('autoplay');
-    expect(video.getAttribute('aria-label')).toMatch(/recorded session/);
+    expect(video.getAttribute('aria-label')).toMatch(
+      /scripted session against a real RenderWeld/
+    );
+    expect(container.querySelector('figcaption')).toHaveTextContent(
+      /a script plays the agent/
+    );
     for (const source of video.querySelectorAll('source'))
       expect(source.getAttribute('src')).toMatch(/^\/walkthroughs\//);
     const poster = container.querySelector('picture img')!;
