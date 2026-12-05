@@ -32,7 +32,7 @@
           "engine": "hyperframes",
           "template": "hyperframes-title",
           "frames": 60,
-          "text": "ReelForge / Self-hosted. Driven over MCP."
+          "text": "RenderWeld / Self-hosted. Driven by your AI agent."
         }
       ],
       "output": {
@@ -49,8 +49,8 @@
         "decode": "pass",
         "duration": "pass"
       },
-      "renderSeconds": 41.2,
-      "renderedAt": "2026-11-21T18:41:46.817Z",
+      "renderSeconds": 26.6,
+      "renderedAt": "2026-12-04T11:58:24.172Z",
       "versions": {
         "studio": "0.1.0",
         "engines": {
@@ -60,73 +60,73 @@
           "hyperframes": "hyperframes 0.9.77"
         },
         "ffmpeg": "6.1.1-3ubuntu5",
-        "browser": "Google Chrome for Testing 157.0.8103.78"
+        "browser": "Google Chrome for Testing 158.0.8127.88"
       },
       "hardware": {
-        "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+        "cpu": "Intel(R) Xeon(R) Processor",
         "cores": 4,
         "ramGB": 16
       },
       "toolCalls": [
         {
           "tool": "get_capabilities",
-          "ms": 160,
+          "ms": 33,
           "note": "4 engines available"
         },
         {
           "tool": "list_templates",
           "ms": 10,
-          "note": "4 templates"
+          "note": "8 templates"
         },
         {
           "tool": "create_project",
-          "ms": 19,
-          "note": "project store-agent-directs-mwqr7ifm"
+          "ms": 7,
+          "note": "project store-agent-directs-mx8xj5im"
         },
         {
           "tool": "add_scene",
-          "ms": 19,
+          "ms": 9,
           "note": "scene steps (motion-canvas, 3.5 s)"
         },
         {
           "tool": "add_scene",
-          "ms": 16,
+          "ms": 6,
           "note": "scene proof (html, 2 s)"
         },
         {
           "tool": "add_scene",
-          "ms": 10,
+          "ms": 7,
           "note": "scene end (hyperframes, 2 s)"
         },
         {
           "tool": "validate_project",
-          "ms": 7,
+          "ms": 5,
           "note": "ok: true, 0 errors, 0 warnings"
         },
         {
           "tool": "render_project",
-          "ms": 11,
+          "ms": 10,
           "note": "job queued"
         },
         {
           "tool": "get_job",
-          "ms": 41295,
+          "ms": 26589,
           "note": "succeeded"
         },
         {
           "tool": "get_render_output",
-          "ms": 14,
+          "ms": 8,
           "note": "download URL + checks"
         }
       ],
       "files": {
-        "mp4": "/reels/agent-directs.dd14c5ae.mp4",
-        "webm": "/reels/agent-directs.dd14c5ae.webm",
-        "avif": "/reels/agent-directs.dd14c5ae.avif",
-        "jpg": "/reels/agent-directs.dd14c5ae.jpg",
-        "webp": "/reels/agent-directs.dd14c5ae.webp",
-        "avifSrcSet": "/reels/agent-directs.dd14c5ae-360.avif 360w, /reels/agent-directs.dd14c5ae-540.avif 540w, /reels/agent-directs.dd14c5ae.avif 720w",
-        "webpSrcSet": "/reels/agent-directs.dd14c5ae-360.webp 360w, /reels/agent-directs.dd14c5ae-540.webp 540w, /reels/agent-directs.dd14c5ae.webp 720w",
+        "mp4": "/reels/agent-directs.8b4d11fe.mp4",
+        "webm": "/reels/agent-directs.8b4d11fe.webm",
+        "avif": "/reels/agent-directs.8b4d11fe.avif",
+        "jpg": "/reels/agent-directs.8b4d11fe.jpg",
+        "webp": "/reels/agent-directs.8b4d11fe.webp",
+        "avifSrcSet": "/reels/agent-directs.8b4d11fe-360.avif 360w, /reels/agent-directs.8b4d11fe-540.avif 540w, /reels/agent-directs.8b4d11fe.avif 720w",
+        "webpSrcSet": "/reels/agent-directs.8b4d11fe-360.webp 360w, /reels/agent-directs.8b4d11fe-540.webp 540w, /reels/agent-directs.8b4d11fe.webp 720w",
         "width": 720,
         "height": 1280
       }
@@ -173,8 +173,8 @@
         "decode": "pass",
         "duration": "pass"
       },
-      "renderSeconds": 25.7,
-      "renderedAt": "2026-11-21T18:42:17.556Z",
+      "renderSeconds": 16.4,
+      "renderedAt": "2026-12-04T11:58:40.697Z",
       "versions": {
         "studio": "0.1.0",
         "engines": {
@@ -183,68 +183,68 @@
           "html": "renderweld-html/0.1.0 (playwright-core 1.65.1)"
         },
         "ffmpeg": "6.1.1-3ubuntu5",
-        "browser": "Google Chrome for Testing 157.0.8103.78"
+        "browser": "Google Chrome for Testing 158.0.8127.88"
       },
       "hardware": {
-        "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+        "cpu": "Intel(R) Xeon(R) Processor",
         "cores": 4,
         "ramGB": 16
       },
       "toolCalls": [
         {
           "tool": "get_capabilities",
-          "ms": 183,
+          "ms": 10,
           "note": "4 engines available"
         },
         {
           "tool": "list_templates",
           "ms": 9,
-          "note": "4 templates"
+          "note": "8 templates"
         },
         {
           "tool": "create_project",
-          "ms": 11,
-          "note": "project store-hook-tips-mwqr8i2y"
+          "ms": 8,
+          "note": "project store-hook-tips-mx8xjq3l"
         },
         {
           "tool": "add_scene",
-          "ms": 19,
+          "ms": 11,
           "note": "scene tips (motion-canvas, 4 s)"
         },
         {
           "tool": "add_scene",
-          "ms": 17,
+          "ms": 5,
           "note": "scene cta (html, 2 s)"
         },
         {
           "tool": "validate_project",
-          "ms": 8,
+          "ms": 4,
           "note": "ok: true, 0 errors, 0 warnings"
         },
         {
           "tool": "render_project",
-          "ms": 10,
+          "ms": 7,
           "note": "job queued"
         },
         {
           "tool": "get_job",
-          "ms": 25842,
+          "ms": 16446,
           "note": "succeeded"
         },
         {
           "tool": "get_render_output",
-          "ms": 12,
+          "ms": 7,
           "note": "download URL + checks"
         }
       ],
       "files": {
-        "mp4": "/reels/hook-tips.f730b6c7.mp4",
-        "webm": "/reels/hook-tips.f730b6c7.webm",
-        "avif": "/reels/hook-tips.f730b6c7.avif",
-        "jpg": "/reels/hook-tips.f730b6c7.jpg",
-        "webp": "/reels/hook-tips.f730b6c7.webp",
-        "avifSrcSet": "/reels/hook-tips.f730b6c7-360.avif 360w, /reels/hook-tips.f730b6c7-540.avif 540w, /reels/hook-tips.f730b6c7.avif 720w",
-        "webpSrcSet": "/reels/hook-tips.f730b6c7-360.webp 360w, /reels/hook-tips.f730b6c7-540.webp 540w, /reels/hook-tips.f730b6c7.webp 720w",
+        "mp4": "/reels/hook-tips.d6246067.mp4",
+        "webm": "/reels/hook-tips.d6246067.webm",
+        "avif": "/reels/hook-tips.d6246067.avif",
+        "jpg": "/reels/hook-tips.d6246067.jpg",
+        "webp": "/reels/hook-tips.d6246067.webp",
+        "avifSrcSet": "/reels/hook-tips.d6246067-360.avif 360w, /reels/hook-tips.d6246067-540.avif 540w, /reels/hook-tips.d6246067.avif 720w",
+        "webpSrcSet": "/reels/hook-tips.d6246067-360.webp 360w, /reels/hook-tips.d6246067-540.webp 540w, /reels/hook-tips.d6246067.webp 720w",
         "width": 720,
         "height": 1280
       }
@@ -291,8 +291,8 @@
         "decode": "pass",
         "duration": "pass"
       },
-      "renderSeconds": 24.3,
-      "renderedAt": "2026-11-21T18:42:42.194Z",
+      "renderSeconds": 17.6,
+      "renderedAt": "2026-12-04T11:58:58.423Z",
       "versions": {
         "studio": "0.1.0",
         "engines": {
@@ -301,37 +301,37 @@
           "hyperframes": "hyperframes 0.9.77"
         },
         "ffmpeg": "6.1.1-3ubuntu5",
-        "browser": "Google Chrome for Testing 157.0.8103.78"
+        "browser": "Google Chrome for Testing 158.0.8127.88"
       },
       "hardware": {
-        "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+        "cpu": "Intel(R) Xeon(R) Processor",
         "cores": 4,
         "ramGB": 16
       },
       "toolCalls": [
         {
           "tool": "get_capabilities",
-          "ms": 142,
+          "ms": 13,
           "note": "4 engines available"
         },
         {
           "tool": "list_templates",
-          "ms": 10,
-          "note": "4 templates"
+          "ms": 18,
+          "note": "8 templates"
         },
         {
           "tool": "create_project",
-          "ms": 7,
-          "note": "project store-release-notes-mwqr928c"
+          "ms": 10,
+          "note": "project store-release-notes-mx8xk2ut"
         },
         {
           "tool": "add_scene",
-          "ms": 9,
+          "ms": 6,
           "note": "scene changes (motion-canvas, 3.5 s)"
         },
         {
           "tool": "add_scene",
-          "ms": 7,
+          "ms": 5,
           "note": "scene end (hyperframes, 1.5 s)"
         },
         {
@@ -341,7 +341,7 @@
         },
         {
           "tool": "validate_project",
-          "ms": 7,
+          "ms": 4,
           "note": "ok: true, 0 errors, 0 warnings"
         },
         {
@@ -351,23 +351,23 @@
         },
         {
           "tool": "get_job",
-          "ms": 24383,
+          "ms": 17636,
           "note": "succeeded"
         },
         {
           "tool": "get_render_output",
-          "ms": 8,
+          "ms": 9,
           "note": "download URL + checks"
         }
       ],
       "files": {
-        "mp4": "/reels/release-notes.5ca0ab0d.mp4",
-        "webm": "/reels/release-notes.5ca0ab0d.webm",
-        "avif": "/reels/release-notes.5ca0ab0d.avif",
-        "jpg": "/reels/release-notes.5ca0ab0d.jpg",
-        "webp": "/reels/release-notes.5ca0ab0d.webp",
-        "avifSrcSet": "/reels/release-notes.5ca0ab0d-360.avif 360w, /reels/release-notes.5ca0ab0d-540.avif 540w, /reels/release-notes.5ca0ab0d.avif 720w",
-        "webpSrcSet": "/reels/release-notes.5ca0ab0d-360.webp 360w, /reels/release-notes.5ca0ab0d-540.webp 540w, /reels/release-notes.5ca0ab0d.webp 720w",
+        "mp4": "/reels/release-notes.3ca3e2fd.mp4",
+        "webm": "/reels/release-notes.3ca3e2fd.webm",
+        "avif": "/reels/release-notes.3ca3e2fd.avif",
+        "jpg": "/reels/release-notes.3ca3e2fd.jpg",
+        "webp": "/reels/release-notes.3ca3e2fd.webp",
+        "avifSrcSet": "/reels/release-notes.3ca3e2fd-360.avif 360w, /reels/release-notes.3ca3e2fd-540.avif 540w, /reels/release-notes.3ca3e2fd.avif 720w",
+        "webpSrcSet": "/reels/release-notes.3ca3e2fd-360.webp 360w, /reels/release-notes.3ca3e2fd-540.webp 540w, /reels/release-notes.3ca3e2fd.webp 720w",
         "width": 720,
         "height": 1280
       }
