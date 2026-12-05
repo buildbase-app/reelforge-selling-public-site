@@ -84,10 +84,10 @@ describe('marketing copy', () => {
     ).toEqual([]);
   });
 
-  it("calls the demo reels' studio build a pre-release build", () => {
+  it("names the release image as the demo reels' studio build", () => {
     // The footnotes under the demo reels name the studio build they were
-    // made with. Until the reels are re-rendered on a release build they
-    // say "pre-release build" (private site plan, P3).
+    // made with. The reels were re-rendered on the release image with a real
+    // licence on 5 December 2026 (private site plan, P3 and AG1).
     expect(hits(/licen[cs]e check (is )?off/i)).toEqual([]);
     const footnotes = [
       'src/components/product/home-sections.tsx',
@@ -95,7 +95,8 @@ describe('marketing copy', () => {
     ];
     for (const file of footnotes) {
       const source = sources.find((s) => s.file === file);
-      expect(source?.text).toContain('(pre-release build)');
+      expect(source?.text).toContain('(release image)');
+      expect(source?.text).not.toContain('pre-release build');
     }
   });
 
