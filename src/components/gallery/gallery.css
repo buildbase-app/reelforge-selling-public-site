@@ -157,6 +157,27 @@
     display: none;
   }
 }
+/* The sound button (reels with audio), beside the pause button on touch
+   screens and in its place where that one is hidden. */
+.gl-sound-toggle {
+  position: absolute;
+  top: 8px;
+  right: 60px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: rgb(20 20 19 / 0.6);
+  color: #fff;
+}
+@media (hover: hover), (prefers-reduced-motion: reduce) {
+  .gl-sound-toggle {
+    right: 8px;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .gl-card {

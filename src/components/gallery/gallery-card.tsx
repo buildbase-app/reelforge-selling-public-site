@@ -1,6 +1,10 @@
 import { Link } from '@/i18n/link';
 import { ENGINE_LABELS, type GalleryReel } from '@/lib/gallery/model';
-import { GalleryCardVideo, GalleryClipToggle } from './gallery-card-video';
+import {
+  GalleryCardVideo,
+  GalleryClipToggle,
+  GallerySoundToggle,
+} from './gallery-card-video';
 
 /** "Remotion · HTML · 16 s · rendered in 142 s": the reel's render receipt. */
 export function receipt(reel: GalleryReel): string {
@@ -26,6 +30,7 @@ export function GalleryCard({
   priority?: boolean;
   large?: boolean;
 }) {
+  const sound = reel.counts.music === true;
   return (
     <li className="gl-card" data-gallery-card="">
       <Link href={`/gallery/${reel.slug}`} className="block outline-none">
@@ -38,7 +43,7 @@ export function GalleryCard({
                 jpg: large ? reel.poster.jpg : reel.poster.jpgSmall,
                 mp4: reel.mp4,
                 webm: reel.webm,
-                label: `Silent ${formatSeconds(reel.durationSeconds)}-second reel: ${reel.title}`,
+                label: `${sound ? '' : 'Silent '}${formatSeconds(reel.durationSeconds)}-second reel${sound ? ' with sound' : ''}: ${reel.title}`,
               }}
             />
           </div>
@@ -53,6 +58,7 @@ export function GalleryCard({
         </p>
       </Link>
       <GalleryClipToggle title={reel.title} />
+      {sound && <GallerySoundToggle title={reel.title} />}
     </li>
   );
 }
