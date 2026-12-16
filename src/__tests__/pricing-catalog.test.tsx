@@ -435,6 +435,17 @@ describe('PricingCatalog: no guest checkout (orders open only after sign-in)', (
     expect(screen.queryByRole('button', { name: 'Sign in to buy' })).toBeNull();
     expect(buyProps).toHaveLength(3);
   });
+
+  it('turns on the coupon code field on paid offers only (issue #211)', () => {
+    state.items = [commercialItem(), personalItem()];
+    render(<PricingCatalog />);
+    expect(buyProps.map((p) => [p.variantId, p.coupons])).toEqual([
+      ['noncommercial', false],
+      ['solo', true],
+      ['studio', true],
+      ['agency', true],
+    ]);
+  });
 });
 
 describe('PricingCatalog with server-read items', () => {

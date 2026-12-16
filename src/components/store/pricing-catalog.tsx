@@ -130,6 +130,10 @@ function BuyAction({ item, variant, price, free, label }: OfferActionProps) {
         amount={
           price.mode === 'pwyw' ? (price.suggested ?? price.minimum) : undefined
         }
+        // A coupon code field above a paid Buy button (issue #211). Stripe's
+        // own promotion code box never shows for an item: BuildBase applies
+        // the code before it makes the Stripe session, so it is typed here.
+        coupons={!free}
         recurring={!!price.recurring}
         buyerCountries={item.buyerCountries}
         currency={price.currency}
