@@ -184,4 +184,10 @@ first-load JavaScript (gzip) against a running build.
 
 ## License
 
-MIT for the starter code this began from; see `LICENSE`.
+Source-available, not open source. Copyright (c) 2026 Jagodana LLC. This repository is under the [PolyForm Noncommercial License 1.0.0](LICENSE.md).
+
+- **Free:** reading and learning from the code, and running or changing it for personal use, hobby projects, study, research or testing. Charities, schools, public research bodies and government institutions can use it free too.
+- **Needs a commercial license:** any use by or for a business, including use inside a company, client work, and anything that earns money, such as selling it or running it as a paid service.
+- **Not licensed:** the RenderWeld name and logo, which are trademarks of Jagodana LLC. See [TRADEMARK.md](TRADEMARK.md).
+
+Copies and forks must keep [LICENSE.md](LICENSE.md) and the `Required Notice:` lines in [NOTICE](NOTICE). For a commercial license, contact Jagodana LLC through [jagodana.com](https://jagodana.com).

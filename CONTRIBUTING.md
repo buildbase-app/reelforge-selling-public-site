@@ -104,11 +104,14 @@ draft PRs, all checks green, disclosure filled, and a human merge.
 
 ## 6. Licence of contributions
 
-The store's **code** is licensed under the MIT License ([LICENSE](LICENSE)).
-By opening a pull request you confirm that you wrote the contribution or have
-the right to submit it, and that it is licensed under the MIT License. The
-**ReelForge name, logo, product copy, images and videos** on the site are not
-covered by the MIT License and may not be reused (see [TRADEMARK.md](TRADEMARK.md)).
+The store's **code** is source-available under the PolyForm Noncommercial
+License 1.0.0 ([LICENSE.md](LICENSE.md)); commercial use needs a commercial
+licence from Jagodana LLC. By opening a pull request you confirm that you wrote
+the contribution or have the right to submit it, and that it is licensed under
+the PolyForm Noncommercial License 1.0.0 and may also be offered by Jagodana LLC
+under its commercial licence. The **product name, logo, product copy, images and
+videos** on the site are not covered by that licence and may not be reused (see
+[TRADEMARK.md](TRADEMARK.md)).
 The ReelForge product itself lives in
 [reelforge-studio](https://github.com/buildbase-app/reelforge-studio) under its
 own licences.
