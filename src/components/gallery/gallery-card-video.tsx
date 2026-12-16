@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 
 /**
  * A gallery card's media: the poster (AVIF with a JPEG fallback) and a muted
@@ -13,6 +13,9 @@ import { Pause, Play } from 'lucide-react';
  * - With `prefers-reduced-motion: reduce` nothing plays on its own; the
  *   detail page has the player with its own controls.
  * - Every clip pauses while the tab is hidden.
+ * - Clips are muted. A card whose reel has audio has a sound button
+ *   (`GallerySoundToggle`); pressing it unmutes and plays that card's clip,
+ *   and only one card has sound at a time.
  */
 
 /**
@@ -36,6 +39,22 @@ let current: HTMLVideoElement | null = null;
 function claim(v: HTMLVideoElement) {
   if (current && current !== v) current.pause();
   current = v;
+}
+
+/** The card whose clip plays with sound, if any. */
+let soundCard: Element | null = null;
+
+function setSoundCard(card: Element | null) {
+  const previous = soundCard;
+  soundCard = card;
+  if (previous && previous !== card) {
+    previous.removeAttribute('data-sound-on');
+    previous.dispatchEvent(new Event('gl-sound-change'));
+  }
+  if (card) {
+    card.setAttribute('data-sound-on', '');
+    card.dispatchEvent(new Event('gl-sound-change'));
+  }
 }
 
 function canAutoplay(): boolean {
@@ -108,6 +127,17 @@ export function GalleryCardVideo({
       if (card.hasAttribute('data-clip-paused')) stop();
       else if (inView) play();
     };
+    // The sound button: unmute and play inside the press, or mute again.
+    const onSound = () => {
+      const on = card.hasAttribute('data-sound-on');
+      v.muted = !on;
+      if (on && !card.hasAttribute('data-clip-paused') && !document.hidden) {
+        claim(v);
+        v.play().catch(() => undefined);
+      }
+    };
+    card.addEventListener('gl-sound-change', onSound);
+    cleanups.push(() => card.removeEventListener('gl-sound-change', onSound));
     card.addEventListener('gl-clip-toggle', onClipToggle);
     cleanups.push(() =>
       card.removeEventListener('gl-clip-toggle', onClipToggle)
@@ -182,6 +212,51 @@ export function GalleryClipToggle({ title }: { title: string }) {
         <Play className="size-4" aria-hidden />
       ) : (
         <Pause className="size-4" aria-hidden />
+      )}
+    </button>
+  );
+}
+
+/**
+ * The sound button of a card whose reel has audio. Clips start muted; a
+ * press turns this card's sound on (and any other card's off) and plays the
+ * clip, a second press mutes it. It sits beside the card's link, like the
+ * pause button, and shows on every screen.
+ */
+export function GallerySoundToggle({ title }: { title: string }) {
+  const ref = useRef<HTMLButtonElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const card = ref.current?.closest('[data-gallery-card]');
+    if (!card) return;
+    const onChange = () => setOn(card.hasAttribute('data-sound-on'));
+    card.addEventListener('gl-sound-change', onChange);
+    return () => {
+      card.removeEventListener('gl-sound-change', onChange);
+      if (soundCard === card) soundCard = null;
+    };
+  }, []);
+  return (
+    <button
+      ref={ref}
+      type="button"
+      aria-pressed={on}
+      aria-label={`Sound: ${title}`}
+      className="gl-sound-toggle"
+      onClick={(event) => {
+        const card = event.currentTarget.closest('[data-gallery-card]');
+        if (!card) return;
+        if (card.hasAttribute('data-sound-on')) {
+          soundCard = null;
+          card.removeAttribute('data-sound-on');
+          card.dispatchEvent(new Event('gl-sound-change'));
+        } else setSoundCard(card);
+      }}
+    >
+      {on ? (
+        <Volume2 className="size-4" aria-hidden />
+      ) : (
+        <VolumeX className="size-4" aria-hidden />
       )}
     </button>
   );
