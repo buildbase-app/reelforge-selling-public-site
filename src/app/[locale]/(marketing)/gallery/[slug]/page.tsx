@@ -113,6 +113,7 @@ export default async function ReelPage({ params }: ReelPageProps) {
             <div className="gl-frame mx-auto max-w-[400px]">
               <ReelVideo
                 priority
+                sound={reel.counts.music === true}
                 className="absolute inset-0 [&_img]:absolute [&_img]:inset-0 [&_img]:h-full [&_img]:w-full [&_img]:object-cover [&_video]:absolute [&_video]:inset-0 [&_video]:h-full [&_video]:w-full [&_video]:object-cover"
                 sources={[
                   {
@@ -121,14 +122,15 @@ export default async function ReelPage({ params }: ReelPageProps) {
                     avif: reel.poster.avif,
                     jpg: reel.poster.jpg,
                     webmType: 'video/webm; codecs="vp9"',
-                    label: `Silent ${formatSeconds(reel.durationSeconds)}-second reel: ${reel.title}`,
+                    label: `${reel.counts.music === true ? '' : 'Silent '}${formatSeconds(reel.durationSeconds)}-second reel${reel.counts.music === true ? ' with sound' : ''}: ${reel.title}`,
                   },
                 ]}
               />
             </div>
             <p className="gl-receipt text-muted-foreground mt-3 text-center text-xs">
-              Preview: 720×1280 without sound. The full render is 1080×1920 with
-              music.
+              {reel.counts.music === true
+                ? 'Preview: 720×1280 with sound. The full render is 1080×1920.'
+                : 'Preview: 720×1280 without sound. The full render is 1080×1920 with music.'}
             </p>
           </div>
 

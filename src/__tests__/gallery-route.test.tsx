@@ -144,9 +144,11 @@ describe('/gallery/<slug>', () => {
     expect(text).toContain(
       "These facts come from RenderWeld's own render report"
     );
+    // The reel has music, so its preview plays with sound (site issue #208).
     expect(text).toContain(
-      'Preview: 720×1280 without sound. The full render is 1080×1920 with music.'
+      'Preview: 720×1280 with sound. The full render is 1080×1920.'
     );
+    expect(screen.getByRole('button', { name: 'Sound' })).toBeInTheDocument();
     expect(text).toContain('Connect your agent to your RenderWeld server');
     expect(text).not.toMatch(/\bstudio\b|No AI agent planned|Web copy/i);
     // studio issue #625: the version fact is labelled "RenderWeld version".
